@@ -63,19 +63,23 @@ Extract every flaw the reviewer asserts. Two passes:
    _valid_ if the paper's text, equations, figures, or cited references
    support the reviewer's claim; otherwise it is _invalid_ (the reviewer
    is mistaken).
-3. **Merge** — collapse semantically equivalent flaws across reviewers
-   into a single consensus reference set. Use a lenient similarity
-   threshold (cosine ≥ 0.85 on sentence embeddings, or exact match on
-   the flawed claim's noun phrase).
-4. **Stratify** — label each consensus flaw as **Critical** (blocks
+3. **Pool** — merge the valid flaws raised by _all_ reviews of the paper
+   (human and LLM) into a single pooled verified-flaw reference, merging
+   arguments that describe the same problem. No agreement among reviewers
+   is required: a flaw raised by a single reviewer is kept if the
+   manuscript supports it.
+4. **Stratify** — label each pooled flaw as **Critical** (blocks
    acceptance: invalidates a main result, breaks a claimed contribution)
    or **Minor** (cosmetic, presentation, or recoverable).
 
-Report **severity-stratified recall**: the fraction of consensus flaws of
-each severity that the reviewer surfaced. Also report the **normalized
-Critique Prioritization Score (nCPS)** — the weighted harmonic mean of
-critical-recall and minor-recall that rewards surfacing critical flaws
-more than minor ones.
+Report **severity-stratified recall**: the fraction of pooled flaws of
+each severity that the reviewer surfaced. Invalid (hallucinated) flaws
+earn no credit and are reported separately. Also report the **normalized
+Critique Prioritization Score (nCPS)**, an NDCG-style ordering score:
+CPS = Σ wᵢ / log₂(pᵢ + 1) over the reviewer's valid flaws, where pᵢ is a
+flaw's position in the review and wᵢ = 2 for Critical, 1 for Minor;
+nCPS = CPS / iCPS, where iCPS is the score of the ideal order (all
+Critical flaws first).
 
 ### 3. Depth — argument-grounding-rate
 
@@ -124,7 +128,7 @@ correctly contextualizing the work.
 ## Output format
 
 Return a single JSON object with the four dimension scores, the per-ARC
-constructiveness breakdown, the consensus flaw list with severity
+constructiveness breakdown, the pooled flaw list with severity
 labels, the ADU table with grounding labels, and the novelty claim
 table with support labels. The exact schema is in
 `https://prism-benchmark.github.io/prism-page/.well-known/agent-card.json`

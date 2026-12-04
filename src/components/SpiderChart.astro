@@ -73,12 +73,12 @@ const polygonPoints = (values: number[]) =>
     .join(" ");
 
 const legendNotes: Partial<Record<keyof typeof colors, string>> = {
-  Human: "Most balanced baseline",
-  CycleReviewer: "Best depth (0.484)",
-  DeepReview: "Most constructive (0.634)",
-  Reviewer2: "Best flaw recall (0.591)",
-  SEA: "Best novelty (0.833)",
-  TreeReview: "Best novelty recall (0.811)",
+  Human: "Top depth (0.493)",
+  CycleReviewer: "Depth near human (0.483)",
+  DeepReview: "Most constructive (0.636)",
+  Reviewer2: "Best flaw recall (0.644)",
+  SEA: "Best novelty (0.854)",
+  TreeReview: "2nd-best minor recall (0.316)",
 };
 
 const labelPositionFor = (axisIndex: number) => {

@@ -18,7 +18,7 @@ Select one representative paper, reviewer source, and dimension to inspect norma
 ## What you can do in the demo
 
 1. **Pick a paper.** The demo bundles a small set of representative papers
-   from the PRISM corpus (subset of the 1,000-paper ICLR/ICML/NeurIPS
+   from the PRISM corpus (subset of the 600-paper ICLR 2026 / ICML 2025 / NeurIPS 2025
    sample). Each paper entry exposes its PRISM ground-truth pipeline
    outputs.
 2. **Pick a reviewer source.** Human reviews, plus outputs from each
@@ -41,7 +41,7 @@ follows the same shape as the pipeline output:
 
 ```json
 {
-  "paper_id": "iclr2024_...",
+  "paper_id": "iclr2026_...",
   "reviewer": "deepreview",
   "dimensions": {
     "depth": { "doa": 0.483, "premise_ratio": 0.62, "grounding": 0.78 },
