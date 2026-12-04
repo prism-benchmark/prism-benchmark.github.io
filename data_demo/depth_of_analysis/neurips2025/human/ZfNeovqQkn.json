@@ -1,0 +1,451 @@
+{
+  "paper_id": "ZfNeovqQkn",
+  "dataset": "neurips2025",
+  "reviews_analysis": {
+    "Human_2SXIeQmtVJ": [
+      {
+        "argument": "This paper tackles the task of “generalizable” gaussian splatting i.e. learning a feedforward predictor that, given a set of unposed images, infers a corresponding gaussian splatting representation.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "It largely builds on a prior framework (NoPoSplat) for this, but introduces additional regularizations to improve the quality of the inferred geometry",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "a) modifying 3D gaussians to 2D gaussians",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "b) encouraging the gaussians predicted by adjacent pixels to have similar orientations",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "c) enforcing the pixel-wise gaussians to lie along the corresponding ray",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The system is trained on RealEstate10k and evaluated on a couple real world datasets",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "it demonstrates some improvements over the base model (NoPoSplat) in terms of the depth, pose, and view synthesis accuracy.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "This paper is well-motivated.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The typical pipeline in training ‘generalizable’ gaussian splatting only optimizes for view synthesis loss, leading to under-constrained geometry.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The goal in this paper is to overcome this limitation.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 0
+      },
+      {
+        "argument": "The ideas presented in the paper are all sensible and well-implemented.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The three regularizations added (2D gaussians, local normal consistency, and ray alignment) are all intuitive.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The impact of the changes made is ablated well",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "the experiments show the benefits of adding one regularization component at a time.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The contributions of this work are fundamentally limited to including regularizations in an existing framework.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Even more so, regularizations such as these are also common (e.g. local normal consistency is a common term for mesh prediction, encouraging Gaussian to be like surfels is another common idea in recent work)",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "the contribution here is to merely apply these to the NoPoSplat framework.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "While the paper shows consistent improvements over NoPoSplat, these are relatively marginal e.g. improved 2% accuracy in camera estimation or depth prediction (and similarly minor gains in pose).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "While this is not an issue on its own e.g. a paper showing a fundamentally new approach that is comparable to or marginally improves SoTA is ok",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 0
+      },
+      {
+        "argument": "combined with the limited technical contribution, the marginal empirical gains make the impact of this work rather limited.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Basically, the approach here is not very novel and the results are not very significant",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "this combination limits the impact of the work.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The results are only shown on indoor scene-level datasets which predominantly have flat surfaces",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "some of the regularizations e.g. local normal consistency maybe harmful in other domains e.g. object-centric datasets with high curvature in geometry.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "As such experiments on datasets like Co3D or Objaverse would have been very helpful in addition to reassure the reader about the contributions being broadly applicable.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      }
+    ],
+    "Human_0bv6FhQdRa": [
+      {
+        "argument": "In this paper, the authors stated that a view-synthesis loss is not enough.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 1
+      },
+      {
+        "argument": "To address this, after analysis, the authors add two additional regularization losses: orientation loss and alignment loss.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The authors analyze the veracity and geometric meaning of the Gaussian orientations and elongations.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The authors conducted extensive experiments to support their statements.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "This paper is somehow lacking novelty and contributions.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The core parts are those two additional regularization terms, however, regarding the first loss, it shares similar high-level ideas with the ones in 2DGS, but with some technical adjustments.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "My questions on the second loss are in the following cells.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 0
+      },
+      {
+        "argument": "Typos in Line 210.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The result improvement is somehow tiny.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "In Figure 3 and 4, I understand that the depth should not be affected by the texture, but it seems the results from the proposed method is blurrier around the border regions.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "I will consider increasing my ratings if the authors can answer my questions reasonably.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      }
+    ],
+    "Human_Mv7QkJxeqr": [
+      {
+        "argument": "This paper introduces a structurally constrained 2D Gaussian Splatting approach to improve orientation stability and geometric consistency in pose-free settings.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "It replaces the rank-3 covariance in NoPoSplat with a rank-2 version and adds two geometric regularizers: a pixel alignment loss and a directional consistency loss.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The method outperforms existing approaches on RE10K, especially in normal consistency and pose estimation tasks.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper focuses on structure modeling in pose-free and generalizable settings, with a clear problem setup.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "By reducing the Gaussian covariance to rank-2 and introducing two geometric losses (L_align and L_orient), the method achieves solid performance on tasks like structure reconstruction, PnP pose estimation, and normal fusion.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Training is stable, and the visual analysis in the appendix adds some credibility.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "However, the method itself is a relatively minor modification of NoPoSplat, with limited novelty.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The rank reduction improves stability but also sacrifices expressiveness, making the model unsuitable for volumetric structures or multi-normal regions.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "More importantly, the paper doesn't justify why these geometric losses can't be applied directly to full-rank 3DGS.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "If they can, the rank-2 design becomes unnecessary.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "In addition, there's no discussion of memory usage, efficiency, or applicability limits, leaving important questions unanswered.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      }
+    ],
+    "Human_xmyiZGXwsb": [
+      {
+        "argument": "In this work, the authors first analyze the inherent ambiguities in the feed-forward Gaussian Splatting problem.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "They convert 3DGS to 2DGS and then introduce Align Loss and Orient Loss to enhance the consistency between Gaussian primitives.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Experimental results show that their method achieves improved geometric consistency in reconstruction, more accurate relative pose estimation, and better novel view synthesis performance.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "The analysis of the current feed-forward Gaussian Splatting problem is thorough and impressive.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors introduce Align Loss and Orient Loss to enhance the consistency between Gaussian primitives, which appear to be highly effective.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The experiments are comprehensive and strongly support the authors’ claims.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "I believe this paper lacks novelty, despite achieving state-of-the-art performance in geometric reconstruction and relative pose estimation.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The Orient Loss is a common strategy in SDF-based methods, similar to the curvature loss used in Neuralangelo.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The Align Loss essentially functions as a form of bundle adjustment that optimizes the reprojection loss, leading to improved pose estimation.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "However, I am concerned that the Align Loss may significantly slow down training and may not scale well to multi-view settings.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Additionally, are the camera extrinsics and intrinsics used in the Align Loss also solved via PnP?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "I find the pose estimation comparison with DUSt3R, MASt3R, and RoMa to be unfair.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Since RE10K is not part of their training datasets, their results represent zero-shot performance, which makes the comparison less meaningful.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "I would like to know the training time for this method.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "In the supplementary material, the authors mention using 24 NVIDIA A100 GPUs, whereas NoPoSplat achieves training in 6 hours with only 8 GPUs.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The novel view synthesis results shown in Table 4 of the supplementary material seem unusual.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Why does 2DGS outperform 3DGS?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Additionally, the Orient Loss appears to have little impact on novel view synthesis quality.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Why does the combination of Align Loss and Orient Loss result in better rendering quality?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "I also suggest including qualitative comparisons in the novel view synthesis setting.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Furthermore, what is the NVS performance of DepthSplat?",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "I believe the paper should also include comparisons with FLARE, which is a closely related work.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The coordinate conventions for normals in MVSplat and NoPoSplat appear to differ from those used in this work.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "This should be clarified.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "No demo was submitted.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      }
+    ]
+  },
+  "usage_stats": {
+    "prompt_tokens": 12087,
+    "completion_tokens": 7245,
+    "total_tokens": 19332
+  }
+}

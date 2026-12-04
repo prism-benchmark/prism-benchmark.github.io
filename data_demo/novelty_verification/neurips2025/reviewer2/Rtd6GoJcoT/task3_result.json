@@ -1,0 +1,254 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The TJP approach, involving dual-masking and joint degradation reconstruction, is theoretically grounded and distinguishes Orochi from prior self-supervised methods like MIM and JEPA. The formulation in Equations 5–6 enables the model to learn complementary information across masked views, leading to stronger fusion performance."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "Is there theoretical grounding for assuming that joint degradation modeling improves cross-task generalization, or is this purely empirical?"
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+      "text": "Title: Orochi: Versatile Biomedical Image Processor\n\nAbstract: Deep learning has emerged as a pivotal tool for accelerating research in the life sciences, with the low-level processing of biomedical images (e.g., registration, fusion, restoration, super-resolution) being one of its most critical applications. Platforms such as ImageJ (Fiji) and napari have enabled the development of customized plugins for various models. However, these plugins are typically based on models that are limited to specific tasks and datasets, making them less practical for biologists. To address this challenge, we introduce Orochi, the first application-oriented, efficient, and versatile image processor designed to overcome these limitations. Orochi is pre-trained on patches/volumes extracted from the raw data of over 100 publicly available studies using our Random Multi-scale Sampling strategy. We further propose Task-related Joint-embedding Pre-Training (TJP), which employs biomedical task-related degradation for self-supervision rather than relying on Masked Image Modelling (MIM), which performs poorly in downstream tasks such as registration. To ensure computational efficiency, we leverage Mamba's linear computational complexity and construct Multi-head Hierarchy Mamba. Additionally, we provide a three-tier fine-tuning framework (Full, Normal, and Light) and demonstrate that Orochi achieves comparable or superior performance to current state-of-the-art specialist models, even with lightweight parameter-efficient options. We hope that our study contributes to the development of an all-in-one workflow, thereby relieving biologists from the overwhelming task of selecting among numerous models.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "4e81b88416bcfa917aca85d4a7d34b280e3a1396",
+      "text": "Title: A Unified Low-level Foundation Model for Enhancing Pathology Image Quality\n\nAbstract: Foundation models have revolutionized computational pathology by achieving remarkable success in high-level diagnostic tasks, yet the critical challenge of low-level image enhancement remains largely unaddressed. Real-world pathology images frequently suffer from degradations such as noise, blur, and low resolution due to slide preparation artifacts, staining variability, and imaging constraints, while the reliance on physical staining introduces significant costs, delays, and inconsistency. Although existing methods target individual problems like denoising or super-resolution, their task-specific designs lack the versatility to handle the diverse low-level vision challenges encountered in practice. To bridge this gap, we propose the first unified Low-level Pathology Foundation Model (LPFM), capable of enhancing image quality in restoration tasks, including super-resolution, deblurring, and denoising, as well as facilitating image translation tasks like virtual staining (H&E and special stains), all through a single adaptable architecture. Our approach introduces a contrastive pre-trained encoder that learns transferable, stain-invariant feature representations from 190 million unlabeled pathology images, enabling robust identification of degradation patterns. A unified conditional diffusion process dynamically adapts to specific tasks via textual prompts, ensuring precise control over output quality. Trained on a curated dataset of 87,810 whole slied images (WSIs) across 34 tissue types and 5 staining protocols, LPFM demonstrates statistically significant improvements (p<0.01) over state-of-the-art methods in most tasks (56/66), achieving Peak Signal-to-Noise Ratio (PSNR) gains of 10-15% for image restoration and Structural Similarity Index Measure (SSIM) improvements of 12-18% for virtual staining.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "bdbb59e941e88c20e76e55b88f9416edcdced068",
+      "text": "Title: In-sensor image memorization, low-level processing, and high-level computing by using above-bandgap photovoltages\n\nAbstract: In-sensor computing holds great promise for ultrafast and energy-efficient machine vision. However, the development of a versatile in-sensor computing system that can integrate image memorization, low-level processing, and high-level computing functions remains a challenge, primarily due to the scarcity of photosensors that can offer both dynamic photoresponse and programmable photoresponsivity. Here, we successfully integrate these multi-functions into a ferroelectric photosensor-based array. The key enabler is the ferroelectric photosensor operating via the bulk photovoltaic effect, which exhibits above-bandgap, dynamically responding, and electrically switchable photovoltages. By using the dynamic photovoltage response, the array is capable of memorizing and pre-processing images, with the ability to adjust the memory and pre-processing effects by ferroelectric polarization. On the other hand, the electrically switchable photovoltages, featuring multi-level switchability and retrievability, enable the array to perform in-sensor high-level computing, achieving 100% accuracy in a 4-class image recognition task (noise level ≤ 10%). Notably, the high precision and reliability of photovoltage-based image memorization and processing greatly benefit from the high photovoltage produced by the ferroelectric photosensor — a distinct advantage for this application. This study lays the foundation for developing versatile in-sensor computing systems that could be utilized across a wide range of machine vision scenarios. The paper demonstrates a ferroelectric photosensor array that integrates image memorization, low-level processing, and high-level computing. It uses dynamic and switchable photovoltages to perform image tasks, leveraging the bulk photovoltaic effect for enhanced precision and reliability.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The sentence is a reviewer claim about Orochi's TJP design. The evidence supports only the general point that TJP uses biomedical task-related degradation rather than MIM; the paper actually frames JEPA as its inspiration, not a method it is distinguished from. Nothing in the provided text covers 'dual-masking', Equations 5-6, or a resulting gain in fusion performance (only Eqs. 1-2 appear, and fusion results are absent), so the specific mechanism and the causal performance claim are unsupported. The strong wording ('theoretically grounded', 'leading to stronger fusion performance') exceeds what the text establishes.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "4e81b88416bcfa917aca85d4a7d34b280e3a1396",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim about Orochi's Task-related Joint-embedding Pre-training (TJP), asserting novelty over MIM/JEPA and better fusion performance. The provided related work is a pathology-specific unified low-level foundation model using a contrastive pre-trained encoder and conditional diffusion; it says nothing about dual-masking, joint degradation reconstruction, MIM versus JEPA distinctions, Equations 5-6, or cross-task fusion gains. No evidence in the related work bears on the claim, so support is unverifiable and calibration cannot be assessed.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "bdbb59e941e88c20e76e55b88f9416edcdced068",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim about the paper's TJP method, but it is not evidence itself (proof=0). The supplied related work concerns a ferroelectric photosensor array for in-sensor image memorization and computing, which says nothing about task-related joint-embedding pre-training, dual-masking, MIM/JEPA comparisons, or the cited Equations 5-6 (the provided excerpt only reaches Equations 1-2). With no relevant supporting or contradicting evidence, both the alignment verdict and calibration are indeterminate.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+      "classification": {
+        "claim": 0,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "C2 is a clarifying question, not an assertion about the paper, so it makes no falsifiable claim to verify. The related work only states that TJP uses task-related degradation instead of MIM and reports downstream gains; it offers no theoretical justification either way, so nothing here can confirm or contradict the underlying concern.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "4e81b88416bcfa917aca85d4a7d34b280e3a1396",
+      "classification": {
+        "claim": 0,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "C2 is an interrogative request for justification, not an assertion about the paper, so it makes no claim to verify. The related work (a pathology low-level foundation model using contrastive pretraining plus conditional diffusion) reports empirical gains only and says nothing about theoretical grounding for joint degradation modeling, so it neither supports nor contradicts the implicit concern.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "bdbb59e941e88c20e76e55b88f9416edcdced068",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The review sentence is a legitimate reviewer question challenging whether the paper's joint degradation modeling assumption has theoretical grounding or is purely empirical. However, the provided related work concerns a ferroelectric photosensor array for in-sensor computing (image memorization, low-level processing, high-level computing via bulk photovoltaic effect), which is entirely unrelated to degradation modeling theory, cross-task generalization in biomedical imaging, or the Orochi paper's TJP framework. No evidence in the related work supports, contradicts, or speaks to the reviewer's question, making verification impossible.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The TJP approach, involving dual-masking and joint degradation reconstruction, is theoretically grounded and distinguishes Orochi from prior self-supervised methods like MIM and JEPA. The formulation in Equations 5–6 enables the model to learn complementary information across masked views, leading to stronger fusion performance.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The sentence is a reviewer claim about Orochi's TJP design. The evidence supports only the general point that TJP uses biomedical task-related degradation rather than MIM; the paper actually frames JEPA as its inspiration, not a method it is distinguished from. Nothing in the provided text covers 'dual-masking', Equations 5-6, or a resulting gain in fusion performance (only Eqs. 1-2 appear, and fusion results are absent), so the specific mechanism and the causal performance claim are unsupported. The strong wording ('theoretically grounded', 'leading to stronger fusion performance') exceeds what the text establishes.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "4e81b88416bcfa917aca85d4a7d34b280e3a1396",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim about Orochi's Task-related Joint-embedding Pre-training (TJP), asserting novelty over MIM/JEPA and better fusion performance. The provided related work is a pathology-specific unified low-level foundation model using a contrastive pre-trained encoder and conditional diffusion; it says nothing about dual-masking, joint degradation reconstruction, MIM versus JEPA distinctions, Equations 5-6, or cross-task fusion gains. No evidence in the related work bears on the claim, so support is unverifiable and calibration cannot be assessed.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "bdbb59e941e88c20e76e55b88f9416edcdced068",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim about the paper's TJP method, but it is not evidence itself (proof=0). The supplied related work concerns a ferroelectric photosensor array for in-sensor image memorization and computing, which says nothing about task-related joint-embedding pre-training, dual-masking, MIM/JEPA comparisons, or the cited Equations 5-6 (the provided excerpt only reaches Equations 1-2). With no relevant supporting or contradicting evidence, both the alignment verdict and calibration are indeterminate.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.3333333333333333,
+      "best_evidence": [
+        "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+        "4e81b88416bcfa917aca85d4a7d34b280e3a1396",
+        "bdbb59e941e88c20e76e55b88f9416edcdced068"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "4e81b88416bcfa917aca85d4a7d34b280e3a1396",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "bdbb59e941e88c20e76e55b88f9416edcdced068",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "Is there theoretical grounding for assuming that joint degradation modeling improves cross-task generalization, or is this purely empirical?",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "C2 is a clarifying question, not an assertion about the paper, so it makes no falsifiable claim to verify. The related work only states that TJP uses task-related degradation instead of MIM and reports downstream gains; it offers no theoretical justification either way, so nothing here can confirm or contradict the underlying concern.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "4e81b88416bcfa917aca85d4a7d34b280e3a1396",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "C2 is an interrogative request for justification, not an assertion about the paper, so it makes no claim to verify. The related work (a pathology low-level foundation model using contrastive pretraining plus conditional diffusion) reports empirical gains only and says nothing about theoretical grounding for joint degradation modeling, so it neither supports nor contradicts the implicit concern.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "bdbb59e941e88c20e76e55b88f9416edcdced068",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The review sentence is a legitimate reviewer question challenging whether the paper's joint degradation modeling assumption has theoretical grounding or is purely empirical. However, the provided related work concerns a ferroelectric photosensor array for in-sensor computing (image memorization, low-level processing, high-level computing via bulk photovoltaic effect), which is entirely unrelated to degradation modeling theory, cross-task generalization in biomedical imaging, or the Orochi paper's TJP framework. No evidence in the related work supports, contradicts, or speaks to the reviewer's question, making verification impossible.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.0,
+      "best_evidence": [
+        "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+        "4e81b88416bcfa917aca85d4a7d34b280e3a1396",
+        "bdbb59e941e88c20e76e55b88f9416edcdced068"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "4e81b88416bcfa917aca85d4a7d34b280e3a1396",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "bdbb59e941e88c20e76e55b88f9416edcdced068",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 2,
+    "related_works": 3,
+    "pairs_attempted": 6,
+    "pairs_completed": 6,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 2,
+      "claims_with_any_attempt": 2,
+      "claims_with_any_success": 2,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 2,
+      "claims_with_scored_evidence": 2,
+      "claims_with_decisive_evidence": 0,
+      "claims_with_supporting_evidence": 0,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 0.0,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 3.0
+    }
+  },
+  "errors": []
+}

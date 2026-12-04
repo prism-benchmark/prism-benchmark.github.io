@@ -1,0 +1,113 @@
+{
+  "mode": "per_contribution",
+  "paper_year": 2026,
+  "queries": [
+    {
+      "id": "C1",
+      "query": "Visual token pruning accelerate inference Mamba-based multimodal large language delta-guided two-stage visual token pruning framework Mamba-based MLLMs",
+      "status": "ok",
+      "count": 8
+    },
+    {
+      "id": "C2",
+      "query": "Visual token pruning accelerate inference Mamba-based multimodal large language layer-selection criterion token importance statistics implicit",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "id": "C3",
+      "query": "Visual token pruning accelerate inference Mamba-based multimodal large language empirical analysis identifying delta parameter best token importance",
+      "status": "ok",
+      "count": 0
+    }
+  ],
+  "candidate_pool_top30": [
+    {
+      "cand_id": "a0048e1855574dcf5b131b6c49feaee5b256330c",
+      "title": "TokenCarve: Information-Preserving Visual Token Compression in Multimodal Large Language Models",
+      "year": 2025,
+      "venue": "arXiv.org",
+      "abstract": "Multimodal Large Language Models (MLLMs) are becoming increasingly popular, while the high computational cost associated with multimodal data input, particularly from visual tokens, poses a significant challenge. Existing training-based token compression methods improve inference efficiency but require costly retraining, while training-free methods struggle to maintain performance when aggressively reducing token counts. In this study, we reveal that the performance degradation of MLLM closely correlates with the accelerated loss of information in the attention output matrix. This insight introduces a novel information-preserving perspective, making it possible to maintain performance even under extreme token compression. Based on this finding, we propose TokenCarve, a training-free, plug-and-play, two-stage token compression framework. The first stage employs an Information-Preservation-Guided Selection (IPGS) strategy to prune low-information tokens, while the second stage further leverages IPGS to guide token merging, minimizing information loss. Extensive experiments on 11 datasets and 2 model variants demonstrate the effectiveness of TokenCarve. It can even reduce the number of visual tokens to 22.2% of the original count, achieving a 1.23x speedup in inference, a 64% reduction in KV cache storage, and only a 1.54% drop in accuracy. Our code is available at https://github.com/ShawnTan86/TokenCarve.",
+      "url": "https://www.semanticscholar.org/paper/a0048e1855574dcf5b131b6c49feaee5b256330c",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+      "title": "EntropyPrune: Matrix Entropy Guided Visual Token Pruning for Multimodal Large Language Models",
+      "year": 2026,
+      "venue": "Conference on Empirical Methods in Natural Language Processing",
+      "abstract": "Multimodal large language models (MLLMs) incur substantial inference cost due to the processing of hundreds of visual tokens per image. Although token pruning has proven effective for accelerating inference, determining when and where to prune remains largely heuristic. Existing approaches typically rely on static, empirically selected layers, which limit interpretability and transferability across models. In this work, we introduce a matrix-entropy perspective and identify an\"Entropy Collapse Layer\"(ECL), where the information content of visual representations exhibits a sharp and consistent drop, which provides a principled criterion for selecting the pruning stage. Building on this observation, we propose EntropyPrune, a novel matrix-entropy-guided token pruning framework that quantifies the information value of individual visual tokens and prunes redundant ones without relying on attention maps. Moreover, to enable efficient computation, we exploit the spectral equivalence of dual Gram matrices, reducing the complexity of entropy computation and yielding up to a 64x theoretical speedup. Extensive experiments on diverse multimodal benchmarks demonstrate that EntropyPrune consistently outperforms state-of-the-art pruning methods in both accuracy and efficiency. On LLaVA-1.5-7B, our method achieves a 68.2% reduction in FLOPs while preserving 96.0% of the original performance. Furthermore, EntropyPrune generalizes effectively to high-resolution and video-based models, highlighting the strong robustness and scalability in practical MLLM acceleration. The code will be publicly available at https://github.com/YahongWang1/EntropyPrune.",
+      "url": "https://www.semanticscholar.org/paper/0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "b7fc18d526902c03d87479339f7dd40dae8a9d8a",
+      "title": "ST3: Accelerating Multimodal Large Language Model by Spatial-Temporal Visual Token Trimming",
+      "year": 2024,
+      "venue": "AAAI Conference on Artificial Intelligence",
+      "abstract": "Multimodal large language models (MLLMs) enhance their perceptual capabilities by integrating visual and textual information. However, processing the massive number of visual tokens incurs a significant computational cost. Existing analysis of the MLLM attention mechanisms remains shallow, leading to coarse-grain token pruning strategies that fail to effectively balance speed and accuracy. In this paper, we conduct a comprehensive investigation of MLLM attention mechanisms with LLaVA. We find that numerous visual tokens and partial attention computations are redundant during the decoding process. Based on this insight, we propose Spatial-Temporal Visual Token Trimming (ST3), a framework designed to accelerate MLLM inference without retraining. ST3 consists of two primary components: 1) Progressive Visual Token Pruning (PVTP), which eliminates inattentive visual tokens across layers, and 2) Visual Token Annealing (VTA), which dynamically reduces the number of visual tokens in each layer as the generated tokens grow. Together, these techniques deliver around 2x faster inference with only about 30% KV cache memory compared to the original LLaVA, while maintaining consistent performance across various datasets. Crucially, ST3 can be seamlessly integrated into existing pre-trained MLLMs, providing a plug-and-play solution for efficient inference.",
+      "url": "https://www.semanticscholar.org/paper/b7fc18d526902c03d87479339f7dd40dae8a9d8a",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "7f8707b63e67ad071896361d8b21807aabc89482",
+      "title": "FastMMoE: Accelerating Multimodal Large Language Models through Dynamic Expert Activation and Routing-Aware Token Pruning",
+      "year": 2025,
+      "venue": "2026 IEEE/CVF Conference on Computer Vision and Pattern Recognition- FINDINGS Track (CVPRF)",
+      "abstract": "Multimodal large language models (MLLMs) have achieved impressive performance, but high-resolution visual inputs result in long sequences of visual tokens and substantial inference latency. Reducing redundant visual tokens is critical to ease computational/memory burdens while preserving performance, enabling MLLM deployment in resourceconstrained or latency-sensitive scenarios. Current visual token pruning methods mainly rely on attention-based redundancy analysis and are tailored to dense architectures. We propose Fast Multimodal Mixture-of-Experts (FastM-MoE), a training-free acceleration framework for mixture-ofexperts (MoE) based MLLMs, developed from a routing analysis perspective. FastMMoE combines two complementary strategies: (i) expert activation reduction for visual tokens to minimize unnecessary expert computation; and (ii) routingaware token pruning that leverages similarity in routing probability distributions to identify and remove highly redundant visual tokens. Experiments on large-scale MoE-MLLMs such as DeepSeek-VL2 and InternVL3.5 demonstrate that FastMMoE can reduce FLOPs by up to 55.0% while retaining approximately 95.5% of the original performance, consistently outperforming dense-model pruning baselines including FastV and SparseVLM across multiple retention rates. Code is released at https://github.com/MindVLA-Team/FastMMoE.",
+      "url": "https://www.semanticscholar.org/paper/7f8707b63e67ad071896361d8b21807aabc89482",
+      "open_access_pdf_url": "https://doi.org/10.1109/cvprf71909.2026.00568",
+      "embedding": null
+    },
+    {
+      "cand_id": "765c52396143ecbe7ce5dfde777c4cd288efaf9c",
+      "title": "STAR: Stage-Wise Attention-Guided Token Reduction for Efficient Large Vision-Language Models Inference",
+      "year": 2025,
+      "venue": "arXiv.org",
+      "abstract": "Although large vision-language models (LVLMs) leverage rich visual token representations to achieve strong performance on multimodal tasks, these tokens also introduce significant computational overhead during inference. Existing training-free token pruning methods typically adopt a single-stage strategy, focusing either on visual self-attention or visual-textual cross-attention. However, such localized perspectives often overlook the broader information flow across the model, leading to substantial performance degradation, especially under high pruning ratios. In this work, we propose STAR (Stage-wise Attention-guided token Reduction), a training-free, plug-and-play framework that approaches token pruning from a global perspective. Instead of pruning at a single point, STAR performs attention-guided reduction in two complementary stages: an early-stage pruning based on visual self-attention to remove redundant low-level features, and a later-stage pruning guided by cross-modal attention to discard task-irrelevant tokens. This holistic approach allows STAR to significantly reduce computational cost while better preserving task-critical information. Extensive experiments across multiple LVLM architectures and benchmarks show that STAR achieves strong acceleration while maintaining comparable, and in some cases even improved performance.",
+      "url": "https://www.semanticscholar.org/paper/765c52396143ecbe7ce5dfde777c4cd288efaf9c",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "4c66e2cb9ecdbd7dc452dbb0f319242fe476e2ea",
+      "title": "Structured Redundancy Modeling for Efficient Visual Token Pruning in High-Resolution MLLMs",
+      "year": 2026,
+      "venue": "European Conference on Computer Vision",
+      "abstract": "Recent high-resolution Multimodal Large Language Models (MLLMs) generate thousands of visual tokens per input, leading to a visual token explosion that introduces severe latency bottlenecks. While token pruning mitigates this issue, state-of-the-art subset-optimization methods typically rely on iterative subset construction to jointly capture visual diversity and instruction relevance. As visual token counts scale, this sequential dependency introduces significant selection overhead, severely limiting the translation of theoretical FLOPs reductions into actual wall-clock speedups. To address this limitation, we propose Single-Forward Pruner (SFPruner), a structural reformulation of visual token pruning that embeds redundancy control directly into the scoring space, bypassing the need for iterative combinatorial optimization. Our non-iterative framework achieves redundancy-aware importance selection in a single forward pass through two complementary mechanisms. First, to attenuate redundancy at the covariance level, we introduce a semantics-guided ridge leverage scheme. By integrating instruction relevance and visual saliency, this mechanism suppresses dominant covariance directions and mitigates representation bias. Second, ranking-based directional masking resolves residual overlap through asymmetric similarity competition, where higher-scoring tokens explicitly suppress redundant lower-scoring alternatives via parallel tensor operations. Extensive evaluations demonstrate that our approach maintains stable selection costs, reducing the token selection process by up to 110 ms, from 112.4 ms to just 2.5 ms at 512 tokens in Qwen2.5-VL. This structural efficiency successfully translates theoretical token reductions into tangible inference speedups while preserving highly competitive performance against state-of-the-art techniques under aggressive compression.",
+      "url": "https://www.semanticscholar.org/paper/4c66e2cb9ecdbd7dc452dbb0f319242fe476e2ea",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "6f661a4ca728ce5507d79a802f0f98d81a5b9952",
+      "title": "Growing a Multi-head Twig via Distillation and Reinforcement Learning to Accelerate Large Vision-Language Models",
+      "year": 2025,
+      "venue": "",
+      "abstract": "Large vision-language models (VLMs) have demonstrated remarkable capabilities in open-world multimodal understanding, yet their high computational overheads pose great challenges for practical deployment. Some recent works have proposed methods to accelerate VLMs by pruning redundant visual tokens guided by the attention maps of VLM's early layers. Despite the success of these token pruning methods, they still suffer from two major shortcomings: (i) considerable accuracy drop due to insensitive attention signals in early layers, and (ii) limited speedup when generating long responses (e.g., 30 tokens). To address the limitations above, we present TwigVLM -- a simple and general architecture by growing a lightweight module, named twig, upon an early layer of the base VLM. Compared with most existing VLM acceleration methods purely based on visual token pruning, our TwigVLM not only achieves better accuracy retention by employing a twig-guided token pruning (TTP) strategy, but also yields higher generation speed by utilizing a self-speculative decoding (SSD) strategy. Taking LLaVA-1.5-7B as the base VLM, experimental results show that TwigVLM preserves 96% of the original performance after pruning 88.9% of the visual tokens and achieves 154% speedup in generating long responses, delivering significantly better performance in terms of both accuracy and speed over the state-of-the-art VLM acceleration methods. Moreover, we extend TwigVLM to an improved TwigVLM++ variant by introducing a novel multi-head twig architecture with a specialized pruning head. TwigVLM++ improves pruning quality via a two-stage training paradigm combining a distillation learning stage and a pruning-oriented reinforcement learning stage, and further accelerates inference via a tree-based SSD strategy.",
+      "url": "https://www.semanticscholar.org/paper/6f661a4ca728ce5507d79a802f0f98d81a5b9952",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "a738e52886a469d268639a26b0e7231769e3ed6a",
+      "title": "From Inheritance to Saturation: Disentangling the Evolution of Visual Redundancy for Architecture-Aware MLLM Inference Acceleration",
+      "year": 2026,
+      "venue": "Annual Meeting of the Association for Computational Linguistics",
+      "abstract": "High-resolution Multimodal Large Language Models (MLLMs) face prohibitive computational costs during inference due to the explosion of visual tokens. Existing acceleration strategies, such as token pruning or layer sparsity, suffer from severe\"backbone dependency\", performing well on Vicuna or Mistral architectures (e.g., LLaVA) but causing significant performance degradation when transferred to architectures like Qwen. To address this, we leverage truncated matrix entropy to uncover a universal three-stage inference lifecycle, decoupling visual redundancy into universal Intrinsic Visual Redundancy (IVR) and architecture-dependent Secondary Saturation Redundancy (SSR). Guided by this insight, we propose HalfV, a framework that first mitigates IVR via a unified pruning strategy and then adaptively handles SSR based on its specific manifestation. Experiments demonstrate that HalfV achieves superior efficiency-performance trade-offs across diverse backbones. Notably, on Qwen25-VL, it retains 96.8\\% performance at a 4.1$\\times$ FLOPs speedup, significantly outperforming state-of-the-art baselines. Our code is available at https://github.com/civilizwa/HalfV.",
+      "url": "https://www.semanticscholar.org/paper/a738e52886a469d268639a26b0e7231769e3ed6a",
+      "open_access_pdf_url": "",
+      "embedding": null
+    }
+  ],
+  "stats": {
+    "total_candidates": 8,
+    "after_dedup": 8,
+    "after_nontechnical_filter": 8,
+    "after_year_filter": 8,
+    "final": 8
+  }
+}

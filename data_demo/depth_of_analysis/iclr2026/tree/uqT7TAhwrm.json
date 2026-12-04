@@ -1,0 +1,224 @@
+{
+  "paper_id": "uqT7TAhwrm",
+  "source": "tree_iclr2026",
+  "source_format": "tree_json",
+  "reviews_analysis": {
+    "TREE_ICLR2026": [
+      {
+        "argument": "The paper introduces DTP (Delta-guided Two stage Pruning), a novel visual token pruning framework specifically designed for Mamba-based Multimodal Large Language Models (MLLMs).",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The motivation stems from the inefficiency of the prefill stage in Mamba-based models, particularly in multimodal settings where visual tokens dominate the input.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The proposed method leverages an input-dependent parameter ∆ t to estimate token importance and performs pruning during inference without retraining.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The framework applies pruning at two strategically selected layers, determined based on token importance distribution and analysis of Mamba's implicit attention matrices.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Experimental results on models like Cobra and RoboMamba demonstrate that DTP reduces computational cost by nearly half with minimal performance degradation.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The paper also provides insights into the role of visual tokens across layers in Mamba-based MLLMs.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper presents a novel approach to visual token pruning tailored for Mamba-based MLLMs, addressing a specific inefficiency in the prefill stage that has not been sufficiently explored in prior work.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The proposed DTP framework is conceptually sound and demonstrates empirical effectiveness through extensive experiments on established Mamba-based models.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The results show a significant reduction in computational cost with minimal performance loss, which is a valuable contribution to the field of efficient multimodal processing.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Additionally, the paper offers new insights into the role of visual tokens in Mamba-based models, which could inform future research directions.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The literature review does not clearly articulate the specific research gap that DTP aims to fill, and the comparative analysis with existing pruning methods is limited.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The methodology section lacks sufficient detail to ensure reproducibility, with missing information on model configurations, datasets, hyperparameters, and computational environments.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The research questions or hypotheses are not explicitly defined, and the discussion section fails to adequately connect the findings back to these questions, weakening the logical flow of the paper.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "These shortcomings reduce the clarity of the study's theoretical foundation and the rigor of its evaluation.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors should clarify the specific research gap that DTP addresses and provide a more comprehensive comparison with existing pruning methods, particularly those tailored for Mamba-based models.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "A detailed description of the experimental setup, including model configurations, datasets, hyperparameters, and computational resources, is necessary to ensure reproducibility.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Additionally, the paper should explicitly define the research questions or hypotheses and ensure that the discussion section directly links the findings back to these questions to strengthen the logical coherence of the paper.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "3 good",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper presents a technically sound approach to visual token pruning for Mamba-based MLLMs, with empirical results supporting the effectiveness of the proposed method.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "However, the lack of detailed methodology and limited comparative analysis with existing methods reduces the overall robustness of the claims.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "The central claims are supported by experimental results, but the justification for the novelty and the breadth of the comparison remain underdeveloped.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "2 fair",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper is generally well-structured and logically organized, but the lack of clearly defined research questions or hypotheses, combined with a weak connection between the discussion and the stated objectives, undermines the clarity of the contribution.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The presentation could be improved by explicitly stating the research questions and ensuring that the discussion section thoroughly addresses them.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "Additionally, the methodology section requires more detailed descriptions to enhance readability and reproducibility.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "3 good",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper makes a novel contribution by introducing DTP, a visual token pruning framework tailored for Mamba-based MLLMs.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "This addresses a specific inefficiency in the prefill stage and provides insights into the role of visual tokens in these models.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "However, the justification for the novelty and the breadth of the comparative analysis with prior work are somewhat limited, which reduces the overall impact of the contribution.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 0
+      },
+      {
+        "argument": "7 accept, but needs minor improvements",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper presents a novel and potentially impactful approach to visual token pruning for Mamba-based MLLMs.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "However, it requires improvements in the clarity of research questions, the depth of comparative analysis, and the detail of the methodology to ensure reproducibility and strengthen the logical flow of the paper.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "4 You are confident in your assessment, but not absolutely certain.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The assessment is based on a thorough analysis of the paper and the provided Q&A pairs.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 0
+      },
+      {
+        "argument": "While the paper presents a promising contribution, the lack of detailed methodology and limited comparative analysis introduces some uncertainty regarding the full scope and impact of the work.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 0
+      }
+    ]
+  },
+  "usage_stats": {
+    "prompt_tokens": 6435,
+    "completion_tokens": 3796,
+    "total_tokens": 10231
+  }
+}

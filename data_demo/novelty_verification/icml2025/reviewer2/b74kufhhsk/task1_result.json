@@ -1,0 +1,69 @@
+{
+  "paper": {
+    "core_task": "Drag-based point-driven image editing with Stable Diffusion via online LoRA adapter optimization",
+    "contributions": [
+      {
+        "name": "Online-optimized LoRA adapter framework for drag-based image editing",
+        "author_claim_text": "We propose DragLoRA, a parameterized adapter enables online optimization following user's interactions. By replacing direct latent feature optimization with dynamic model adaptation, DragLoRA enhances finegrained deformation capacity while preserving the pretrained diffusion priors.",
+        "description": "Instead of optimizing inverted latent features directly, the method inserts LoRA adapters into all attention layers of the pretrained UNet and updates their parameters online during dragging, expanding the optimization space for foreground deformation and decoupling deformation control from static latents.",
+        "source_hint": "Introduction §1 (contributions list)"
+      },
+      {
+        "name": "Dual-objective training with delta denoising score regularization and cyclic feature",
+        "author_claim_text": "We introduce a dual-objective framework that combines drag loss with a DDS loss, computed by comparing noise predictions of the original and LoRAaugmented Unets on perturbed features.",
+        "description": "Drag loss is combined with a delta denoising score loss that matches the LoRA-enhanced UNet's noise predictions to the frozen original model's, keeping semantic fidelity. A cyclic denoise-renoise adaptation of the input latent in the foreground propagates accumulated handle-point deformation across iterations.",
+        "source_hint": "Introduction §1 (contributions list); Method §3.2-3.3"
+      },
+      {
+        "name": "Adaptive optimization scheme toggling between motion supervision and input adaptation",
+        "author_claim_text": "We design an adaptive optimization strategy that dynamically toggles between two modes. By evaluating tracking quality, DragLoRA prioritizes efficient input feature updates when tracking succeeds and activates motion supervision for LoRA refinement when deviations occur, minimizing redundant optimization steps.",
+        "description": "A switching rule uses point-tracking confidence measures, including the minimum matching distance and geometric deviation, to bypass gradient-based LoRA updates when tracking is reliable and to re-enable motion supervision when tracking degrades, reducing redundant backpropagation.",
+        "source_hint": "Introduction §1 (contributions list); Method §3.4"
+      }
+    ],
+    "key_terms": [
+      "drag-based image editing",
+      "LoRA adapter online optimization",
+      "motion supervision",
+      "point tracking",
+      "delta denoising score loss",
+      "input latent feature adaptation",
+      "adaptive switching scheme",
+      "DDIM inversion",
+      "Stable Diffusion UNet",
+      "distance-closer search region",
+      "handle point target point"
+    ],
+    "must_have_entities": [
+      "Stable Diffusion 1.5",
+      "DragBench",
+      "Drag100",
+      "m-MD",
+      "AlexNet"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "However, the novelty of the dual-objective framework (combining drag loss and DDS loss) is somewhat incremental and not clearly differentiated from prior score distillation approaches.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "prior score distillation approaches"
+        ],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": [
+      "GoodDrag",
+      "DragDiffusion",
+      "LightningDrag",
+      "DragBench",
+      "VITON-HD",
+      "score distillation",
+      "delta denoising score (DDS) loss"
+    ]
+  }
+}

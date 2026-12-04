@@ -1,0 +1,602 @@
+{
+  "paper_id": "vTWNVYuvuF",
+  "source": "deepreview_neurips2025",
+  "source_format": "deepreview_json",
+  "reviews_analysis": {
+    "DEEPREVIEW_NEURIPS2025": [
+      {
+        "argument": "This paper introduces SPARKLE, a novel analysis framework designed to dissect the reasoning capabilities of large language models (LLMs), particularly those enhanced through reinforcement learning (RL).",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The core idea behind SPARKLE is to break down the reasoning process into three distinct dimensions: plan following and execution, knowledge utilization, and subproblem resolution.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "By evaluating models along these axes, the authors aim to provide a more granular understanding of how RL training impacts reasoning, moving beyond simple accuracy metrics.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 0
+      },
+      {
+        "argument": "To facilitate this analysis, the authors created the SPARKLE benchmark, augmenting existing math datasets with planning skeletons, relevant knowledge, and subproblem decompositions.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "This augmentation was achieved through a combination of LLM prompting and human expert validation, ensuring the quality and reliability of the annotations.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The paper also introduces a multi-stage RL training approach called SparkleRL-PSS, which leverages hard problems with partial step scaffolding to improve model performance.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The empirical findings presented in the paper highlight that RL-tuned models exhibit improved flexibility in plan following and knowledge integration, but still struggle with detailed subproblem resolution.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The authors also found that providing external knowledge is more beneficial than planning guidance, especially for difficult tasks.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Overall, this work makes a significant contribution by providing a structured framework for analyzing LLM reasoning and by demonstrating the effectiveness of a multi-stage RL training approach.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper's focus on fine-grained analysis and the creation of a new benchmark are particularly noteworthy, as they address a critical gap in the current understanding of LLM reasoning capabilities.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "I find several aspects of this paper to be particularly strong.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "First, the introduction of the SPARKLE framework is a significant contribution.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "By decomposing reasoning into plan following, knowledge utilization, and subproblem resolution, the authors provide a structured and interpretable way to analyze LLM behavior.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "This approach moves beyond simple accuracy metrics and allows for a more nuanced understanding of the strengths and weaknesses of different models.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 0
+      },
+      {
+        "argument": "The creation of the SPARKLE benchmark is another notable achievement.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "By augmenting existing math datasets with planning skeletons, relevant knowledge, and subproblem decompositions, the authors have created a valuable resource for the research community.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The use of human expert validation in the annotation process ensures the quality and reliability of the benchmark.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Furthermore, the multi-stage RL training approach, SparkleRL-PSS, demonstrates a practical way to improve model performance by focusing on hard problems with partial step scaffolding.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "This approach is particularly effective in leveraging existing hard problems without requiring additional data generation.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The empirical results presented in the paper are compelling, demonstrating that RL-tuned models exhibit improved flexibility in plan following and knowledge integration.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The finding that external knowledge is more beneficial than planning guidance, especially for difficult tasks, is also a valuable insight.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Finally, the paper's focus on fine-grained analysis and the creation of a new benchmark are particularly noteworthy, as they address a critical gap in the current understanding of LLM reasoning capabilities.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper's emphasis on interpretability and the use of human expert validation are also commendable, as they enhance the reliability and trustworthiness of the findings.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "While the paper presents several strengths, I have identified some weaknesses that warrant further discussion.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "First, the paper's reliance on mathematical problems as the primary domain for analysis limits the generalizability of the SPARKLE framework.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "As the authors themselves acknowledge, the framework is tailored to math problems, where solutions can be easily validated based on ground-truth labels.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "This focus on math makes it unclear how the framework would apply to other domains, such as commonsense reasoning or coding, where solutions are not as easily verified.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The paper lacks a discussion on how the three dimensions of SPARKLE (plan following, knowledge utilization, and subproblem resolution) would be defined and measured in these other contexts.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "This limitation is significant because it restricts the applicability of the framework and raises questions about its broader utility.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Second, the paper's analysis of subproblem resolution is somewhat limited.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "While the authors acknowledge that models struggle with detailed subproblem resolution, they do not delve deeply into the reasons behind this struggle.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "The paper does not explore whether the models are failing on specific types of subproblems or if the issue is more general.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "A more granular analysis of subproblem performance, perhaps by categorizing subproblems based on their complexity or the type of reasoning required, would be beneficial.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This lack of detailed analysis limits the insights that can be drawn from the subproblem resolution dimension of the framework.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Third, the paper lacks a detailed analysis of the impact of different types of knowledge on model performance.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "While the authors demonstrate that providing external knowledge is beneficial, they do not explore whether certain types of knowledge are more helpful than others.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "For example, does factual knowledge have a different impact than procedural knowledge?",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "This lack of analysis limits the understanding of how knowledge is being used by the models and how it can be most effectively integrated.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Fourth, the paper's reliance on LLMs for annotating the SPARKLE benchmark raises concerns about potential biases.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "While the authors mention human expert validation, they do not provide a detailed analysis of the types of errors that were corrected or the inter-annotator agreement.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "This lack of transparency makes it difficult to assess the reliability of the benchmark.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Furthermore, the paper does not discuss the computational cost of the annotation process, which is a crucial factor for reproducibility.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Finally, the paper does not provide a detailed analysis of the limitations of the proposed approach.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "While the authors acknowledge that the framework is tailored to math problems, they do not discuss the potential for the framework to be adapted to other domains or the challenges that might be encountered.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The paper also lacks a discussion of the computational cost of the proposed approach and how it compares to other methods.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "This lack of a comprehensive discussion of limitations makes it difficult to assess the overall impact of the work and its potential for future research.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper also lacks a detailed discussion of the specific prompts used to elicit the planning skeletons, knowledge, and subproblems from the LLMs.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "This lack of transparency makes it difficult to assess the reliability of the benchmark and the potential for bias in the annotation process.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper also does not provide a detailed analysis of the sensitivity of the results to the quality of the planning skeletons.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "This is a critical issue because the quality of the planning skeletons directly impacts the evaluation of the model's plan-following abilities.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "If the planning skeletons are flawed, the evaluation results may not accurately reflect the model's true capabilities.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The paper also does not provide a detailed analysis of the impact of different prompting strategies on the model's performance.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "This is a critical issue because the performance of LLMs is highly sensitive to the specific prompts used.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper also lacks a detailed analysis of the computational cost of the proposed approach.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "This is a critical issue because the computational cost of the approach may limit its applicability in certain settings.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Based on the identified weaknesses, I recommend several concrete improvements.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "First, the authors should explore the applicability of the SPARKLE framework to other domains beyond mathematical reasoning.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "This could involve adapting the framework to tasks such as commonsense reasoning, coding, or natural language inference.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The authors should discuss how the three dimensions of SPARKLE (plan following, knowledge utilization, and subproblem resolution) would be defined and measured in these other contexts.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "This would involve identifying appropriate benchmarks and annotation strategies for these domains.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 0
+      },
+      {
+        "argument": "Second, the authors should conduct a more granular analysis of subproblem resolution.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This could involve categorizing subproblems based on their complexity or the type of reasoning required.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The authors should investigate whether the models are failing on specific types of subproblems and explore potential reasons for these failures.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This would provide a more nuanced understanding of the models' limitations and suggest potential avenues for improvement.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "Third, the authors should conduct a more detailed analysis of the impact of different types of knowledge on model performance.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This could involve categorizing knowledge into different types (e.g., factual, procedural, contextual) and analyzing their impact on model performance.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The authors should also explore the interaction between knowledge and planning, investigating whether certain types of knowledge are more helpful for models with different planning strategies.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This would provide a more nuanced understanding of how knowledge is being used by the models and how it can be most effectively integrated.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "Fourth, the authors should provide a more detailed analysis of the annotation process for the SPARKLE benchmark.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This should include a detailed analysis of the types of errors that were corrected during human validation, the inter-annotator agreement, and the computational cost of the annotation process.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The authors should also discuss the potential for bias in the annotation process and how this bias might affect the results.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This would enhance the reliability and trustworthiness of the benchmark.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "Fifth, the authors should provide a more detailed discussion of the limitations of the proposed approach.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "This should include a discussion of the potential for the framework to be adapted to other domains, the challenges that might be encountered, and the computational cost of the approach.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The authors should also discuss the potential for the framework to be used to identify biases in the models.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "This would provide a more comprehensive understanding of the strengths and weaknesses of the proposed approach.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 0
+      },
+      {
+        "argument": "Sixth, the authors should provide a detailed description of the specific prompts used to elicit the planning skeletons, knowledge, and subproblems from the LLMs.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This would allow other researchers to reproduce the benchmark and to assess the potential for bias in the annotation process.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "The authors should also explore the sensitivity of the results to variations in the prompting strategy.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This would help to ensure that the findings are robust and not dependent on a specific set of prompts.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "Finally, the authors should conduct a more detailed analysis of the sensitivity of the results to the quality of the planning skeletons.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This could involve comparing the performance of models when using different planning skeletons or when using planning skeletons generated by different methods.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The authors should also explore the impact of planning skeleton quality on the evaluation of the model's plan-following abilities.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This would help to ensure that the evaluation results are reliable and accurately reflect the model's true capabilities.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "I have several questions that arise from my analysis of the paper.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "First, how can the SPARKLE framework be adapted to domains beyond mathematical reasoning, where solutions are not as easily verified?",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "What specific benchmarks and annotation strategies would be appropriate for these other domains?",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Second, what are the specific types of subproblems that models struggle with, and what are the underlying reasons for these struggles?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "How can the framework be used to diagnose these issues and suggest potential avenues for improvement?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Third, what are the different types of knowledge that are most beneficial for LLM reasoning, and how can this knowledge be most effectively integrated into the model?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "How does the interaction between knowledge and planning affect model performance?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Fourth, what are the specific types of errors that were corrected during human validation of the SPARKLE benchmark, and what was the inter-annotator agreement?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "What is the computational cost of the annotation process, and how can this be made more efficient?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Fifth, what are the limitations of the proposed approach, and what are the potential challenges in adapting the framework to other domains?",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "How does the computational cost of the approach compare to other methods?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Sixth, what are the specific prompts used to elicit the planning skeletons, knowledge, and subproblems from the LLMs, and how sensitive are the results to variations in these prompts?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "How can the potential for bias in the annotation process be mitigated?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Finally, how does the quality of the planning skeletons impact the evaluation of the model's plan-following abilities, and what steps can be taken to ensure the reliability of the evaluation results?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      }
+    ]
+  },
+  "usage_stats": {
+    "prompt_tokens": 16141,
+    "completion_tokens": 11149,
+    "total_tokens": 27290
+  }
+}

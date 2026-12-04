@@ -1,0 +1,93 @@
+{
+  "paper": {
+    "core_task": "Visual token pruning in Mamba-based MLLMs to reduce FLOPs during inference without retraining",
+    "contributions": [
+      {
+        "name": "A delta-guided two-stage visual token pruning framework for Mamba-based MLLMs",
+        "author_claim_text": "We propose DTP (Delta-guided Two stage Pruning), the novel visual token pruning framework designed for Mamba-based MLLMs. DTP leverages the input-dependent parameter ∆ t to estimate token importance and performs visual token pruning during inference without requiring additional training.",
+        "description": "A training-free pruning method that uses Mamba's input-dependent parameter Delta_t as a token importance score, applying top-k selection to retain the most informative visual tokens during inference, eliminating the need for architecture-specific attention scores.",
+        "source_hint": "Introduction, contributions list"
+      },
+      {
+        "name": "A two-layer pruning strategy guided by importance distribution and implicit",
+        "author_claim_text": "Pruning is applied at two specific layers, with their positions determined based on token importance distribution and the analysis of Mamba's implicit attention matrices. This design enables the effective removal of redundant visual tokens while maintaining stable performance.",
+        "description": "Selective pruning at an early layer (chosen where layer-wise standard deviation of Delta_t is minimal in the first 25% of depth) and complete pruning at a late layer (where the standard deviation cliff is steepest in the final 30%), both determined by statistical analysis of token importance distributions.",
+        "source_hint": "Introduction, contributions list"
+      },
+      {
+        "name": "Empirical validation of DTP on Cobra and RoboMamba with FLOPs",
+        "author_claim_text": "Extensive experiments on Cobra and RoboMamba demonstrate that DTP reduces FLOPs by nearly half with less performance degradation compared to existing methods. In addition, we identify the optimal internal parameters for token importance estimation, providing further insights into the role",
+        "description": "Experiments on two Mamba-based MLLMs showing near-50% FLOPs reduction with minimal accuracy drop compared to FastV, VTW, and DART baselines, plus an ablation identifying Delta_t as the most reliable internal parameter for token importance over y_t, B_t, and C_t.",
+        "source_hint": "Introduction, contributions list"
+      }
+    ],
+    "key_terms": [
+      "visual token pruning",
+      "Mamba-based MLLMs",
+      "Delta-guided Two stage Pruning",
+      "input-dependent parameter Delta",
+      "token importance estimation",
+      "FLOPs reduction",
+      "implicit attention matrices",
+      "selective SSM",
+      "two-stage pruning",
+      "prefill stage efficiency",
+      "state space models",
+      "top-k selection"
+    ],
+    "must_have_entities": [
+      "Cobra",
+      "RoboMamba",
+      "Mamba",
+      "VQAv2",
+      "TextVQA",
+      "VizWiz",
+      "FastV",
+      "DINOv2",
+      "SigLIP"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The proposed method is novel and effective in reducing FLOPs and improving inference speed while maintaining performance.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "The proposed method is tailored to Mamba-based MLLMs, which is different from previous pruning methods for Transformer-based MLLMs.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "previous pruning methods for Transformer-based MLLMs"
+        ],
+        "evidence_expected": "task_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "The paper presents a novel pruning method for MLLMs, tailored to the Mamba architecture.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C4",
+        "text": "The proposed method is novel and effective in reducing FLOPs while maintaining performance. The paper is well-written and easy to follow.",
+        "stance": "novel",
+        "confidence_lang": "low",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "results_similarity"
+      }
+    ],
+    "all_citations_raw": []
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "paper": {
+    "core_task": "Probing whether vision classifiers learn easy-to-hard image concepts hierarchically, plus adaptive evaluation",
+    "contributions": [
+      {
+        "name": "Generative pipeline for attribute-labelled synthetic difficulty dataset",
+        "author_claim_text": "We present a new method to study the learning dynamics of modern visual recognition systems using the concept of example difficulty. To do this, we create a new test set of synthetic images labeled with class, attribute, and difficulty level.",
+        "description": "A GPT-4 plus DALL-E 3 prompting pipeline builds a 36k-image benchmark over 100 ImageNet classes and 10 attributes, where each image carries class, attribute and easy/medium/hard difficulty labels derived from attribute values rather than human annotation.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "Hierarchical learning score for easy-to-hard triplet behaviour",
+        "author_claim_text": "Adopting a human-like hierarchical learning principle-a harder question should be answered correctly only if all easier ones are answered correctly-we note that only 4 of the 8 patterns satisfy this rule.",
+        "description": "Triplets of easy, medium and hard images are formed, each model response pattern is classified into one of eight outcomes, and the percentage falling into the four principle-following patterns defines a hierarchical learning score that is compared against top-1 accuracy.",
+        "source_hint": "Section 3.2 / Introduction §1"
+      },
+      {
+        "name": "GRE-style multi-round adaptive testing framework for classifiers",
+        "author_claim_text": "we develop a multi-round adaptive test, inspired by GRE, which steers the future test images according to a model's ongoing performance.",
+        "description": "An adaptive evaluation scheme inspired by computerized adaptive testing: a first round of mixed difficulty images yields a weighted score that selects the difficulty distribution of a second round, estimating full-set score and accuracy from roughly a quarter of the images.",
+        "source_hint": "Introduction §1 / Conclusion"
+      }
+    ],
+    "key_terms": [
+      "example difficulty",
+      "hierarchical learning score",
+      "easy medium hard triplets",
+      "principle-following patterns",
+      "attribute-based difficulty labels",
+      "synthetic test set generation",
+      "adaptive testing",
+      "GRE-style evaluation",
+      "computerized adaptive testing",
+      "image classification evaluation",
+      "model learning dynamics"
+    ],
+    "must_have_entities": [
+      "ViT-B16",
+      "ConvNeXt-B",
+      "ResNet-101",
+      "ResNet-18",
+      "ImageNet-1k",
+      "Hierarchical Learning Score"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The paper presents a novel approach to studying the learning dynamics of visual recognition models by introducing a synthetic dataset with explicit difficulty labels, which is a significant contribution to the field.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "dataset_overlap"
+      },
+      {
+        "claim_id": "C2",
+        "text": "The paper also does not thoroughly address potential biases or limitations in the synthetic dataset generation process, nor does it provide a comprehensive comparison with existing methods or a detailed discussion of how its contributions advance prior work.",
+        "stance": "unclear",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "However, the lack of a detailed comparative analysis with existing work and the limited discussion of how these contributions address existing gaps in the literature reduce the clarity and impact of the paper's contribution.",
+        "stance": "unclear",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": []
+  }
+}

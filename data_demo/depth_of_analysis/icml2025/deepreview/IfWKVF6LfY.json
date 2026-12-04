@@ -1,0 +1,110 @@
+{
+  "paper_id": "IfWKVF6LfY",
+  "source": "deepreview_icml2025",
+  "source_format": "deepreview_json",
+  "reviews_analysis": {
+    "DEEPREVIEW_ICML2025": [
+      {
+        "argument": "The paper proposes a new RLHF approach that learns token-level rewards and performs PPO with the learned reward.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The token-level reward is learned from an implicit reward model (from DPO).",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The method is both theoretically supported and experimentally validated.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The proposed method is novel, interesting, and has the potential for large impact.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper is well written and easy to follow.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The empirical improvement is significant.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "My main concern is the omission of several important related works.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Specifically, inverse-Q learning [1] also learns token-level (or action-level) reward functions for RLHF.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "While the authors claim that [1] does not consider KL-regularization and uses action-value functions instead of reward functions, these are just implementation details.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "More importantly, [1] also formulates RLHF as an MDP problem, which is exactly the same as this paper.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Therefore, I think [1] should be discussed in detail, and experimental comparisons should be provided.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Additionally, several important follow-up works to DPO are also missing.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "For example, [2] proposes a listwise reward model for DPO, which can also be considered a token-level reward.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "[3] proposes using statistical rejection sampling for DPO, which can also be considered a token-level reward model.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "[4] also proposes a multi-objective DPO, which can be used to obtain fine-grained preference.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The lack of discussion and comparison with these methods makes it difficult to assess the true novelty and contribution of the proposed approach.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      }
+    ]
+  },
+  "usage_stats": {
+    "prompt_tokens": 2873,
+    "completion_tokens": 1467,
+    "total_tokens": 4340
+  }
+}

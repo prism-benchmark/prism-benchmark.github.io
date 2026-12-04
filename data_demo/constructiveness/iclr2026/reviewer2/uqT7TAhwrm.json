@@ -1,0 +1,150 @@
+{
+  "paper_id": "uqT7TAhwrm",
+  "metadata": {
+    "decision": "Accept (Poster)",
+    "avg_rating": 4.5,
+    "avg_confidence": 3.75,
+    "num_reviewers": 4
+  },
+  "reviewer_id": "Reviewer2_LLM",
+  "status": "success",
+  "atomic_comments": [
+    {
+      "arc_id": "ARC_01",
+      "section": "Weaknesses",
+      "comment_type": "weakness",
+      "content": "The claim that DTP is superior to prior pruning methods is not supported because the comparison is only against Transformer-based methods that were never adapted to Mamba. The reviewers should be asked whether an attention-score-based pruning baseline modified for SSMs was actually attempted or whether it is simply asserted to be inapplicable; without that test the superiority claim rests on untested alternatives.",
+      "anchor_quote": "fails to adapt these methods to Mamba or test against them",
+      "D1_actionability": 2,
+      "D2_specificity": 2,
+      "D3_justification": 2,
+      "D4_solution": 2,
+      "D5_tone": 2
+    },
+    {
+      "arc_id": "ARC_02",
+      "section": "Weaknesses",
+      "comment_type": "weakness",
+      "content": "The performance-retention claim is vague because the paper reports only relative improvement (less degradation) without absolute drops in downstream metrics such as VQA accuracy, and without an ablation over the pruning ratio k. The reviewer should require a table of accuracy versus pruning ratio (e.g., k = 0.5, 0.25) on each dataset so the trade-off curve is explicit rather than qualitative.",
+      "anchor_quote": "does not quantify the magnitude of degradation (e.g., absolute drops in metrics like VQA accuracy) or analyze how pruning ratios (e.g., k) affect this trade-off",
+      "D1_actionability": 2,
+      "D2_specificity": 2,
+      "D3_justification": 2,
+      "D4_solution": 2,
+      "D5_tone": 2
+    },
+    {
+      "arc_id": "ARC_03",
+      "section": "Weaknesses",
+      "comment_type": "weakness",
+      "content": "Evaluating only Cobra and RoboMamba makes the generalization claim untestable. The reviewer should press for at least one additional Mamba-based MLLM (ideally a different tokenization scheme or depth) to show that the layer-selection criterion driven by the standard deviation of Delta_t-guided scores is not tuned to these two models' specific layer counts.",
+      "anchor_quote": "All experiments are conducted on two Mamba-based models (Cobra, RoboMamba)",
+      "D1_actionability": 2,
+      "D2_specificity": 2,
+      "D3_justification": 2,
+      "D4_solution": 2,
+      "D5_tone": 2
+    },
+    {
+      "arc_id": "ARC_04",
+      "section": "Weaknesses",
+      "comment_type": "weakness",
+      "content": "Reporting FLOPs without wall-clock measurements understates practical value, especially since SSM-based kernels have memory-access patterns that do not scale linearly with FLOPs. The reviewer correctly notes that hardware-constrained deployments need measured prefill latency; the authors should be asked to report seconds-per-image prefill time on a named GPU for both DTP and unpruned baselines.",
+      "anchor_quote": "FLOPs alone do not fully reflect practical efficiency gains, especially in hardware-constrained deployments",
+      "D1_actionability": 2,
+      "D2_specificity": 2,
+      "D3_justification": 2,
+      "D4_solution": 2,
+      "D5_tone": 2
+    },
+    {
+      "arc_id": "ARC_05",
+      "section": "Questions For The Authors",
+      "comment_type": "question",
+      "content": "Question 1 and Question 4 overlap with Weaknesses 1 and 4, which is fine for review structure, but the baseline-adaptation question should be sharpened: specify which attention-based method (Yang et al., 2025) is closest to what a SSM-adapted version would look like, so the authors know exactly which comparison is being requested rather than a generic one.",
+      "anchor_quote": "Why was there no attempt to adapt attention-based pruning methods (e.g., Yang et al., 2025) to Mamba's architecture for comparison?",
+      "D1_actionability": 2,
+      "D2_specificity": 2,
+      "D3_justification": 2,
+      "D4_solution": 2,
+      "D5_tone": 2
+    },
+    {
+      "arc_id": "ARC_06",
+      "section": "Questions For The Authors",
+      "comment_type": "question",
+      "content": "Question 3 asks why gradient-based sensitivity analysis or mutual information was not used to validate the layer-selection criterion of Eq. 7, but it does not state what result would be acceptable. A more actionable version would ask the authors to run the Delta_t-based layer selection on one model and report how many of the selected layers a gradient-sensitivity ranking would agree with, which gives a concrete pass/fail comparison.",
+      "anchor_quote": "Why not employ gradient-based sensitivity analysis or mutual information to confirm this choice?",
+      "D1_actionability": 2,
+      "D2_specificity": 2,
+      "D3_justification": 2,
+      "D4_solution": 2,
+      "D5_tone": 2
+    },
+    {
+      "arc_id": "ARC_07",
+      "section": "Limitations Not Addressed By The Authors",
+      "comment_type": "observation",
+      "content": "The overfitting-to-architecture concern is the single most important limitation here because the method's core signal (Delta_t-derived layer scores) is architecture-internal; if the layer-selection criterion fails on a model with different depth or tokenization, the contribution shrinks to a Cobra/RoboMamba trick. The reviewer should make generalization to at least one additional Mamba variant a hard requirement rather than a suggestion.",
+      "anchor_quote": "The method relies heavily on Delta_t and layer-specific pruning choices, which may not generalize to other Mamba variants",
+      "D1_actionability": 2,
+      "D2_specificity": 2,
+      "D3_justification": 2,
+      "D4_solution": 2,
+      "D5_tone": 2
+    },
+    {
+      "arc_id": "ARC_08",
+      "section": "Limitations Not Addressed By The Authors",
+      "comment_type": "observation",
+      "content": "The non-visual modality question is worth keeping but has lower priority: Mamba SSMs in audio-visual MLLMs process audio tokens through the same recurrence, so in principle Delta_t applies there too; the more useful author response would be a brief analysis of whether the visual-token redundancy assumptions (adjacent patch redundancy) hold for audio frames rather than a full experimental request.",
+      "anchor_quote": "Does the method extend to other modalities (e.g., audio, text)? If not, what architectural constraints prevent this?",
+      "D1_actionability": 2,
+      "D2_specificity": 2,
+      "D3_justification": 2,
+      "D4_solution": 2,
+      "D5_tone": 2
+    },
+    {
+      "arc_id": "ARC_09",
+      "section": "Limitations Not Addressed By The Authors",
+      "comment_type": "observation",
+      "content": "The long-sequence scalability gap is underemphasized relative to its importance: the paper's motivation is the prefill cost of many visual tokens, yet no experiment uses inputs beyond the tested range, so it is unproven whether pruning stays stable when the token count grows by an order of magnitude. A single experiment with high-resolution images producing thousands of visual tokens would directly test the method's headline use case.",
+      "anchor_quote": "Could the pruning strategy become unstable or less effective as sequence lengths grow?",
+      "D1_actionability": 2,
+      "D2_specificity": 2,
+      "D3_justification": 2,
+      "D4_solution": 2,
+      "D5_tone": 2
+    },
+    {
+      "arc_id": "ARC_10",
+      "section": "Rating",
+      "comment_type": "observation",
+      "content": "The rating of 6 (Accept) is internally consistent with the stated soundness (3) and contribution (3) scores: the reviewer acknowledges a genuine contribution but downgrades on missing baselines, runtime data, and generalization. The justification paragraph should explicitly map which of the four weaknesses block a 7 and which, if fixed, would lift the paper, so authors know exactly what a revision must address.",
+      "anchor_quote": "the lack of comprehensive comparisons, runtime metrics, and generalization analysis prevents a higher rating",
+      "D1_actionability": 2,
+      "D2_specificity": 2,
+      "D3_justification": 2,
+      "D4_solution": 2,
+      "D5_tone": 2
+    }
+  ],
+  "metrics": {
+    "MCS": 1.0,
+    "AR": 1.0,
+    "SD": 1.0,
+    "CD": 1.0,
+    "D1_actionability_mean": 2.0,
+    "D2_specificity_mean": 2.0,
+    "D3_justification_mean": 2.0,
+    "D4_solution_mean": 2.0,
+    "D5_tone_mean": 2.0,
+    "n_arcs": 10,
+    "n_weaknesses": 4,
+    "n_strengths": 0,
+    "n_questions": 2,
+    "n_suggestions": 0,
+    "n_observations": 4
+  }
+}

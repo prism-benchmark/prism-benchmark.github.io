@@ -1,0 +1,808 @@
+{
+  "paper_id": "2UpXNbZDyt",
+  "micro_flaws": {
+    "micro_flaws": [
+      {
+        "flaw_id": "F01",
+        "macro_topic": "4. Experimental Design & Evaluation - Missing/Weak Baselines",
+        "core_summary": "The baselines (NeuralEF/NeuralSVD) use different neural network architectures than STNet, which undermines a fair comparison.",
+        "raw_arguments": {
+          "Human_1": "Why are the neural network architectures used for NeuralEF/NeuralSVD and STNet are different? Since all methods parameterize eigenfunctions, I think the most natural thing is to use same architecture throughout for a fair comparison."
+        }
+      },
+      {
+        "flaw_id": "F02",
+        "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues",
+        "core_summary": "The reported results for the baselines NeuralEF and NeuralSVD are unreasonably poor and inconsistent with the performance reported in their original papers.",
+        "raw_arguments": {
+          "Human_1": "the results of NeuralEF and NeuralSVD are unreasonably bad even for dim=1,2, which is inconsistent to the fairly reasonable performance reported in the NeuralSVD paper for other operators. Results in Table 3 for harmonic oscillators is also inconsistent to what's reported in (Ryu et al., 2024); see Fig. 7(b)."
+        }
+      },
+      {
+        "flaw_id": "F03",
+        "macro_topic": "4. Experimental Design & Evaluation - Missing/Weak Baselines",
+        "core_summary": "No comparison against traditional non-learning methods such as sparse grids, which can yield high accuracy for the first few eigenfunctions.",
+        "raw_arguments": {
+          "Human_4": "For the computation of first few eigenvalues it would actually be possible to use sparse grids to obtain accurate results in 5 dimensions. So if the goal is to compute first few eigenfunctions, the authors should compare this method against existing sparse grid methods to get high accuracy."
+        }
+      },
+      {
+        "flaw_id": "F04",
+        "macro_topic": "4. Experimental Design & Evaluation - Missing/Weak Baselines",
+        "core_summary": "Comparisons with other existing methods such as SpIN and PMNN are missing.",
+        "raw_arguments": {
+          "LLM_Reviewer": "the paper should include a more thorough comparison with existing methods, such as SpIN, NeuralEF, and PMNN, to clearly demonstrate the novelty and advantages of STNet."
+        }
+      },
+      {
+        "flaw_id": "F05",
+        "macro_topic": "4. Experimental Design & Evaluation - Questionable Evaluation Metrics",
+        "core_summary": "Eigenvalue accuracy is reported only as absolute error rather than relative error, and the true eigenvalues are not indicated, which can be misleading.",
+        "raw_arguments": {
+          "Human_1": "when reporting accuracies of eigenvalue estimates, relative errors might be a better metric rather than absolute errors. Or, at least, indicate the true eigenvalues.",
+          "Human_4": "since they are always giving absolute errors this could be misleading, also the performance shown in this measure fails to give two decently converged eigenvalues for a one-dimensional problem."
+        }
+      },
+      {
+        "flaw_id": "F06",
+        "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation",
+        "core_summary": "The experiments do not include a comparison of convergence speed across methods.",
+        "raw_arguments": {
+          "Human_3": "The current experiment does not contain comparison wrt convergence speed. Would it be beneficial to present such comparison?"
+        }
+      },
+      {
+        "flaw_id": "F07",
+        "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues",
+        "core_summary": "NeuralEF results are missing from Table 1 for certain dimensions (Dim=2 and Dim=5) without explanation.",
+        "raw_arguments": {
+          "Human_1": "Why are the rows missing for NeuralEF in Table 1?",
+          "Human_3": "What is the particular reason that in Table 1, NeuralEF does not have values for Dim=2 and Dim=5?"
+        }
+      },
+      {
+        "flaw_id": "F08",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Methodological Flaws",
+        "core_summary": "The STNet objective/loss function is not properly derived or described; Eq. (8) is not computable because it requires the unknown eigenfunctions.",
+        "raw_arguments": {
+          "Human_1": "Eq. (8) is mentioned as the optimization problem, but it is not computable as it does not have access to the underlying eigenfunction $v_i$'s. It is then mentioned in the first paragraph of Section 4.2 that `Since neural networks cannot directly implement the inverse operator, we enforce ... through a suitable loss function.`, but there is no loss function defined other than the loss in line 10 of Algorithm 2. It is not properly explained how this loss function is derived."
+        }
+      },
+      {
+        "flaw_id": "F09",
+        "macro_topic": "5. Related work & Citations - Missing Comparisons with Prior Work",
+        "core_summary": "The core difference between STNet and the power method of Yang et al. (2023) is not explained.",
+        "raw_arguments": {
+          "Human_1": "One thing unclear is the core difference of this STNet to the power method in (Yang et al., 2023)."
+        }
+      },
+      {
+        "flaw_id": "F10",
+        "macro_topic": "5. Related work & Citations - Missing Comparisons with Prior Work",
+        "core_summary": "A similar deflation idea ('sequential nesting' in Ryu et al. 2024) is not distinguished from STNet.",
+        "raw_arguments": {
+          "Human_1": "A similar idea of the deflation technique was proposed to be applied to NeuralEF and NeuralSVD in the terminology of \"sequential nesting\" (Ryu et al., 2024)."
+        }
+      },
+      {
+        "flaw_id": "F11",
+        "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues",
+        "core_summary": "The paper incorrectly states that NeuralEF/NeuralSVD acquire data on a uniform grid, mischaracterizing these baselines and undermining the comparison.",
+        "raw_arguments": {
+          "Human_1": "This sentence is incorrect: `This variability primarily arises because NeuralEF and NeuralSVD employ a uniform grid to acquire data points, whereas STNet uses uniform random sampling.` The NeuralEF paper did not consider the operator eigenvalue problem, and there is no reason to say that \"NeuralEF employs a uniform grid\". Also, the NeuralSVD paper proposed to draw fresh sample for every minibatch from a sampling distribution, which doesn't necessarily be uniform; see Appendix D.3 for the implementation with importance sampling and Appendix E.1.2 for that Gaussian distribution was used for harmonic oscillator in (Ryu et al., 2024). At a higher level, NeuralEF and NeuralSVD are optimization frameworks to find eigenfunctions, and they do not need to be necessarily associated with a specific sampling scheme. This makes the comparisons in the paper questionable."
+        }
+      },
+      {
+        "flaw_id": "F12",
+        "macro_topic": "7. Reproducibility & Open Science - Insufficient Implementation Details",
+        "core_summary": "It is unclear whether STNet uses uniform random sampling or a uniform grid, as the implementation description is ambiguous.",
+        "raw_arguments": {
+          "Human_1": "It is also unclear if STNet used \"uniform random sampling\" or \"uniform grid\", as the description in p.14 for STNet also indicates that something like `For the 1-dimensional problem, the number of points is 20, 000, ...`."
+        }
+      },
+      {
+        "flaw_id": "F13",
+        "macro_topic": "2. Clarity & Presentation - Unclear Math/ Notations",
+        "core_summary": "The notation is confusing because NN denotes the neural network while N is used for the number of sampling points.",
+        "raw_arguments": {
+          "Human_4": "Notation for the neural network as $NN$ confusing as in the next line $N$ appears as the number of sampling points."
+        }
+      },
+      {
+        "flaw_id": "F14",
+        "macro_topic": "2. Clarity & Presentation - Grammar & Typos",
+        "core_summary": "Presentation and typo issues, including poorly formatted references, uncapsed proper nouns, and a symbol typo in the appendix proof.",
+        "raw_arguments": {
+          "Human_4": "Most of the references are formatted poorly. Capitalize the names of Krylov, Schur, Fokker, Planck, etc",
+          "Human_3": "Line 613, $\\bf{A}_1=\\bf{A}-\\sigma \\bf{v}_1 \\bf{v}_1^H \\rightarrow \\bf{A}_1=\\bf{A}-\\sigma \\bf{v}_1 \\bf{v}_1^T$"
+        }
+      },
+      {
+        "flaw_id": "F15",
+        "macro_topic": "5. Related work & Citations - Other Citation Issues",
+        "core_summary": "The last paragraph of the Related Works section is poorly connected to the paper's subject.",
+        "raw_arguments": {
+          "Human_3": "In Section 2 Related Works, the last paragraph seems a little irrelevant or the connection to the subject of this paper is not well elaborated."
+        }
+      },
+      {
+        "flaw_id": "F16",
+        "macro_topic": "7. Reproducibility & Open Science - General Reproducibility Concerns",
+        "core_summary": "The methodology and experimental setup lack sufficient detail to reproduce or critically evaluate the results.",
+        "raw_arguments": {
+          "LLM_Reviewer": "The paper lacks sufficient detail in its methodology and experimental setup, making it difficult to reproduce or critically evaluate the results."
+        }
+      },
+      {
+        "flaw_id": "F17",
+        "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation",
+        "core_summary": "Experimental results are not quantitatively supported with specific metrics, error analysis, or statistical significance.",
+        "raw_arguments": {
+          "LLM_Reviewer": "The experimental results are not quantitatively supported with specific metrics, error analysis, or statistical significance, which weakens the claims of STNet's superiority over existing methods."
+        }
+      },
+      {
+        "flaw_id": "F18",
+        "macro_topic": "3. Applicability, Scalability & Limitations - Lack of Discussion on Limitations",
+        "core_summary": "The paper lacks a discussion of STNet's limitations, including its dependence on the spectral distribution of the operator and its applicability to different eigenvalue problems.",
+        "raw_arguments": {
+          "LLM_Reviewer": "the paper does not provide a comprehensive discussion of the theoretical and practical implications of STNet, nor does it elaborate on its limitations or potential areas for future research. ... the authors should address the limitations of STNet, particularly in terms of its dependence on the spectral distribution of the operator and its applicability to different types of eigenvalue problems."
+        }
+      },
+      {
+        "flaw_id": "F19",
+        "macro_topic": "1. Novelty & Contribution - Limited Novelty",
+        "core_summary": "The related work section does not sufficiently contrast STNet with existing methods, leaving its novelty unclear.",
+        "raw_arguments": {
+          "LLM_Reviewer": "The related work section is also insufficient in contrasting STNet with existing methods, which reduces the clarity of its novelty and contribution to the field."
+        }
+      },
+      {
+        "flaw_id": "F20",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Weak Theoretical Justification/Proofs",
+        "core_summary": "The theoretical justification for the effectiveness of spectral transformations based on approximate eigenvalues and eigenvectors is not expanded or supported by prior work.",
+        "raw_arguments": {
+          "LLM_Reviewer": "The theoretical justification for the effectiveness of spectral transformations based on approximate eigenvalues and eigenvectors should also be expanded, with references to prior work that supports this approach."
+        }
+      },
+      {
+        "flaw_id": "F21",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Lack of Intuition/Justification",
+        "core_summary": "The derivation of the method is difficult to follow, and the advantage of the neural network approach and its convergence behavior are not well justified.",
+        "raw_arguments": {
+          "Human_4": "Difficult to follow derivation of the suggested method and it is also unclear to me what the advantage is of a neural network based approach. I think the convergence behaviour is not well understood, which for the shift-and-invert method requires some spectral gap. This could have been exploited more."
+        }
+      },
+      {
+        "flaw_id": "F22",
+        "macro_topic": "2. Clarity & Presentation - General writing & Clarity issues",
+        "core_summary": "Descriptions of the objective functions, implementations, and differences from existing methods remain ambiguous.",
+        "raw_arguments": {
+          "Human_1": "I find that several descriptions, such as those of the objective functions, implementations, and differences from existing methods, remain ambiguous and could be significantly streamlined to demonstrate its merit."
+        }
+      },
+      {
+        "flaw_id": "F23",
+        "macro_topic": "2. Clarity & Presentation - Poor Figures/Tables Quality",
+        "core_summary": "The paper lacks visualizations that clearly illustrate the effects of the deflation projection and filter transform.",
+        "raw_arguments": {
+          "Human_2": "I recommend that the authors add visualizations to clearly illustrate the effects of both deflation projection and filter transform. This would greatly enhance the reader's intuition and understanding of these mechanisms."
+        }
+      }
+    ]
+  },
+  "evaluations": {
+    "evaluations": {
+      "F01": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F02": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F03": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F04": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F05": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F06": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F07": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F08": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F09": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F10": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F11": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F12": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F13": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F14": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F15": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F16": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F17": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F18": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F19": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F20": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F21": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F22": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F23": {
+        "is_valid": true,
+        "severity": "Minor"
+      }
+    }
+  },
+  "metrics_report": {
+    "cfi": {
+      "Severity_Points": {
+        "Critical": 2.0,
+        "Minor": 1.0,
+        "None": 0.0
+      },
+      "Flaw_Weights_Summary": {
+        "F01": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F02": {
+          "weight": 0.2,
+          "severity": "Critical",
+          "consensus_count": 1
+        },
+        "F03": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F04": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F05": {
+          "weight": 0.4,
+          "severity": "Minor",
+          "consensus_count": 2
+        },
+        "F06": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F08": {
+          "weight": 0.2,
+          "severity": "Critical",
+          "consensus_count": 1
+        },
+        "F10": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F11": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F12": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F13": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F14": {
+          "weight": 0.4,
+          "severity": "Minor",
+          "consensus_count": 2
+        },
+        "F15": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F16": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F17": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F18": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F19": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F20": {
+          "weight": 0.2,
+          "severity": "Critical",
+          "consensus_count": 1
+        },
+        "F21": {
+          "weight": 0.2,
+          "severity": "Critical",
+          "consensus_count": 1
+        },
+        "F22": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F23": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        }
+      },
+      "Ground_Truth_Summary": {
+        "Total_Valid_Flaws": 21,
+        "Total_Critical_Flaws": 4,
+        "Total_Minor_Flaws": 17,
+        "Total_Critical_ConsensusWeight": 0.8,
+        "Total_Minor_ConsensusWeight": 3.8
+      },
+      "Reviewer_Rankings": [
+        {
+          "Reviewer_ID": "Human_1",
+          "Critical_Recall": 0.5,
+          "Minor_Recall": 0.3529,
+          "Critical_Recall_ConsensusWeighted": 0.5,
+          "Minor_Recall_ConsensusWeighted": 0.3684,
+          "Detected_Critical_Flaws": 2,
+          "Detected_Minor_Flaws": 6,
+          "Detected_Critical_ConsensusWeight": 0.4,
+          "Detected_Minor_ConsensusWeight": 1.4,
+          "Total_Valid_Flaws_Found": 8
+        },
+        {
+          "Reviewer_ID": "Human_4",
+          "Critical_Recall": 0.25,
+          "Minor_Recall": 0.2353,
+          "Critical_Recall_ConsensusWeighted": 0.25,
+          "Minor_Recall_ConsensusWeighted": 0.3158,
+          "Detected_Critical_Flaws": 1,
+          "Detected_Minor_Flaws": 4,
+          "Detected_Critical_ConsensusWeight": 0.2,
+          "Detected_Minor_ConsensusWeight": 1.2,
+          "Total_Valid_Flaws_Found": 5
+        },
+        {
+          "Reviewer_ID": "LLM_Reviewer",
+          "Critical_Recall": 0.25,
+          "Minor_Recall": 0.2941,
+          "Critical_Recall_ConsensusWeighted": 0.25,
+          "Minor_Recall_ConsensusWeighted": 0.2632,
+          "Detected_Critical_Flaws": 1,
+          "Detected_Minor_Flaws": 5,
+          "Detected_Critical_ConsensusWeight": 0.2,
+          "Detected_Minor_ConsensusWeight": 1.0,
+          "Total_Valid_Flaws_Found": 6
+        },
+        {
+          "Reviewer_ID": "Human_3",
+          "Critical_Recall": 0.0,
+          "Minor_Recall": 0.1765,
+          "Critical_Recall_ConsensusWeighted": 0.0,
+          "Minor_Recall_ConsensusWeighted": 0.2105,
+          "Detected_Critical_Flaws": 0,
+          "Detected_Minor_Flaws": 3,
+          "Detected_Critical_ConsensusWeight": 0,
+          "Detected_Minor_ConsensusWeight": 0.8,
+          "Total_Valid_Flaws_Found": 3
+        },
+        {
+          "Reviewer_ID": "Human_2",
+          "Critical_Recall": 0.0,
+          "Minor_Recall": 0.0588,
+          "Critical_Recall_ConsensusWeighted": 0.0,
+          "Minor_Recall_ConsensusWeighted": 0.0526,
+          "Detected_Critical_Flaws": 0,
+          "Detected_Minor_Flaws": 1,
+          "Detected_Critical_ConsensusWeight": 0,
+          "Detected_Minor_ConsensusWeight": 0.2,
+          "Total_Valid_Flaws_Found": 1
+        }
+      ]
+    },
+    "cps": {
+      "Severity_Map": {
+        "Critical": 2.0,
+        "Minor": 1.0,
+        "None": 0.0
+      },
+      "Canonical_Issue_Bank": {
+        "issues": [
+          {
+            "issue_id": "F01",
+            "shared_severity": "Minor",
+            "canonical_summary": "The baselines (NeuralEF/NeuralSVD) use different neural network architectures than STNet, which undermines a fair comparison.",
+            "macro_topic": "4. Experimental Design & Evaluation - Missing/Weak Baselines"
+          },
+          {
+            "issue_id": "F02",
+            "shared_severity": "Critical",
+            "canonical_summary": "The reported results for the baselines NeuralEF and NeuralSVD are unreasonably poor and inconsistent with the performance reported in their original papers.",
+            "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues"
+          },
+          {
+            "issue_id": "F03",
+            "shared_severity": "Minor",
+            "canonical_summary": "No comparison against traditional non-learning methods such as sparse grids, which can yield high accuracy for the first few eigenfunctions.",
+            "macro_topic": "4. Experimental Design & Evaluation - Missing/Weak Baselines"
+          },
+          {
+            "issue_id": "F04",
+            "shared_severity": "Minor",
+            "canonical_summary": "Comparisons with other existing methods such as SpIN and PMNN are missing.",
+            "macro_topic": "4. Experimental Design & Evaluation - Missing/Weak Baselines"
+          },
+          {
+            "issue_id": "F05",
+            "shared_severity": "Minor",
+            "canonical_summary": "Eigenvalue accuracy is reported only as absolute error rather than relative error, and the true eigenvalues are not indicated, which can be misleading.",
+            "macro_topic": "4. Experimental Design & Evaluation - Questionable Evaluation Metrics"
+          },
+          {
+            "issue_id": "F06",
+            "shared_severity": "Minor",
+            "canonical_summary": "The experiments do not include a comparison of convergence speed across methods.",
+            "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation"
+          },
+          {
+            "issue_id": "F08",
+            "shared_severity": "Critical",
+            "canonical_summary": "The STNet objective/loss function is not properly derived or described; Eq. (8) is not computable because it requires the unknown eigenfunctions.",
+            "macro_topic": "6. Methodology & Theoretical Soundness - Methodological Flaws"
+          },
+          {
+            "issue_id": "F10",
+            "shared_severity": "Minor",
+            "canonical_summary": "A similar deflation idea ('sequential nesting' in Ryu et al. 2024) is not distinguished from STNet.",
+            "macro_topic": "5. Related work & Citations - Missing Comparisons with Prior Work"
+          },
+          {
+            "issue_id": "F11",
+            "shared_severity": "Minor",
+            "canonical_summary": "The paper incorrectly states that NeuralEF/NeuralSVD acquire data on a uniform grid, mischaracterizing these baselines and undermining the comparison.",
+            "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues"
+          },
+          {
+            "issue_id": "F12",
+            "shared_severity": "Minor",
+            "canonical_summary": "It is unclear whether STNet uses uniform random sampling or a uniform grid, as the implementation description is ambiguous.",
+            "macro_topic": "7. Reproducibility & Open Science - Insufficient Implementation Details"
+          },
+          {
+            "issue_id": "F13",
+            "shared_severity": "Minor",
+            "canonical_summary": "The notation is confusing because NN denotes the neural network while N is used for the number of sampling points.",
+            "macro_topic": "2. Clarity & Presentation - Unclear Math/ Notations"
+          },
+          {
+            "issue_id": "F14",
+            "shared_severity": "Minor",
+            "canonical_summary": "Presentation and typo issues, including poorly formatted references, uncapsed proper nouns, and a symbol typo in the appendix proof.",
+            "macro_topic": "2. Clarity & Presentation - Grammar & Typos"
+          },
+          {
+            "issue_id": "F15",
+            "shared_severity": "Minor",
+            "canonical_summary": "The last paragraph of the Related Works section is poorly connected to the paper's subject.",
+            "macro_topic": "5. Related work & Citations - Other Citation Issues"
+          },
+          {
+            "issue_id": "F16",
+            "shared_severity": "Minor",
+            "canonical_summary": "The methodology and experimental setup lack sufficient detail to reproduce or critically evaluate the results.",
+            "macro_topic": "7. Reproducibility & Open Science - General Reproducibility Concerns"
+          },
+          {
+            "issue_id": "F17",
+            "shared_severity": "Minor",
+            "canonical_summary": "Experimental results are not quantitatively supported with specific metrics, error analysis, or statistical significance.",
+            "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation"
+          },
+          {
+            "issue_id": "F18",
+            "shared_severity": "Minor",
+            "canonical_summary": "The paper lacks a discussion of STNet's limitations, including its dependence on the spectral distribution of the operator and its applicability to different eigenvalue problems.",
+            "macro_topic": "3. Applicability, Scalability & Limitations - Lack of Discussion on Limitations"
+          },
+          {
+            "issue_id": "F19",
+            "shared_severity": "Minor",
+            "canonical_summary": "The related work section does not sufficiently contrast STNet with existing methods, leaving its novelty unclear.",
+            "macro_topic": "1. Novelty & Contribution - Limited Novelty"
+          },
+          {
+            "issue_id": "F20",
+            "shared_severity": "Critical",
+            "canonical_summary": "The theoretical justification for the effectiveness of spectral transformations based on approximate eigenvalues and eigenvectors is not expanded or supported by prior work.",
+            "macro_topic": "6. Methodology & Theoretical Soundness - Weak Theoretical Justification/Proofs"
+          },
+          {
+            "issue_id": "F21",
+            "shared_severity": "Critical",
+            "canonical_summary": "The derivation of the method is difficult to follow, and the advantage of the neural network approach and its convergence behavior are not well justified.",
+            "macro_topic": "6. Methodology & Theoretical Soundness - Lack of Intuition/Justification"
+          },
+          {
+            "issue_id": "F22",
+            "shared_severity": "Minor",
+            "canonical_summary": "Descriptions of the objective functions, implementations, and differences from existing methods remain ambiguous.",
+            "macro_topic": "2. Clarity & Presentation - General writing & Clarity issues"
+          },
+          {
+            "issue_id": "F23",
+            "shared_severity": "Minor",
+            "canonical_summary": "The paper lacks visualizations that clearly illustrate the effects of the deflation projection and filter transform.",
+            "macro_topic": "2. Clarity & Presentation - Poor Figures/Tables Quality"
+          }
+        ]
+      },
+      "Reviewer_Rankings": [
+        {
+          "Reviewer_ID": "Human_2",
+          "Raw_CPS": 4.0,
+          "ICPS": 4.0,
+          "nCPS": 1.0,
+          "Total_Arguments": 3,
+          "Critical_Count": 1,
+          "Minor_Count": 2,
+          "Section_Breakdown": [
+            {
+              "section": "Theoretical Claims",
+              "n_args": 1,
+              "CPS_s": 2.0,
+              "ICPS_s": 2.0,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Relation to Broader Literature",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Other Comments or Suggestions",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.1885
+        },
+        {
+          "Reviewer_ID": "Human_3",
+          "Raw_CPS": 2.6309,
+          "ICPS": 2.6309,
+          "nCPS": 1.0,
+          "Total_Arguments": 3,
+          "Critical_Count": 0,
+          "Minor_Count": 3,
+          "Section_Breakdown": [
+            {
+              "section": "Other Strengths and Weaknesses",
+              "n_args": 2,
+              "CPS_s": 1.6309,
+              "ICPS_s": 1.6309,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Theoretical Claims",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.0
+        },
+        {
+          "Reviewer_ID": "Human_4",
+          "Raw_CPS": 9.8928,
+          "ICPS": 10.2619,
+          "nCPS": 0.964,
+          "Total_Arguments": 8,
+          "Critical_Count": 3,
+          "Minor_Count": 5,
+          "Section_Breakdown": [
+            {
+              "section": "Other Strengths and Weaknesses",
+              "n_args": 2,
+              "CPS_s": 2.2619,
+              "ICPS_s": 2.6309,
+              "nCPS_s": 0.8597
+            },
+            {
+              "section": "Other Comments or Suggestions",
+              "n_args": 2,
+              "CPS_s": 1.6309,
+              "ICPS_s": 1.6309,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Claims and Evidence",
+              "n_args": 1,
+              "CPS_s": 2.0,
+              "ICPS_s": 2.0,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Methods and Evaluation Criteria",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Theoretical Claims",
+              "n_args": 1,
+              "CPS_s": 2.0,
+              "ICPS_s": 2.0,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Essential Missing References",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 1.0
+        },
+        {
+          "Reviewer_ID": "Human_1",
+          "Raw_CPS": 9.3928,
+          "ICPS": 9.8928,
+          "nCPS": 0.9495,
+          "Total_Arguments": 10,
+          "Critical_Count": 2,
+          "Minor_Count": 8,
+          "Section_Breakdown": [
+            {
+              "section": "Methods and Evaluation Criteria",
+              "n_args": 3,
+              "CPS_s": 2.6309,
+              "ICPS_s": 3.1309,
+              "nCPS_s": 0.8403
+            },
+            {
+              "section": "Questions for Authors",
+              "n_args": 3,
+              "CPS_s": 2.1309,
+              "ICPS_s": 2.1309,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Other Comments or Suggestions",
+              "n_args": 2,
+              "CPS_s": 1.6309,
+              "ICPS_s": 1.6309,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "update after rebuttal",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Claims and Evidence",
+              "n_args": 1,
+              "CPS_s": 2.0,
+              "ICPS_s": 2.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.9311
+        },
+        {
+          "Reviewer_ID": "LLM_Reviewer",
+          "Raw_CPS": 5.3928,
+          "ICPS": 5.7619,
+          "nCPS": 0.9359,
+          "Total_Arguments": 6,
+          "Critical_Count": 1,
+          "Minor_Count": 5,
+          "Section_Breakdown": [
+            {
+              "section": "Weaknesses",
+              "n_args": 3,
+              "CPS_s": 2.1309,
+              "ICPS_s": 2.1309,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Questions",
+              "n_args": 2,
+              "CPS_s": 2.2619,
+              "ICPS_s": 2.6309,
+              "nCPS_s": 0.8597
+            },
+            {
+              "section": "Summary",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.3803
+        }
+      ]
+    },
+    "mode": "all"
+  }
+}

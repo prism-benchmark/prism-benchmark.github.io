@@ -1,0 +1,53 @@
+{
+  "mode": "per_contribution",
+  "paper_year": 2025,
+  "queries": [
+    {
+      "id": "C1",
+      "query": "Drag-based point-driven image editing Stable Diffusion online LoRA adapter optimization Online-optimized LoRA adapter framework drag-based image editing",
+      "status": "ok",
+      "count": 2
+    },
+    {
+      "id": "C2",
+      "query": "Drag-based point-driven image editing Stable Diffusion online LoRA adapter optimization Dual-objective training delta denoising score regularization cyclic feature",
+      "status": "ok",
+      "count": 1
+    },
+    {
+      "id": "C3",
+      "query": "Drag-based point-driven image editing Stable Diffusion online LoRA adapter optimization Adaptive optimization scheme toggling between motion supervision input adaptation",
+      "status": "ok",
+      "count": 1
+    }
+  ],
+  "candidate_pool_top30": [
+    {
+      "cand_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+      "title": "DragLoRA: Online Optimization of LoRA Adapters for Drag-based Image Editing in Diffusion Model",
+      "year": 2025,
+      "venue": "International Conference on Machine Learning",
+      "abstract": "Drag-based editing within pretrained diffusion model provides a precise and flexible way to manipulate foreground objects. Traditional methods optimize the input feature obtained from DDIM inversion directly, adjusting them iteratively to guide handle points towards target locations. However, these approaches often suffer from limited accuracy due to the low representation ability of the feature in motion supervision, as well as inefficiencies caused by the large search space required for point tracking. To address these limitations, we present DragLoRA, a novel framework that integrates LoRA (Low-Rank Adaptation) adapters into the drag-based editing pipeline. To enhance the training of LoRA adapters, we introduce an additional denoising score distillation loss which regularizes the online model by aligning its output with that of the original model. Additionally, we improve the consistency of motion supervision by adapting the input features using the updated LoRA, giving a more stable and accurate input feature for subsequent operations. Building on this, we design an adaptive optimization scheme that dynamically toggles between two modes, prioritizing efficiency without compromising precision. Extensive experiments demonstrate that DragLoRA significantly enhances the control precision and computational efficiency for drag-based image editing. The Codes of DragLoRA are available at: https://github.com/Sylvie-X/DragLoRA.",
+      "url": "https://www.semanticscholar.org/paper/9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "802798213d77a55f93d68e36d25675578d0de459",
+      "title": "DragFlow: Unleashing DiT Priors with Region Based Supervision for Drag Editing",
+      "year": 2025,
+      "venue": "International Conference on Learning Representations",
+      "abstract": "Drag-based image editing has long suffered from distortions in the target region, largely because the priors of earlier base models, Stable Diffusion, are insufficient to project optimized latents back onto the natural image manifold. With the shift from UNet-based DDPMs to more scalable DiT with flow matching (e.g., SD3.5, FLUX), generative priors have become significantly stronger, enabling advances across diverse editing tasks. However, drag-based editing has yet to benefit from these stronger priors. This work proposes the first framework to effectively harness FLUX's rich prior for drag-based editing, dubbed DragFlow, achieving substantial gains over baselines. We first show that directly applying point-based drag editing to DiTs performs poorly: unlike the highly compressed features of UNets, DiT features are insufficiently structured to provide reliable guidance for point-wise motion supervision. To overcome this limitation, DragFlow introduces a region-based editing paradigm, where affine transformations enable richer and more consistent feature supervision. Additionally, we integrate pretrained open-domain personalization adapters (e.g., IP-Adapter) to enhance subject consistency, while preserving background fidelity through gradient mask-based hard constraints. Multimodal large language models (MLLMs) are further employed to resolve task ambiguities. For evaluation, we curate a novel Region-based Dragging benchmark (ReD Bench) featuring region-level dragging instructions. Extensive experiments on DragBench-DR and ReD Bench show that DragFlow surpasses both point-based and region-based baselines, setting a new state-of-the-art in drag-based image editing. Code and dataset are available at https://github.com/Edennnnnnnnnn/DragFlow.",
+      "url": "https://www.semanticscholar.org/paper/802798213d77a55f93d68e36d25675578d0de459",
+      "open_access_pdf_url": "",
+      "embedding": null
+    }
+  ],
+  "stats": {
+    "total_candidates": 4,
+    "after_dedup": 2,
+    "after_nontechnical_filter": 2,
+    "after_year_filter": 2,
+    "final": 2
+  }
+}

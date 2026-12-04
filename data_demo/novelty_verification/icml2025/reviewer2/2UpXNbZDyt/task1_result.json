@@ -1,0 +1,99 @@
+{
+  "paper": {
+    "core_task": "Deep learning solution of operator eigenvalue problems via spectrally transformed neural eigenfunction approximation",
+    "contributions": [
+      {
+        "name": "A neural network framework applying spectral transformations to operator eigenvalue",
+        "author_claim_text": "we propose the Spectral Transformation Network (STNet). By exploiting approximate eigenvalues and eigenvectors learned during the iterative process, STNet applies spectral transformations to the original operator, modifying its spectral distribution",
+        "description": "Introduces STNet, which replaces the power-method iterate with a neural network and, using eigenvalues and eigenfunctions estimated during training, reformulates the original operator into an equivalent problem with a more favorable spectral distribution so that iterations converge faster.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "A deflation projection module for computing multiple eigenfunctions",
+        "author_claim_text": "we employ deflation projection to remove the subspace corresponding to already computed eigenfunctions. This not only narrows the search space but also prevents subsequent eigenfunctions from collapsing into the same subspace.",
+        "description": "Builds a projection operator from already solved eigenpairs that is subtracted from the original operator, forcing each network output to stay orthogonal to previously found invariant subspaces. This shrinks the search space and prevents mode collapse onto already computed eigenfunctions.",
+        "source_hint": "Introduction §1; Method"
+      },
+      {
+        "name": "A rational filter transform for amplifying target eigenvalue regions",
+        "author_claim_text": "our filter transform amplifies eigenvalues within the target region and suppresses those outside it, promoting rapid convergence to the desired eigenvalues",
+        "description": "Applies a rational-function spectral transformation built from approximate eigenvalue intervals so that eigenvalues inside the target band are repeatedly amplified while those outside are suppressed, accelerating convergence to the sought eigenvalues without changing the corresponding eigenfunctions.",
+        "source_hint": "Introduction §1; Method"
+      }
+    ],
+    "key_terms": [
+      "operator eigenvalue problem",
+      "power method",
+      "deflation projection",
+      "filter transform",
+      "spectral transformation",
+      "Rayleigh quotient",
+      "neural eigenfunction approximation",
+      "shift-invert strategy",
+      "high-dimensional differential operators",
+      "orthogonality of eigenfunctions"
+    ],
+    "must_have_entities": [
+      "STNet",
+      "NeuralEF",
+      "NeuralSVD",
+      "Harmonic operator",
+      "Schrödinger oscillator equation",
+      "Fokker-Planck equation",
+      "Laplacian"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The integration of classical numerical techniques into a deep learning framework for eigenvalue problems is a meaningful contribution. However, the novelty is somewhat diluted by the fact that these techniques are well-known in the numerical analysis community.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "numerical analysis community"
+        ],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "Building upon classical numerical methods like the power method, deflation projection, and filter transforms, the authors integrate these techniques into a neural network framework to improve convergence and accuracy.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "power method",
+          "deflation projection",
+          "filter transforms"
+        ],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "The paper introduces a novel and practically useful method for solving operator eigenvalue problems using deep learning, combining established numerical techniques with modern machine learning.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": [
+      "Elhareef & Wu, 2023",
+      "Buchan et al., 2013",
+      "Cuzzocrea et al., 2020",
+      "Pfau et al., 2023",
+      "Diao et al., 2023",
+      "Chen & Chan, 2000",
+      "Watkins, 2007",
+      "Pfau et al., 2018",
+      "He et al., 2022",
+      "Nguyen et al., 2020",
+      "PMNN",
+      "NeuralEF",
+      "NeuralSVD",
+      "Spectral Transformation Network (STNet)"
+    ]
+  }
+}

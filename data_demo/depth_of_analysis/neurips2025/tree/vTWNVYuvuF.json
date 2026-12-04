@@ -1,0 +1,152 @@
+{
+  "paper_id": "vTWNVYuvuF",
+  "source": "tree_neurips2025",
+  "source_format": "tree_json",
+  "reviews_analysis": {
+    "TREE_NEURIPS2025": [
+      {
+        "argument": "The paper introduces SPARKLE, a novel three-axis framework for evaluating the reasoning capabilities of large language models (LLMs), with a focus on plan-following and execution, knowledge utilization, and problem decomposition.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "It also presents the SPARKLE benchmark, augmented with planning skeletons, knowledge annotations, and subproblem chains, to enable fine-grained analysis of reasoning behaviors.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Additionally, the paper proposes SparkleRL-PSS, a multi-stage reinforcement learning (RL) training approach that leverages existing hard problems and partial solution hints to improve model performance.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The study reveals that RL enhances flexibility in plan following and knowledge integration but struggles with robustness in solving chained subproblems.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The findings suggest directions for more adaptive and interpretable RL pipelines for reasoning tasks.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper addresses a meaningful gap in the literature by proposing a fine-grained analysis of how RL training affects reasoning capabilities in LLMs.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The SPARKLE framework and benchmark offer a structured approach to dissecting reasoning components, which is a valuable contribution to the field.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The introduction of SparkleRL-PSS as a multi-stage training approach that reuses existing hard problems without additional data generation is a practical and efficient method.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The empirical findings provide insights into the strengths and limitations of RL in enhancing reasoning, particularly in terms of flexibility and robustness.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper lacks a thorough comparison with prior work, which limits the demonstration of the novelty and broader relevance of its contributions.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The methodology is not sufficiently detailed to allow for reproducibility, with missing information on experimental parameters, data sources, preprocessing steps, and software tools.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The conclusions are partially supported by the evidence, with some claims lacking sufficient empirical or theoretical backing.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Additionally, the discussion of limitations and uncertainties is insufficient, which affects the generalizability of the findings.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Could the authors provide more detailed descriptions of the experimental setup, including hyperparameters, training configurations, and software tools used in the SPARKLE framework and SparkleRL-PSS training approach?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This would greatly enhance the reproducibility of the study.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "How were the planning skeletons, knowledge annotations, and subproblem chains constructed for the SPARKLE benchmark?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Were these annotations generated manually, or were automated methods used?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper mentions that RL-tuned models are more robust to human-crafted plans when provided as high-level guidance.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Could the authors elaborate on what constitutes a \"high-level\" plan and how this was operationalized in their experiments?",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The findings suggest that RL improves flexibility in plan following but struggles with robustness in solving chained subproblems.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Could the authors provide a more detailed analysis of why this limitation exists and whether it is inherent to RL or specific to the training setup?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "How were the hard problems identified for the second stage of SparkleRL-PSS?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Were they selected based on performance metrics from the first stage, or were they pre-identified based on prior knowledge?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      }
+    ]
+  },
+  "usage_stats": {
+    "prompt_tokens": 4463,
+    "completion_tokens": 2328,
+    "total_tokens": 6791
+  }
+}

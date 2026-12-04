@@ -1,0 +1,136 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The paper proposes a novel algorithm called Reinforced Token Optimization (RTO) that leverages token-wise rewards to improve the policy."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The authors provide theoretical insights demonstrating the superiority of the token-wise MDP formulation over the sentence-wise bandit formulation."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+      "text": "Title: DPO Meets PPO: Reinforced Token Optimization for RLHF\n\nAbstract: In the classical Reinforcement Learning from Human Feedback (RLHF) framework, Proximal Policy Optimization (PPO) is employed to learn from sparse, sentence-level rewards -- a challenging scenario in traditional deep reinforcement learning. Despite the great successes of PPO in the alignment of large language models, its open-source implementation is still largely sub-optimal. To address these issues, we introduce a framework that models RLHF problems as a Markov decision process (MDP), enabling the capture of fine-grained token-wise information. Under this framework, we introduce an algorithm Reinforced Token Optimization (\\texttt{RTO}), which learns the token-wise reward function from preference data and performs policy optimization based on this learned token-wise reward signal. Theoretically, \\texttt{RTO} is proven to have the capability of finding the near-optimal policy sample-efficiently. For its practical implementation, \\texttt{RTO} innovatively integrates Direct Preference Optimization (DPO) and PPO. DPO, originally derived from sparse sentence rewards, surprisingly provides us with a token-wise characterization of response quality, which is seamlessly incorporated into our subsequent PPO training stage. Extensive experiments demonstrate that \\texttt{RTO} performs better than PPO and other direct preference learning algorithms. In particular, RTO outperforms PPO by 7.5 points on the AlpacaEval 2 benchmark and by 4.1 points on Arena-Hard. Our code and models are available at \\href{https://github.com/zkshan2002/RTO}{https://github.com/zkshan2002/RTO}.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a reviewer claim describing the paper's core contribution. The abstract explicitly introduces RTO as an algorithm that learns a token-wise reward function from preference data and performs policy optimization with it, so the claim is directly supported. Calling it 'novel' matches the paper's own framing ('innovatively integrates DPO and PPO'), and the description stays at the level of summarization rather than overstating performance.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "accurate",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The abstract confirms the paper models RLHF as an MDP to capture fine-grained token-wise information and proves RTO finds a near-optimal policy sample-efficiently, supporting that the authors offer theoretical insight under the token-wise MDP formulation. However, the abstract does not explicitly state a theoretical superiority result comparing the MDP formulation against the sentence-level bandit formulation, so the reviewer's 'superiority' framing is only partially supported by the provided evidence.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The paper proposes a novel algorithm called Reinforced Token Optimization (RTO) that leverages token-wise rewards to improve the policy.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a reviewer claim describing the paper's core contribution. The abstract explicitly introduces RTO as an algorithm that learns a token-wise reward function from preference data and performs policy optimization with it, so the claim is directly supported. Calling it 'novel' matches the paper's own framing ('innovatively integrates DPO and PPO'), and the description stays at the level of summarization rather than overstating performance.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 2.0,
+      "best_evidence": [
+        "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+          "score": 2.0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The authors provide theoretical insights demonstrating the superiority of the token-wise MDP formulation over the sentence-wise bandit formulation.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The abstract confirms the paper models RLHF as an MDP to capture fine-grained token-wise information and proves RTO finds a near-optimal policy sample-efficiently, supporting that the authors offer theoretical insight under the token-wise MDP formulation. However, the abstract does not explicitly state a theoretical superiority result comparing the MDP formulation against the sentence-level bandit formulation, so the reviewer's 'superiority' framing is only partially supported by the provided evidence.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.0,
+      "best_evidence": [
+        "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+          "score": 1.0,
+          "weight": 1.0
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 2,
+    "related_works": 1,
+    "pairs_attempted": 2,
+    "pairs_completed": 2,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 2,
+      "claims_with_any_attempt": 2,
+      "claims_with_any_success": 2,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 2,
+      "claims_with_scored_evidence": 2,
+      "claims_with_decisive_evidence": 2,
+      "claims_with_supporting_evidence": 2,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 1.0,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 1.0
+    }
+  },
+  "errors": []
+}

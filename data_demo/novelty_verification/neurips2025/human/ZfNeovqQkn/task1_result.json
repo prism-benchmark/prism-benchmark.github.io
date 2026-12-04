@@ -1,0 +1,111 @@
+{
+  "paper": {
+    "core_task": "Learning geometrically consistent generalizable Gaussian splats from sparse unposed images",
+    "contributions": [
+      {
+        "name": "A pixel-aligned 2D Gaussian parameterization for generalizable splatting",
+        "author_claim_text": "In this work, we advocate the use of 2D Gaussians [18] to represent the scene instead of the standard 3D Gaussians adopted by prevalent generalizable Gaussian splatting frameworks",
+        "description": "The scene is represented with flat 2D Gaussians whose third scale along the surface normal is zero, reducing the over-parameterization of geometry that plagues generalizable splatting networks trained purely with view-synthesis loss.",
+        "source_hint": "Method §3, Problem Definition"
+      },
+      {
+        "name": "A surface-normal orientation regularization loss for Gaussian orientations",
+        "author_claim_text": "Instead, we propose to use a simple yet effective alternative to supervise the predicted Gaussian orientation",
+        "description": "Gaussian orientations are tied to dominant scene surface normals estimated from the 3D positions of neighboring pixel-aligned Gaussians, giving orientation a geometric meaning without rasterization and stabilizing self-supervised training of generalizable splatting.",
+        "source_hint": "Method §3, Learning Gaussian Orientations"
+      },
+      {
+        "name": "A pixel-alignment loss for Gaussian centers along viewing rays",
+        "author_claim_text": "Therefore, we explicitly align each Gaussians to with its pixel's viewing ray.",
+        "description": "Each predicted Gaussian center must back-project onto its originating pixel under the camera model, reintroducing the structural prior that pose-free splatting loses and enabling reliable PnP-based relative pose estimation as well as accurate structure.",
+        "source_hint": "Method §3, Pixel-aligned Gaussians"
+      }
+    ],
+    "key_terms": [
+      "gaussian splatting",
+      "existing generalizable",
+      "generalizable splatting",
+      "gaussian orientations",
+      "top row displays",
+      "textured meshes reconstructed",
+      "bottom row visualizes",
+      "row visualizes gaussian-surface",
+      "visualizes gaussian-surface normals",
+      "rgb depth rendered",
+      "virtual viewpoint inaccuracy",
+      "fused create several"
+    ],
+    "must_have_entities": [
+      "MVSplat",
+      "NoPoSplat",
+      "RE10K",
+      "TSDF",
+      "Gaussian-surface",
+      "Few-shot",
+      "LegendIsotropic",
+      "DUSt3R",
+      "PnP",
+      "RealEstate10K",
+      "RoMa",
+      "ScanNet",
+      "WorkOwing",
+      "Real-time",
+      "Multi-view",
+      "Pose-Dependent",
+      "SfM",
+      "Pose-Free",
+      "MASt3R",
+      "MethodIn"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "- While the paper shows consistent improvements over NoPoSplat, these are relatively marginal e.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "a paper showing a fundamentally new approach that is comparable to or marginally improves SoTA is ok, combined with the limited technical contribution, the marginal empirical gains make the impact of this work rather limited.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "Basically, the approach here is not very novel and the results are not very significant — and this combination limits the impact of the work.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "results_similarity"
+      },
+      {
+        "claim_id": "C4",
+        "text": "This paper is somehow lacking novelty and contributions.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C5",
+        "text": "However, the method itself is a relatively minor modification of NoPoSplat, with limited novelty.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": []
+  }
+}

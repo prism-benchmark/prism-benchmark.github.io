@@ -1,0 +1,143 @@
+{
+  "mode": "per_contribution",
+  "paper_year": 2026,
+  "queries": [
+    {
+      "id": "C1",
+      "query": "Training-free visual token pruning inference acceleration Mamba-based multimodal large language delta-guided training-free visual token pruning framework Mamba-based MLLMs",
+      "status": "ok",
+      "count": 10
+    },
+    {
+      "id": "C2",
+      "query": "Training-free visual token pruning inference acceleration Mamba-based multimodal large language two-stage pruning strategy statistics-derived early late pruning",
+      "status": "ok",
+      "count": 2
+    },
+    {
+      "id": "C3",
+      "query": "Training-free visual token pruning inference acceleration Mamba-based multimodal large language analysis implicit attention patterns internal parameters",
+      "status": "ok",
+      "count": 0
+    }
+  ],
+  "candidate_pool_top30": [
+    {
+      "cand_id": "765c52396143ecbe7ce5dfde777c4cd288efaf9c",
+      "title": "STAR: Stage-Wise Attention-Guided Token Reduction for Efficient Large Vision-Language Models Inference",
+      "year": 2025,
+      "venue": "arXiv.org",
+      "abstract": "Although large vision-language models (LVLMs) leverage rich visual token representations to achieve strong performance on multimodal tasks, these tokens also introduce significant computational overhead during inference. Existing training-free token pruning methods typically adopt a single-stage strategy, focusing either on visual self-attention or visual-textual cross-attention. However, such localized perspectives often overlook the broader information flow across the model, leading to substantial performance degradation, especially under high pruning ratios. In this work, we propose STAR (Stage-wise Attention-guided token Reduction), a training-free, plug-and-play framework that approaches token pruning from a global perspective. Instead of pruning at a single point, STAR performs attention-guided reduction in two complementary stages: an early-stage pruning based on visual self-attention to remove redundant low-level features, and a later-stage pruning guided by cross-modal attention to discard task-irrelevant tokens. This holistic approach allows STAR to significantly reduce computational cost while better preserving task-critical information. Extensive experiments across multiple LVLM architectures and benchmarks show that STAR achieves strong acceleration while maintaining comparable, and in some cases even improved performance.",
+      "url": "https://www.semanticscholar.org/paper/765c52396143ecbe7ce5dfde777c4cd288efaf9c",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "619aa5c3e1a4d7fcf4f04a403960272ce8f718ba",
+      "title": "RedVTP: Training-Free Acceleration of Diffusion Vision-Language Models Inference via Masked Token-Guided Visual Token Pruning",
+      "year": 2025,
+      "venue": "2026 IEEE/CVF Conference on Computer Vision and Pattern Recognition- FINDINGS Track (CVPRF)",
+      "abstract": "Vision-language models (VLMs) have achieved remarkable progress in multimodal reasoning and generation, yet their high computational demands remain a major challenge. Diffusion vision-language models (DVLMs) are particularly attractive because they enable parallel token decoding, but the large number of visual tokens still significantly hinders their inference efficiency. While visual token pruning has been extensively studied for autoregressive VLMs (AVLMs), it remains largely unexplored for DVLMs. In this work, we propose RedVTP, a response-driven visual token pruning strategy that leverages the inference dynamics of DVLMs. Our method estimates visual token importance using attention from the masked response tokens. Based on the observation that these importance scores remain consistent across steps, RedVTP prunes the less important visual tokens from the masked tokens after the first inference step, thereby maximizing inference efficiency. Experiments show that RedVTP improves token generation throughput of LLaDA-V and LaViDa by up to 186% and 28.05%, respectively, and reduces inference latency by up to 64.97% and 21.87%, without compromising-and in some cases improving-accuracy. Our code is available at https://github.com/Blacktower27/RedVTP.",
+      "url": "https://www.semanticscholar.org/paper/619aa5c3e1a4d7fcf4f04a403960272ce8f718ba",
+      "open_access_pdf_url": "https://doi.org/10.1109/cvprf71909.2026.00271",
+      "embedding": null
+    },
+    {
+      "cand_id": "7f8707b63e67ad071896361d8b21807aabc89482",
+      "title": "FastMMoE: Accelerating Multimodal Large Language Models through Dynamic Expert Activation and Routing-Aware Token Pruning",
+      "year": 2025,
+      "venue": "2026 IEEE/CVF Conference on Computer Vision and Pattern Recognition- FINDINGS Track (CVPRF)",
+      "abstract": "Multimodal large language models (MLLMs) have achieved impressive performance, but high-resolution visual inputs result in long sequences of visual tokens and substantial inference latency. Reducing redundant visual tokens is critical to ease computational/memory burdens while preserving performance, enabling MLLM deployment in resourceconstrained or latency-sensitive scenarios. Current visual token pruning methods mainly rely on attention-based redundancy analysis and are tailored to dense architectures. We propose Fast Multimodal Mixture-of-Experts (FastM-MoE), a training-free acceleration framework for mixture-ofexperts (MoE) based MLLMs, developed from a routing analysis perspective. FastMMoE combines two complementary strategies: (i) expert activation reduction for visual tokens to minimize unnecessary expert computation; and (ii) routingaware token pruning that leverages similarity in routing probability distributions to identify and remove highly redundant visual tokens. Experiments on large-scale MoE-MLLMs such as DeepSeek-VL2 and InternVL3.5 demonstrate that FastMMoE can reduce FLOPs by up to 55.0% while retaining approximately 95.5% of the original performance, consistently outperforming dense-model pruning baselines including FastV and SparseVLM across multiple retention rates. Code is released at https://github.com/MindVLA-Team/FastMMoE.",
+      "url": "https://www.semanticscholar.org/paper/7f8707b63e67ad071896361d8b21807aabc89482",
+      "open_access_pdf_url": "https://doi.org/10.1109/cvprf71909.2026.00568",
+      "embedding": null
+    },
+    {
+      "cand_id": "d6df4fd5c5d7a940bc470807c99dab2c0628e701",
+      "title": "Spectral Evolution-Guided Token Pruning in Multimodal Large Language Models",
+      "year": 2026,
+      "venue": "European Conference on Computer Vision",
+      "abstract": "Reducing visual token redundancy is critical for accelerating Multimodal Large Language Models (MLLMs) without degrading cross-modal reasoning performance. Existing token pruning methods typically rely on single-layer signals, such as attention scores or token similarities, which overlook the cross-layer transformation of visual representations and may exhibit positional bias in multimodal token sequences. To address this limitation, we propose a training-free token pruning framework based on Cross-Layer Spectral Evolution (CLSE). Instead of measuring token importance from single-layer feature magnitudes, CLSE quantifies how token representations evolve across Transformer layers in the frequency domain. This evolution reflects the transition from high-frequency structural details to low-frequency semantic abstractions. We observe that tokens with stronger spectral redistribution across layers are more likely to be semantically active and should therefore be preserved. By modeling cross-layer token dynamics, CLSE provides a stable importance criterion that mitigates positional bias. Extensive experiments on both image and video benchmarks demonstrate that CLSE achieves a superior trade-off between efficiency and accuracy under aggressive token reduction. Across multiple MLLMs, CLSE reduces FLOPs, KV cache memory, and latency while maintaining competitive or improved performance.",
+      "url": "https://www.semanticscholar.org/paper/d6df4fd5c5d7a940bc470807c99dab2c0628e701",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "f0c4ecd19e17af051da626daa9c57868498433a9",
+      "title": "An AI4AI Framework for Visual Token Pruning",
+      "year": 2026,
+      "venue": "arXiv.org",
+      "abstract": "Visual-token pruning can substantially reduce the inference cost of multimodal large language models (MLLMs), yet existing methods largely rely on fixed, handcrafted heuristics and costly expert trial and error. As pruning objectives, budgets, and model architectures diversify, manually navigating the expanding design space becomes increasingly difficult. This paper aims to build an AI4AI framework for visual-token pruning by addressing a natural question: Can large language models automatically design effective visual-token reduction algorithms? Although LLMs possess broad algorithmic knowledge and strong reasoning capabilities, translating such general knowledge into effective solutions for a specialized task remains nontrivial. We argue that the key lies in designing an appropriate search-state representation that connects the internal knowledge of LLMs with the structural requirements and constraints of visual-token pruning. Based on this insight, we propose AutoPrune, a training-free framework for LLM-driven visual-token pruning policy design. At its core, AutoPrune introduces a Token Pruning Domain-Specific Language (TPDSL) comprising 131 reusable atoms for budget control, token scoring, selection constraints, and token reassembly. A key property of TPDSL is that it represents each search state as a residual modification of a strong base policy. This residual formulation narrows the search space and directs the LLM's attention toward the policy components that are most consequential for performance. Experiments on 14 multimodal benchmarks and three MLLM backbones demonstrate the effectiveness, efficiency, and transferability of AutoPrune. Even when removing 94.4% of visual tokens, AutoPrune preserves more than 99% of full-token performance while reducing FLOPs by 9.9x and prefill latency by 6.4x.",
+      "url": "https://www.semanticscholar.org/paper/f0c4ecd19e17af051da626daa9c57868498433a9",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "6f661a4ca728ce5507d79a802f0f98d81a5b9952",
+      "title": "Growing a Multi-head Twig via Distillation and Reinforcement Learning to Accelerate Large Vision-Language Models",
+      "year": 2025,
+      "venue": "",
+      "abstract": "Large vision-language models (VLMs) have demonstrated remarkable capabilities in open-world multimodal understanding, yet their high computational overheads pose great challenges for practical deployment. Some recent works have proposed methods to accelerate VLMs by pruning redundant visual tokens guided by the attention maps of VLM's early layers. Despite the success of these token pruning methods, they still suffer from two major shortcomings: (i) considerable accuracy drop due to insensitive attention signals in early layers, and (ii) limited speedup when generating long responses (e.g., 30 tokens). To address the limitations above, we present TwigVLM -- a simple and general architecture by growing a lightweight module, named twig, upon an early layer of the base VLM. Compared with most existing VLM acceleration methods purely based on visual token pruning, our TwigVLM not only achieves better accuracy retention by employing a twig-guided token pruning (TTP) strategy, but also yields higher generation speed by utilizing a self-speculative decoding (SSD) strategy. Taking LLaVA-1.5-7B as the base VLM, experimental results show that TwigVLM preserves 96% of the original performance after pruning 88.9% of the visual tokens and achieves 154% speedup in generating long responses, delivering significantly better performance in terms of both accuracy and speed over the state-of-the-art VLM acceleration methods. Moreover, we extend TwigVLM to an improved TwigVLM++ variant by introducing a novel multi-head twig architecture with a specialized pruning head. TwigVLM++ improves pruning quality via a two-stage training paradigm combining a distillation learning stage and a pruning-oriented reinforcement learning stage, and further accelerates inference via a tree-based SSD strategy.",
+      "url": "https://www.semanticscholar.org/paper/6f661a4ca728ce5507d79a802f0f98d81a5b9952",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "0e9e4d47bca6bc9968c1ea68006fae881eaceb92",
+      "title": "LRCP: Low-Rank Compressibility Guided Visual Token Pruning for Efficient LVLMs",
+      "year": 2026,
+      "venue": "arXiv.org",
+      "abstract": "Large vision-language models (LVLMs) achieve strong multimodal understanding, but their inference cost grows rapidly with the number of visual tokens, especially for high-resolution images and long videos. Existing attention-based methods estimate token importance from attention scores, which may introduce positional bias, while representation-based methods reduce visual redundancy based on feature relations or reconstruction errors, overlooking the global structure of the visual token set. In this paper, we revisit visual token compression from the perspective of low-rank compressibility. Across models and datasets, we observe that visual token representations exhibit a pronounced low-rank structure, with a dominant subspace that remains stable even after a large fraction of tokens is randomly removed. Motivated by this finding, we propose LRCP, a training-free compression framework that first estimates the dominant low-rank subspace of visual tokens via PCA, and then scores each token by its projection residual onto this subspace, retaining tokens that are poorly explained by the low-rank background. Extensive experiments show that LRCP achieves superior results, preserving 94.7% of the original image-understanding performance with an 88.9% token reduction and 97.8% of the average video-understanding accuracy with an 87.5% token reduction.",
+      "url": "https://www.semanticscholar.org/paper/0e9e4d47bca6bc9968c1ea68006fae881eaceb92",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "3153a8f86eecb8c9dd8220f12efc4d409ad1608e",
+      "title": "ERA: Entropy-Guided Visual Token Pruning with Rectified Attention for Efficient MLLMs",
+      "year": 2026,
+      "venue": "arXiv.org",
+      "abstract": "Multimodal Large Language Models (MLLMs) incur prohibitive inference costs due to long visual token sequences. Training-free visual token reduction provides an efficient solution. However, existing methods distort attention distributions, giving rise to a phenomenon we term Attention Logit Collapse. To address this issue, we propose ERA, an Entropy-guided visual token pruning framework with Rectified Attention for efficient MLLMs. Specifically, ERA comprises three crucial components: Dual-view Entropy Pruning (DEP), Bias-aware Token Recycling (BTR), and Logit-preserving Attention Rectification (LAR). First, DEP identifies representative anchor tokens by jointly modeling visual diversity and head-wise saliency. BTR then recycles pruned tokens into their corresponding anchors while estimating a cluster-level logit bias. Building upon this, LAR injects the estimated bias into attention logits, effectively rectifying the collapse induced by token reduction. Together, these components preserve visual evidence even under aggressive compression, enabling robust performance across single-image, multi-image, and video settings on a wide range of MLLMs. Beyond delivering practical acceleration, ERA establishes logit-preserving visual token pruning as a principled framework for efficient MLLMs, unifying theoretical foundation, algorithmic design, and practical deployment. The code is at https://github.com/924973292/ERA.",
+      "url": "https://www.semanticscholar.org/paper/3153a8f86eecb8c9dd8220f12efc4d409ad1608e",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "4755e2c70d9686aeb663bcb341c339a8edc6df33",
+      "title": "History-Conditioned Spatio-Temporal Visual Token Pruning for Efficient Vision-Language Navigation",
+      "year": 2026,
+      "venue": "arXiv.org",
+      "abstract": "Vision-Language Navigation (VLN) enables robots to follow natural-language instructions in visually grounded environments, serving as a key capability for embodied robotic systems. Recent Vision-Language-Action (VLA) models have demonstrated strong navigation performance, but their high computational cost introduces latency that limits real-time deployment. We propose a training-free spatio-temporal vision token pruning framework tailored to VLA-based VLN. We apply spatial token selection to the current view, alongside spatio-temporal compression for historical memories, enabling efficient long-horizon inference while reducing redundant computation. Leveraging attention-based token importance and query-guided spatio-temporal filtering, the proposed approach preserves navigation-relevant information without retraining or modifying pretrained models, allowing plug-and-play integration into existing VLA systems. Through experiments on standard VLN benchmarks, we confirm that our method significantly outperforms existing pruning strategies. It successfully preserves superior navigation accuracy under extreme pruning scenarios, all while maintaining the highly competitive inference efficiency. Real-world deployment on a Unitree Go2 quadruped robot further validates reliable and low-latency instruction-following navigation under practical robotic constraints. We hope this work helps bridge the gap between large-scale multimodal modeling and efficient, real-time embodied deployment in robotic navigation systems. Project Page: https://wqtwjt1996.github.io/publications/2026-vln.html",
+      "url": "https://www.semanticscholar.org/paper/4755e2c70d9686aeb663bcb341c339a8edc6df33",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "4395804472e3fa9db05fc9d6ce992e1d512fd838",
+      "title": "EventSTU: Event-Guided Efficient Spatio-Temporal Understanding for Video Large Language Models",
+      "year": 2025,
+      "venue": "arXiv.org",
+      "abstract": "Video large language models have demonstrated strong video understanding capabilities but suffer from high inference costs due to the massive number of tokens in long videos. Inspired by event-based vision, we propose an event-guided, training-free framework for efficient spatio-temporal understanding, named EventSTU. In the temporal domain, we design a coarse-to-fine keyframe sampling algorithm that exploits the change-triggered property of event cameras to eliminate redundant frames. In the spatial domain, we design an adaptive token pruning algorithm that leverages the visual saliency of events as a zero-cost prior to guide spatial reduction. From a holistic spatio-temporal perspective, we further integrate question relevance from keyframe sampling to adaptively allocate token pruning budgets. To facilitate evaluation, we construct EventBench, the first event-inclusive, human-annotated multimodal benchmark that covers diverse real-world scenarios. Beyond physical event cameras, EventSTU also supports general video understanding using simulated events. Comprehensive experiments show that EventSTU achieves 3.01x FLOPs reduction and 3.10x prefilling speedup over the strongest baseline while still improving performance.",
+      "url": "https://www.semanticscholar.org/paper/4395804472e3fa9db05fc9d6ce992e1d512fd838",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "6558f8c175f16b60c5792a95086e87a9d18bb19d",
+      "title": "GAZE: Grounding-Aware Zone-Adaptive Visual Token Selection with Focal-Spatial Synergy for Efficient MLLMs",
+      "year": 2026,
+      "venue": "Proceedings of the 34th ACM International Conference on Multimedia",
+      "abstract": "Visual token compression is essential for improving the inference efficiency of multimodal large language models (MLLMs). However, existing training-free methods suffer from attention drift and degrade significantly at low retention rates. Training-based methods lack semantic guidance and incur high training costs, often requiring large-scale data to achieve generalization. To address these issues, we propose GAZE, a grounding-aware end-to-end token pruning framework. Specifically, GAZE injects foreground–background priors into a lightweight scorer via a localization-aware ranking loss, while employing dynamic budget allocation to enhance generalization. Furthermore, GAZE features a Focal–Spatial dual-channel selection mechanism: the Focal channel focuses on semantically salient tokens, whereas the Spatial channel ensures structural coverage via grid-based priors. Both channels share a redundancy penalty to balance discriminativeness and diversity. Experiments show that GAZE requires only 70 minutes of training on a single RTX 4090, yet delivers competitive or superior performance across multiple benchmarks. Notably, GAZE retains 98% of full-token baseline accuracy at 30% visual-token retention and achieves up to 1.8× prefill speedup at 10% retention.",
+      "url": "https://www.semanticscholar.org/paper/6558f8c175f16b60c5792a95086e87a9d18bb19d",
+      "open_access_pdf_url": "https://doi.org/10.1145/3767308.3835268",
+      "embedding": null
+    }
+  ],
+  "stats": {
+    "total_candidates": 12,
+    "after_dedup": 11,
+    "after_nontechnical_filter": 11,
+    "after_year_filter": 11,
+    "final": 11
+  }
+}

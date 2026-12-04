@@ -1,0 +1,254 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The paper claims that the proposed model is the first versatile image model for biomedical image processing tasks. However, there are existing methods that have been proposed for similar tasks."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The authors propose a novel pre-training strategy, Task-related Joint-embedding Pre-training (TJP), which leverages diverse degradations to capture robust features."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+      "text": "Title: Orochi: Versatile Biomedical Image Processor\n\nAbstract: Deep learning has emerged as a pivotal tool for accelerating research in the life sciences, with the low-level processing of biomedical images (e.g., registration, fusion, restoration, super-resolution) being one of its most critical applications. Platforms such as ImageJ (Fiji) and napari have enabled the development of customized plugins for various models. However, these plugins are typically based on models that are limited to specific tasks and datasets, making them less practical for biologists. To address this challenge, we introduce Orochi, the first application-oriented, efficient, and versatile image processor designed to overcome these limitations. Orochi is pre-trained on patches/volumes extracted from the raw data of over 100 publicly available studies using our Random Multi-scale Sampling strategy. We further propose Task-related Joint-embedding Pre-Training (TJP), which employs biomedical task-related degradation for self-supervision rather than relying on Masked Image Modelling (MIM), which performs poorly in downstream tasks such as registration. To ensure computational efficiency, we leverage Mamba's linear computational complexity and construct Multi-head Hierarchy Mamba. Additionally, we provide a three-tier fine-tuning framework (Full, Normal, and Light) and demonstrate that Orochi achieves comparable or superior performance to current state-of-the-art specialist models, even with lightweight parameter-efficient options. We hope that our study contributes to the development of an all-in-one workflow, thereby relieving biologists from the overwhelming task of selecting among numerous models.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "4e81b88416bcfa917aca85d4a7d34b280e3a1396",
+      "text": "Title: A Unified Low-level Foundation Model for Enhancing Pathology Image Quality\n\nAbstract: Foundation models have revolutionized computational pathology by achieving remarkable success in high-level diagnostic tasks, yet the critical challenge of low-level image enhancement remains largely unaddressed. Real-world pathology images frequently suffer from degradations such as noise, blur, and low resolution due to slide preparation artifacts, staining variability, and imaging constraints, while the reliance on physical staining introduces significant costs, delays, and inconsistency. Although existing methods target individual problems like denoising or super-resolution, their task-specific designs lack the versatility to handle the diverse low-level vision challenges encountered in practice. To bridge this gap, we propose the first unified Low-level Pathology Foundation Model (LPFM), capable of enhancing image quality in restoration tasks, including super-resolution, deblurring, and denoising, as well as facilitating image translation tasks like virtual staining (H&E and special stains), all through a single adaptable architecture. Our approach introduces a contrastive pre-trained encoder that learns transferable, stain-invariant feature representations from 190 million unlabeled pathology images, enabling robust identification of degradation patterns. A unified conditional diffusion process dynamically adapts to specific tasks via textual prompts, ensuring precise control over output quality. Trained on a curated dataset of 87,810 whole slied images (WSIs) across 34 tissue types and 5 staining protocols, LPFM demonstrates statistically significant improvements (p<0.01) over state-of-the-art methods in most tasks (56/66), achieving Peak Signal-to-Noise Ratio (PSNR) gains of 10-15% for image restoration and Structural Similarity Index Measure (SSIM) improvements of 12-18% for virtual staining.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "fd24999b70949a4c123224a8c14999211cdfceb6",
+      "text": "Title: Image analysis : 16th Scandinavian Conference, SCIA 2009, Oslo, Norway, June 15-18 : proceedings",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The review sentence is a reviewer claim about the paper's 'first versatile' assertion, and it is only partially supported by the evidence: the abstract acknowledges existing customized plugins on ImageJ/Fiji and napari, but characterizes them as based on models 'limited to specific tasks and datasets,' which is consistent with the paper's own claim that Orochi is the first application-oriented versatile processor. The reviewer's 'existing methods' remark is not substantiated with concrete citations or examples of competing versatile models, so it does not conclusively rebut the 'first versatile' claim; the reviewer's mild strength of language is appropriately calibrated to this limited evidence, and no proof is offered.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "4e81b88416bcfa917aca85d4a7d34b280e3a1396",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The reviewer asserts that, although the paper presents its model as the first versatile biomedical image model, existing methods for similar tasks already exist. The related work (LPFM) is an earlier unified low-level pathology foundation model handling multiple tasks—super-resolution, deblurring, denoising, and virtual staining—within one architecture, which directly supports the reviewer's point that prior versatile methods exist in a biomedical-adjacent domain. The reviewer's modest phrasing ('there are existing methods...') matches the available evidence, so the claim is well-calibrated.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "fd24999b70949a4c123224a8c14999211cdfceb6",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim about the paper's 'first versatile model' assertion and contests it by saying similar prior methods exist, but it supplies no named method or citation, and the only related-work item is a bare proceedings title (SCIA 2009) with no content addressing versatile biomedical image models. Nothing in the provided evidence can confirm or refute the novelty dispute, so support is unverifiable and calibration cannot be judged.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a reviewer claim describing the paper's proposed method. The abstract confirms Orochi proposes Task-related Joint-embedding Pre-Training (TJP) using biomedical task-related degradation for self-supervision, matching the claim's content. The only added gloss is 'capture robust features', a mild paraphrase of the stated purpose rather than an overstatement, so the strength of language is proportionate to the evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "4e81b88416bcfa917aca85d4a7d34b280e3a1396",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "N/A",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The sentence is a reviewer claim describing the paper's TJP pre-training contribution, not evidence from the paper itself. The related work is a different low-level pathology foundation model that also uses self-supervised pre-training, but with a contrastive encoder plus conditional diffusion rather than joint-embedding prediction over multiple degradations. It therefore shows the general paradigm is established, which bears on the 'novel' qualifier, but neither confirms nor refutes the specificity of TJP. Evidence is not conclusive, so calibration cannot be judged.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "fd24999b70949a4c123224a8c14999211cdfceb6",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": -2,
+      "label": "UNSUPPORTED",
+      "explanation": "The review sentence correctly identifies TJP as a pre-training strategy proposed by the Orochi authors, which is verifiable from the paper's Methods section. However, the related work evidence is a 2009 Scandinavian Conference on Image Analysis proceedings (SCIA 2009), which is entirely unrelated to joint-embedding pre-training, degradation-based self-supervision, or Mamba architectures. No supporting or contradicting evidence is available from this reference.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The paper claims that the proposed model is the first versatile image model for biomedical image processing tasks. However, there are existing methods that have been proposed for similar tasks.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The review sentence is a reviewer claim about the paper's 'first versatile' assertion, and it is only partially supported by the evidence: the abstract acknowledges existing customized plugins on ImageJ/Fiji and napari, but characterizes them as based on models 'limited to specific tasks and datasets,' which is consistent with the paper's own claim that Orochi is the first application-oriented versatile processor. The reviewer's 'existing methods' remark is not substantiated with concrete citations or examples of competing versatile models, so it does not conclusively rebut the 'first versatile' claim; the reviewer's mild strength of language is appropriately calibrated to this limited evidence, and no proof is offered.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "4e81b88416bcfa917aca85d4a7d34b280e3a1396",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The reviewer asserts that, although the paper presents its model as the first versatile biomedical image model, existing methods for similar tasks already exist. The related work (LPFM) is an earlier unified low-level pathology foundation model handling multiple tasks—super-resolution, deblurring, denoising, and virtual staining—within one architecture, which directly supports the reviewer's point that prior versatile methods exist in a biomedical-adjacent domain. The reviewer's modest phrasing ('there are existing methods...') matches the available evidence, so the claim is well-calibrated.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "fd24999b70949a4c123224a8c14999211cdfceb6",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim about the paper's 'first versatile model' assertion and contests it by saying similar prior methods exist, but it supplies no named method or citation, and the only related-work item is a bare proceedings title (SCIA 2009) with no content addressing versatile biomedical image models. Nothing in the provided evidence can confirm or refute the novelty dispute, so support is unverifiable and calibration cannot be judged.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.3333333333333333,
+      "best_evidence": [
+        "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+        "4e81b88416bcfa917aca85d4a7d34b280e3a1396",
+        "fd24999b70949a4c123224a8c14999211cdfceb6"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "4e81b88416bcfa917aca85d4a7d34b280e3a1396",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "fd24999b70949a4c123224a8c14999211cdfceb6",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The authors propose a novel pre-training strategy, Task-related Joint-embedding Pre-training (TJP), which leverages diverse degradations to capture robust features.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a reviewer claim describing the paper's proposed method. The abstract confirms Orochi proposes Task-related Joint-embedding Pre-Training (TJP) using biomedical task-related degradation for self-supervision, matching the claim's content. The only added gloss is 'capture robust features', a mild paraphrase of the stated purpose rather than an overstatement, so the strength of language is proportionate to the evidence.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "4e81b88416bcfa917aca85d4a7d34b280e3a1396",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The sentence is a reviewer claim describing the paper's TJP pre-training contribution, not evidence from the paper itself. The related work is a different low-level pathology foundation model that also uses self-supervised pre-training, but with a contrastive encoder plus conditional diffusion rather than joint-embedding prediction over multiple degradations. It therefore shows the general paradigm is established, which bears on the 'novel' qualifier, but neither confirms nor refutes the specificity of TJP. Evidence is not conclusive, so calibration cannot be judged.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "fd24999b70949a4c123224a8c14999211cdfceb6",
+          "score": -2,
+          "label": "UNSUPPORTED",
+          "explanation": "The review sentence correctly identifies TJP as a pre-training strategy proposed by the Orochi authors, which is verifiable from the paper's Methods section. However, the related work evidence is a 2009 Scandinavian Conference on Image Analysis proceedings (SCIA 2009), which is entirely unrelated to joint-embedding pre-training, degradation-based self-supervision, or Mamba architectures. No supporting or contradicting evidence is available from this reference.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.3333333333333333,
+      "best_evidence": [
+        "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+        "fd24999b70949a4c123224a8c14999211cdfceb6",
+        "4e81b88416bcfa917aca85d4a7d34b280e3a1396"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "fd24999b70949a4c123224a8c14999211cdfceb6",
+          "score": -2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "4e81b88416bcfa917aca85d4a7d34b280e3a1396",
+          "score": 1.0,
+          "weight": 0.3333
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 2,
+    "related_works": 3,
+    "pairs_attempted": 6,
+    "pairs_completed": 6,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 2,
+      "claims_with_any_attempt": 2,
+      "claims_with_any_success": 2,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 2,
+      "claims_with_scored_evidence": 2,
+      "claims_with_decisive_evidence": 1,
+      "claims_with_supporting_evidence": 1,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 0.5,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 3.0
+    }
+  },
+  "errors": []
+}

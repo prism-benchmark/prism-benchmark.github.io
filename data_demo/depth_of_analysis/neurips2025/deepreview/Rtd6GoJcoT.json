@@ -1,0 +1,122 @@
+{
+  "paper_id": "Rtd6GoJcoT",
+  "source": "deepreview_neurips2025",
+  "source_format": "deepreview_json",
+  "reviews_analysis": {
+    "DEEPREVIEW_NEURIPS2025": [
+      {
+        "argument": "The paper introduces Orochi, a foundational model for diverse low-level biomedical image processing tasks, addressing limitations of existing specialist models.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "To enhance efficiency and effectiveness, the authors curated extensive raw data from over 100 studies, introduced Random Multi-scale Sampling, and implemented Task-related Joint-embedding Pre-training (TJP).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "They also designed a three-tier fine-tuning framework and employed the linear complexity of Mamba to reduce training and inference costs.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Experiments demonstrate Orochi's generalization capabilities and its achievement of state-of-the-art performance across multiple tasks, offering an efficient alternative to specialist models.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper is well-written and easy to follow.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors clearly explained their motivation and the technical details of Orochi.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 0
+      },
+      {
+        "argument": "The authors collected a new large-scale raw dataset from over 100 public studies.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "This is beneficial for the community.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The proposed Orochi model achieves state-of-the-art performance in multiple low-level biomedical image processing tasks.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The novelty is limited.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The proposed network architecture is similar to the Swin-Transformer, and the random multi-scale sampling is similar to the random cropping.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The multi-scale smooth Perlin noise deformation is interesting, but it is not clear whether this strategy is effective.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors should add more ablation studies to validate the effectiveness of the proposed techniques.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The experimental results are not convincing.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "For example, in Table 4, Orochi achieves slightly better SSIM scores but worse Qcv scores compared to BSAFusion.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The authors should provide more comprehensive experimental results and ablation studies to demonstrate the effectiveness of Orochi.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors should provide more details about the training process, such as the training time, the number of parameters, and the computational resources required for training and inference.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This information is important for the reproducibility of the results and the practical application of the proposed method.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      }
+    ]
+  },
+  "usage_stats": {
+    "prompt_tokens": 3192,
+    "completion_tokens": 1787,
+    "total_tokens": 4979
+  }
+}

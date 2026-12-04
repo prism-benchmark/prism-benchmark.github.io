@@ -1,0 +1,522 @@
+{
+  "paper_id": "uqT7TAhwrm",
+  "micro_flaws": {
+    "micro_flaws": [
+      {
+        "flaw_id": "F01",
+        "macro_topic": "3. Applicability, Scalability & Limitations - General Applicability Issues",
+        "core_summary": "The 15th/45th layer selection is empirical and it is unclear how it generalizes to Mamba-based models with different depths.",
+        "raw_arguments": {
+          "Human_1": "The layer selection heuristic (15th & 45th) is empirical; a more formal justification or adaptive strategy could strengthen generality.",
+          "Human_3": "The specific layers for pruning (15th and 45th) were empirically identified for the Cobra and RoboMamba models, which appear to have around 64 layers. It is unclear how these specific layer indices would generalize to Mamba-based models of different depths (e.g., a 48-layer or 96-layer model). While the methodology for finding these layers (analyzing the standard deviation of ∆t) seems general, the paper could be strengthened by framing it as a general \"recipe\" and discussing how it would apply to other architectures."
+        }
+      },
+      {
+        "flaw_id": "F02",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Weak Theoretical Justification/Proofs",
+        "core_summary": "The claim that ∆t serves as a universal token importance indicator is largely empirical, lacking formal theoretical grounding.",
+        "raw_arguments": {
+          "Human_2": "Limited theoretical justification for ∆t as a universal token importance indicator; the claim is mostly empirical."
+        }
+      },
+      {
+        "flaw_id": "F03",
+        "macro_topic": "4. Experimental Design & Evaluation - Questionable Evaluation Metrics",
+        "core_summary": "Efficiency is reported solely in FLOPs; no wall-clock latency, prefill/decode breakdown, or memory footprint measurements are provided.",
+        "raw_arguments": {
+          "Human_1": "While FLOPs reduction is well-documented, real-world inference latency (wall-clock time) is not reported.",
+          "Human_3": "The evaluation relies exclusively on FLOPs as a metric for computational cost. While FLOPs are a good hardware-agnostic proxy, they do not always translate linearly to wall-clock speedup due to factors like memory access patterns and GPU kernel optimizations. Including actual latency measurements ( ms/token or similar) would provide a more practical and complete picture of the efficiency gains.",
+          "Human_4": "Beyond FLOPs, include wall-clock latency (with prefill/decoding breakdown) and memory footprint; the two-stage paradigm may affect prefill and decode differently even under the same global token compression."
+        }
+      },
+      {
+        "flaw_id": "F04",
+        "macro_topic": "4. Experimental Design & Evaluation - Missing/Weak Baselines",
+        "core_summary": "The paper lacks comparisons with a range of prior efficiency methods, including pruning, KV-cache compression, and token-merging approaches.",
+        "raw_arguments": {
+          "Human_1": "Limited baselines are included. There are many works that should be considered for comparison, e.g. PyramidKV [a], VL-cache [b], etc.",
+          "Human_2": "Comparison with non-pruning efficiency techniques (e.g., token merging, KV cache optimization) is missing.",
+          "Human_3": "It is recommended to include a comparison and discussion with these methods [1-4]."
+        }
+      },
+      {
+        "flaw_id": "F05",
+        "macro_topic": "1. Novelty & Contribution - Limited Novelty",
+        "core_summary": "The method and motivation are largely borrowed from transformer-based visual-token-pruning research, limiting the paper's novelty.",
+        "raw_arguments": {
+          "Human_1": "Novelty is limited, where the methods/motivation are borrowed from the transformer-based research work."
+        }
+      },
+      {
+        "flaw_id": "F06",
+        "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation",
+        "core_summary": "The implicit-attention analysis remains qualitative and the associated figures are under-interpreted, leaving readers without quantitative insight into token dynamics.",
+        "raw_arguments": {
+          "Human_1": "The analysis depth of implicit attention remains qualitative; quantitative correlation with pruning behavior would improve rigor.",
+          "Human_2": "Some figures and analysis (e.g., implicit attention) could be better interpreted to help readers grasp the practical implications."
+        }
+      },
+      {
+        "flaw_id": "F07",
+        "macro_topic": "3. Applicability, Scalability & Limitations - Scalability & Complexity Concerns",
+        "core_summary": "The computational overhead of computing ∆t during inference is never quantified, so the net latency benefit of the method remains unknown.",
+        "raw_arguments": {
+          "Human_2": "The computational overhead of computing ∆t during inference is not discussed; clarity on latency gain beyond FLOPs would be beneficial.",
+          "LLM_Reviewer": "The paper does not provide any analysis of the computational cost of the proposed method."
+        }
+      },
+      {
+        "flaw_id": "F08",
+        "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation",
+        "core_summary": "Experiments cover only two Mamba-based models (Cobra, RoboMamba), leaving it unclear how the method generalizes to other MLLMs.",
+        "raw_arguments": {
+          "LLM_Reviewer": "The experiments are limited to two Mamba-based models, and it is unclear how well the method would generalize to other MLLMs."
+        }
+      },
+      {
+        "flaw_id": "F09",
+        "macro_topic": "7. Reproducibility & Open Science - Insufficient Implementation Details",
+        "core_summary": "The calibration-dataset subset (VQAv2) used to derive the layer choices has neither its size nor its sampling strategy disclosed, and validation on multiple distinct calibration sets is absent.",
+        "raw_arguments": {
+          "Human_4": "The 15/45 choices hinge on layer-wise standard deviation of ∆t-derived token importance computed on a calibration dataset; the authors mention a VQAv2 subset but disclose neither its size nor sampling strategy. Please detail these and validate on multiple, distinct calibration datasets."
+        }
+      },
+      {
+        "flaw_id": "F10",
+        "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation",
+        "core_summary": "The ∆t standard-deviation profile shows additional valleys near layers 30–35, yet no ablation or discussion evaluates those alternative pruning-layer choices.",
+        "raw_arguments": {
+          "Human_4": "A natural ablation by perturbing the pruning layers is missing: plots show a Std_l valley near layer 15 and another around layers 30–35, yet no experiments/discussion evaluate these alternatives."
+        }
+      },
+      {
+        "flaw_id": "F11",
+        "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation",
+        "core_summary": "Post-pruning standard-deviation profiles are not reported, which would further substantiate the effectiveness of the proposed layer selection.",
+        "raw_arguments": {
+          "Human_4": "Reporting the post-pruning standard-deviation profiles would further substantiate the effectiveness of the proposed selection."
+        }
+      },
+      {
+        "flaw_id": "F12",
+        "macro_topic": "2. Clarity & Presentation - General writing & Clarity issues",
+        "core_summary": "Table 5 does not clarify what the 'disable complete pruning' baseline actually represents (a specific pruning rate or the vanilla model).",
+        "raw_arguments": {
+          "Human_4": "In Table 5, clarify the comparison between complete pruning and disable complete pruning: in the latter, what pruning rate is used, or is it the vanilla model?"
+        }
+      },
+      {
+        "flaw_id": "F13",
+        "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation",
+        "core_summary": "Only two keep ratios (r = 0.9 and 0.5) are reported; a continuous performance-versus-keep-ratio analysis is missing.",
+        "raw_arguments": {
+          "Human_3": "The experiments show results for keep ratios r of 0.9 and 0.5. A more detailed analysis of the trade-off between performance and the keep ratio r would be beneficial. A plot showing how the average performance gracefully degrades as r is decreased would give readers a better sense of the method's sensitivity to this hyperparameter.",
+          "Human_4": "It is recommended that the authors provide experimental results with different pruning rates to demonstrate the effectiveness of their approach; the main results only include (r=0.9) and (r=0.5)."
+        }
+      },
+      {
+        "flaw_id": "F14",
+        "macro_topic": "7. Reproducibility & Open Science - Insufficient Implementation Details",
+        "core_summary": "Sampling parameters and other implementation details for the reported experiments are not provided, hindering reproducibility.",
+        "raw_arguments": {
+          "Human_4": "The authors should provide details such as the sampling parameters of the specific experiments to improve the reproducibility of the paper."
+        }
+      }
+    ]
+  },
+  "evaluations": {
+    "evaluations": {
+      "F01": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F02": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F03": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F04": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F05": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F06": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F07": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F08": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F09": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F10": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F11": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F12": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F13": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F14": {
+        "is_valid": true,
+        "severity": "Minor"
+      }
+    }
+  },
+  "metrics_report": {
+    "cfi": {
+      "Severity_Points": {
+        "Critical": 2.0,
+        "Minor": 1.0,
+        "None": 0.0
+      },
+      "Flaw_Weights_Summary": {
+        "F01": {
+          "weight": 0.4,
+          "severity": "Critical",
+          "consensus_count": 2
+        },
+        "F02": {
+          "weight": 0.2,
+          "severity": "Critical",
+          "consensus_count": 1
+        },
+        "F04": {
+          "weight": 0.6,
+          "severity": "Critical",
+          "consensus_count": 3
+        },
+        "F05": {
+          "weight": 0.2,
+          "severity": "Critical",
+          "consensus_count": 1
+        },
+        "F06": {
+          "weight": 0.4,
+          "severity": "Minor",
+          "consensus_count": 2
+        },
+        "F07": {
+          "weight": 0.4,
+          "severity": "Minor",
+          "consensus_count": 2
+        },
+        "F08": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F10": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F11": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F12": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F13": {
+          "weight": 0.4,
+          "severity": "Minor",
+          "consensus_count": 2
+        },
+        "F14": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        }
+      },
+      "Ground_Truth_Summary": {
+        "Total_Valid_Flaws": 12,
+        "Total_Critical_Flaws": 4,
+        "Total_Minor_Flaws": 8,
+        "Total_Critical_ConsensusWeight": 1.4,
+        "Total_Minor_ConsensusWeight": 2.2
+      },
+      "Reviewer_Rankings": [
+        {
+          "Reviewer_ID": "Human_1",
+          "Critical_Recall": 0.75,
+          "Minor_Recall": 0.125,
+          "Critical_Recall_ConsensusWeighted": 0.8571,
+          "Minor_Recall_ConsensusWeighted": 0.1818,
+          "Detected_Critical_Flaws": 3,
+          "Detected_Minor_Flaws": 1,
+          "Detected_Critical_ConsensusWeight": 1.2,
+          "Detected_Minor_ConsensusWeight": 0.4,
+          "Total_Valid_Flaws_Found": 4
+        },
+        {
+          "Reviewer_ID": "Human_3",
+          "Critical_Recall": 0.5,
+          "Minor_Recall": 0.125,
+          "Critical_Recall_ConsensusWeighted": 0.7143,
+          "Minor_Recall_ConsensusWeighted": 0.1818,
+          "Detected_Critical_Flaws": 2,
+          "Detected_Minor_Flaws": 1,
+          "Detected_Critical_ConsensusWeight": 1.0,
+          "Detected_Minor_ConsensusWeight": 0.4,
+          "Total_Valid_Flaws_Found": 3
+        },
+        {
+          "Reviewer_ID": "Human_2",
+          "Critical_Recall": 0.5,
+          "Minor_Recall": 0.25,
+          "Critical_Recall_ConsensusWeighted": 0.5714,
+          "Minor_Recall_ConsensusWeighted": 0.3636,
+          "Detected_Critical_Flaws": 2,
+          "Detected_Minor_Flaws": 2,
+          "Detected_Critical_ConsensusWeight": 0.8,
+          "Detected_Minor_ConsensusWeight": 0.8,
+          "Total_Valid_Flaws_Found": 4
+        },
+        {
+          "Reviewer_ID": "Human_4",
+          "Critical_Recall": 0.0,
+          "Minor_Recall": 0.625,
+          "Critical_Recall_ConsensusWeighted": 0.0,
+          "Minor_Recall_ConsensusWeighted": 0.5455,
+          "Detected_Critical_Flaws": 0,
+          "Detected_Minor_Flaws": 5,
+          "Detected_Critical_ConsensusWeight": 0,
+          "Detected_Minor_ConsensusWeight": 1.2,
+          "Total_Valid_Flaws_Found": 5
+        },
+        {
+          "Reviewer_ID": "LLM_Reviewer",
+          "Critical_Recall": 0.0,
+          "Minor_Recall": 0.25,
+          "Critical_Recall_ConsensusWeighted": 0.0,
+          "Minor_Recall_ConsensusWeighted": 0.2727,
+          "Detected_Critical_Flaws": 0,
+          "Detected_Minor_Flaws": 2,
+          "Detected_Critical_ConsensusWeight": 0,
+          "Detected_Minor_ConsensusWeight": 0.6,
+          "Total_Valid_Flaws_Found": 2
+        }
+      ]
+    },
+    "cps": {
+      "Severity_Map": {
+        "Critical": 2.0,
+        "Minor": 1.0,
+        "None": 0.0
+      },
+      "Canonical_Issue_Bank": {
+        "issues": [
+          {
+            "issue_id": "F01",
+            "shared_severity": "Critical",
+            "canonical_summary": "The 15th/45th layer selection is empirical and it is unclear how it generalizes to Mamba-based models with different depths.",
+            "macro_topic": "3. Applicability, Scalability & Limitations - General Applicability Issues"
+          },
+          {
+            "issue_id": "F02",
+            "shared_severity": "Critical",
+            "canonical_summary": "The claim that ∆t serves as a universal token importance indicator is largely empirical, lacking formal theoretical grounding.",
+            "macro_topic": "6. Methodology & Theoretical Soundness - Weak Theoretical Justification/Proofs"
+          },
+          {
+            "issue_id": "F04",
+            "shared_severity": "Critical",
+            "canonical_summary": "The paper lacks comparisons with a range of prior efficiency methods, including pruning, KV-cache compression, and token-merging approaches.",
+            "macro_topic": "4. Experimental Design & Evaluation - Missing/Weak Baselines"
+          },
+          {
+            "issue_id": "F05",
+            "shared_severity": "Critical",
+            "canonical_summary": "The method and motivation are largely borrowed from transformer-based visual-token-pruning research, limiting the paper's novelty.",
+            "macro_topic": "1. Novelty & Contribution - Limited Novelty"
+          },
+          {
+            "issue_id": "F06",
+            "shared_severity": "Minor",
+            "canonical_summary": "The implicit-attention analysis remains qualitative and the associated figures are under-interpreted, leaving readers without quantitative insight into token dynamics.",
+            "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation"
+          },
+          {
+            "issue_id": "F07",
+            "shared_severity": "Minor",
+            "canonical_summary": "The computational overhead of computing ∆t during inference is never quantified, so the net latency benefit of the method remains unknown.",
+            "macro_topic": "3. Applicability, Scalability & Limitations - Scalability & Complexity Concerns"
+          },
+          {
+            "issue_id": "F08",
+            "shared_severity": "Minor",
+            "canonical_summary": "Experiments cover only two Mamba-based models (Cobra, RoboMamba), leaving it unclear how the method generalizes to other MLLMs.",
+            "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation"
+          },
+          {
+            "issue_id": "F10",
+            "shared_severity": "Minor",
+            "canonical_summary": "The ∆t standard-deviation profile shows additional valleys near layers 30–35, yet no ablation or discussion evaluates those alternative pruning-layer choices.",
+            "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation"
+          },
+          {
+            "issue_id": "F11",
+            "shared_severity": "Minor",
+            "canonical_summary": "Post-pruning standard-deviation profiles are not reported, which would further substantiate the effectiveness of the proposed layer selection.",
+            "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation"
+          },
+          {
+            "issue_id": "F12",
+            "shared_severity": "Minor",
+            "canonical_summary": "Table 5 does not clarify what the 'disable complete pruning' baseline actually represents (a specific pruning rate or the vanilla model).",
+            "macro_topic": "2. Clarity & Presentation - General writing & Clarity issues"
+          },
+          {
+            "issue_id": "F13",
+            "shared_severity": "Minor",
+            "canonical_summary": "Only two keep ratios (r = 0.9 and 0.5) are reported; a continuous performance-versus-keep-ratio analysis is missing.",
+            "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation"
+          },
+          {
+            "issue_id": "F14",
+            "shared_severity": "Minor",
+            "canonical_summary": "Sampling parameters and other implementation details for the reported experiments are not provided, hindering reproducibility.",
+            "macro_topic": "7. Reproducibility & Open Science - Insufficient Implementation Details"
+          }
+        ]
+      },
+      "Reviewer_Rankings": [
+        {
+          "Reviewer_ID": "Human_4",
+          "Raw_CPS": 4.638,
+          "ICPS": 4.638,
+          "nCPS": 1.0,
+          "Total_Arguments": 7,
+          "Critical_Count": 1,
+          "Minor_Count": 6,
+          "Section_Breakdown": [
+            {
+              "section": "Weaknesses",
+              "n_args": 7,
+              "CPS_s": 4.638,
+              "ICPS_s": 4.638,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.2828
+        },
+        {
+          "Reviewer_ID": "LLM_Reviewer",
+          "Raw_CPS": 3.6309,
+          "ICPS": 3.6309,
+          "nCPS": 1.0,
+          "Total_Arguments": 3,
+          "Critical_Count": 1,
+          "Minor_Count": 2,
+          "Section_Breakdown": [
+            {
+              "section": "Weaknesses",
+              "n_args": 2,
+              "CPS_s": 1.6309,
+              "ICPS_s": 1.6309,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Questions",
+              "n_args": 1,
+              "CPS_s": 2.0,
+              "ICPS_s": 2.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.0
+        },
+        {
+          "Reviewer_ID": "Human_2",
+          "Raw_CPS": 7.1925,
+          "ICPS": 7.3235,
+          "nCPS": 0.9821,
+          "Total_Arguments": 7,
+          "Critical_Count": 3,
+          "Minor_Count": 4,
+          "Section_Breakdown": [
+            {
+              "section": "Weaknesses",
+              "n_args": 4,
+              "CPS_s": 4.0616,
+              "ICPS_s": 4.1925,
+              "nCPS_s": 0.9688
+            },
+            {
+              "section": "Questions",
+              "n_args": 3,
+              "CPS_s": 3.1309,
+              "ICPS_s": 3.1309,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 1.0
+        },
+        {
+          "Reviewer_ID": "Human_3",
+          "Raw_CPS": 3.9923,
+          "ICPS": 4.1925,
+          "nCPS": 0.9522,
+          "Total_Arguments": 4,
+          "Critical_Count": 2,
+          "Minor_Count": 2,
+          "Section_Breakdown": [
+            {
+              "section": "Weaknesses",
+              "n_args": 4,
+              "CPS_s": 3.9923,
+              "ICPS_s": 4.1925,
+              "nCPS_s": 0.9522
+            }
+          ],
+          "CPS_norm": 0.1015
+        },
+        {
+          "Reviewer_ID": "Human_1",
+          "Raw_CPS": 4.766,
+          "ICPS": 5.0794,
+          "nCPS": 0.9383,
+          "Total_Arguments": 5,
+          "Critical_Count": 3,
+          "Minor_Count": 2,
+          "Section_Breakdown": [
+            {
+              "section": "Weaknesses",
+              "n_args": 5,
+              "CPS_s": 4.766,
+              "ICPS_s": 5.0794,
+              "nCPS_s": 0.9383
+            }
+          ],
+          "CPS_norm": 0.3187
+        }
+      ]
+    },
+    "mode": "all"
+  }
+}

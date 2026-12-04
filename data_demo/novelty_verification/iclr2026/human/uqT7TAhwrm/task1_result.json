@@ -1,0 +1,110 @@
+{
+  "paper": {
+    "core_task": "Training-free visual token pruning for inference acceleration in Mamba-based multimodal large language models",
+    "contributions": [
+      {
+        "name": "A delta-guided training-free visual token pruning framework for Mamba-based MLLMs",
+        "author_claim_text": "We propose DTP (Delta-guided Two stage Pruning), the novel visual token pruning framework designed for Mamba-based MLLMs. DTP leverages the input-dependent parameter ∆ t to estimate token importance and performs visual token pruning during inference without requiring additional training.",
+        "description": "Introduces DTP, a pruning framework that scores visual token importance using Mamba's input-dependent selective-SSM parameter, enabling removal of redundant visual tokens purely at inference time with no retraining or architectural modification.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "A two-stage pruning strategy with statistics-derived early and late pruning",
+        "author_claim_text": "Pruning is applied to two specific layers, with their positions determined based on token importance distribution and the analysis of Mamba's implicit attention matrices.",
+        "description": "Selective top-k pruning is placed at an early layer chosen by minimum layer-wise standard deviation of importance scores within the first quarter of depth, followed by complete removal of remaining visual tokens at a late layer chosen by maximum inter-layer standard deviation change.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "An analysis of implicit attention patterns and internal parameters of",
+        "author_claim_text": "we identify the optimal internal parameters for token importance estimation, providing further insights into the role of visual tokens across layers in Mamba-based MLLMs.",
+        "description": "Compares candidate internal SSM signals, namely the output term, input coefficient, state coefficient and temporal delta, and uses the unfolded implicit attention matrix to interpret how visual token influence evolves across layers of Mamba-based models.",
+        "source_hint": "Introduction §1"
+      }
+    ],
+    "key_terms": [
+      "visual token pruning",
+      "Mamba-based MLLMs",
+      "selective state space model",
+      "input-dependent parameter delta",
+      "implicit attention matrix",
+      "two-stage pruning",
+      "training-free inference acceleration",
+      "prefill stage efficiency",
+      "layer-wise standard deviation",
+      "top-k token selection",
+      "FLOPs reduction"
+    ],
+    "must_have_entities": [
+      "Cobra",
+      "RoboMamba",
+      "VQAv2",
+      "TextVQA",
+      "VizWiz",
+      "FastV",
+      "FLOPs",
+      "SigLIP",
+      "DINOv2"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "Novelty is limited, where the methods/motivation are borrowed from the transformer-based research work.",
+        "stance": "not_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "Proposes a new pruning paradigm specifically designed for Mamba-based models rather than Transformer-based ones.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "Transformer-based"
+        ],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "The paper addresses a relevant and important problem: the inference inefficiency of Mamba-based MLLMs. It is intrinsically tied to the Mamba architecture by using the ∆t parameter for importance scoring, a concept not applicable to Transformers.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "Transformers"
+        ],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": [
+      "PyramidKV",
+      "VL-cache",
+      "HiRED: Attention-Guided Token Dropping for Efficient Inference of High-Resolution Vision-Language Models",
+      "Arif, Kazi Hasan Ibn, et al.",
+      "Pyramiddrop: Accelerating your large vision-language models via pyramid visual redundancy reduction",
+      "Stop looking for important tokens in multimodal language models: Duplication matters more",
+      "Fit and prune: Fast and training-free visual token pruning for multi-modal large language models",
+      "Ye, Weihao, et al.",
+      "arXiv:2406.02069",
+      "arXiv:2410.23317",
+      "arXiv:2410.17247",
+      "arXiv:2502.11494",
+      "2406.02069",
+      "2410.23317",
+      "2410.17247",
+      "2502.11494",
+      "[1]",
+      "[2]",
+      "[3]",
+      "[4]",
+      "[a]",
+      "[b]",
+      "[5]",
+      "[1-4]"
+    ]
+  }
+}

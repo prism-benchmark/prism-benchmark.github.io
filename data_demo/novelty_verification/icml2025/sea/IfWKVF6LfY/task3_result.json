@@ -1,0 +1,183 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The paper presents a clear and well-structured introduction to the problem of RLHF and provides a novel MDP formulation for characterizing the language model's generation process."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The paper contributes significantly to the field of RLHF by proposing a novel MDP formulation for token-wise reward characterization and an algorithm (RTO) that leverages this for improved RL training."
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The paper introduces a novel MDP formulation for RLHF and proposes an algorithm (RTO) with strong theoretical foundations."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+      "text": "Title: DPO Meets PPO: Reinforced Token Optimization for RLHF\n\nAbstract: In the classical Reinforcement Learning from Human Feedback (RLHF) framework, Proximal Policy Optimization (PPO) is employed to learn from sparse, sentence-level rewards -- a challenging scenario in traditional deep reinforcement learning. Despite the great successes of PPO in the alignment of large language models, its open-source implementation is still largely sub-optimal. To address these issues, we introduce a framework that models RLHF problems as a Markov decision process (MDP), enabling the capture of fine-grained token-wise information. Under this framework, we introduce an algorithm Reinforced Token Optimization (\\texttt{RTO}), which learns the token-wise reward function from preference data and performs policy optimization based on this learned token-wise reward signal. Theoretically, \\texttt{RTO} is proven to have the capability of finding the near-optimal policy sample-efficiently. For its practical implementation, \\texttt{RTO} innovatively integrates Direct Preference Optimization (DPO) and PPO. DPO, originally derived from sparse sentence rewards, surprisingly provides us with a token-wise characterization of response quality, which is seamlessly incorporated into our subsequent PPO training stage. Extensive experiments demonstrate that \\texttt{RTO} performs better than PPO and other direct preference learning algorithms. In particular, RTO outperforms PPO by 7.5 points on the AlpacaEval 2 benchmark and by 4.1 points on Arena-Hard. Our code and models are available at \\href{https://github.com/zkshan2002/RTO}{https://github.com/zkshan2002/RTO}.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The abstract and introduction explicitly propose an MDP framework that models RLHF as a KL-regularized MDP, enabling fine-grained token-wise characterization of the LLM's generation process, which directly supports the 'novel MDP formulation' part of the claim; the 'clear and well-structured introduction' is a reasonable qualitative assessment consistent with the organized, sectioned text provided.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The review sentence accurately summarizes the paper's core contributions as confirmed by the abstract: the paper models RLHF as an MDP for token-wise reward characterization and introduces RTO, which learns token-wise rewards from preference data and performs PPO-based policy optimization. The abstract further reports concrete gains (7.5 points on AlpacaEval 2, 4.1 points on Arena-Hard) and a theoretical near-optimal/sample-efficient guarantee, so the reviewer's 'contributes significantly' is well-calibrated and fully supported.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The abstract directly states the paper 'introduce[s] a framework that models RLHF problems as a Markov decision process (MDP)' and introduces RTO, which is 'proven to have the capability of finding the near-optimal policy sample-efficiently' (also stated in the introduction), supporting both the novel MDP formulation and the 'strong theoretical foundations' phrasing.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The paper presents a clear and well-structured introduction to the problem of RLHF and provides a novel MDP formulation for characterizing the language model's generation process.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The abstract and introduction explicitly propose an MDP framework that models RLHF as a KL-regularized MDP, enabling fine-grained token-wise characterization of the LLM's generation process, which directly supports the 'novel MDP formulation' part of the claim; the 'clear and well-structured introduction' is a reasonable qualitative assessment consistent with the organized, sectioned text provided.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 2.0,
+      "best_evidence": [
+        "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+          "score": 2.0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The paper contributes significantly to the field of RLHF by proposing a novel MDP formulation for token-wise reward characterization and an algorithm (RTO) that leverages this for improved RL training.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The review sentence accurately summarizes the paper's core contributions as confirmed by the abstract: the paper models RLHF as an MDP for token-wise reward characterization and introduces RTO, which learns token-wise rewards from preference data and performs PPO-based policy optimization. The abstract further reports concrete gains (7.5 points on AlpacaEval 2, 4.1 points on Arena-Hard) and a theoretical near-optimal/sample-efficient guarantee, so the reviewer's 'contributes significantly' is well-calibrated and fully supported.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 2.0,
+      "best_evidence": [
+        "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+          "score": 2.0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The paper introduces a novel MDP formulation for RLHF and proposes an algorithm (RTO) with strong theoretical foundations.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The abstract directly states the paper 'introduce[s] a framework that models RLHF problems as a Markov decision process (MDP)' and introduces RTO, which is 'proven to have the capability of finding the near-optimal policy sample-efficiently' (also stated in the introduction), supporting both the novel MDP formulation and the 'strong theoretical foundations' phrasing.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 2.0,
+      "best_evidence": [
+        "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+          "score": 2.0,
+          "weight": 1.0
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 3,
+    "related_works": 1,
+    "pairs_attempted": 3,
+    "pairs_completed": 3,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 3,
+      "claims_with_any_attempt": 3,
+      "claims_with_any_success": 3,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 3,
+      "claims_with_scored_evidence": 3,
+      "claims_with_decisive_evidence": 3,
+      "claims_with_supporting_evidence": 3,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 1.0,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 1.0
+    }
+  },
+  "errors": []
+}

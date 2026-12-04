@@ -1,0 +1,93 @@
+{
+  "mode": "per_contribution",
+  "paper_year": 2025,
+  "queries": [
+    {
+      "id": "C1",
+      "query": "Self-supervised generalizable Gaussian splatting two unposed images geometrically consistent novel-view depth reconstruction self-supervised generalizable splatting network geometric consistency priors",
+      "status": "ok",
+      "count": 9
+    },
+    {
+      "id": "C2",
+      "query": "Self-supervised generalizable Gaussian splatting two unposed images geometrically consistent novel-view depth reconstruction orientation regularization loss aligning Gaussian normals local surface",
+      "status": "ok",
+      "count": 3
+    },
+    {
+      "id": "C3",
+      "query": "Self-supervised generalizable Gaussian splatting two unposed images geometrically consistent novel-view depth reconstruction pixel-alignment loss constraining Gaussians pixel viewing rays",
+      "status": "ok",
+      "count": 1
+    }
+  ],
+  "candidate_pool_top30": [
+    {
+      "cand_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+      "title": "G3Splat: Geometrically Consistent Generalizable Gaussian Splatting",
+      "year": 2025,
+      "venue": "arXiv.org",
+      "abstract": "3D Gaussians have become a powerful scene representation for real-time splatting and high-quality novel-view synthesis. This has motivated generalizable splatting -- methods that adapt feed-forward geometry prediction networks to produce per-pixel Gaussians from a set of images. However, most generalizable splatting pipelines are supervised primarily through a view-synthesis loss to predict Gaussian orientation, anisotropic scale, opacity, and appearance in addition to their locations. We show that this learning objective is under-constrained. Models trained with view synthesis alone produce splats whose orientations and scales have no geometric connotation. The result is that, while producing decent view-synthesis performance, nearly all generalizable splatting methods produce geometrically inaccurate and misaligned Gaussians. We introduce G3Splat, a geometry-consistent generalizable splatting framework that addresses these degeneracies through differentiable geometric priors on the predicted 3D Gaussians, making the learning problem well-posed. These priors encourage the per-pixel splats to remain on their viewing rays and to orient themselves in accordance with local surfaces. Our priors are architecture-agnostic and can be incorporated into any previously studied geometric backbone for generalizable splatting, as well as different scene representations. We test G3Splat with both DUSt3R-style and VGGT-style backbones to predict pixel-aligned full-rank 3DGS as well as surfel-like 2DGS. Trained on RE10K, G3Splat produces Gaussian splats with significantly higher geometric fidelity than baselines, providing state-of-the-art novel-view depth, mesh reconstruction, and relative pose estimation performance while preserving novel-view synthesis quality, as evaluated on datasets such as ACID and ScanNet. Code and pretrained models are released on our project page.",
+      "url": "https://www.semanticscholar.org/paper/d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+      "title": "SelfSplat: Pose-Free and 3D Prior-Free Generalizable 3D Gaussian Splatting",
+      "year": 2024,
+      "venue": "Computer Vision and Pattern Recognition",
+      "abstract": "We propose SelfSplat, a novel 3D Gaussian Splatting model designed to perform pose-free and 3D prior-free generalizable 3D reconstruction from unposed multi-view images. These settings are inherently ill-posed due to the lack of ground-truth data, learned geometric information, and the need to achieve accurate 3D reconstruction without finetuning, making it difficult for conventional methods to achieve high-quality results. Our model addresses these challenges by effectively integrating explicit 3D representations with self-supervised depth and pose estimation techniques, resulting in reciprocal improvements in both pose accuracy and 3D reconstruction quality. Furthermore, we incorporate a matching-aware pose estimation network and a depth refinement module to enhance geometry consistency across views, ensuring more accurate and stable 3D reconstructions. To present the performance of our method, we evaluated it on large-scale real-world datasets, including RealEstate10K, ACID, and DL3DV. SelfSplat achieves superior results over previous state-of-the-art methods in both appearance and geometry quality, also demonstrates strong cross-dataset generalization capabilities. Extensive ablation studies and analysis also validate the effectiveness of our proposed methods. Code and pretrained models are available at https://gynjn.github.io/selfsplat/.",
+      "url": "https://www.semanticscholar.org/paper/dd1a1cfeedd186fd9494569073352e8e831657cd",
+      "open_access_pdf_url": "https://arxiv.org/pdf/2411.17190",
+      "embedding": null
+    },
+    {
+      "cand_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+      "title": "MeshSplat: Generalizable Sparse-View Surface Reconstruction via Gaussian Splatting",
+      "year": 2025,
+      "venue": "AAAI Conference on Artificial Intelligence",
+      "abstract": "Surface reconstruction has been widely studied in computer vision and graphics. However, existing surface reconstruction works struggle to recover accurate scene geometry when the input views are extremely sparse. To address this issue, we propose MeshSplat, a generalizable sparse-view surface reconstruction framework via Gaussian Splatting. Our key idea is to leverage 2DGS as a bridge, which connects novel view synthesis to learned geometric priors and then transfers these priors to achieve surface reconstruction. Specifically, we incorporate a feed-forward network to predict per-view pixel-aligned 2DGS, which enables the network to synthesize novel view images and thus eliminates the need for direct 3D ground-truth supervision. To improve the accuracy of 2DGS position and orientation prediction, we propose a Weighted Chamfer Distance Loss to regularize the depth maps, especially in overlapping areas of input views, and also a normal prediction network to align the orientation of 2DGS with normal vectors predicted by a monocular normal estimator. Extensive experiments validate the effectiveness of our proposed improvement, demonstrating that our method achieves state-of-the-art performance in generalizable sparse-view mesh reconstruction tasks.",
+      "url": "https://www.semanticscholar.org/paper/439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "d61ca1c3b8fd7294d6f811074f54ed7acd996a20",
+      "title": "G4Splat: Geometry-Guided Gaussian Splatting with Generative Prior",
+      "year": 2025,
+      "venue": "International Conference on Learning Representations",
+      "abstract": "Despite recent advances in leveraging generative prior from pre-trained diffusion models for 3D scene reconstruction, existing methods still face two critical limitations. First, due to the lack of reliable geometric supervision, they struggle to produce high-quality reconstructions even in observed regions, let alone in unobserved areas. Second, they lack effective mechanisms to mitigate multi-view inconsistencies in the generated images, leading to severe shape-appearance ambiguities and degraded scene geometry. In this paper, we identify accurate geometry as the fundamental prerequisite for effectively exploiting generative models to enhance 3D scene reconstruction. We first propose to leverage the prevalence of planar structures to derive accurate metric-scale depth maps, providing reliable supervision in both observed and unobserved regions. Furthermore, we incorporate this geometry guidance throughout the generative pipeline to improve visibility mask estimation, guide novel view selection, and enhance multi-view consistency when inpainting with video diffusion models, resulting in accurate and consistent scene completion. Extensive experiments on Replica, ScanNet++, DeepBlending and Mip-NeRF 360 show that our method consistently outperforms existing baselines in both geometry and appearance reconstruction, particularly for unobserved regions. Moreover, our method naturally supports single-view inputs and unposed videos, with strong generalizability in both indoor and outdoor scenarios with practical real-world applicability. The project page is available at https://dali-jack.github.io/g4splat-web/.",
+      "url": "https://www.semanticscholar.org/paper/d61ca1c3b8fd7294d6f811074f54ed7acd996a20",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "5a795b0969044f3edd1bb294d97c5ad87cea9734",
+      "title": "Recollection from Pensieve: Novel View Synthesis via Learning from Uncalibrated Videos",
+      "year": 2025,
+      "venue": "arXiv.org",
+      "abstract": "Currently almost all state-of-the-art novel view synthesis and reconstruction models rely on calibrated cameras or additional geometric priors for training. These prerequisites significantly limit their applicability to massive uncalibrated data. To alleviate this requirement and unlock the potential for self-supervised training on large-scale uncalibrated videos, we propose a novel two-stage strategy to train a view synthesis model from only raw video frames or multi-view images, without providing camera parameters or other priors. In the first stage, we learn to reconstruct the scene implicitly in a latent space without relying on any explicit 3D representation. Specifically, we predict per-frame latent camera and scene context features, and employ a view synthesis model as a proxy for explicit rendering. This pretraining stage substantially reduces the optimization complexity and encourages the network to learn the underlying 3D consistency in a self-supervised manner. The learned latent camera and implicit scene representation have a large gap compared with the real 3D world. To reduce this gap, we introduce the second stage training by explicitly predicting 3D Gaussian primitives. We additionally apply explicit Gaussian Splatting rendering loss and depth projection loss to align the learned latent representations with physically grounded 3D geometry. In this way, Stage 1 provides a strong initialization and Stage 2 enforces 3D consistency - the two stages are complementary and mutually beneficial. Extensive experiments demonstrate the effectiveness of our approach, achieving high-quality novel view synthesis and accurate camera pose estimation, compared to methods that employ supervision with calibration, pose, or depth information. The code is available at https://github.com/Dwawayu/Pensieve.",
+      "url": "https://www.semanticscholar.org/paper/5a795b0969044f3edd1bb294d97c5ad87cea9734",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "3535d3e33f877915d4083b0ffd6ecc02066d84a2",
+      "title": "Pattern recognition and machine intelligence : First International Conference, PReMI 2005, Kolkata, India, December 20-22, 2005 : proceedings",
+      "year": 2005,
+      "venue": "",
+      "abstract": "",
+      "url": "https://www.semanticscholar.org/paper/3535d3e33f877915d4083b0ffd6ecc02066d84a2",
+      "open_access_pdf_url": "",
+      "embedding": null
+    }
+  ],
+  "stats": {
+    "total_candidates": 13,
+    "after_dedup": 11,
+    "after_nontechnical_filter": 11,
+    "after_year_filter": 6,
+    "final": 6
+  }
+}

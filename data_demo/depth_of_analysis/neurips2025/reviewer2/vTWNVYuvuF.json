@@ -1,0 +1,242 @@
+{
+  "paper_id": "vTWNVYuvuF",
+  "source": "reviewer2_neurips2025",
+  "source_format": "reviewer2_txt",
+  "reviews_analysis": {
+    "REVIEWER2_NEURIPS2025": [
+      {
+        "argument": "The paper introduces SPARKLE, a fine-grained analytical framework for evaluating large language model (LLM) reasoning across three dimensions: plan-following, knowledge integration, and subproblem decomposition.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "It also proposes SparkleRL-PSS, a two-stage reinforcement learning (RL) training pipeline that incorporates partial solution scaffolding to improve reasoning on hard problems.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Key findings suggest RL enhances flexibility in plan execution and knowledge use but struggles with subproblem decomposition.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The work constructs a benchmark with human-verified annotations (planning skeletons, knowledge requirements, and subproblem chains) and compares RL-tuned models against base/SFT models using metrics like accuracy and subproblem success rates.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper addresses a critical gap in understanding how RL shapes specific reasoning components (plan-following, knowledge use, subproblem decomposition).",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "SPARKLE's three-axis framework is well-motivated and provides actionable insights into model behavior, distinguishing it from prior work focused on aggregate accuracy metrics.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The SPARKLE benchmark is meticulously constructed using human-verified annotations across 10 difficulty levels and 9 domains, enabling systematic analysis of reasoning failures.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The inclusion of planning skeletons, knowledge annotations, and subproblem chains is innovative and facilitates granular evaluation.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper demonstrates that RL-tuned models excel in leveraging auxiliary information (plans, knowledge) but falter in resolving composed subproblems.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The two-stage SparkleRL-PSS pipeline shows measurable improvements over single-stage RL, particularly when combining hard problems with partial scaffolding.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Appendices provide detailed training hyperparameters, hardware specifications, and statistical tests (e.g., Welch's t-tests), supporting reproducibility.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The paper also commits to releasing datasets and code, which strengthens credibility.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper claims SPARKLE is the first framework to analyze plan-following, knowledge use, and subproblem decomposition, but prior work (e.g., [6, 30, 35]) has explored overlapping dimensions.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "For instance, [6] dissects knowledge retrieval vs. reasoning, and [30] investigates planning in reasoning.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The paper lacks a clear comparison to these frameworks, weakening its novelty claim.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Critical details about statistical validity are omitted.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Sample sizes for subproblem success rate (SSR) analysis (Section 5.5) are unspecified, making it unclear whether results are robust to variability.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Error bars or confidence intervals are not reported for key metrics (e.g., pass@k in Figure 3), undermining the reliability of performance claims.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Hyperparameter tuning (e.g., KL loss coefficient increase in Stage 2) is justified heuristically without ablation studies or validation.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Experiments are conducted exclusively on Qwen-series models.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "While this ensures consistency, it raises questions about generalizability.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper does not address this limitation.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "Section 5.3 states RL-tuned models 'perform best with high-level plans.' However, the criteria for defining 'high-level' vs. 'low-level' plans are unclear.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Were plans manually crafted by humans or auto-generated?",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Section 5.5 notes subproblem resolution is challenging, but it is unclear whether subproblems were extracted from ground-truth solutions (Section 2.2) or inferred by the model.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "This ambiguity affects interpretation of results.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper acknowledges reliance on human annotations (Section A.1) but does not quantify inter-annotator agreement or mitigation strategies for biases (e.g., cultural familiarity with math terminology).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Additionally, the analysis is confined to mathematical reasoning—how might SPARKLE generalize to non-math domains (e.g., text reasoning, code generation)?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper focuses exclusively on mathematical reasoning.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "It does not address how SPARKLE's framework or SparkleRL-PSS might perform on tasks involving textual, logical, or code-based reasoning.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "While the paper mentions human-verified annotations, it does not report inter-annotator agreement scores or strategies to mitigate biases (e.g., cultural familiarity with math terminology).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The paper lacks theoretical justification for why RL improves plan flexibility.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Is there a connection to known RL phenomena (e.g., exploration-exploitation trade-offs, reward shaping)?",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The paper evaluates only GRPO (a variant of PPO).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Would other RL algorithms (e.g., DDPG, SAC) behave differently under SPARKLE's analysis?",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The paper introduces SPARKLE, a novel and comprehensive framework for evaluating LLM reasoning, and proposes SparkleRL-PSS, a practical two-stage RL pipeline.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "While the work suffers from insufficient statistical rigor and limited generalizability, its contributions to understanding RL's impact on plan flexibility and knowledge integration are significant.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The detailed benchmark and empirical comparisons strengthen its value, justifying an 'Accept' rating.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      }
+    ]
+  },
+  "usage_stats": {
+    "prompt_tokens": 7155,
+    "completion_tokens": 4368,
+    "total_tokens": 11523
+  }
+}

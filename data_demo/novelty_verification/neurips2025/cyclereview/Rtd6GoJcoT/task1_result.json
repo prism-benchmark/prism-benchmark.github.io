@@ -1,0 +1,80 @@
+{
+  "paper": {
+    "core_task": "A versatile foundational model for low-level biomedical image tasks: restoration, super-resolution, registration, and fusion",
+    "contributions": [
+      {
+        "name": "A versatile foundational model for low-level biomedical tasks",
+        "author_claim_text": "To the best of our knowledge, Orochi is the first versatile foundational model addressing these issues.",
+        "description": "A single generalist image model that handles restoration, super-resolution, registration, and fusion in one unified framework, replacing multiple specialist models, justified from task, degradation, and data perspectives.",
+        "source_hint": "Introduction, contribution item 1"
+      },
+      {
+        "name": "A multi-scale raw-data sampling scheme for self-supervised training",
+        "author_claim_text": "We curated raw-level datasets from over 100 studies, covering a wide range of imaging modalities from 2-5D -with a total data size over 100 terabytes.",
+        "description": "Curation of raw data from over 100 public studies plus Random Multi-scale Sampling, which resizes images to 1, 1/2, and 1/4 scale and randomly crops fixed-size windows to support local and streaming training of the large corpus.",
+        "source_hint": "Introduction, contribution item 2"
+      },
+      {
+        "name": "Task-related Joint-embedding Pre-training with hierarchical Mamba and tiered tuning",
+        "author_claim_text": "We propose Task-related Joint-embedding Pre-training (TJP), which directly learns the interrelations among various task-specific degradations rather than relying on common Masked Image Modelling (MIM).",
+        "description": "Self-supervised pre-training via dual-masked reconstructive fusion, spatially-varying downsampling, Perlin-noise deformation, and multi-stage noise, on a multi-head hierarchical linear-complexity Mamba backbone, plus a three-tier Full, Normal, Light fine-tuning framework reaching PEFT.",
+        "source_hint": "Introduction, contribution item 3"
+      }
+    ],
+    "key_terms": [
+      "biomedical image processing",
+      "versatile foundational model",
+      "self-supervised pre-training",
+      "Task-related Joint-embedding Pre-training",
+      "Random Multi-scale Sampling",
+      "Mamba backbone",
+      "linear complexity",
+      "dual-masking reconstructive fusion",
+      "Perlin noise deformation",
+      "three-tier fine-tuning",
+      "parameter-efficient fine-tuning",
+      "image registration"
+    ],
+    "must_have_entities": [
+      "Orochi",
+      "Mamba",
+      "MambaIR",
+      "SwinIR",
+      "UniFMIR",
+      "TransMorph",
+      "MambaMorph",
+      "BSAFusion",
+      "Learn2Reg",
+      "BioSR",
+      "Dice"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The paper claims that the proposed model is the first versatile image model for biomedical image processing tasks. However, there are existing methods that have been proposed for similar tasks.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "BiomedGAN: A Biomedical Image Analysis Model with Generative Adversarial Networks"
+        ],
+        "evidence_expected": "task_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "The authors propose a novel pre-training strategy, Task-related Joint-embedding Pre-training (TJP), which leverages diverse degradations to capture robust features.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": [
+      "BiomedGAN: A Biomedical Image Analysis Model with Generative Adversarial Networks",
+      "[1]"
+    ]
+  }
+}

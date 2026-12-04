@@ -1,0 +1,156 @@
+{
+  "paper": {
+    "core_task": "Testing whether vision image classifiers follow human-like easy-to-hard hierarchical learning, and adaptively evaluating them",
+    "contributions": [
+      {
+        "name": "A generative prompting pipeline for a synthetic image dataset labeled",
+        "author_claim_text": "we create a new test set of synthetic images labeled with class, attribute, and difficulty level",
+        "description": "Uses GPT-4 to propose attribute types and easy/medium/hard attribute values, then prompts DALL-E 3 to synthesize 36,000 images spanning 100 ImageNet classes, 10 attributes and 3 difficulty levels, each annotated with class, attribute and difficulty.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "A hierarchical learning score measuring easy-to-hard prediction consistency",
+        "author_claim_text": "The hierarchical-learning score is defined as the % of a model's responses that fall into these patterns over all 12,000 triplets.",
+        "description": "Builds easy/medium/hard triplets per class-attribute pair, records which of the eight possible correctness patterns a model produces, and scores the fraction that obey the principle that a harder item is only correct if all easier ones are correct.",
+        "source_hint": "Section 3.2"
+      },
+      {
+        "name": "A GRE-style multi-round adaptive testing framework for image classifiers",
+        "author_claim_text": "we develop a multi-round adaptive test, inspired by GRE, which steers the future test images according to a model's ongoing performance",
+        "description": "An adaptive evaluation scheme where a first round over easy/medium/hard items determines the difficulty distribution of later rounds, allowing a model's overall score and per-difficulty accuracy to be estimated from roughly a quarter of the test images.",
+        "source_hint": "Introduction §1"
+      }
+    ],
+    "key_terms": [
+      "hierarchical learning score",
+      "easy/medium/hard triplets",
+      "attribute-based difficulty labeling",
+      "synthetic image generation",
+      "GPT-4 prompt design",
+      "DALL-E 3 image synthesis",
+      "principle-following patterns",
+      "GRE-style adaptive testing",
+      "curriculum learning",
+      "attribute-level error analysis",
+      "classification confidence",
+      "domain shift"
+    ],
+    "must_have_entities": [
+      "ImageNet-1k",
+      "ViT-B16",
+      "ConvNeXt-B",
+      "ResNet-101",
+      "Pearson correlation",
+      "Bradley-Terry model"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "This dataset seems to test model robustness to specific kinds of changes rather than difficulty. Similarity datasets have been built in prior works, such as ImageNet-C and ObjectNet.",
+        "stance": "not_novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "ImageNet-C",
+          "ObjectNet"
+        ],
+        "evidence_expected": "task_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "However, there are several papers in the literature that study the task difficulty from different pespectives for several tasks such as image classification [a,b,c], object detection [b], image segmentation [d] and text classification [e] and provide datasets with real images.",
+        "stance": "not_novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "Mayo et al, How hard are computer vision datasets? Calibrating dataset difficulty to viewing time, NeurIPS D&B 2023",
+          "Hendrycks et al, Natural Adversarial Examples CVPR 2021",
+          "Ionescu et al, How hard can it be? estimating the difficulty of visual search in an image, CVPR 2016",
+          "Varshney et al, ILDAE: Instance-level difficulty analysis of evaluation data, ACL 2022"
+        ],
+        "evidence_expected": "dataset_overlap"
+      },
+      {
+        "claim_id": "C3",
+        "text": "In the literature, difficulty is either defined as model performance difficulty (how poorly a model performs on a given sample) or human difficulty (how hard an image is for a human to classify).",
+        "stance": "not_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [],
+        "evidence_expected": "theory_overlap"
+      },
+      {
+        "claim_id": "C4",
+        "text": "A different interpretation is that the patterns can be explained by the fact that models are mainly trained on easy images [1].",
+        "stance": "not_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "How hard are computer vision datasets? Calibrating dataset difficulty to viewing time",
+          "Mayo et. al. NeurIPS '23"
+        ],
+        "evidence_expected": "theory_overlap"
+      },
+      {
+        "claim_id": "C5",
+        "text": "Since curriculum learning explicitly enforces an easy-to-hard order, comparing with such training regimes would help place the claim in context.",
+        "stance": "unclear",
+        "confidence_lang": "low",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "curriculum learning"
+        ],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": [
+      "Mayo et al, How hard are computer vision datasets? Calibrating dataset difficulty to viewing time, NeurIPS D&B 2023",
+      "Hendrycks et al, Natural Adversarial Examples CVPR 2021",
+      "Ionescu et al, How hard can it be? estimating the difficulty of visual search in an image, CVPR 2016",
+      "Varshney et al, ILDAE: Instance-level difficulty analysis of evaluation data, ACL 2022",
+      "[a] Mayo et al",
+      "[b] Hendrycks et al",
+      "[b] Ionescu et al",
+      "[d] Vijayanarasimhan et al",
+      "[e] Varshney et al",
+      "Mayo 2023",
+      "ImageNet-C",
+      "ObjectNet",
+      "ImageNet-X",
+      "ImageNet",
+      "LAION",
+      "GPT-4",
+      "DALL-E 3",
+      "Stable diffusion",
+      "FLUX.1",
+      "LLaMa",
+      "Mistral",
+      "Qwen",
+      "[S1]",
+      "[S2]",
+      "[S3]",
+      "[S4]",
+      "[W1]",
+      "[W2]",
+      "[W3]",
+      "[a,b,c]",
+      "[b]",
+      "[d]",
+      "[e]",
+      "[a]",
+      "[W4]",
+      "[W5]",
+      "[W6]",
+      "[W7]",
+      "[W8]",
+      "[Q1]",
+      "[Q2]",
+      "[Q3]",
+      "[Q4]",
+      "[Q5]",
+      "[1]"
+    ]
+  }
+}

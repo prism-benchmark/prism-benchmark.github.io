@@ -1,0 +1,77 @@
+{
+  "paper": {
+    "core_task": "Studying hierarchical easy-to-hard learning behavior and adaptive evaluation of image classification models using synthetic difficulty-labeled images",
+    "contributions": [
+      {
+        "name": "A generative pipeline for creating a difficulty-labeled synthetic image test",
+        "author_claim_text": "To do this, we create a new test set of synthetic images labeled with class, attribute, and difficulty level.",
+        "description": "A GPT-4 and DALL-E 3 based prompting pipeline that produces 36,000 images over 100 ImageNet classes, 10 attributes, and three difficulty levels, each annotated with class, attribute, and difficulty labels.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "A hierarchical learning score for analyzing example difficulty behavior",
+        "author_claim_text": "We present a new method to study the learning dynamics of modern visual recognition systems using the concept of example difficulty.",
+        "description": "A metric computed over easy/medium/hard triplets measuring the fraction of model response patterns consistent with the principle that a harder sample is answered correctly only if easier ones are, used to test whether models learn concepts hierarchically.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "A GRE-style multi-round adaptive testing framework for image classifiers",
+        "author_claim_text": "Using this newly found property, we develop a multi-round adaptive test, inspired by GRE, which steers the future test images according to a model's ongoing performance.",
+        "description": "An adaptive evaluation scheme where a first round of medium-difficulty images determines the difficulty distribution of the next round, estimating model score and accuracy from a small fraction of the test set.",
+        "source_hint": "Introduction §1"
+      }
+    ],
+    "key_terms": [
+      "example difficulty",
+      "hierarchical learning principle",
+      "easy-medium-hard triplets",
+      "synthetic image benchmark",
+      "DALL-E 3 image generation",
+      "adaptive testing",
+      "computerized adaptive testing",
+      "GRE-style evaluation",
+      "attribute-based difficulty",
+      "visual recognition models"
+    ],
+    "must_have_entities": [
+      "ImageNet",
+      "ViT-B16",
+      "ConvNeXt",
+      "ResNet-101",
+      "top-1 accuracy",
+      "Pearson correlation"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The adaptive testing framework proposed in this paper is not novel enough.",
+        "stance": "not_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "The idea of studying the learning dynamics of modern visual recognition systems using the concept of example difficulty is interesting and novel.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "task_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "The paper is not novel enough.",
+        "stance": "not_novel",
+        "confidence_lang": "low",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": []
+  }
+}

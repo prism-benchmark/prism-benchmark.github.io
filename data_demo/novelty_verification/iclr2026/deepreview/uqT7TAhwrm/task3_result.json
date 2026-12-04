@@ -1,0 +1,456 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The methods used for comparison in the paper are too old; it is recommended to compare with more recent works, such as AutoVTW (NeurIPS 2024) and MambaLLM (CVPR 2025)."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The absence of these comparisons makes it difficult to assess the true novelty and effectiveness of the proposed method against state-of-the-art techniques."
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The paper introduces a novel approach to visual token pruning in Mamba-based MLLMs, which is a relatively unexplored area."
+    },
+    {
+      "review_sentence_id": "C4",
+      "text": "The paper could benefit from a more thorough comparison with other state-of-the-art pruning methods, including those not specifically designed for Mamba-based models."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+      "text": "Title: EntropyPrune: Matrix Entropy Guided Visual Token Pruning for Multimodal Large Language Models\n\nAbstract: Multimodal large language models (MLLMs) incur substantial inference cost due to the processing of hundreds of visual tokens per image. Although token pruning has proven effective for accelerating inference, determining when and where to prune remains largely heuristic. Existing approaches typically rely on static, empirically selected layers, which limit interpretability and transferability across models. In this work, we introduce a matrix-entropy perspective and identify an\"Entropy Collapse Layer\"(ECL), where the information content of visual representations exhibits a sharp and consistent drop, which provides a principled criterion for selecting the pruning stage. Building on this observation, we propose EntropyPrune, a novel matrix-entropy-guided token pruning framework that quantifies the information value of individual visual tokens and prunes redundant ones without relying on attention maps. Moreover, to enable efficient computation, we exploit the spectral equivalence of dual Gram matrices, reducing the complexity of entropy computation and yielding up to a 64x theoretical speedup. Extensive experiments on diverse multimodal benchmarks demonstrate that EntropyPrune consistently outperforms state-of-the-art pruning methods in both accuracy and efficiency. On LLaVA-1.5-7B, our method achieves a 68.2% reduction in FLOPs while preserving 96.0% of the original performance. Furthermore, EntropyPrune generalizes effectively to high-resolution and video-based models, highlighting the strong robustness and scalability in practical MLLM acceleration. The code will be publicly available at https://github.com/YahongWang1/EntropyPrune.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "4c66e2cb9ecdbd7dc452dbb0f319242fe476e2ea",
+      "text": "Title: Structured Redundancy Modeling for Efficient Visual Token Pruning in High-Resolution MLLMs\n\nAbstract: Recent high-resolution Multimodal Large Language Models (MLLMs) generate thousands of visual tokens per input, leading to a visual token explosion that introduces severe latency bottlenecks. While token pruning mitigates this issue, state-of-the-art subset-optimization methods typically rely on iterative subset construction to jointly capture visual diversity and instruction relevance. As visual token counts scale, this sequential dependency introduces significant selection overhead, severely limiting the translation of theoretical FLOPs reductions into actual wall-clock speedups. To address this limitation, we propose Single-Forward Pruner (SFPruner), a structural reformulation of visual token pruning that embeds redundancy control directly into the scoring space, bypassing the need for iterative combinatorial optimization. Our non-iterative framework achieves redundancy-aware importance selection in a single forward pass through two complementary mechanisms. First, to attenuate redundancy at the covariance level, we introduce a semantics-guided ridge leverage scheme. By integrating instruction relevance and visual saliency, this mechanism suppresses dominant covariance directions and mitigates representation bias. Second, ranking-based directional masking resolves residual overlap through asymmetric similarity competition, where higher-scoring tokens explicitly suppress redundant lower-scoring alternatives via parallel tensor operations. Extensive evaluations demonstrate that our approach maintains stable selection costs, reducing the token selection process by up to 110 ms, from 112.4 ms to just 2.5 ms at 512 tokens in Qwen2.5-VL. This structural efficiency successfully translates theoretical token reductions into tangible inference speedups while preserving highly competitive performance against state-of-the-art techniques under aggressive compression.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "a738e52886a469d268639a26b0e7231769e3ed6a",
+      "text": "Title: From Inheritance to Saturation: Disentangling the Evolution of Visual Redundancy for Architecture-Aware MLLM Inference Acceleration\n\nAbstract: High-resolution Multimodal Large Language Models (MLLMs) face prohibitive computational costs during inference due to the explosion of visual tokens. Existing acceleration strategies, such as token pruning or layer sparsity, suffer from severe\"backbone dependency\", performing well on Vicuna or Mistral architectures (e.g., LLaVA) but causing significant performance degradation when transferred to architectures like Qwen. To address this, we leverage truncated matrix entropy to uncover a universal three-stage inference lifecycle, decoupling visual redundancy into universal Intrinsic Visual Redundancy (IVR) and architecture-dependent Secondary Saturation Redundancy (SSR). Guided by this insight, we propose HalfV, a framework that first mitigates IVR via a unified pruning strategy and then adaptively handles SSR based on its specific manifestation. Experiments demonstrate that HalfV achieves superior efficiency-performance trade-offs across diverse backbones. Notably, on Qwen25-VL, it retains 96.8\\% performance at a 4.1$\\times$ FLOPs speedup, significantly outperforming state-of-the-art baselines. Our code is available at https://github.com/civilizwa/HalfV.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The reviewer claims the DTP paper's comparison baselines are outdated and recommends adding AutoVTW (NeurIPS 2024) and MambaLLM (CVPR 2025). The provided evidence (EntropyPrune) is a recent SOTA visual-token pruning method for MLLMs that outperforms prior methods, confirming that newer, stronger baselines exist in this space and partially supporting the reviewer's recommendation. However, EntropyPrune is not one of the two works the reviewer specifically names, and the evidence does not directly demonstrate that the specific methods DTP compares against (Alvar et al. 2025, Yang et al. 2025, Ye et al. 2025, Lin et al. 2025) are inadequate or 'too old.' The relation is thus partial: the spirit of the recommendation is supported, but the specific claim about staleness is not conclusively verified by this single evidence item.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "4c66e2cb9ecdbd7dc452dbb0f319242fe476e2ea",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer critique of the paper's experimental setup (baselines too old, should add AutoVTW and MambaLLM), but it offers no supporting proof, and the supplied related work (SFPruner) concerns a different pruning approach for high-resolution MLLMs. It never mentions AutoVTW or MambaLLM, nor does it address whether the paper's comparison methods are outdated or whether those suggested works are applicable to Mamba-based MLLMs. The claim is therefore unverifiable against the given evidence, and calibration cannot be judged.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "a738e52886a469d268639a26b0e7231769e3ed6a",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The related paper (HalfV) is a recent MLLM inference-acceleration framework based on visual token pruning, which loosely supports the reviewer's general point that newer comparable methods exist. However, it targets Transformer-based MLLMs (LLaVA, Qwen25-VL) rather than Mamba-based models, and the specific works the reviewer recommends (AutoVTW, MambaLLM) do not appear in the provided evidence. The DTP paper itself cites 2025 pruning baselines, so the claim that its comparisons are 'too old' is stronger than the evidence warrants.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "C2 is a reviewer claim asserting the paper omits comparisons needed to judge novelty and effectiveness. The retrieved related work is EntropyPrune, a Transformer-based token pruning method that reports outperforming state-of-the-art pruning methods; it concerns the Transformer line of work, not Mamba-based MLLMs, and the provided paper text does not enumerate which baselines were compared. Nothing in the supplied evidence establishes which state-of-the-art methods are missing from the paper's evaluation, so the claim cannot be verified or refuted from the given text.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "4c66e2cb9ecdbd7dc452dbb0f319242fe476e2ea",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "N/A",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The sentence is a reviewer criticism of the paper (missing SOTA comparisons), not evidence. The cited related work (SFPruner) shows that a strong token-pruning baseline exists in the same problem space, so the demand for SOTA comparison is not irrelevant. But the evidence only establishes that such methods exist; it does not show that the reviewed paper failed to compare against them — the paper's introduction explicitly claims 'comparatively high performance relative to existing methods' — and SFPruner is an attention/iterative-subset method for Transformer MLLMs, which the paper argues is not directly transferable to Mamba. The claim therefore cannot be verified from the provided text.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "a738e52886a469d268639a26b0e7231769e3ed6a",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The related work confirms that state-of-the-art MLLM acceleration techniques exist (HalfV reports strong efficiency-performance trade-offs across Transformer backbones), and the reviewed paper's provided text does not cite or compare against them, which supports the reviewer's concern about missing SOTA comparisons. However, the reviewed paper itself states it compares against existing pruning approaches and cites multiple Mamba-specific token-reduction works, and the HalfV method is architecture-dependent (Transformer backbones), while the paper targets Mamba-based MLLMs and argues Transformer pruning techniques do not directly apply. The evidence therefore neither fully supports nor contradicts the claim, making 'partial' the appropriate alignment. The reviewer's blanket statement that 'the absence of these comparisons makes it difficult to assess the true novelty and effectiveness' is somewhat too strong given that the paper does reference and compare against several existing methods, hence 'overstated'.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "N/A",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The sentence is a reviewer claim about the paper, stating that visual token pruning in Mamba-based MLLMs is a relatively unexplored area. The provided related work (EntropyPrune) addresses visual token pruning in generic/Transformer-based MLLMs such as LLaVA-1.5, not Mamba-based models, so it shows the broader token-pruning field is active but does not confirm or refute the Mamba-specific gap. Some relation exists, but the evidence is not conclusive.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "4c66e2cb9ecdbd7dc452dbb0f319242fe476e2ea",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The reviewer claims the paper's visual token pruning approach for Mamba-based MLLMs addresses a relatively unexplored area. The related work covers visual token pruning in high-resolution MLLMs (SFPruner), but its target is attention-based architectures such as Qwen2.5-VL; it does not mention Mamba-based models. This gap is consistent with Mamba-specific pruning being less studied, supporting the 'relatively unexplored' characterization, but the evidence is not conclusive since it offers no direct information about Mamba-based pruning literature. The reviewer's hedged language ('relatively') matches the strength of this partial support, so calibration is accurate.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "a738e52886a469d268639a26b0e7231769e3ed6a",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a reviewer claim that visual token pruning in Mamba-based MLLMs is a novel, relatively unexplored area. The related work (HalfV) concerns token pruning exclusively in Transformer-based MLLMs (Vicuna, Mistral, Qwen backbones) and does not mention Mamba. It only indirectly supports the claim: since existing pruning strategies target Transformer architectures and suffer from backbone dependency, Mamba-based pruning is unexplored by omission. No direct evidence about Mamba in the provided related work, so the support is partial. The reviewer's hedged language ('relatively unexplored') matches this limited evidence, so calibration is accurate.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The review sentence is a reviewer suggestion that the paper would benefit from comparing against more SOTA pruning methods, including ones not designed for Mamba. The related work EntropyPrune confirms the existence of a strong SOTA pruning method that is not Mamba-specific (an MLLM/transformer-based matrix-entropy method that outperforms SOTA pruning methods, e.g., 68.2% FLOPs reduction retaining 96.0% accuracy on LLaVA-1.5-7B). This supports the premise that such non-Mamba comparison targets exist and are meaningful, but the evidence does not conclusively establish the magnitude of benefit to this specific paper or that its comparisons were insufficient. The reviewer's modest language ('could benefit') is appropriately calibrated to this partial support.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "4c66e2cb9ecdbd7dc452dbb0f319242fe476e2ea",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "N/A",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The sentence is a reviewer claim about the paper's evaluation scope (insufficient comparison against non-Mamba SOTA pruning). The cited related work is a Transformer-based visual token pruning method (SFPruner), which shows such non-Mamba SOTA pruners do exist and could serve as baselines, giving some relation to the claim. However, the abstract alone does not establish that the paper actually omits these comparisons, nor does it speak to whether such methods are applicable or comparable to Mamba-based MLLMs (the paper argues Transformer pruners depend on attention scores). Evidence is therefore suggestive but not conclusive, and the claim itself is stated generically ('other state-of-the-art pruning methods'), so calibration cannot be judged.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "a738e52886a469d268639a26b0e7231769e3ed6a",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "accurate",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The sentence is a reviewer suggestion about the paper's evaluation scope (comparing against more state-of-the-art pruning methods, including Transformer-oriented ones), not evidence for a claim. The related work shows that pruning methods are strongly backbone-dependent and that cross-architecture transfer can degrade performance, which makes the requested comparison plausibly relevant, but it does not establish that the paper actually omits such baselines or that the omission harms the findings. The reviewer's hedged wording ('could benefit') matches this inconclusive support, so alignment is partial rather than aligned or contradicted.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The methods used for comparison in the paper are too old; it is recommended to compare with more recent works, such as AutoVTW (NeurIPS 2024) and MambaLLM (CVPR 2025).",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The reviewer claims the DTP paper's comparison baselines are outdated and recommends adding AutoVTW (NeurIPS 2024) and MambaLLM (CVPR 2025). The provided evidence (EntropyPrune) is a recent SOTA visual-token pruning method for MLLMs that outperforms prior methods, confirming that newer, stronger baselines exist in this space and partially supporting the reviewer's recommendation. However, EntropyPrune is not one of the two works the reviewer specifically names, and the evidence does not directly demonstrate that the specific methods DTP compares against (Alvar et al. 2025, Yang et al. 2025, Ye et al. 2025, Lin et al. 2025) are inadequate or 'too old.' The relation is thus partial: the spirit of the recommendation is supported, but the specific claim about staleness is not conclusively verified by this single evidence item.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "4c66e2cb9ecdbd7dc452dbb0f319242fe476e2ea",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer critique of the paper's experimental setup (baselines too old, should add AutoVTW and MambaLLM), but it offers no supporting proof, and the supplied related work (SFPruner) concerns a different pruning approach for high-resolution MLLMs. It never mentions AutoVTW or MambaLLM, nor does it address whether the paper's comparison methods are outdated or whether those suggested works are applicable to Mamba-based MLLMs. The claim is therefore unverifiable against the given evidence, and calibration cannot be judged.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "a738e52886a469d268639a26b0e7231769e3ed6a",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The related paper (HalfV) is a recent MLLM inference-acceleration framework based on visual token pruning, which loosely supports the reviewer's general point that newer comparable methods exist. However, it targets Transformer-based MLLMs (LLaVA, Qwen25-VL) rather than Mamba-based models, and the specific works the reviewer recommends (AutoVTW, MambaLLM) do not appear in the provided evidence. The DTP paper itself cites 2025 pruning baselines, so the claim that its comparisons are 'too old' is stronger than the evidence warrants.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.0,
+      "best_evidence": [
+        "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+        "a738e52886a469d268639a26b0e7231769e3ed6a",
+        "4c66e2cb9ecdbd7dc452dbb0f319242fe476e2ea"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "a738e52886a469d268639a26b0e7231769e3ed6a",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "4c66e2cb9ecdbd7dc452dbb0f319242fe476e2ea",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The absence of these comparisons makes it difficult to assess the true novelty and effectiveness of the proposed method against state-of-the-art techniques.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "C2 is a reviewer claim asserting the paper omits comparisons needed to judge novelty and effectiveness. The retrieved related work is EntropyPrune, a Transformer-based token pruning method that reports outperforming state-of-the-art pruning methods; it concerns the Transformer line of work, not Mamba-based MLLMs, and the provided paper text does not enumerate which baselines were compared. Nothing in the supplied evidence establishes which state-of-the-art methods are missing from the paper's evaluation, so the claim cannot be verified or refuted from the given text.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "4c66e2cb9ecdbd7dc452dbb0f319242fe476e2ea",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The sentence is a reviewer criticism of the paper (missing SOTA comparisons), not evidence. The cited related work (SFPruner) shows that a strong token-pruning baseline exists in the same problem space, so the demand for SOTA comparison is not irrelevant. But the evidence only establishes that such methods exist; it does not show that the reviewed paper failed to compare against them — the paper's introduction explicitly claims 'comparatively high performance relative to existing methods' — and SFPruner is an attention/iterative-subset method for Transformer MLLMs, which the paper argues is not directly transferable to Mamba. The claim therefore cannot be verified from the provided text.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "a738e52886a469d268639a26b0e7231769e3ed6a",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The related work confirms that state-of-the-art MLLM acceleration techniques exist (HalfV reports strong efficiency-performance trade-offs across Transformer backbones), and the reviewed paper's provided text does not cite or compare against them, which supports the reviewer's concern about missing SOTA comparisons. However, the reviewed paper itself states it compares against existing pruning approaches and cites multiple Mamba-specific token-reduction works, and the HalfV method is architecture-dependent (Transformer backbones), while the paper targets Mamba-based MLLMs and argues Transformer pruning techniques do not directly apply. The evidence therefore neither fully supports nor contradicts the claim, making 'partial' the appropriate alignment. The reviewer's blanket statement that 'the absence of these comparisons makes it difficult to assess the true novelty and effectiveness' is somewhat too strong given that the paper does reference and compare against several existing methods, hence 'overstated'.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.0,
+      "best_evidence": [
+        "a738e52886a469d268639a26b0e7231769e3ed6a",
+        "4c66e2cb9ecdbd7dc452dbb0f319242fe476e2ea",
+        "0c6d7d9988fb241dd45d60a34581bd4c37d42c69"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "a738e52886a469d268639a26b0e7231769e3ed6a",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "4c66e2cb9ecdbd7dc452dbb0f319242fe476e2ea",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The paper introduces a novel approach to visual token pruning in Mamba-based MLLMs, which is a relatively unexplored area.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The sentence is a reviewer claim about the paper, stating that visual token pruning in Mamba-based MLLMs is a relatively unexplored area. The provided related work (EntropyPrune) addresses visual token pruning in generic/Transformer-based MLLMs such as LLaVA-1.5, not Mamba-based models, so it shows the broader token-pruning field is active but does not confirm or refute the Mamba-specific gap. Some relation exists, but the evidence is not conclusive.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "4c66e2cb9ecdbd7dc452dbb0f319242fe476e2ea",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The reviewer claims the paper's visual token pruning approach for Mamba-based MLLMs addresses a relatively unexplored area. The related work covers visual token pruning in high-resolution MLLMs (SFPruner), but its target is attention-based architectures such as Qwen2.5-VL; it does not mention Mamba-based models. This gap is consistent with Mamba-specific pruning being less studied, supporting the 'relatively unexplored' characterization, but the evidence is not conclusive since it offers no direct information about Mamba-based pruning literature. The reviewer's hedged language ('relatively') matches the strength of this partial support, so calibration is accurate.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "a738e52886a469d268639a26b0e7231769e3ed6a",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a reviewer claim that visual token pruning in Mamba-based MLLMs is a novel, relatively unexplored area. The related work (HalfV) concerns token pruning exclusively in Transformer-based MLLMs (Vicuna, Mistral, Qwen backbones) and does not mention Mamba. It only indirectly supports the claim: since existing pruning strategies target Transformer architectures and suffer from backbone dependency, Mamba-based pruning is unexplored by omission. No direct evidence about Mamba in the provided related work, so the support is partial. The reviewer's hedged language ('relatively unexplored') matches this limited evidence, so calibration is accurate.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.6666666666666667,
+      "best_evidence": [
+        "4c66e2cb9ecdbd7dc452dbb0f319242fe476e2ea",
+        "a738e52886a469d268639a26b0e7231769e3ed6a",
+        "0c6d7d9988fb241dd45d60a34581bd4c37d42c69"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "4c66e2cb9ecdbd7dc452dbb0f319242fe476e2ea",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "a738e52886a469d268639a26b0e7231769e3ed6a",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+          "score": 1.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C4",
+      "text": "The paper could benefit from a more thorough comparison with other state-of-the-art pruning methods, including those not specifically designed for Mamba-based models.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The review sentence is a reviewer suggestion that the paper would benefit from comparing against more SOTA pruning methods, including ones not designed for Mamba. The related work EntropyPrune confirms the existence of a strong SOTA pruning method that is not Mamba-specific (an MLLM/transformer-based matrix-entropy method that outperforms SOTA pruning methods, e.g., 68.2% FLOPs reduction retaining 96.0% accuracy on LLaVA-1.5-7B). This supports the premise that such non-Mamba comparison targets exist and are meaningful, but the evidence does not conclusively establish the magnitude of benefit to this specific paper or that its comparisons were insufficient. The reviewer's modest language ('could benefit') is appropriately calibrated to this partial support.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "4c66e2cb9ecdbd7dc452dbb0f319242fe476e2ea",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The sentence is a reviewer claim about the paper's evaluation scope (insufficient comparison against non-Mamba SOTA pruning). The cited related work is a Transformer-based visual token pruning method (SFPruner), which shows such non-Mamba SOTA pruners do exist and could serve as baselines, giving some relation to the claim. However, the abstract alone does not establish that the paper actually omits these comparisons, nor does it speak to whether such methods are applicable or comparable to Mamba-based MLLMs (the paper argues Transformer pruners depend on attention scores). Evidence is therefore suggestive but not conclusive, and the claim itself is stated generically ('other state-of-the-art pruning methods'), so calibration cannot be judged.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "a738e52886a469d268639a26b0e7231769e3ed6a",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The sentence is a reviewer suggestion about the paper's evaluation scope (comparing against more state-of-the-art pruning methods, including Transformer-oriented ones), not evidence for a claim. The related work shows that pruning methods are strongly backbone-dependent and that cross-architecture transfer can degrade performance, which makes the requested comparison plausibly relevant, but it does not establish that the paper actually omits such baselines or that the omission harms the findings. The reviewer's hedged wording ('could benefit') matches this inconclusive support, so alignment is partial rather than aligned or contradicted.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.3333333333333333,
+      "best_evidence": [
+        "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+        "4c66e2cb9ecdbd7dc452dbb0f319242fe476e2ea",
+        "a738e52886a469d268639a26b0e7231769e3ed6a"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "4c66e2cb9ecdbd7dc452dbb0f319242fe476e2ea",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "a738e52886a469d268639a26b0e7231769e3ed6a",
+          "score": 1.0,
+          "weight": 0.3333
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 4,
+    "related_works": 3,
+    "pairs_attempted": 12,
+    "pairs_completed": 12,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 4,
+      "claims_with_any_attempt": 4,
+      "claims_with_any_success": 4,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 4,
+      "claims_with_scored_evidence": 4,
+      "claims_with_decisive_evidence": 4,
+      "claims_with_supporting_evidence": 4,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 1.0,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 3.0
+    }
+  },
+  "errors": []
+}

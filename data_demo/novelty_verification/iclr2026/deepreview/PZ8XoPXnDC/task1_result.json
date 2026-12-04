@@ -1,0 +1,89 @@
+{
+  "paper": {
+    "core_task": "Studying whether vision models learn hierarchical difficulty-based classification similar to human learning",
+    "contributions": [
+      {
+        "name": "A method to study learning dynamics of vision models via",
+        "author_claim_text": "We present a new method to study the learning dynamics of modern visual recognition systems using the concept of example difficulty.",
+        "description": "Introduces a framework for analyzing whether vision models follow a human-like hierarchical learning principle, where correctly answering harder questions implies correctly answering easier ones, measured via a hierarchical learning score over easy/medium/hard triplets across 12,000 samples.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "A synthetic dataset with class, attribute, and difficulty annotations generated",
+        "author_claim_text": "We create a new test set of synthetic images labeled with class, attribute, and difficulty level.",
+        "description": "A 36,000-image dataset generated using GPT-4 for attribute-value prompts and DALL-E 3 for image generation, covering 100 ImageNet classes, 10 attributes, and 3 difficulty levels per attribute, enabling fine-grained model analysis beyond standard accuracy.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "A GRE-inspired adaptive testing framework for efficient vision model evaluation",
+        "author_claim_text": "we develop a multi-round adaptive test, inspired by GRE, which steers the future test images according to a model's ongoing performance",
+        "description": "A two-round adaptive evaluation where difficulty distribution of test images adjusts based on model performance in round one, reducing images needed to roughly 25% of the full set while preserving accuracy and score estimates.",
+        "source_hint": "Introduction §1"
+      }
+    ],
+    "key_terms": [
+      "hierarchical learning principle",
+      "attribute-based difficulty",
+      "synthetic image generation",
+      "adaptive testing",
+      "difficulty levels",
+      "triplets",
+      "visual recognition models",
+      "confidence calibration",
+      "GPT-4 prompting"
+    ],
+    "must_have_entities": [
+      "ImageNet",
+      "ViT-B16",
+      "ConvNeXt",
+      "ResNet-101"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The paper introduces a novel approach to evaluating the learning dynamics of visual recognition models by considering the difficulty of images.",
+        "stance": "novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "The authors create a new synthetic dataset annotated with class, attribute, and difficulty labels.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "dataset_overlap"
+      },
+      {
+        "claim_id": "C3",
+        "text": "The authors propose an adaptive testing framework that reduces evaluation time while preserving reliability. This is a practical contribution that can be used to improve the efficiency of model evaluation.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C4",
+        "text": "The idea of using synthetic images to study the learning dynamics of vision models is interesting.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "task_similarity"
+      }
+    ],
+    "all_citations_raw": [
+      "On the effectiveness of so called deep learning against adversarial data",
+      "Adversarial examples in the physical world",
+      "ImageNet-C",
+      "[1]",
+      "[2]"
+    ]
+  }
+}

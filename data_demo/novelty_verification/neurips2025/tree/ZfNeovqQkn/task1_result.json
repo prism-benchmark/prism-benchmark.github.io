@@ -1,0 +1,83 @@
+{
+  "paper": {
+    "core_task": "Pose-free, self-supervised generalizable Gaussian splatting from two unposed images with geometrically consistent depth and normals",
+    "contributions": [
+      {
+        "name": "Geometric consistency priors for generalizable Gaussian splatting",
+        "author_claim_text": "In this work, we propose to minimize two additional regularization losses: (i) a depth-surface normal consistency term L orient to align the orientations of the Gaussians with the rendered depth; (ii) a grid alignment loss L align",
+        "description": "Adds two regularization terms on top of the photometric view-synthesis loss: an orientation loss that ties each Gaussian normal to the local surface normal implied by neighbouring pixel-aligned Gaussian means, and an alignment loss that forces each Gaussian centre to project onto its originating pixel. Together they stabilize self-supervised feed-forward splatting training.",
+        "source_hint": "Method §3"
+      },
+      {
+        "name": "Pixel-aligned 2D Gaussian surface representation for generalizable splatting",
+        "author_claim_text": "we advocate the use of 2D Gaussians [18] to represent the scene instead of the standard 3D Gaussians adopted by prevalent generalizable Gaussian splatting frameworks",
+        "description": "Replaces the conventional 3D Gaussian parameterization with flat 2D Gaussians (one zero scale along the normal) so that orientation is geometrically meaningful, and explicitly constrains each Gaussian to lie on its pixel viewing ray to remove the ill-posedness of pose-free structure estimation.",
+        "source_hint": "Method §3, Problem Definition"
+      },
+      {
+        "name": "Systematic analysis of Gaussian orientation and elongation veracity",
+        "author_claim_text": "To the best of our knowledge, this is the first work in the domain of generalizable Gaussian splatting which systematically analyze and evaluate the veracity and geometric meaningfulness of predicted Gaussian orientations and elongations.",
+        "description": "Diagnoses how existing generalizable splatting networks converge to geometrically degenerate Gaussians with implausible orientations and elongations under view-synthesis loss alone, and evaluates geometry via virtual-view rendered depth rather than input-view depth.",
+        "source_hint": "Introduction §1, Conclusion"
+      }
+    ],
+    "key_terms": [
+      "generalizable Gaussian splatting",
+      "pose-free novel view synthesis",
+      "geometric consistency priors",
+      "2D Gaussian surfels",
+      "surface normal regularization",
+      "pixel alignment loss",
+      "relative pose estimation",
+      "self-supervised view synthesis loss",
+      "TSDF mesh reconstruction",
+      "virtual depth rendering"
+    ],
+    "must_have_entities": [
+      "RealEstate10K (RE10K)",
+      "ScanNet-V1",
+      "NoPoSplat",
+      "MVSplat",
+      "pixelSplat",
+      "DepthSplat",
+      "DUSt3R",
+      "MASt3R",
+      "RoMa",
+      "PnP+RANSAC",
+      "AbsRel",
+      "delta1 < 1.10"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The paper introduces a novel approach to generalizable Gaussian splatting by addressing key limitations in existing methods, such as over-parameterization and training instability.",
+        "stance": "novel",
+        "confidence_lang": "low",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "The paper lacks a clear and systematic articulation of its novel contributions, particularly in the abstract and introduction, which limits the reader's ability to grasp the significance of the work.",
+        "stance": "unclear",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "The absence of a detailed comparison with existing frameworks and a discussion of the method's limitations further weakens the paper's impact.",
+        "stance": "unclear",
+        "confidence_lang": "low",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": []
+  }
+}

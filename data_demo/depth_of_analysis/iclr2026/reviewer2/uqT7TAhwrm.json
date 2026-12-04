@@ -1,0 +1,290 @@
+{
+  "paper_id": "uqT7TAhwrm",
+  "source": "reviewer2_iclr2026",
+  "source_format": "reviewer2_txt",
+  "reviews_analysis": {
+    "REVIEWER2_ICLR2026": [
+      {
+        "argument": "The paper presents **DTP**, a two-stage visual token pruning framework for Mamba-based Multimodal Large Language Models (MLLMs).",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "It leverages the input-dependent parameter $\\Delta_t$ from Mamba's Selective SSMs to estimate token importance during inference, enabling pruning of redundant visual tokens without retraining.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Experiments on Cobra and RoboMamba show reduced computational cost (nearly halved FLOPs) with minimal performance loss.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Key innovations include layer-specific pruning guided by $\\Delta_t$-derived importance scores and insights into token roles across Mamba layers.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper addresses a critical inefficiency in Mamba-based MLLMs—the prefill stage—which is exacerbated by the large number of visual tokens.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Unlike prior work targeting Transformers, DTP is explicitly tailored to Mamba's SSMs, leveraging $\\Delta_t$ for token importance estimation.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "This avoids reliance on attention mechanisms absent in Mamba.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Results on Cobra (Zhao et al., 2025) and RoboMamba (Liu et al., 2024)—two prominent Mamba-based MLLMs—show significant FLOPs reduction (~50%) with acceptable performance retention.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "This demonstrates practical relevance.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper connects Mamba's SSMs to implicit attention matrices (Eq. 5), providing a principled basis for interpreting $\\Delta_t$ as a proxy for token importance.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "This bridges the gap between SSMs and traditional attention-based frameworks.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper compares DTP to prior Transformer-based pruning methods (e.g., Alvar et al., 2025) but fails to adapt these methods to Mamba or test against them.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "For example, could attention-score-based pruning (modified for SSMs) achieve comparable results?",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "This omission undermines the claim of DTP's superiority.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper reports \"less performance degradation\" but does not quantify the magnitude of degradation (e.g., absolute drops in metrics like VQA accuracy) or analyze how pruning ratios (e.g., $k$) affect this trade-off.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Without ablation studies on $k$, it remains unclear whether the method is robust to varying degrees of pruning.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "All experiments are conducted on two Mamba-based models (Cobra, RoboMamba).",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper does not investigate whether DTP applies to other Mamba variants (e.g., audio-visual MLLMs) or if the layer-selection criteria generalize beyond these models.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "This limits the perceived broader impact.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "While FLOPs reduction is reported, the paper does not measure actual runtime improvements in the prefill stage (e.g., wall-clock time).",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "FLOPs alone do not fully reflect practical efficiency gains, especially in hardware-constrained deployments.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Why was there no attempt to adapt attention-based pruning methods (e.g., Yang et al., 2025) to Mamba's architecture for comparison?",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Could such adaptations achieve similar or better performance?",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "What is the absolute drop in downstream task performance (e.g., VQA accuracy) for different pruning ratios (e.g., $k=0.5$, $k=0.25$)?",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Is the degradation consistent across datasets/tasks?",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper uses layer-wise standard deviation of $\\Delta_t$-guided scores (Eq. 7) to select pruning layers.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Why not employ gradient-based sensitivity analysis or mutual information to confirm this choice?",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Can the authors report wall-clock time reductions in the prefill stage for Cobra/RoboMamba under DTP versus baselines?",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "How does this align with the FLOPs reduction?",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The method relies heavily on $\\Delta_t$ and layer-specific pruning choices, which may not generalize to other Mamba variants (e.g., models with different depths or tokenization schemes).",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper does not address this risk.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "DTP is framed exclusively for visual token pruning.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Does the method extend to other modalities (e.g., audio, text)?",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "If not, what architectural constraints prevent this?",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper does not evaluate DTP's performance on ultra-long input sequences (e.g., high-resolution images with thousands of visual tokens).",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Could the pruning strategy become unstable or less effective as sequence lengths grow?",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The method is theoretically plausible and empirically validated on two Mamba-based models.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "However, the lack of rigorous baseline comparisons and runtime evaluations weakens the robustness of the claims.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The proposal of $\\Delta_t$-driven pruning for Mamba is novel and timely.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "However, the contribution is constrained by limited generalizability and insufficient comparison to alternatives.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper presents a coherent framework, but critical gaps in experimentation and analysis leave room for uncertainty about its broader utility.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "While the work makes a meaningful technical contribution, the lack of comprehensive comparisons, runtime metrics, and generalization analysis prevents a higher rating.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper would benefit significantly from addressing these shortcomings in future revisions.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper introduces a promising approach for pruning visual tokens in Mamba-based MLLMs, with strong theoretical foundations and empirical validation.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "However, the absence of critical comparative analyses, runtime data, and generalization studies limits its impact.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "With targeted improvements, this work could make a valuable contribution to efficient MLLM research.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      }
+    ]
+  },
+  "usage_stats": {
+    "prompt_tokens": 7773,
+    "completion_tokens": 3284,
+    "total_tokens": 11057
+  }
+}

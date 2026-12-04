@@ -1,0 +1,93 @@
+{
+  "paper": {
+    "core_task": "Visual token pruning for Mamba-based multimodal large language models to cut inference FLOPs",
+    "contributions": [
+      {
+        "name": "A delta-guided two-stage visual token pruning framework for Mamba MLLMs",
+        "author_claim_text": "We propose DTP (Delta-guided Two stage Pruning), the novel visual token pruning framework designed for Mamba-based MLLMs.",
+        "description": "Introduces an inference-time visual token pruning framework for Mamba-based multimodal LLMs that scores tokens using the selective SSM input-dependent step size and removes redundant visual tokens without any retraining or architecture modification.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "A layer-selection criterion based on token importance statistics",
+        "author_claim_text": "Pruning is applied at two specific layers, with their positions determined based on token importance distribution and the analysis of Mamba's implicit attention matrices.",
+        "description": "Derives the two pruning depths from layer-wise standard deviation of token importance scores plus implicit attention patterns: selective top-k pruning at a low-variance early layer and complete pruning at the late cliff layer.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "An empirical identification of the best internal Mamba parameter for",
+        "author_claim_text": "we identify the optimal internal parameters in Mamba for evaluating token importance, thereby maximizing the effectiveness of pruning",
+        "description": "Compares candidate internal selective-SSM quantities (output term, input coefficient, state coefficient, temporal delta) as token importance signals and establishes the delta term as the most reliable, stable criterion across models and benchmarks.",
+        "source_hint": "Introduction §1"
+      }
+    ],
+    "key_terms": [
+      "visual token pruning",
+      "Mamba-based MLLMs",
+      "selective state space model",
+      "input-dependent parameter Delta_t",
+      "two-stage pruning",
+      "implicit attention matrix",
+      "layer-wise standard deviation",
+      "training-free inference",
+      "FLOPs reduction",
+      "multimodal reasoning"
+    ],
+    "must_have_entities": [
+      "Cobra",
+      "RoboMamba",
+      "FastV",
+      "VQAv2",
+      "TextVQA",
+      "VizWiz",
+      "FLOPs"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The methods used for comparison in the paper are too old; it is recommended to compare with more recent works, such as AutoVTW (NeurIPS 2024) and MambaLLM (CVPR 2025).",
+        "stance": "unclear",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "AutoVTW (NeurIPS 2024)",
+          "MambaLLM (CVPR 2025)"
+        ],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "The absence of these comparisons makes it difficult to assess the true novelty and effectiveness of the proposed method against state-of-the-art techniques.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "results_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "The paper introduces a novel approach to visual token pruning in Mamba-based MLLMs, which is a relatively unexplored area.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "task_similarity"
+      },
+      {
+        "claim_id": "C4",
+        "text": "The paper could benefit from a more thorough comparison with other state-of-the-art pruning methods, including those not specifically designed for Mamba-based models.",
+        "stance": "unclear",
+        "confidence_lang": "low",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": [
+      "AutoVTW (NeurIPS 2024)",
+      "MambaLLM (CVPR 2025)"
+    ]
+  }
+}

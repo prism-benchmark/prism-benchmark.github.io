@@ -1,0 +1,230 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The novelty is limited."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The proposed network architecture is similar to the Swin-Transformer, and the random multi-scale sampling is similar to the random cropping."
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The multi-scale smooth Perlin noise deformation is interesting, but it is not clear whether this strategy is effective."
+    },
+    {
+      "review_sentence_id": "C4",
+      "text": "The paper proposes a novel approach to address the limitations of specialist models in biomedical image processing by introducing a generalist model that can handle multiple low-level tasks within a unified framework."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+      "text": "Title: Orochi: Versatile Biomedical Image Processor\n\nAbstract: Deep learning has emerged as a pivotal tool for accelerating research in the life sciences, with the low-level processing of biomedical images (e.g., registration, fusion, restoration, super-resolution) being one of its most critical applications. Platforms such as ImageJ (Fiji) and napari have enabled the development of customized plugins for various models. However, these plugins are typically based on models that are limited to specific tasks and datasets, making them less practical for biologists. To address this challenge, we introduce Orochi, the first application-oriented, efficient, and versatile image processor designed to overcome these limitations. Orochi is pre-trained on patches/volumes extracted from the raw data of over 100 publicly available studies using our Random Multi-scale Sampling strategy. We further propose Task-related Joint-embedding Pre-Training (TJP), which employs biomedical task-related degradation for self-supervision rather than relying on Masked Image Modelling (MIM), which performs poorly in downstream tasks such as registration. To ensure computational efficiency, we leverage Mamba's linear computational complexity and construct Multi-head Hierarchy Mamba. Additionally, we provide a three-tier fine-tuning framework (Full, Normal, and Light) and demonstrate that Orochi achieves comparable or superior performance to current state-of-the-art specialist models, even with lightweight parameter-efficient options. We hope that our study contributes to the development of an all-in-one workflow, thereby relieving biologists from the overwhelming task of selecting among numerous models.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim about the paper (novelty limited), but it is a bare assertion with no stated reason and no reference to specific components of Orochi. The related work describes a generalist pre-training scheme (TJP), multi-scale sampling, and Mamba-based hierarchy, which neither confirms nor refutes the novelty concern, so the claim cannot be verified from the provided text.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a reviewer observation about the paper's design choices and is backed by the paper text: the introduction states the overall structure 'draws inspiration from the hierarchical design of the Swin-Transformer [36] by incorporating patch merging', and Random Multi-scale Sampling is defined as multi-scale resizing plus 'Random Window Sampling', which is functionally akin to random cropping. The reviewer's hedged wording ('similar to') matches the paper's own framing of inspiration rather than identity, so the strength of language is calibrated.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim about the paper, questioning whether the proposed deformation strategy is effective. However, the provided text only describes a generic deformed-image degradation D_def(x)=T(x) with spatial transformations such as rotation, scaling, or warping, and never mentions multi-scale smooth Perlin noise deformation or any evidence of its effectiveness, so the claim cannot be verified from the supplied material.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a reviewer characterization of the paper's contribution, and the abstract directly confirms it: Orochi is described as 'the first application-oriented, efficient, and versatile image processor' designed to overcome the task/dataset-specific limitations of existing ImageJ and napari plugins, covering registration, fusion, restoration and super-resolution. The reviewer's framing of a unified generalist model matches the abstract's stated aim of an all-in-one workflow, so the strength of language ('novel', 'generalist') is proportionate to the paper's own 'first versatile' claim.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The novelty is limited.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim about the paper (novelty limited), but it is a bare assertion with no stated reason and no reference to specific components of Orochi. The related work describes a generalist pre-training scheme (TJP), multi-scale sampling, and Mamba-based hierarchy, which neither confirms nor refutes the novelty concern, so the claim cannot be verified from the provided text.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.0,
+      "best_evidence": [
+        "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 0.0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The proposed network architecture is similar to the Swin-Transformer, and the random multi-scale sampling is similar to the random cropping.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a reviewer observation about the paper's design choices and is backed by the paper text: the introduction states the overall structure 'draws inspiration from the hierarchical design of the Swin-Transformer [36] by incorporating patch merging', and Random Multi-scale Sampling is defined as multi-scale resizing plus 'Random Window Sampling', which is functionally akin to random cropping. The reviewer's hedged wording ('similar to') matches the paper's own framing of inspiration rather than identity, so the strength of language is calibrated.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 2.0,
+      "best_evidence": [
+        "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 2.0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The multi-scale smooth Perlin noise deformation is interesting, but it is not clear whether this strategy is effective.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim about the paper, questioning whether the proposed deformation strategy is effective. However, the provided text only describes a generic deformed-image degradation D_def(x)=T(x) with spatial transformations such as rotation, scaling, or warping, and never mentions multi-scale smooth Perlin noise deformation or any evidence of its effectiveness, so the claim cannot be verified from the supplied material.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.0,
+      "best_evidence": [
+        "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 0.0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C4",
+      "text": "The paper proposes a novel approach to address the limitations of specialist models in biomedical image processing by introducing a generalist model that can handle multiple low-level tasks within a unified framework.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a reviewer characterization of the paper's contribution, and the abstract directly confirms it: Orochi is described as 'the first application-oriented, efficient, and versatile image processor' designed to overcome the task/dataset-specific limitations of existing ImageJ and napari plugins, covering registration, fusion, restoration and super-resolution. The reviewer's framing of a unified generalist model matches the abstract's stated aim of an all-in-one workflow, so the strength of language ('novel', 'generalist') is proportionate to the paper's own 'first versatile' claim.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 2.0,
+      "best_evidence": [
+        "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 2.0,
+          "weight": 1.0
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 4,
+    "related_works": 1,
+    "pairs_attempted": 4,
+    "pairs_completed": 4,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 4,
+      "claims_with_any_attempt": 4,
+      "claims_with_any_success": 4,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 4,
+      "claims_with_scored_evidence": 4,
+      "claims_with_decisive_evidence": 2,
+      "claims_with_supporting_evidence": 2,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 0.5,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 1.0
+    }
+  },
+  "errors": []
+}

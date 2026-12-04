@@ -1,0 +1,88 @@
+{
+  "paper": {
+    "core_task": "Solving operator eigenvalue problems for differential operators with neural networks",
+    "contributions": [
+      {
+        "name": "A neural network method for solving operator eigenvalue problems via",
+        "author_claim_text": "we propose STNet (Spectral Transformation Network). By exploiting approximate eigenvalues and eigenvectors learned during the iterative process, STNet applies spectral transformations to the original operator, modifying its spectral distribution and converting it into an equivalent problem that converges more easily",
+        "description": "A learning-based framework inspired by the power method that approximates multiple eigenvalues and eigenfunctions of a differential operator using neural networks on uniformly sampled points, reformulating the problem via spectral transformations for faster convergence.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "A deflation projection module for excluding solved eigenfunction subspaces",
+        "author_claim_text": "we employ deflation projection to remove the subspace corresponding to already computed eigenfunctions. This not only narrows the search space but also prevents subsequent eigenfunctions from collapsing into the same subspace",
+        "description": "A module that constructs a projection operator from previously computed approximate eigenpairs and subtracts that invariant subspace from the operator, so later networks cannot converge to already-found eigenfunctions.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "A filter transform module for amplifying target spectral regions",
+        "author_claim_text": "our filter transform amplifies eigenvalues within the target region and suppresses those outside it, promoting rapid convergence to the desired eigenvalues",
+        "description": "A rational-function-based spectral filter built from approximate eigenvalues that enlarges the target eigenvalue intervals and suppresses all others, improving convergence efficiency of the iterative network updates.",
+        "source_hint": "Introduction §1"
+      }
+    ],
+    "key_terms": [
+      "operator eigenvalue problem",
+      "neural networks",
+      "spectral transformation",
+      "deflation projection",
+      "filter transform",
+      "power method",
+      "shift-invert",
+      "uniform random sampling",
+      "Rayleigh quotient",
+      "multilayer perceptron",
+      "automatic differentiation"
+    ],
+    "must_have_entities": [
+      "STNet",
+      "NeuralEF",
+      "NeuralSVD",
+      "finite difference method (FDM)",
+      "Harmonic eigenvalue problem",
+      "Schrodinger oscillator equation",
+      "Fokker-Planck equation",
+      "absolute error",
+      "residual"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The proposed method is novel. While existing deep learning-based methods for solving eigenvalue problems often focus on designing network architectures or improving solution regularity through orthogonalization, STNet innovatively integrates techniques from traditional numerical methods, such as the power method, into a deep learning framework.",
+        "stance": "novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "traditional numerical methods",
+          "power method"
+        ],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "The proposed method is novel and well-motivated. The use of spectral transformations and filter transforms to enhance convergence is particularly interesting and adds a valuable contribution to the field.",
+        "stance": "novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "In this paper, the authors introduce a novel neural network method, STNet, for solving operator eigenvalue problems.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": [
+      "power method",
+      "finite element",
+      "finite difference methods"
+    ]
+  }
+}

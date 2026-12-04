@@ -1,0 +1,68 @@
+{
+  "paper": {
+    "core_task": "Aligning LLMs with human preferences via RLHF using dense token-wise rewards from offline preference data, optimized with PPO",
+    "contributions": [
+      {
+        "name": "A KL-regularized MDP formulation of RLHF with token-wise rewards",
+        "author_claim_text": "We propose a framework that models RLHF as a (KL-regularized) MDP, offering a more precise token-wise characterization of the LLM's generation process.",
+        "description": "Reframes RLHF from a sentence-level bandit to a KL-regularized MDP where the state is the prompt plus generated token prefix, the action is a token, and preferences follow a Bradley-Terry model over summed token rewards. Shows via a sample-complexity separation that token-wise dense rewards beat sentence-level rewards for finding the optimal response.",
+        "source_hint": "Introduction, Our Contributions bullet 1; Section 3"
+      },
+      {
+        "name": "An offline token-wise reward learning algorithm with sample complexity guarantees",
+        "author_claim_text": "Under the MDP formulation of RLHF, we introduce Reinforced Token Optimization (RTO), which extracts token-wise reward signals from offline preference data and subsequently performs RL training with respect to the learned token-wise rewards.",
+        "description": "Reinforced Token Optimization (RTO): learns a token-wise reward from offline preference trajectory pairs via maximum likelihood estimation with a pessimism term, then outputs the KL-regularized optimal policy. Provides a suboptimality/sample-complexity bound under a linear reward assumption, plus an extension to stochastic transitions.",
+        "source_hint": "Introduction, Our Contributions bullet 2; Section 4.1"
+      },
+      {
+        "name": "A DPO-derived token-wise dense reward for PPO-based RLHF training",
+        "author_claim_text": "Moving toward the practical implementation of RTO, we adopt a novel token-wise reward extraction approach from direct preference optimization (DPO; Rafailov et al., 2023).",
+        "description": "Practical pipeline: trains a DPO policy and uses its implicit per-token log-ratio beta log pi_dpo/pref, plus a small sentence-level MLE reward at the final token, as a dense token-wise reward, then optimizes with PPO. Acts as reward shaping; beats PPO and DPO-family baselines on AlpacaEval 2 and Arena-Hard.",
+        "source_hint": "Introduction, Our Contributions bullet 3; Section 4.2; Conclusion"
+      }
+    ],
+    "key_terms": [
+      "token-wise reward",
+      "dense reward",
+      "MDP formulation",
+      "KL-regularized policy",
+      "Bradley-Terry model",
+      "sample complexity",
+      "reward shaping",
+      "offline preference data",
+      "credit assignment"
+    ],
+    "must_have_entities": [
+      "UltraFeedback",
+      "AlpacaEval 2",
+      "Arena-Hard",
+      "Llama-3-8B",
+      "Llama-3.2-1B-Instruct",
+      "SimPO",
+      "Pythia-2.8B",
+      "OpenRLHF"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The main novelty of this paper lies in modifying the Bradley-Terry (BT) loss in the reward modeling step to yield a reshaped token-level reward instead of a single per-example reward. This allows the user authors to establish a more direct connection to the second RL step.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": [
+      "Reinforced Token Optimization (RTO)",
+      "Bradley-Terry (BT)",
+      "Proximal Policy Optimization (PPO)",
+      "Direct Preference Optimization (DPO)",
+      "Reinforcement Learning from Human Feedback (RLHF)",
+      "Markov Decision Process (MDP)",
+      "contextual bandit"
+    ]
+  }
+}

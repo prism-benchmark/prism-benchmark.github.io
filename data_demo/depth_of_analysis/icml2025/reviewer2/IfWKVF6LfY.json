@@ -1,0 +1,392 @@
+{
+  "paper_id": "IfWKVF6LfY",
+  "source": "reviewer2_icml2025",
+  "source_format": "reviewer2_txt",
+  "reviews_analysis": {
+    "REVIEWER2_ICML2025": [
+      {
+        "argument": "The paper introduces Reinforced Token Optimization (RTO), a novel reinforcement learning from human feedback (RLHF) framework that reformulates the classic RLHF pipeline as a token-wise Markov Decision Process (MDP) instead of the conventional sentence-level bandit formulation.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors argue that the mismatch between PPO's MDP formulation and the sentence-level reward setup leads to inefficiencies in training.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Their proposed RTO framework integrates direct preference optimization (DPO) to extract token-wise reward signals, which are then optimized using Proximal Policy Optimization (PPO).",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Empirically, RTO outperforms existing methods like PPO, DPO, R-DPO, and SimPO on benchmarks like AlpacaEval 2 and Arena-Hard, achieving a 7.5-point gain on AlpacaEval 2 and showing strong data scalability.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The paper identifies a fundamental misalignment between the sentence-level reward structure in RLHF and the MDP assumptions underlying PPO, which is a crucial insight for improving the stability and efficiency of RLHF pipelines.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors rigorously formulate RLHF as a token-wise MDP, deriving a regularized value function (Equation 3.2) and proving bounds on suboptimality gaps (Theorem 4.2).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "This provides a solid theoretical basis for the proposed approach.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "RTO is shown to outperform multiple state-of-the-art baselines on standard benchmarks, with statistically significant improvements in metrics such as win rates on AlpacaEval 2 and Arena-Hard.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The data scalability results (Figure 2(c)) indicate that RTO can achieve competitive performance with significantly fewer data points than PPO.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The paper offers a concrete implementation plan integrating DPO and PPO, allowing practitioners to reproduce the results and build upon the methodology.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 0
+      },
+      {
+        "argument": "The theoretical justification for the superiority of token-wise MDP hinges heavily on Assumption 3.1, which posits that a high-probability response exists with minimal deviation from uniformity.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "This seems implausible in the context of large language models, where the output space is massive and probabilities are diffuse.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This undermines the generalizability of the theoretical claims.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper lacks a systematic investigation into the effect of key hyperparameters such as β₁, β₂, and β₃.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "For instance, the choice of β₃ = 1 is not justified, nor is its impact on performance analyzed in ablation studies (Table 2).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Several aspects of the token-wise reward computation (e.g., how DPO interacts with PPO updates, whether the reward is calculated per-token or aggregated) are left underspecified.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "This makes it difficult to verify the correctness of the implementation or replicate the results.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The reported improvements in win rates and performance metrics lack statistical validation.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "No tests (e.g., paired t-tests or bootstrapping) are conducted to determine whether the observed gains are statistically significant or due to chance.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The paper cites prior work on MDP-based preference learning (e.g., Pacchiano et al. (2021), Chen et al. (2022)), yet fails to conduct a head-to-head comparison with these methods.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "This weakens the novelty claim and limits the reader's ability to gauge the true innovation of RTO.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "In Equation (3.2), the regularized value function assumes a deterministic transition kernel.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "How is this assumption relaxed for environments with stochastic transitions, such as those involving external search engines or robotic systems (as discussed in Section C.2)?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "In Section 3.3, the authors rely on Assumption 3.1 to justify the exponential improvement in sample complexity.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "However, in large language models, the output space is enormous and the probability mass is spread thinly.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "Why is this assumption expected to hold in such contexts?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "In the proof of Theorem 4.2, the term ‖E_{(s,a)∼d*}[φ(s,a)]‖_{Σ_D^{-1}} appears.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Could this quantity grow unbounded with the dimensionality of the feature space d, thereby invalidating the tightness of the suboptimality bound?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "How is this controlled?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "In Table 1, how were the hyperparameters for the baselines (e.g., DPO, R-DPO, SimPO) tuned?",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Were they allowed to match RTO's configuration, or were they kept fixed to defaults from prior work?",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "In Section 4.2, the value of β₃ is set to 1 without explanation.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Was this value determined via grid search or cross-validation?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Why wasn't this explored in the ablation studies (Table 2)?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "In the data scalability experiment (Figure 2(c)), the authors claim that RTO reaches PPO-level performance with only 1/8 of the data.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Was a paired t-test or bootstrap analysis conducted to assess the statistical significance of this result?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "In the training pipeline, the preference learning uses a binarized version of the UltraFeedback dataset.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 2
+      },
+      {
+        "argument": "How is the binarization performed?",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "Was it based on a threshold or a probabilistic model?",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "In the implementation of RTO, how is the token-wise reward computed in practice?",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "Is it integrated into the model architecture or computed via a separate forward pass for each token?",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The code repository for RTO is not cited.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Without access to the source code, how can the exact implementation of the token-wise reward computation be verified?",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "In the training hyperparameters table, the learning rates for actor and critic are listed separately.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Were these learning rates tuned individually, or was the same learning rate used for both components?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The experimental results are limited to chatbot-style tasks (e.g., AlpacaEval 2 and Arena-Hard).",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The paper does not explore how RTO might perform on non-dialogue tasks such as text summarization or coding assistance.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors claim that RTO is more sample-efficient than PPO, but the metric for measuring sample efficiency is not clearly defined.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "Is it based on number of interactions, tokens processed, or wall-clock time?",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper does not discuss whether the heavy reliance on token-wise rewards increases the risk of overfitting to preference data or catastrophic forgetting during training.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "While the conclusion mentions that RTO opens up future research directions, these are not elaborated.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "Specific challenges or open problems raised by RTO are absent.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper lacks a dedicated ethics section, despite the potential for bias amplification or misuse of aligned language models.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper presents a sound theoretical foundation and reasonable empirical validation, although some theoretical assumptions appear questionable in real-world settings.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper advances the understanding of RLHF by introducing a novel MDP formulation and integrating DPO with PPO.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "However, the novelty is partially undermined by a lack of comparison with related work.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The methodology is well-defined, and the empirical results are compelling.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "However, ambiguities in implementation and lack of statistical testing slightly reduce confidence.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper presents a valuable contribution to the RLHF literature, with a clear methodology and strong empirical results.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Minor issues in reproducibility and theoretical grounding should be addressed in revisions.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper introduces a novel and theoretically grounded RLHF framework (RTO) that addresses a known limitation of PPO in the RLHF pipeline.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Its empirical results are impressive, and the integration of DPO with PPO offers a practical pathway for future development.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Despite some theoretical and methodological shortcomings, the contribution is substantial enough for acceptance.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      }
+    ]
+  },
+  "usage_stats": {
+    "prompt_tokens": 14140,
+    "completion_tokens": 6179,
+    "total_tokens": 20319
+  }
+}

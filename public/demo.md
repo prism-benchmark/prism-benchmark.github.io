@@ -17,10 +17,11 @@ Select one representative paper, reviewer source, and dimension to inspect norma
 
 ## What you can do in the demo
 
-1. **Pick a paper.** The demo bundles a small set of representative papers
-   from the PRISM corpus (subset of the 600-paper ICLR 2026 / ICML 2025 / NeurIPS 2025
-   sample). Each paper entry exposes its PRISM ground-truth pipeline
-   outputs.
+1. **Pick a conference and paper.** The demo bundles 11 papers from the
+   PRISM corpus (ICLR 2026, ICML 2025, NeurIPS 2025): for each conference an
+   Oral, a Spotlight (ICML and NeurIPS only), a Poster, and a Reject paper.
+   The Oral papers are scored by the primary judge (Gemini 2.5 Flash Lite);
+   the others come from the Claude Haiku 5.5 judge-robustness run.
 2. **Pick a reviewer source.** Human reviews, plus outputs from each
    automated reviewer in the comparison set: Reviewer2, DeepReview, SEA,
    CycleReviewer, TreeReview.

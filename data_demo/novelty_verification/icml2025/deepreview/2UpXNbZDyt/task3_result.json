@@ -1,0 +1,355 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The proposed method is novel. While existing deep learning-based methods for solving eigenvalue problems often focus on designing network architectures or improving solution regularity through orthogonalization, STNet innovatively integrates techniques from traditional numerical methods, such as the power method, into a deep learning framework."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The proposed method is novel and well-motivated. The use of spectral transformations and filter transforms to enhance convergence is particularly interesting and adds a valuable contribution to the field."
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "In this paper, the authors introduce a novel neural network method, STNet, for solving operator eigenvalue problems."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "71648b499f8844928c0e4272e8f5434b6765519b",
+      "text": "Title: Solving high-dimensional eigenvalue problems using deep neural networks: A diffusion Monte Carlo like approach\n\nAbstract: We propose a new method to solve eigenvalue problems for linear and semilinear second order differential operators in high dimensions based on deep neural networks. The eigenvalue problem is reformulated as a fixed point problem of the semigroup flow induced by the operator, whose solution can be represented by Feynman-Kac formula in terms of forward-backward stochastic differential equations. The method shares a similar spirit with diffusion Monte Carlo but augments a direct approximation to the eigenfunction through neural-network ansatz. The criterion of fixed point provides a natural loss function to search for parameters via optimization. Our approach is able to provide accurate eigenvalue and eigenfunction approximations in several numerical examples, including Fokker-Planck operator and the linear and nonlinear Schrodinger operators in high dimensions.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+      "text": "Title: STNet: Spectral Transformation Network for Solving Operator Eigenvalue Problem\n\nAbstract: Operator eigenvalue problems play a critical role in various scientific fields and engineering applications, yet numerical methods are hindered by the curse of dimensionality. Recent deep learning methods provide an efficient approach to address this challenge by iteratively updating neural networks. These methods'performance relies heavily on the spectral distribution of the given operator: larger gaps between the operator's eigenvalues will improve precision, thus tailored spectral transformations that leverage the spectral distribution can enhance their performance. Based on this observation, we propose the Spectral Transformation Network (STNet). During each iteration, STNet uses approximate eigenvalues and eigenfunctions to perform spectral transformations on the original operator, turning it into an equivalent but easier problem. Specifically, we employ deflation projection to exclude the subspace corresponding to already solved eigenfunctions, thereby reducing the search space and avoiding converging to existing eigenfunctions. Additionally, our filter transform magnifies eigenvalues in the desired region and suppresses those outside, further improving performance. Extensive experiments demonstrate that STNet consistently outperforms existing learning-based methods, achieving state-of-the-art performance in accuracy.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "13da98480aecccdf3acee55b8873f426ee9e5540",
+      "text": "Title: A semigroup method for high dimensional elliptic PDEs and eigenvalue problems based on neural networks\n\nAbstract: In this paper, we propose a semigroup method for solving high-dimensional elliptic partial differential equations (PDEs) and the associated eigenvalue problems based on neural networks. For the PDE problems, we reformulate the original equations as variational problems with the help of semigroup operators and then solve the variational problems with neural network (NN) parameterization. The main advantages are that no mixed second-order derivative computation is needed during the stochastic gradient descent training and that the boundary conditions are taken into account automatically by the semigroup operator. Unlike popular methods like PINN \\cite{raissi2019physics} and Deep Ritz \\cite{weinan2018deep} where the Dirichlet boundary condition is enforced solely through penalty functions and thus changes the true solution, the proposed method is able to address the boundary conditions without penalty functions and it gives the correct true solution even when penalty functions are added, thanks to the semigroup operator. For eigenvalue problems, a primal-dual method is proposed, efficiently resolving the constraint with a simple scalar dual variable and resulting in a faster algorithm compared with the BSDE solver \\cite{han2020solving} in certain problems such as the eigenvalue problem associated with the linear Schr\\\"odinger operator. Numerical results are provided to demonstrate the performance of the proposed methods.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "71648b499f8844928c0e4272e8f5434b6765519b",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The review sentence claims STNet is novel in integrating traditional numerical methods (power method) into a deep learning framework, and characterizes existing methods as 'often focus[ing] on designing network architectures or improving solution regularity through orthogonalization.' The related work paper confirms the existence of deep learning-based eigenvalue solvers but takes a fundamentally different approach (fixed-point reformulation via semigroup flow / diffusion Monte Carlo), which is not captured by the reviewer's characterization. Moreover, this related work also integrates a traditional numerical concept (diffusion Monte Carlo) into a neural-network ansatz, somewhat undermining the 'innovative integration of traditional numerical methods' novelty claim. The evidence partially contextualizes the claim but does not conclusively support the specific framing that existing methods focus on architecture design or orthogonalization, nor does it fully contradict the STNet-specific power-method integration being novel.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The sentence is a reviewer novelty claim, not evidence. The provided abstract does describe STNet as applying spectral transformations (deflation projection, filter transform) within an iterative neural framework, so a relation exists. However, the abstract does not establish that importing power-method machinery into a deep learning solver is itself new, and the paper's own related work credits PMNN with combining the power method and PINNs, which weakens the strong 'innovatively integrates' framing. Evidence is therefore not conclusive for the novelty assertion.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "13da98480aecccdf3acee55b8873f426ee9e5540",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a novelty claim about STNet, asserting that prior deep-learning eigenvalue methods focus on architectures or orthogonalization and that STNet uniquely imports traditional numerical techniques such as the power method. The supplied related work describes a semigroup-operator/primal-dual approach for high-dimensional elliptic PDEs and eigenvalue problems; it neither surveys the stated prior-work pattern nor addresses STNet, so it provides no evidence bearing on the novelty claim. Evidence is missing, making the claim unverifiable from the provided text.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "71648b499f8844928c0e4272e8f5434b6765519b",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer novelty/contribution claim about the proposed STNet. The provided related work (a diffusion Monte Carlo-like fixed-point method using neural network ansätze) concerns neither spectral transformations nor filter transforms, so it offers no evidence either way about the claimed novelty or the value of the contribution. The claim is a general novelty assertion that cannot be verified against this abstract, so alignment and calibration are indeterminate.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a reviewer claim of positive evaluation, not an evidentiary proof. The paper abstract directly supports its content: STNet explicitly performs spectral transformations (deflation projection to remove the solved eigenfunction subspace) and a filter transform that magnifies target-region eigenvalues to improve convergence, which matches the reviewer's 'use of spectral transformations and filter transforms to enhance convergence.' The abstract also states that existing learning-based methods' performance depends on spectral distribution and that STNet consistently outperforms them with state-of-the-art accuracy, backing the 'well-motivated' and 'valuable contribution' characterizations. The reviewer's moderate positive language is proportionate to the evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "13da98480aecccdf3acee55b8873f426ee9e5540",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim that the method is novel, well-motivated, and that spectral/filter transforms add value. The provided related work describes a semigroup-based NN method with a primal-dual eigenvalue solver and does not discuss spectral transformations or filter transforms, so it neither supports nor contradicts the novelty claim; the evidence is missing to verify it.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "71648b499f8844928c0e4272e8f5434b6765519b",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a descriptive reviewer claim about the paper (that it introduces STNet, a neural network method for operator eigenvalue problems), and the paper's introduction does present STNet as a new method with spectral transformations. However, the supplied related work is Han et al.'s diffusion Monte Carlo like approach, a different method; it contains nothing that speaks to STNet's existence or novelty, so it neither supports nor contradicts the claim. With no relevant evidence, alignment cannot be assessed and the 'novel' wording is unverifiable against this source.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence states that the authors introduce a novel neural network method, STNet, for solving operator eigenvalue problems. The paper's own abstract and title confirm this: they propose the Spectral Transformation Network (STNet), a learning-based method that uses neural networks to iteratively solve operator eigenvalue problems. This directly aligns with the review sentence, and the word 'novel' matches the authors' framing of a new proposal, so the strength of language is accurately calibrated.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "13da98480aecccdf3acee55b8873f426ee9e5540",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The review sentence asserts that the authors introduce a novel neural network method, STNet, for solving operator eigenvalue problems. The provided related work is an entirely different paper describing a semigroup method for elliptic PDEs and eigenvalue problems based on neural networks. It does not mention STNet, nor does it provide evidence to verify or contradict the novelty claim about STNet. The evidence is missing for this specific claim.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The proposed method is novel. While existing deep learning-based methods for solving eigenvalue problems often focus on designing network architectures or improving solution regularity through orthogonalization, STNet innovatively integrates techniques from traditional numerical methods, such as the power method, into a deep learning framework.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "71648b499f8844928c0e4272e8f5434b6765519b",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The review sentence claims STNet is novel in integrating traditional numerical methods (power method) into a deep learning framework, and characterizes existing methods as 'often focus[ing] on designing network architectures or improving solution regularity through orthogonalization.' The related work paper confirms the existence of deep learning-based eigenvalue solvers but takes a fundamentally different approach (fixed-point reformulation via semigroup flow / diffusion Monte Carlo), which is not captured by the reviewer's characterization. Moreover, this related work also integrates a traditional numerical concept (diffusion Monte Carlo) into a neural-network ansatz, somewhat undermining the 'innovative integration of traditional numerical methods' novelty claim. The evidence partially contextualizes the claim but does not conclusively support the specific framing that existing methods focus on architecture design or orthogonalization, nor does it fully contradict the STNet-specific power-method integration being novel.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The sentence is a reviewer novelty claim, not evidence. The provided abstract does describe STNet as applying spectral transformations (deflation projection, filter transform) within an iterative neural framework, so a relation exists. However, the abstract does not establish that importing power-method machinery into a deep learning solver is itself new, and the paper's own related work credits PMNN with combining the power method and PINNs, which weakens the strong 'innovatively integrates' framing. Evidence is therefore not conclusive for the novelty assertion.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "13da98480aecccdf3acee55b8873f426ee9e5540",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a novelty claim about STNet, asserting that prior deep-learning eigenvalue methods focus on architectures or orthogonalization and that STNet uniquely imports traditional numerical techniques such as the power method. The supplied related work describes a semigroup-operator/primal-dual approach for high-dimensional elliptic PDEs and eigenvalue problems; it neither surveys the stated prior-work pattern nor addresses STNet, so it provides no evidence bearing on the novelty claim. Evidence is missing, making the claim unverifiable from the provided text.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.0,
+      "best_evidence": [
+        "71648b499f8844928c0e4272e8f5434b6765519b",
+        "65739099b833e22ee47581554b9236bf39a70222",
+        "13da98480aecccdf3acee55b8873f426ee9e5540"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "71648b499f8844928c0e4272e8f5434b6765519b",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "13da98480aecccdf3acee55b8873f426ee9e5540",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The proposed method is novel and well-motivated. The use of spectral transformations and filter transforms to enhance convergence is particularly interesting and adds a valuable contribution to the field.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "71648b499f8844928c0e4272e8f5434b6765519b",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer novelty/contribution claim about the proposed STNet. The provided related work (a diffusion Monte Carlo-like fixed-point method using neural network ansätze) concerns neither spectral transformations nor filter transforms, so it offers no evidence either way about the claimed novelty or the value of the contribution. The claim is a general novelty assertion that cannot be verified against this abstract, so alignment and calibration are indeterminate.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a reviewer claim of positive evaluation, not an evidentiary proof. The paper abstract directly supports its content: STNet explicitly performs spectral transformations (deflation projection to remove the solved eigenfunction subspace) and a filter transform that magnifies target-region eigenvalues to improve convergence, which matches the reviewer's 'use of spectral transformations and filter transforms to enhance convergence.' The abstract also states that existing learning-based methods' performance depends on spectral distribution and that STNet consistently outperforms them with state-of-the-art accuracy, backing the 'well-motivated' and 'valuable contribution' characterizations. The reviewer's moderate positive language is proportionate to the evidence.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "13da98480aecccdf3acee55b8873f426ee9e5540",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim that the method is novel, well-motivated, and that spectral/filter transforms add value. The provided related work describes a semigroup-based NN method with a primal-dual eigenvalue solver and does not discuss spectral transformations or filter transforms, so it neither supports nor contradicts the novelty claim; the evidence is missing to verify it.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.6666666666666666,
+      "best_evidence": [
+        "65739099b833e22ee47581554b9236bf39a70222",
+        "71648b499f8844928c0e4272e8f5434b6765519b",
+        "13da98480aecccdf3acee55b8873f426ee9e5540"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "71648b499f8844928c0e4272e8f5434b6765519b",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "13da98480aecccdf3acee55b8873f426ee9e5540",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "In this paper, the authors introduce a novel neural network method, STNet, for solving operator eigenvalue problems.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "71648b499f8844928c0e4272e8f5434b6765519b",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a descriptive reviewer claim about the paper (that it introduces STNet, a neural network method for operator eigenvalue problems), and the paper's introduction does present STNet as a new method with spectral transformations. However, the supplied related work is Han et al.'s diffusion Monte Carlo like approach, a different method; it contains nothing that speaks to STNet's existence or novelty, so it neither supports nor contradicts the claim. With no relevant evidence, alignment cannot be assessed and the 'novel' wording is unverifiable against this source.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence states that the authors introduce a novel neural network method, STNet, for solving operator eigenvalue problems. The paper's own abstract and title confirm this: they propose the Spectral Transformation Network (STNet), a learning-based method that uses neural networks to iteratively solve operator eigenvalue problems. This directly aligns with the review sentence, and the word 'novel' matches the authors' framing of a new proposal, so the strength of language is accurately calibrated.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "13da98480aecccdf3acee55b8873f426ee9e5540",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The review sentence asserts that the authors introduce a novel neural network method, STNet, for solving operator eigenvalue problems. The provided related work is an entirely different paper describing a semigroup method for elliptic PDEs and eigenvalue problems based on neural networks. It does not mention STNet, nor does it provide evidence to verify or contradict the novelty claim about STNet. The evidence is missing for this specific claim.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.6666666666666666,
+      "best_evidence": [
+        "65739099b833e22ee47581554b9236bf39a70222",
+        "71648b499f8844928c0e4272e8f5434b6765519b",
+        "13da98480aecccdf3acee55b8873f426ee9e5540"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "71648b499f8844928c0e4272e8f5434b6765519b",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "13da98480aecccdf3acee55b8873f426ee9e5540",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 3,
+    "related_works": 3,
+    "pairs_attempted": 9,
+    "pairs_completed": 9,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 3,
+      "claims_with_any_attempt": 3,
+      "claims_with_any_success": 3,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 3,
+      "claims_with_scored_evidence": 3,
+      "claims_with_decisive_evidence": 1,
+      "claims_with_supporting_evidence": 1,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 0.3333,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 3.0
+    }
+  },
+  "errors": []
+}

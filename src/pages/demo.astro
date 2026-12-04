@@ -70,9 +70,12 @@ const prefix = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
         <p class="demo-kicker">Interactive benchmark explorer</p>
         <h1>PRISM Benchmark: Interactive LLM Reviewer Explorer</h1>
         <p>
-          Select one representative paper, reviewer source, and dimension to
-          inspect normalized outputs from the depth, novelty, flaw, and
-          constructiveness pipelines.
+          Pick a conference, paper, reviewer, and dimension to inspect the
+          normalized outputs of the depth, novelty, flaw, and constructiveness
+          pipelines. Each conference has an Oral, Spotlight, Poster, and Reject
+          example; the Oral papers are scored by the primary judge (Gemini 2.5
+          Flash Lite), the others by Claude Haiku 5.5 from the judge-robustness
+          run.
         </p>
       </section>
 

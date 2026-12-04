@@ -1,0 +1,114 @@
+{
+  "paper_id": "b74kufhhsk",
+  "metadata": {
+    "decision": "Accept (poster)",
+    "avg_rating": 3.0,
+    "avg_confidence": null,
+    "num_reviewers": 4
+  },
+  "reviewer_id": "Tree_LLM",
+  "status": "success",
+  "atomic_comments": [
+    {
+      "arc_id": "ARC_01",
+      "section": "Weaknesses",
+      "comment_type": "observation",
+      "content": "The paper does not specify the hyperparameters, learning rate schedules, number of training epochs, batch sizes, or LoRA rank values used in the DragLoRA framework. Without these details, independent replication is not possible, and the claimed improvements in precision and reduced computational cost cannot be verified.",
+      "anchor_quote": "Key parameters such as hyperparameters, training settings, and evaluation metrics are not clearly defined, and the experimental setup is not fully described.",
+      "D1_actionability": 2,
+      "D2_specificity": 2,
+      "D3_justification": 2,
+      "D4_solution": 2,
+      "D5_tone": 2
+    },
+    {
+      "arc_id": "ARC_02",
+      "section": "Weaknesses",
+      "comment_type": "observation",
+      "content": "The results section provides no quantitative benchmarks (e.g., FID, SSIM, pixel-level drag accuracy, or inference time comparisons) and no qualitative side-by-side visual examples against baseline methods. The claims of improved precision and reduced computational cost are asserted without numerical support, making it impossible to judge whether the reported gains are statistically significant or merely perceptual.",
+      "anchor_quote": "The results section is vague, with no specific quantitative or qualitative evidence provided to support the claims made.",
+      "D1_actionability": 2,
+      "D2_specificity": 2,
+      "D3_justification": 2,
+      "D4_solution": 2,
+      "D5_tone": 2
+    },
+    {
+      "arc_id": "ARC_03",
+      "section": "Questions",
+      "comment_type": "observation",
+      "content": "The review explicitly asks for detailed comparisons with Hertz et al. (2022), Zhang et al. (2023), and Pan et al. (2023). The paper should include a structured comparison table covering training time, number of parameters, inference latency, and editing quality metrics on a shared benchmark, so readers can see where DragLoRA actually improves over and where it does not.",
+      "anchor_quote": "This would be essential for reproducibility and for comparing the performance of DragLoRA with prior methods such as those from Hertz et al. (2022), Zhang et al. (2023), and Pan et al. (2023).",
+      "D1_actionability": 2,
+      "D2_specificity": 2,
+      "D3_justification": 2,
+      "D4_solution": 2,
+      "D5_tone": 2
+    },
+    {
+      "arc_id": "ARC_04",
+      "section": "Questions",
+      "comment_type": "observation",
+      "content": "The theoretical grounding for both the DDS loss and the adaptive optimization strategy is underdeveloped. The paper should state the optimization objective each component serves, prove or empirically demonstrate that toggling between motion supervision and input adaptation does not introduce instability, and clarify under what conditions the DDS loss dominates versus the drag loss.",
+      "anchor_quote": "Could the authors clarify the theoretical underpinnings of the adaptive optimization strategy and the DDS loss, particularly in terms of how they contribute to the overall performance of the model?",
+      "D1_actionability": 2,
+      "D2_specificity": 2,
+      "D3_justification": 2,
+      "D4_solution": 2,
+      "D5_tone": 2
+    },
+    {
+      "arc_id": "ARC_05",
+      "section": "Questions",
+      "comment_type": "observation",
+      "content": "The datasets, data splits, and preprocessing pipeline are not described. The authors should specify which image collections were used for training the LoRA adapters and for evaluation, how the drag trajectories were generated (synthetic vs. annotated), any image resolution or crop normalizations applied, and whether a train/validation/test split was held out to avoid data contamination.",
+      "anchor_quote": "How were the datasets and data splits defined, and what preprocessing steps were applied?",
+      "D1_actionability": 2,
+      "D2_specificity": 2,
+      "D3_justification": 2,
+      "D4_solution": 2,
+      "D5_tone": 2
+    },
+    {
+      "arc_id": "ARC_06",
+      "section": "Weaknesses",
+      "comment_type": "observation",
+      "content": "The paper does not discuss the limitations of DragLoRA in realistic deployment scenarios: behavior on out-of-domain images, sensitivity to the initial Stable Diffusion checkpoint, failure modes when drag trajectories cross object boundaries, and whether the LoRA adapters degrade when stacked with other adapters or fine-tuned further. A dedicated limitations subsection would help readers calibrate the method's practical reach.",
+      "anchor_quote": "What are the limitations of the proposed method, and how might these affect its applicability in real-world scenarios?",
+      "D1_actionability": 2,
+      "D2_specificity": 2,
+      "D3_justification": 2,
+      "D4_solution": 2,
+      "D5_tone": 2
+    },
+    {
+      "arc_id": "ARC_07",
+      "section": "Rating",
+      "comment_type": "observation",
+      "content": "The reviewer rates the paper 5 (marginally below the acceptance threshold), acknowledging the novel LoRA-integrated drag editing concept and logically structured framework, but concluding that the combination of missing experimental detail, absent quantitative results, and limited discussion of implications requires substantial revision before the work can meet full acceptance criteria.",
+      "anchor_quote": "While the paper presents a novel and conceptually sound approach, the lack of detailed methodology, insufficient experimental validation, and limited discussion of broader implications prevent it from meeting the full acceptance criteria.",
+      "D1_actionability": 2,
+      "D2_specificity": 2,
+      "D3_justification": 2,
+      "D4_solution": 2,
+      "D5_tone": 2
+    }
+  ],
+  "metrics": {
+    "MCS": 1.0,
+    "AR": 1.0,
+    "SD": 1.0,
+    "CD": 1.0,
+    "D1_actionability_mean": 2.0,
+    "D2_specificity_mean": 2.0,
+    "D3_justification_mean": 2.0,
+    "D4_solution_mean": 2.0,
+    "D5_tone_mean": 2.0,
+    "n_arcs": 7,
+    "n_weaknesses": 0,
+    "n_strengths": 0,
+    "n_questions": 0,
+    "n_suggestions": 0,
+    "n_observations": 7
+  }
+}

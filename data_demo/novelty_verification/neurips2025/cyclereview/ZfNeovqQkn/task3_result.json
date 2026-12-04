@@ -1,0 +1,183 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "This paper proposes a new generalizable Gaussian splatting method, which is trained with a combination of view synthesis loss and two additional regularization terms."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "This paper introduces a novel generalizable Gaussian splatting method that addresses the limitations of existing approaches by incorporating geometric priors."
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The method is based on the NoPoSplat framework and introduces two new regularization losses to improve the estimation of the 3D Gaussians."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+      "text": "Title: G3Splat: Geometrically Consistent Generalizable Gaussian Splatting\n\nAbstract: 3D Gaussians have become a powerful scene representation for real-time splatting and high-quality novel-view synthesis. This has motivated generalizable splatting -- methods that adapt feed-forward geometry prediction networks to produce per-pixel Gaussians from a set of images. However, most generalizable splatting pipelines are supervised primarily through a view-synthesis loss to predict Gaussian orientation, anisotropic scale, opacity, and appearance in addition to their locations. We show that this learning objective is under-constrained. Models trained with view synthesis alone produce splats whose orientations and scales have no geometric connotation. The result is that, while producing decent view-synthesis performance, nearly all generalizable splatting methods produce geometrically inaccurate and misaligned Gaussians. We introduce G3Splat, a geometry-consistent generalizable splatting framework that addresses these degeneracies through differentiable geometric priors on the predicted 3D Gaussians, making the learning problem well-posed. These priors encourage the per-pixel splats to remain on their viewing rays and to orient themselves in accordance with local surfaces. Our priors are architecture-agnostic and can be incorporated into any previously studied geometric backbone for generalizable splatting, as well as different scene representations. We test G3Splat with both DUSt3R-style and VGGT-style backbones to predict pixel-aligned full-rank 3DGS as well as surfel-like 2DGS. Trained on RE10K, G3Splat produces Gaussian splats with significantly higher geometric fidelity than baselines, providing state-of-the-art novel-view depth, mesh reconstruction, and relative pose estimation performance while preserving novel-view synthesis quality, as evaluated on datasets such as ACID and ScanNet. Code and pretrained models are released on our project page.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "C1 is a plain descriptive claim about the paper under review: it proposes a generalizable Gaussian splatting method trained with a view-synthesis loss plus two regularization terms. The related work (G3Splat) confirms exactly this setup — view-synthesis supervision combined with differentiable geometric priors, specifically two of them (splats staying on their viewing rays, and orienting to local surfaces). The claim is stated factually without overreach, so it is aligned and accurately calibrated. The sentence itself offers no supporting evidence (proof=0); the corroboration comes from the related work.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a reviewer characterization of the paper's contribution rather than evidence for it. The related work abstract describes a generalizable splatting framework that addresses degeneracies in existing methods through differentiable geometric priors on predicted 3D Gaussians, directly matching the claim; the novelty and prior-based framing are stated without overreaching.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "C3 asserts the method builds on NoPoSplat and adds two new regularization losses. The G3Splat abstract supports the two-prior/regularization element (differentiable geometric priors keeping splats on their viewing rays and aligned to local surfaces), but does not mention NoPoSplat; it instead describes an architecture-agnostic framework tested on DUSt3R-style and VGGT-style backbones. So the 'two losses/priors' part aligns, while the 'NoPoSplat' part is unsupported, yielding partial support.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "This paper proposes a new generalizable Gaussian splatting method, which is trained with a combination of view synthesis loss and two additional regularization terms.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "C1 is a plain descriptive claim about the paper under review: it proposes a generalizable Gaussian splatting method trained with a view-synthesis loss plus two regularization terms. The related work (G3Splat) confirms exactly this setup — view-synthesis supervision combined with differentiable geometric priors, specifically two of them (splats staying on their viewing rays, and orienting to local surfaces). The claim is stated factually without overreach, so it is aligned and accurately calibrated. The sentence itself offers no supporting evidence (proof=0); the corroboration comes from the related work.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 2.0,
+      "best_evidence": [
+        "d9eccf114cbb863a0eb71525193057a6dfd84c4f"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 2.0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "This paper introduces a novel generalizable Gaussian splatting method that addresses the limitations of existing approaches by incorporating geometric priors.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a reviewer characterization of the paper's contribution rather than evidence for it. The related work abstract describes a generalizable splatting framework that addresses degeneracies in existing methods through differentiable geometric priors on predicted 3D Gaussians, directly matching the claim; the novelty and prior-based framing are stated without overreaching.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 2.0,
+      "best_evidence": [
+        "d9eccf114cbb863a0eb71525193057a6dfd84c4f"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 2.0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The method is based on the NoPoSplat framework and introduces two new regularization losses to improve the estimation of the 3D Gaussians.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "C3 asserts the method builds on NoPoSplat and adds two new regularization losses. The G3Splat abstract supports the two-prior/regularization element (differentiable geometric priors keeping splats on their viewing rays and aligned to local surfaces), but does not mention NoPoSplat; it instead describes an architecture-agnostic framework tested on DUSt3R-style and VGGT-style backbones. So the 'two losses/priors' part aligns, while the 'NoPoSplat' part is unsupported, yielding partial support.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 2.0,
+      "best_evidence": [
+        "d9eccf114cbb863a0eb71525193057a6dfd84c4f"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 2.0,
+          "weight": 1.0
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 3,
+    "related_works": 1,
+    "pairs_attempted": 3,
+    "pairs_completed": 3,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 3,
+      "claims_with_any_attempt": 3,
+      "claims_with_any_success": 3,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 3,
+      "claims_with_scored_evidence": 3,
+      "claims_with_decisive_evidence": 3,
+      "claims_with_supporting_evidence": 3,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 1.0,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 1.0
+    }
+  },
+  "errors": []
+}

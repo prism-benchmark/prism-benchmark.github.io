@@ -1,0 +1,43 @@
+{
+  "mode": "per_contribution",
+  "paper_year": 2025,
+  "queries": [
+    {
+      "id": "C1",
+      "query": "Learn generalizable pixel-aligned geometrically consistent 3D Gaussians sparse unposed images pose estimation surface-normal consistency orientation loss generalizable Gaussian splatting",
+      "status": "ok",
+      "count": 1
+    },
+    {
+      "id": "C2",
+      "query": "Learn generalizable pixel-aligned geometrically consistent 3D Gaussians sparse unposed images pose estimation pixel-alignment grid loss pose-free generalizable splatting",
+      "status": "ok",
+      "count": 1
+    },
+    {
+      "id": "C3",
+      "query": "Learn generalizable pixel-aligned geometrically consistent 3D Gaussians sparse unposed images pose estimation 2D surface-element Gaussian representation generalizable splatting",
+      "status": "ok",
+      "count": 0
+    }
+  ],
+  "candidate_pool_top30": [
+    {
+      "cand_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+      "title": "G3Splat: Geometrically Consistent Generalizable Gaussian Splatting",
+      "year": 2025,
+      "venue": "arXiv.org",
+      "abstract": "3D Gaussians have become a powerful scene representation for real-time splatting and high-quality novel-view synthesis. This has motivated generalizable splatting -- methods that adapt feed-forward geometry prediction networks to produce per-pixel Gaussians from a set of images. However, most generalizable splatting pipelines are supervised primarily through a view-synthesis loss to predict Gaussian orientation, anisotropic scale, opacity, and appearance in addition to their locations. We show that this learning objective is under-constrained. Models trained with view synthesis alone produce splats whose orientations and scales have no geometric connotation. The result is that, while producing decent view-synthesis performance, nearly all generalizable splatting methods produce geometrically inaccurate and misaligned Gaussians. We introduce G3Splat, a geometry-consistent generalizable splatting framework that addresses these degeneracies through differentiable geometric priors on the predicted 3D Gaussians, making the learning problem well-posed. These priors encourage the per-pixel splats to remain on their viewing rays and to orient themselves in accordance with local surfaces. Our priors are architecture-agnostic and can be incorporated into any previously studied geometric backbone for generalizable splatting, as well as different scene representations. We test G3Splat with both DUSt3R-style and VGGT-style backbones to predict pixel-aligned full-rank 3DGS as well as surfel-like 2DGS. Trained on RE10K, G3Splat produces Gaussian splats with significantly higher geometric fidelity than baselines, providing state-of-the-art novel-view depth, mesh reconstruction, and relative pose estimation performance while preserving novel-view synthesis quality, as evaluated on datasets such as ACID and ScanNet. Code and pretrained models are released on our project page.",
+      "url": "https://www.semanticscholar.org/paper/d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+      "open_access_pdf_url": "",
+      "embedding": null
+    }
+  ],
+  "stats": {
+    "total_candidates": 2,
+    "after_dedup": 2,
+    "after_nontechnical_filter": 2,
+    "after_year_filter": 1,
+    "final": 1
+  }
+}

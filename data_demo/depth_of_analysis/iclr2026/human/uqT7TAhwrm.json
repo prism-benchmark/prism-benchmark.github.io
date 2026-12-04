@@ -1,0 +1,378 @@
+{
+  "paper_id": "uqT7TAhwrm",
+  "reviews_analysis": {
+    "Human_1": [
+      {
+        "argument": "This paper introduces Delta-guided Two-stage Pruning (DTP), a training-free framework for visual token pruning in Mamba-based multimodal large language models.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Adaptation of pruning for Mamba’s state-space mechanism, clearly distinct from Transformer-specific attention-based approaches.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Two-stage pruning strategy is empirically well-motivated by variance and implicit-attention statistics.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Extensive ablations validating design choices and demonstrating robustness.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The method performs pruning during inference without any retraining or fine-tuning, which makes it practically deployable.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The layer selection heuristic (15th & 45th) is empirical; a more formal justification or adaptive strategy could strengthen generality.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The analysis depth of implicit attention remains qualitative; quantitative correlation with pruning behavior would improve rigor.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "While FLOPs reduction is well-documented, real-world inference latency (wall-clock time) is not reported.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Limited baselines are included.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "There are many works that should be considered for comparison, e.g. PyramidKV [a], VL-cache [b], etc.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Novelty is limited, where the methods/motivation are borrowed from the transformer-based research work.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      }
+    ],
+    "Human_2": [
+      {
+        "argument": "This paper proposes Delta-guided Two Stage Pruning (DTP), a pruning framework designed for Mamba-based multimodal large language models (MLLMs).",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The method estimates token importance using the Mamba-specific internal parameter ∆t, enabling selective pruning in early layers and complete pruning in late layers.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Experiments on Cobra and RoboMamba demonstrate that DTP can reduce FLOPs by nearly 50% with minimal accuracy degradation.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The study further analyzes implicit attention patterns in Mamba, providing insight into token dynamics across layers.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Proposes a new pruning paradigm specifically designed for Mamba-based models rather than Transformer-based ones.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Experiments are comprehensive, covering both Cobra and RoboMamba across multiple benchmarks.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The two-stage pruning strategy is intuitively reasonable and empirically validated.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Provides interesting analysis of implicit attention patterns in Mamba, offering new perspectives on token behavior.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Limited theoretical justification for ∆t as a universal token importance indicator; the claim is mostly empirical.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The computational overhead of computing ∆t during inference is not discussed; clarity on latency gain beyond FLOPs would be beneficial.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "Comparison with non-pruning efficiency techniques (e.g., token merging, KV cache optimization) is missing.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Some figures and analysis (e.g., implicit attention) could be better interpreted to help readers grasp the practical implications.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "If authors address my concerns, I will consider raising my score.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      }
+    ],
+    "Human_3": [
+      {
+        "argument": "This paper introduces DTP (Delta-guided Two stage Pruning), a novel and effective token pruning framework designed for Mamba-based Multimodal Large Language Models (MLLMs) to reduce the high computational cost of the prefill stage, which is dominated by a large number of visual tokens.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The core idea is to leverage an internal, input-dependent parameter of the Mamba architecture, Δt, to estimate the importance of each visual token without requiring any retraining.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The proposed DTP method employs a two-stage strategy, beginning with selective pruning at an early layer (the 15th), where a portion of the least important visual tokens are discarded.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This is followed by complete pruning at a late layer (the 45th), where all remaining visual tokens are removed.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "their contributions become negligible in deeper layers as implicit attention patterns diminish.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Extensive experiments on two Mamba-based MLLMs (Cobra and RoboMamba) demonstrate that DTP can reduce computation (FLOPs) by nearly 50% while incurring minimal performance degradation, significantly outperforming adapted Transformer-based pruning methods.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The paper addresses a relevant and important problem: the inference inefficiency of Mamba-based MLLMs.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "It is intrinsically tied to the Mamba architecture by using the Δt parameter for importance scoring, a concept not applicable to Transformers.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The design choices, particularly the selection of the 15th and 45th layers for pruning, are not made ad-hoc.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "They are convincingly supported by a careful analysis of the model's internal state, which adds a layer of interpretability and principle to the method.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The method achieves a remarkable balance between computational reduction and performance preservation.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "A nearly 50% reduction in FLOPs with an average performance drop of less than 1 point (on the Cobra model) is a very strong result.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The comprehensive ablation studies further solidify the paper's claims.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "The specific layers for pruning (15th and 45th) were empirically identified for the Cobra and RoboMamba models, which appear to have around 64 layers.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "It is unclear how these specific layer indices would generalize to Mamba-based models of different depths (e.g., a 48-layer or 96-layer model).",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "While the methodology for finding these layers (analyzing the standard deviation of Δt) seems general, the paper could be strengthened by framing it as a general \"recipe\" and discussing how it would apply to other architectures.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The evaluation relies exclusively on FLOPs as a metric for computational cost.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "While FLOPs are a good hardware-agnostic proxy, they do not always translate linearly to wall-clock speedup due to factors like memory access patterns and GPU kernel optimizations.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Including actual latency measurements ( ms/token or similar) would provide a more practical and complete picture of the efficiency gains.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The experiments show results for keep ratios r of 0.9 and 0.5.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "A more detailed analysis of the trade-off between performance and the keep ratio r would be beneficial.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "A plot showing how the average performance gracefully degrades as r is decreased would give readers a better sense of the method's sensitivity to this hyperparameter.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "It is recommended to include a comparison and discussion with these methods.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      }
+    ],
+    "Human_4": [
+      {
+        "argument": "This paper targets the inference-efficiency bottleneck of Mamba-based Multimodal Large Language Models (MLLMs) and proposes Delta-guided Two-stage Pruning (DTP): early top-k retention of visual tokens and late complete removal, performed entirely at inference without retraining.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Guided by the Δt based token importance, the authors select layer 15 for selective pruning and layer 45 for complete pruning.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Experiments on Cobra and RoboMamba indicate that DTP can reduce FLOPs by approximately 50% while maintaining competitive accuracy.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Architecture-aligned pruning signal: Avoids modifying model structure or additional training; the target layers are determined via forward passes only.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Two-stage design: Preserves sufficient early visual information while removing later-layer redundancy, substantially improving efficiency.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The 15/45 choices hinge on layer-wise standard deviation of Δt-derived token importance computed on a calibration dataset; the authors mention a VQAv2 subset but disclose neither its size nor sampling strategy.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Please detail these and validate on multiple, distinct calibration datasets.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "A natural ablation by perturbing the pruning layers is missing: plots show a Std_ℓ valley near layer 15 and another around layers 30–35, yet no experiments/discussion evaluate these alternatives.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Reporting the post-pruning standard-deviation profiles would further substantiate the effectiveness of the proposed selection.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "In Table 5, clarify the comparison between complete pruning and disable complete pruning: in the latter, what pruning rate is used, or is it the vanilla model?",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "It is recommended that the authors provide experimental results with different pruning rates to demonstrate the effectiveness of their approach; the main results only include (r=0.9) and (r=0.5).",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Beyond FLOPs, include wall-clock latency (with prefill/decoding breakdown) and memory footprint; the two-stage paradigm may affect prefill and decode differently even under the same global token compression.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors should provide details such as the sampling parameters of the specific experiments to improve the reproducibility of the paper.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      }
+    ]
+  },
+  "usage_stats": {
+    "prompt_tokens": 13352,
+    "completion_tokens": 6843,
+    "total_tokens": 20195
+  }
+}

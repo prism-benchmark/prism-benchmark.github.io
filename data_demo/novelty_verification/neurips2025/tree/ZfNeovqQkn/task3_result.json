@@ -1,0 +1,269 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The paper introduces a novel approach to generalizable Gaussian splatting by addressing key limitations in existing methods, such as over-parameterization and training instability."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The paper lacks a clear and systematic articulation of its novel contributions, particularly in the abstract and introduction, which limits the reader's ability to grasp the significance of the work."
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The absence of a detailed comparison with existing frameworks and a discussion of the method's limitations further weakens the paper's impact."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+      "text": "Title: SelfSplat: Pose-Free and 3D Prior-Free Generalizable 3D Gaussian Splatting\n\nAbstract: We propose SelfSplat, a novel 3D Gaussian Splatting model designed to perform pose-free and 3D prior-free generalizable 3D reconstruction from unposed multi-view images. These settings are inherently ill-posed due to the lack of ground-truth data, learned geometric information, and the need to achieve accurate 3D reconstruction without finetuning, making it difficult for conventional methods to achieve high-quality results. Our model addresses these challenges by effectively integrating explicit 3D representations with self-supervised depth and pose estimation techniques, resulting in reciprocal improvements in both pose accuracy and 3D reconstruction quality. Furthermore, we incorporate a matching-aware pose estimation network and a depth refinement module to enhance geometry consistency across views, ensuring more accurate and stable 3D reconstructions. To present the performance of our method, we evaluated it on large-scale real-world datasets, including RealEstate10K, ACID, and DL3DV. SelfSplat achieves superior results over previous state-of-the-art methods in both appearance and geometry quality, also demonstrates strong cross-dataset generalization capabilities. Extensive ablation studies and analysis also validate the effectiveness of our proposed methods. Code and pretrained models are available at https://gynjn.github.io/selfsplat/.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "d61ca1c3b8fd7294d6f811074f54ed7acd996a20",
+      "text": "Title: G4Splat: Geometry-Guided Gaussian Splatting with Generative Prior\n\nAbstract: Despite recent advances in leveraging generative prior from pre-trained diffusion models for 3D scene reconstruction, existing methods still face two critical limitations. First, due to the lack of reliable geometric supervision, they struggle to produce high-quality reconstructions even in observed regions, let alone in unobserved areas. Second, they lack effective mechanisms to mitigate multi-view inconsistencies in the generated images, leading to severe shape-appearance ambiguities and degraded scene geometry. In this paper, we identify accurate geometry as the fundamental prerequisite for effectively exploiting generative models to enhance 3D scene reconstruction. We first propose to leverage the prevalence of planar structures to derive accurate metric-scale depth maps, providing reliable supervision in both observed and unobserved regions. Furthermore, we incorporate this geometry guidance throughout the generative pipeline to improve visibility mask estimation, guide novel view selection, and enhance multi-view consistency when inpainting with video diffusion models, resulting in accurate and consistent scene completion. Extensive experiments on Replica, ScanNet++, DeepBlending and Mip-NeRF 360 show that our method consistently outperforms existing baselines in both geometry and appearance reconstruction, particularly for unobserved regions. Moreover, our method naturally supports single-view inputs and unposed videos, with strong generalizability in both indoor and outdoor scenarios with practical real-world applicability. The project page is available at https://dali-jack.github.io/g4splat-web/.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "accurate",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The sentence is a reviewer claim summarizing the paper's contribution (a novel generalizable Gaussian splatting approach addressing limitations of existing methods), not itself evidentiary support. The SelfSplat related work corroborates the general framing — generalizable 3DGS in pose-free, prior-free settings is described as inherently ill-posed and difficult for conventional methods — but its abstract does not mention over-parameterization or training instability specifically, so the named limitations are only partially supported by the provided evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "d61ca1c3b8fd7294d6f811074f54ed7acd996a20",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim (a summary statement) about the reviewed paper, not a piece of evidence, so claim=1 and proof=0. The provided related work (G4Splat) concerns generative-prior reconstruction and its limits (unreliable geometric supervision, multi-view inconsistency in diffusion-generated images); it does not discuss over-parameterization of 3D Gaussians or training instability in generalizable splatting. The related work neither supports nor contradicts the specific limitations cited, so the evidence is missing and the claim is unverifiable against it.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim about the paper's presentation (unclear articulation of contributions in abstract/introduction), but it offers no supporting evidence. The supplied related work (SelfSplat) is a separate paper on pose-free generalizable 3DGS and says nothing about the reviewed paper's abstract or introduction, so it cannot confirm or contradict the claim. Calibration is unjudgeable without evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "d61ca1c3b8fd7294d6f811074f54ed7acd996a20",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim about the paper's presentation, but no supporting evidence is cited. The related work (G4Splat) is a different paper whose abstract is well organized around explicit limitations and contributions, so it neither confirms nor contradicts anything about the reviewed paper's articulation of its own contributions. The review claim is therefore unverifiable from the provided text, and its strength (asserting a systemic clarity failure) cannot be calibrated.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer criticism (a claim) that the paper lacks detailed comparisons with existing frameworks and a discussion of its limitations, and it does not itself furnish evidence for another claim (proof=0). The related work provided is the SelfSplat abstract, which describes a distinct paper that does report SOTA comparisons and ablation studies; it does not directly verify or refute whether the paper under review contains such comparisons. Because the claim is a negative assertion about the specific paper under review and the supplied related work concerns a different method, there is insufficient evidence to confirm or contradict it.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "d61ca1c3b8fd7294d6f811074f54ed7acd996a20",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim about the paper (missing detailed comparison with existing frameworks and missing discussion of limitations), but it cites no supporting evidence, and the retrieved related work (G4Splat) is an unrelated paper that says nothing about this paper's comparisons or limitation discussions. With no verifiable evidence either way, the claim cannot be assessed for alignment or calibration.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The paper introduces a novel approach to generalizable Gaussian splatting by addressing key limitations in existing methods, such as over-parameterization and training instability.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The sentence is a reviewer claim summarizing the paper's contribution (a novel generalizable Gaussian splatting approach addressing limitations of existing methods), not itself evidentiary support. The SelfSplat related work corroborates the general framing — generalizable 3DGS in pose-free, prior-free settings is described as inherently ill-posed and difficult for conventional methods — but its abstract does not mention over-parameterization or training instability specifically, so the named limitations are only partially supported by the provided evidence.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "d61ca1c3b8fd7294d6f811074f54ed7acd996a20",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim (a summary statement) about the reviewed paper, not a piece of evidence, so claim=1 and proof=0. The provided related work (G4Splat) concerns generative-prior reconstruction and its limits (unreliable geometric supervision, multi-view inconsistency in diffusion-generated images); it does not discuss over-parameterization of 3D Gaussians or training instability in generalizable splatting. The related work neither supports nor contradicts the specific limitations cited, so the evidence is missing and the claim is unverifiable against it.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.5,
+      "best_evidence": [
+        "dd1a1cfeedd186fd9494569073352e8e831657cd",
+        "d61ca1c3b8fd7294d6f811074f54ed7acd996a20"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+          "score": 1.0,
+          "weight": 0.5
+        },
+        {
+          "related_paper_id": "d61ca1c3b8fd7294d6f811074f54ed7acd996a20",
+          "score": 0.0,
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The paper lacks a clear and systematic articulation of its novel contributions, particularly in the abstract and introduction, which limits the reader's ability to grasp the significance of the work.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim about the paper's presentation (unclear articulation of contributions in abstract/introduction), but it offers no supporting evidence. The supplied related work (SelfSplat) is a separate paper on pose-free generalizable 3DGS and says nothing about the reviewed paper's abstract or introduction, so it cannot confirm or contradict the claim. Calibration is unjudgeable without evidence.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "d61ca1c3b8fd7294d6f811074f54ed7acd996a20",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim about the paper's presentation, but no supporting evidence is cited. The related work (G4Splat) is a different paper whose abstract is well organized around explicit limitations and contributions, so it neither confirms nor contradicts anything about the reviewed paper's articulation of its own contributions. The review claim is therefore unverifiable from the provided text, and its strength (asserting a systemic clarity failure) cannot be calibrated.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.0,
+      "best_evidence": [
+        "dd1a1cfeedd186fd9494569073352e8e831657cd",
+        "d61ca1c3b8fd7294d6f811074f54ed7acd996a20"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+          "score": 0.0,
+          "weight": 0.5
+        },
+        {
+          "related_paper_id": "d61ca1c3b8fd7294d6f811074f54ed7acd996a20",
+          "score": 0.0,
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The absence of a detailed comparison with existing frameworks and a discussion of the method's limitations further weakens the paper's impact.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer criticism (a claim) that the paper lacks detailed comparisons with existing frameworks and a discussion of its limitations, and it does not itself furnish evidence for another claim (proof=0). The related work provided is the SelfSplat abstract, which describes a distinct paper that does report SOTA comparisons and ablation studies; it does not directly verify or refute whether the paper under review contains such comparisons. Because the claim is a negative assertion about the specific paper under review and the supplied related work concerns a different method, there is insufficient evidence to confirm or contradict it.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "d61ca1c3b8fd7294d6f811074f54ed7acd996a20",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim about the paper (missing detailed comparison with existing frameworks and missing discussion of limitations), but it cites no supporting evidence, and the retrieved related work (G4Splat) is an unrelated paper that says nothing about this paper's comparisons or limitation discussions. With no verifiable evidence either way, the claim cannot be assessed for alignment or calibration.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.0,
+      "best_evidence": [
+        "dd1a1cfeedd186fd9494569073352e8e831657cd",
+        "d61ca1c3b8fd7294d6f811074f54ed7acd996a20"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+          "score": 0.0,
+          "weight": 0.5
+        },
+        {
+          "related_paper_id": "d61ca1c3b8fd7294d6f811074f54ed7acd996a20",
+          "score": 0.0,
+          "weight": 0.5
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 3,
+    "related_works": 2,
+    "pairs_attempted": 6,
+    "pairs_completed": 6,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 3,
+      "claims_with_any_attempt": 3,
+      "claims_with_any_success": 3,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 3,
+      "claims_with_scored_evidence": 3,
+      "claims_with_decisive_evidence": 0,
+      "claims_with_supporting_evidence": 0,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 0.0,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 2.0
+    }
+  },
+  "errors": []
+}

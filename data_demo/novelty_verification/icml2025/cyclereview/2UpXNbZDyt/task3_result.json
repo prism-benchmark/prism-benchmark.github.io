@@ -1,0 +1,557 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The paper lacks novelty. The method is based on the power method, which is a well-known method for solving eigenvalue problems."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The method is also based on the use of neural networks to approximate the eigenfunction, which has been done in previous work."
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The main contribution of the paper is the use of spectral transformations to improve the convergence of the power method. However, this is also a well-known technique that has been used in previous work."
+    },
+    {
+      "review_sentence_id": "C4",
+      "text": "The novelty is limited. The paper is based on the power method and the power method neural network (PMNN), and the proposed method is a combination of deflation projection and filter transform."
+    },
+    {
+      "review_sentence_id": "C5",
+      "text": "The deflation projection is a well-known technique in the literature, and the filter transform is also a common technique in numerical linear algebra. The novelty is limited."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+      "text": "Title: STNet: Spectral Transformation Network for Solving Operator Eigenvalue Problem\n\nAbstract: Operator eigenvalue problems play a critical role in various scientific fields and engineering applications, yet numerical methods are hindered by the curse of dimensionality. Recent deep learning methods provide an efficient approach to address this challenge by iteratively updating neural networks. These methods'performance relies heavily on the spectral distribution of the given operator: larger gaps between the operator's eigenvalues will improve precision, thus tailored spectral transformations that leverage the spectral distribution can enhance their performance. Based on this observation, we propose the Spectral Transformation Network (STNet). During each iteration, STNet uses approximate eigenvalues and eigenfunctions to perform spectral transformations on the original operator, turning it into an equivalent but easier problem. Specifically, we employ deflation projection to exclude the subspace corresponding to already solved eigenfunctions, thereby reducing the search space and avoiding converging to existing eigenfunctions. Additionally, our filter transform magnifies eigenvalues in the desired region and suppresses those outside, further improving performance. Extensive experiments demonstrate that STNet consistently outperforms existing learning-based methods, achieving state-of-the-art performance in accuracy.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "4959bff18509a4ba7de2006e8b592d5c47ea76c1",
+      "text": "Title: Applied Parallel Computing. State of the Art in Scientific Computing, 8th International Workshop, PARA 2006, Umeå, Sweden, June 18-21, 2006, Revised Selected Papers",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+      "text": "Title: Revisiting Orbital Minimization Method for Neural Operator Decomposition\n\nAbstract: Spectral decomposition of linear operators plays a central role in many areas of machine learning and scientific computing. Recent work has explored training neural networks to approximate eigenfunctions of such operators, enabling scalable approaches to representation learning, dynamical systems, and partial differential equations (PDEs). In this paper, we revisit a classical optimization framework from the computational physics literature known as the \\emph{orbital minimization method} (OMM), originally proposed in the 1990s for solving eigenvalue problems in computational chemistry. We provide a simple linear-algebraic proof of the consistency of the OMM objective, and reveal connections between this method and several ideas that have appeared independently across different domains. Our primary goal is to justify its broader applicability in modern learning pipelines. We adapt this framework to train neural networks to decompose positive semidefinite operators, and demonstrate its practical advantages across a range of benchmark tasks. Our results highlight how revisiting classical numerical methods through the lens of modern theory and computation can provide not only a principled approach for deploying neural networks in numerical simulation, but also effective and scalable tools for machine learning.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The paper explicitly states it is inspired by the power method and calls it a 'classical algorithm,' confirming the power method is well-known. However, the claim that the paper 'lacks novelty' is overstated: STNet introduces novel spectral transformation components (deflation projection and filter transform) within a neural network framework that existing methods did not employ, addressing the spectral-distribution limitation identified in the paper. The reviewer's reasoning that reliance on the power method implies no novelty ignores these added contributions.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "4959bff18509a4ba7de2006e8b592d5c47ea76c1",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim about the paper's novelty, but it supplies no citation or evidence, and the only related-work item provided is a bare proceedings title with no content on the power method, so the novelty claim cannot be verified against the evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+      "classification": {
+        "claim": 1,
+        "proof": 1
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer novelty critique of the paper, and it supplies its own premise (that the method rests on the well-known power method, which the paper's Preliminaries section indeed presents as the basis). However, the provided related work is about the orbital minimization method, not the power method, and says nothing about what STNet adds beyond existing spectral-transformation literature. It shows only that revisiting a classical numerical method can be a legitimate contribution, which neither confirms nor refutes the specific novelty judgment, so the evidence is unverifiable for this claim and confidence cannot be calibrated.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "N/A",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The sentence is a reviewer claim about the paper's approach. The provided abstract confirms STNet updates neural networks iteratively, supporting the 'neural network approximation' half of the claim, but it offers no evidence that this was established in prior work, so support is only partial. The claim is also too general (and weakly worded) to assess calibration against the given text.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "4959bff18509a4ba7de2006e8b592d5c47ea76c1",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim about the paper: STNet's approach of approximating eigenfunctions with neural networks has precedent in prior work. The provided related work evidence is only the title of a 2006 parallel computing proceedings (PARA 2006), which contains no information about neural networks or eigenvalue methods, so the claim cannot be verified against this evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a reviewer claim characterizing the paper's approach (neural-network approximation of eigenfunctions) as pre-existing. The related abstract explicitly states that recent work has explored training neural networks to approximate eigenfunctions of linear operators, so the claim of prior art is directly supported. The reviewer's modest wording ('has been done in previous work') matches the evidence without overreaching.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The first half of the sentence is confirmed by the provided text: the abstract and introduction both state that STNet applies spectral transformations (deflation projection and filter transform) on the original operator to make the power-method-style iteration easier, so the attribution of this contribution is aligned. The second half ('well-known technique already used in previous work') is not supported by any of the supplied evidence; the provided text actually asserts the opposite, that 'existing approaches do not optimize spectral properties through such transformations' because the spectrum is initially unknown. No citation or prior-work evidence is given for the novelty-negating part, so support is only partial and the flat assertion of prior art is stronger than the evidence allows. The sentence is a reviewer claim and supplies no evidence itself.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "4959bff18509a4ba7de2006e8b592d5c47ea76c1",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The review sentence claims spectral transformations are a 'well-known technique used in previous work,' which is a claim about the paper's novelty. The related work is a 2006 proceedings title on parallel scientific computing (PARA 2006). While this proceedings falls within the general domain of eigenvalue and scientific computing, the title alone does not specifically mention spectral transformations or the power method, so the link is tangential. The reviewer's language ('well-known') is stronger than what a generic proceedings title can confirm, making the claim somewhat overstated relative to the provided evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The reviewer claims spectral transformations for improving power-method convergence are a well-known technique from prior work. The provided related-work evidence (Orbital Minimization Method for Neural Operator Decomposition) is in the same eigenvalue-problem domain and also revisits a classical numerical method for neural operator learning, but it addresses orbital minimization, not spectral transformations or the power method specifically. The relation is thematic (classical eigenvalue techniques adapted to neural networks) rather than direct, so the 'well-known' characterization is not conclusively supported by this evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "accurate",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The sentence is a reviewer novelty judgment about the paper. The abstract and introduction confirm the descriptive half: STNet is explicitly 'inspired by the power method and the power method neural network (Yang et al., 2023)' and its two modules are deflation projection and filter transform, both presented as adaptations of standard numerical-linear-algebra tools (Saad, 2011; Watkins, 2007). So the claim that the method is a combination of existing techniques is well grounded. However, the paper also frames a genuine contribution - using learned approximate eigenpairs to drive spectral transformations during iteration, which the authors present as absent from prior approaches - so the evidence supports 'incremental components' but does not by itself establish 'novelty is limited' as a conclusion. The hedged wording ('limited') is proportionate to that mixed evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "4959bff18509a4ba7de2006e8b592d5c47ea76c1",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The related work item is only the title of a 2006 conference proceedings (PARA 2006 on Applied Parallel Computing) with no substantive content about power methods, PMNN, deflation projection, or filter transform. While the paper's own introduction confirms it is inspired by the power method and PMNN and uses deflation projection and filter transform, the provided related work evidence contains no information to verify or support the reviewer's judgment that the novelty is limited.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The review sentence claims STNet's novelty is limited because it combines the power method, PMNN, deflation projection, and filter transform. The provided related work (OMM paper) addresses orbital minimization for operator decomposition and does not discuss the power method, PMNN, deflation projection, or filter transform, so it offers no basis to verify or contradict the specific novelty claim.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C5",
+      "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The paper's own Preliminaries explicitly describes deflation projection as an established technique and the filter transform as 'widely used in numerical linear algebra,' both citing Saad (2011). The reviewer's factual observation that these are well-known/common techniques is directly supported by the paper's text. The concluding judgment that 'the novelty is limited' is a reasonable inference: the individual spectral-transform components are acknowledged as standard, and while the paper argues novelty in their iterative neural-network application, the reviewer's moderate phrasing ('limited' rather than 'absent') matches the evidence without overstatement.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C5",
+      "related_paper_id": "4959bff18509a4ba7de2006e8b592d5c47ea76c1",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim about the paper's limited novelty, arguing that deflation projection and filter transforms are standard tools. The only related-work evidence supplied is a proceedings volume title on applied parallel computing, which contains nothing about deflation, filter transforms, or their prior use in neural eigenvalue solvers. No substantive evidence is available to confirm or refute the novelty judgment, so alignment and calibration cannot be assessed.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C5",
+      "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The review sentence claims that deflation projection and filter transform are well-known/common techniques, limiting novelty. The provided related work paper concerns the Orbital Minimization Method (OMM) for neural operator decomposition, which is a distinct technique. It does not discuss or reference deflation projection or filter transforms, so it neither supports nor contradicts the reviewer's claim that those specific techniques are commonplace. The evidence is insufficient to verify the novelty assessment.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The paper lacks novelty. The method is based on the power method, which is a well-known method for solving eigenvalue problems.",
+      "classification": {
+        "claim": 1,
+        "proof": 1
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The paper explicitly states it is inspired by the power method and calls it a 'classical algorithm,' confirming the power method is well-known. However, the claim that the paper 'lacks novelty' is overstated: STNet introduces novel spectral transformation components (deflation projection and filter transform) within a neural network framework that existing methods did not employ, addressing the spectral-distribution limitation identified in the paper. The reviewer's reasoning that reliance on the power method implies no novelty ignores these added contributions.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "4959bff18509a4ba7de2006e8b592d5c47ea76c1",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim about the paper's novelty, but it supplies no citation or evidence, and the only related-work item provided is a bare proceedings title with no content on the power method, so the novelty claim cannot be verified against the evidence.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer novelty critique of the paper, and it supplies its own premise (that the method rests on the well-known power method, which the paper's Preliminaries section indeed presents as the basis). However, the provided related work is about the orbital minimization method, not the power method, and says nothing about what STNet adds beyond existing spectral-transformation literature. It shows only that revisiting a classical numerical method can be a legitimate contribution, which neither confirms nor refutes the specific novelty judgment, so the evidence is unverifiable for this claim and confidence cannot be calibrated.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.3333333333333333,
+      "best_evidence": [
+        "65739099b833e22ee47581554b9236bf39a70222",
+        "4959bff18509a4ba7de2006e8b592d5c47ea76c1",
+        "8c11f5d6849626ddab3365d89eb0dccf5e38079d"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "4959bff18509a4ba7de2006e8b592d5c47ea76c1",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The method is also based on the use of neural networks to approximate the eigenfunction, which has been done in previous work.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The sentence is a reviewer claim about the paper's approach. The provided abstract confirms STNet updates neural networks iteratively, supporting the 'neural network approximation' half of the claim, but it offers no evidence that this was established in prior work, so support is only partial. The claim is also too general (and weakly worded) to assess calibration against the given text.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "4959bff18509a4ba7de2006e8b592d5c47ea76c1",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim about the paper: STNet's approach of approximating eigenfunctions with neural networks has precedent in prior work. The provided related work evidence is only the title of a 2006 parallel computing proceedings (PARA 2006), which contains no information about neural networks or eigenvalue methods, so the claim cannot be verified against this evidence.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a reviewer claim characterizing the paper's approach (neural-network approximation of eigenfunctions) as pre-existing. The related abstract explicitly states that recent work has explored training neural networks to approximate eigenfunctions of linear operators, so the claim of prior art is directly supported. The reviewer's modest wording ('has been done in previous work') matches the evidence without overreaching.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.0,
+      "best_evidence": [
+        "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+        "65739099b833e22ee47581554b9236bf39a70222",
+        "4959bff18509a4ba7de2006e8b592d5c47ea76c1"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "4959bff18509a4ba7de2006e8b592d5c47ea76c1",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The main contribution of the paper is the use of spectral transformations to improve the convergence of the power method. However, this is also a well-known technique that has been used in previous work.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The first half of the sentence is confirmed by the provided text: the abstract and introduction both state that STNet applies spectral transformations (deflation projection and filter transform) on the original operator to make the power-method-style iteration easier, so the attribution of this contribution is aligned. The second half ('well-known technique already used in previous work') is not supported by any of the supplied evidence; the provided text actually asserts the opposite, that 'existing approaches do not optimize spectral properties through such transformations' because the spectrum is initially unknown. No citation or prior-work evidence is given for the novelty-negating part, so support is only partial and the flat assertion of prior art is stronger than the evidence allows. The sentence is a reviewer claim and supplies no evidence itself.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "4959bff18509a4ba7de2006e8b592d5c47ea76c1",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The review sentence claims spectral transformations are a 'well-known technique used in previous work,' which is a claim about the paper's novelty. The related work is a 2006 proceedings title on parallel scientific computing (PARA 2006). While this proceedings falls within the general domain of eigenvalue and scientific computing, the title alone does not specifically mention spectral transformations or the power method, so the link is tangential. The reviewer's language ('well-known') is stronger than what a generic proceedings title can confirm, making the claim somewhat overstated relative to the provided evidence.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The reviewer claims spectral transformations for improving power-method convergence are a well-known technique from prior work. The provided related-work evidence (Orbital Minimization Method for Neural Operator Decomposition) is in the same eigenvalue-problem domain and also revisits a classical numerical method for neural operator learning, but it addresses orbital minimization, not spectral transformations or the power method specifically. The relation is thematic (classical eigenvalue techniques adapted to neural networks) rather than direct, so the 'well-known' characterization is not conclusively supported by this evidence.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.3333333333333333,
+      "best_evidence": [
+        "4959bff18509a4ba7de2006e8b592d5c47ea76c1",
+        "65739099b833e22ee47581554b9236bf39a70222",
+        "8c11f5d6849626ddab3365d89eb0dccf5e38079d"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "4959bff18509a4ba7de2006e8b592d5c47ea76c1",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+          "score": 1.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C4",
+      "text": "The novelty is limited. The paper is based on the power method and the power method neural network (PMNN), and the proposed method is a combination of deflation projection and filter transform.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The sentence is a reviewer novelty judgment about the paper. The abstract and introduction confirm the descriptive half: STNet is explicitly 'inspired by the power method and the power method neural network (Yang et al., 2023)' and its two modules are deflation projection and filter transform, both presented as adaptations of standard numerical-linear-algebra tools (Saad, 2011; Watkins, 2007). So the claim that the method is a combination of existing techniques is well grounded. However, the paper also frames a genuine contribution - using learned approximate eigenpairs to drive spectral transformations during iteration, which the authors present as absent from prior approaches - so the evidence supports 'incremental components' but does not by itself establish 'novelty is limited' as a conclusion. The hedged wording ('limited') is proportionate to that mixed evidence.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "4959bff18509a4ba7de2006e8b592d5c47ea76c1",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The related work item is only the title of a 2006 conference proceedings (PARA 2006 on Applied Parallel Computing) with no substantive content about power methods, PMNN, deflation projection, or filter transform. While the paper's own introduction confirms it is inspired by the power method and PMNN and uses deflation projection and filter transform, the provided related work evidence contains no information to verify or support the reviewer's judgment that the novelty is limited.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The review sentence claims STNet's novelty is limited because it combines the power method, PMNN, deflation projection, and filter transform. The provided related work (OMM paper) addresses orbital minimization for operator decomposition and does not discuss the power method, PMNN, deflation projection, or filter transform, so it offers no basis to verify or contradict the specific novelty claim.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.3333333333333333,
+      "best_evidence": [
+        "65739099b833e22ee47581554b9236bf39a70222",
+        "4959bff18509a4ba7de2006e8b592d5c47ea76c1",
+        "8c11f5d6849626ddab3365d89eb0dccf5e38079d"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "4959bff18509a4ba7de2006e8b592d5c47ea76c1",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C5",
+      "text": "The deflation projection is a well-known technique in the literature, and the filter transform is also a common technique in numerical linear algebra. The novelty is limited.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The paper's own Preliminaries explicitly describes deflation projection as an established technique and the filter transform as 'widely used in numerical linear algebra,' both citing Saad (2011). The reviewer's factual observation that these are well-known/common techniques is directly supported by the paper's text. The concluding judgment that 'the novelty is limited' is a reasonable inference: the individual spectral-transform components are acknowledged as standard, and while the paper argues novelty in their iterative neural-network application, the reviewer's moderate phrasing ('limited' rather than 'absent') matches the evidence without overstatement.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "4959bff18509a4ba7de2006e8b592d5c47ea76c1",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim about the paper's limited novelty, arguing that deflation projection and filter transforms are standard tools. The only related-work evidence supplied is a proceedings volume title on applied parallel computing, which contains nothing about deflation, filter transforms, or their prior use in neural eigenvalue solvers. No substantive evidence is available to confirm or refute the novelty judgment, so alignment and calibration cannot be assessed.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The review sentence claims that deflation projection and filter transform are well-known/common techniques, limiting novelty. The provided related work paper concerns the Orbital Minimization Method (OMM) for neural operator decomposition, which is a distinct technique. It does not discuss or reference deflation projection or filter transforms, so it neither supports nor contradicts the reviewer's claim that those specific techniques are commonplace. The evidence is insufficient to verify the novelty assessment.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.6666666666666666,
+      "best_evidence": [
+        "65739099b833e22ee47581554b9236bf39a70222",
+        "4959bff18509a4ba7de2006e8b592d5c47ea76c1",
+        "8c11f5d6849626ddab3365d89eb0dccf5e38079d"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "4959bff18509a4ba7de2006e8b592d5c47ea76c1",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 5,
+    "related_works": 3,
+    "pairs_attempted": 15,
+    "pairs_completed": 15,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 5,
+      "claims_with_any_attempt": 5,
+      "claims_with_any_success": 5,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 5,
+      "claims_with_scored_evidence": 5,
+      "claims_with_decisive_evidence": 2,
+      "claims_with_supporting_evidence": 2,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 0.4,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 3.0
+    }
+  },
+  "errors": []
+}

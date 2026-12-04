@@ -1,0 +1,182 @@
+{
+  "paper_id": "IfWKVF6LfY",
+  "source": "tree_icml2025",
+  "source_format": "tree_json",
+  "reviews_analysis": {
+    "TREE_ICML2025": [
+      {
+        "argument": "The paper introduces Reinforced Token Optimization (RTO), a novel framework for Reinforcement Learning from Human Feedback (RLHF) that models the problem as a KL-regularized Markov Decision Process (MDP) instead of the traditional bandit formulation.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "This approach enables a fine-grained, token-wise characterization of reward signals derived from offline preference data using Direct Preference Optimization (DPO).",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The authors argue that this formulation better aligns with the nature of PPO, a commonly used RL algorithm in RLHF, and demonstrate that RTO outperforms existing methods such as PPO, DPO, and R-DPO on benchmark datasets like AlpacaEval 2 and Arena-Hard.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The paper also highlights the improved data efficiency of RTO, which achieves comparable performance with significantly less training data compared to PPO.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The paper presents a clear and novel approach to RLHF by addressing a previously under-explored mismatch between the bandit-based formulation of RLHF and the MDP-based design of PPO.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The introduction of RTO, which leverages token-wise reward signals derived from DPO, is a significant contribution to the field.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The empirical results showing improvements over existing methods are compelling and suggest that the proposed framework has practical value.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper also provides a theoretical foundation for the MDP formulation, which adds depth to the proposed approach.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The methodology is not sufficiently detailed to ensure reproducibility, as critical implementation details such as hyperparameters, training configurations, and data preprocessing steps are not clearly described.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Additionally, the theoretical justification for the superiority of the token-wise MDP formulation over the sentence-level bandit approach is not fully elaborated, leaving some assumptions unexamined.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper also lacks a comprehensive discussion of limitations, potential biases in the data, and alternative interpretations of the results, which weakens the overall persuasiveness of the claims.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors should provide more detailed information on the experimental setup, including hyperparameters, training configurations, and data preprocessing steps, to ensure reproducibility.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "A more thorough theoretical analysis of the MDP formulation and its advantages over the bandit approach would strengthen the paper's contribution.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Additionally, the paper should address potential biases in the human preference data used and discuss how these might affect the results.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Clarifying the assumptions behind the effectiveness of token-wise reward signals and the theoretical guarantees of the RTO algorithm would also enhance the credibility of the findings.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper presents a sound technical approach with a clear theoretical foundation and empirical validation.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "However, the lack of detailed methodology and theoretical justification limits the robustness of the claims.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The results are promising, but the absence of comprehensive analysis and reproducibility details reduces the overall soundness of the work.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper is generally well-structured and presents its contributions clearly.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "However, the lack of detailed descriptions of the methodology and the absence of a thorough discussion of limitations and alternative interpretations reduce the clarity and completeness of the presentation.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The writing is clear, but the paper could benefit from more detailed explanations of key assumptions and implementation details.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper makes a meaningful contribution to the field of RLHF by introducing RTO, a novel framework that addresses a previously under-explored issue in the alignment of LLMs with human preferences.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The empirical results demonstrate the effectiveness of the approach, and the theoretical foundation adds value to the discussion.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "However, the lack of a comprehensive theoretical analysis and detailed methodology limits the full impact of the contribution.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper presents a novel and promising approach to RLHF with empirical results that support its claims.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "However, it requires improvements in methodology description, theoretical justification, and discussion of limitations to fully meet the standards of a high-quality publication.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The assessment is based on a thorough review of the paper and the provided Q&A pairs.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 0
+      },
+      {
+        "argument": "While the paper presents a novel and promising approach, the lack of detailed methodology and theoretical analysis introduces some uncertainty in the evaluation.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      }
+    ]
+  },
+  "usage_stats": {
+    "prompt_tokens": 5687,
+    "completion_tokens": 2936,
+    "total_tokens": 8623
+  }
+}

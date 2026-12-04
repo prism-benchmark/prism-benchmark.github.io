@@ -1,0 +1,290 @@
+{
+  "paper_id": "2UpXNbZDyt",
+  "source": "reviewer2_icml2025",
+  "source_format": "reviewer2_txt",
+  "reviews_analysis": {
+    "REVIEWER2_ICML2025": [
+      {
+        "argument": "The paper introduces Spectral Transformation Network (STNet), a deep learning-based approach for solving operator eigenvalue problems.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Building upon classical numerical methods like the power method, deflation projection, and filter transforms, the authors integrate these techniques into a neural network framework to improve convergence and accuracy.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The method leverages approximate eigenvalues and eigenvectors obtained during training to apply dynamic spectral transformations, which adjust the operator's spectral distribution for more efficient learning.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "STNet is tested on several benchmark problems—including the Harmonic operator, Schrödinger oscillator, and Fokker-Planck equations—showing competitive performance relative to existing deep learning-based methods such as PMNN, NeuralEF, and NeuralSVD.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The experiments emphasize improvements in handling high-dimensional problems and avoiding mode collapse among eigenfunctions.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The paper clearly identifies the challenge of slow convergence in deep learning-based eigenvalue solvers due to poor spectral separation and motivates the integration of classical numerical techniques to address this issue.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The incorporation of deflation projection and filter transforms from numerical linear algebra into a deep learning framework is a notable strength.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "These components help avoid mode collapse and improve convergence behavior.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "The experiments cover multiple domains (Harmonic, Schrödinger, Fokker-Planck), varying dimensions (1D–5D), and compare against relevant baselines.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Results suggest that STNet performs well in high-dimensional settings where traditional methods face scalability issues.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper demonstrates that STNet outperforms alternatives in high-dimensional problems, such as the 5D Harmonic operator, where the accuracy gains are several orders of magnitude greater.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The integration of classical numerical techniques into a deep learning framework lacks formal theoretical support.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The paper does not rigorously analyze whether the deflation and filter operations are compatible with the stochastic nature of neural network training or how they affect the loss landscape.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The choice of the tuning parameter ξ in the filter transform is crucial for performance, yet the paper provides minimal analysis of its impact on convergence or accuracy.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "No systematic study of ξ's influence is presented.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Key aspects of the algorithm, such as how the inverse operator (L - σ I)^{-1} is approximated via a loss function, lack clarity.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The paper does not explain how this inversion is stabilized or how the non-invertibility of L is managed.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Although the paper notes that NeuralEF suffers from numerical instability in high dimensions due to cumulative errors in orthogonalization, it does not elaborate on how STNet avoids similar pitfalls or quantify the differences in their orthogonalization procedures.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The reported results, especially in high-dimensional settings, are not accompanied by confidence intervals or statistical significance tests.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The extreme accuracy claims (e.g., 6.3×10^{-10}) raise questions about reproducibility and validation.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "In Algorithm 1, Line 5, the step (L - σ I)p_k = v_{k-1} assumes invertibility of the operator L.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "How is this assumption enforced in practice, and what safeguards are in place to prevent divergence or numerical instability when L is ill-conditioned or non-invertible?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Equation (9) defines the deflation projection using the adjoint Q*_{i-1}.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "How is this adjoint explicitly constructed, and what functional space or inner product is assumed for the reconstruction of functions from the span of {ṽ_1, …, ṽ_{i-1}}?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "In Equation (10), the denominator contains terms like (L - (λ_{i0} + ξ)I), which might become nearly singular if the actual spectrum of L is close to λ_{i0} + ξ.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "How is this situation mitigated in practice?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Equation (7) defines the approximate eigenvalues using ⟨ṽ_i, Lṽ_i⟩ / ⟨ṽ_i, ṽ_i⟩, which deviates from the standard Rayleigh quotient.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Why is this modified version preferred, and is it theoretically sound for non-self-adjoint operators?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper asserts that NeuralEF suffers from numerical instability in high dimensions due to cumulative errors in orthogonalization.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Please provide quantitative diagnostics or comparisons showing this instability versus STNet's behavior.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "While the paper highlights success in up to 5D problems, it does not explore how STNet behaves in even higher dimensions or under more complex operators, limiting the generality of the conclusions.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The experiments are performed under idealized conditions.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "The paper does not investigate how STNet responds to noisy input data or perturbations in the operator definition, which are common in real-world applications.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The paper does not discuss the interpretability of the learned filters or deflations, nor does it generalize the method to broader classes of operators beyond the tested examples.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Despite the technical novelty, the paper omits a dedicated ethics section, leaving open questions regarding the societal implications of deploying such models in safety-critical systems or resource-constrained environments.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 0
+      },
+      {
+        "argument": "The paper lacks sufficient detail on the implementation pipeline, including source code availability, hyperparameter tuning protocols, and random seed settings, which hinders independent reproduction of the results.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "While the paper presents a compelling method and supports its claims with empirical results, the lack of theoretical grounding and insufficient discussion of implementation nuances limit the soundness of the approach.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The integration of classical numerical techniques into a deep learning framework for eigenvalue problems is a meaningful contribution.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "However, the novelty is somewhat diluted by the fact that these techniques are well-known in the numerical analysis community.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper makes strong empirical claims, but without deeper theoretical analysis or clearer implementation details, confidence in the robustness and generalizability of the method is moderate.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper presents a useful extension of existing methods for solving operator eigenvalue problems, particularly in high-dimensional contexts.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "While it has important gaps in theory and reproducibility, the empirical results are convincing enough to warrant acceptance, pending clarification of the unresolved questions.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper introduces a novel and practically useful method for solving operator eigenvalue problems using deep learning, combining established numerical techniques with modern machine learning.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Its empirical results are impressive, especially in high-dimensional settings.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "However, the lack of theoretical justification, unclear implementation details, and limited discussion of robustness and generalization leave room for skepticism.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "These issues, though serious, do not invalidate the main contribution, hence a rating of 7.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      }
+    ]
+  },
+  "usage_stats": {
+    "prompt_tokens": 12194,
+    "completion_tokens": 5880,
+    "total_tokens": 18074
+  }
+}

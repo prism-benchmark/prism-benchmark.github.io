@@ -1,0 +1,183 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "SPARKLE's three-axis framework is well-motivated and provides actionable insights into model behavior, distinguishing it from prior work focused on aggregate accuracy metrics."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "SPARKLE offers a meaningful advance in diagnosing LLM reasoning capabilities, particularly in isolating plan-following, knowledge use, and subproblem resolution. However, the novelty is partially undermined by the lack of clear differentiation from prior frameworks."
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The paper introduces SPARKLE, a novel and comprehensive framework for evaluating LLM reasoning, and proposes SparkleRL-PSS, a practical two-stage RL pipeline."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+      "text": "Title: Beyond Accuracy: Dissecting Mathematical Reasoning for LLMs Under Reinforcement Learning\n\nAbstract: Reinforcement learning (RL) has become the dominant paradigm for improving the performance of language models on complex reasoning tasks. Despite the substantial empirical gains demonstrated by RL-based training methods like GRPO, a granular understanding of why and how RL enhances performance is still lacking. To bridge this gap, we introduce SPARKLE, a fine-grained analytic framework to dissect the effects of RL across three key dimensions: (1) plan following and execution, (2) knowledge integration, and (3) chain of subproblems. Using this framework, we gain insights beyond mere accuracy. For instance, providing models with explicit human-crafted, step-by-step plans can surprisingly degrade performance on the most challenging benchmarks, yet RL-tuned models exhibit greater robustness, experiencing markedly smaller performance drops than base or SFT models. This suggests that RL may not primarily enhance the execution of external plans but rather empower models to formulate and follow internal strategies better suited to their reasoning processes. Conversely, we observe that RL enhances models'ability to integrate provided knowledge into their reasoning process, yielding consistent gains across diverse tasks. Finally, we study whether difficult problems -- those yielding no RL signals and mixed-quality reasoning traces -- can still be effectively used for training. We introduce SparkleRL-PSS, a multi-stage RL pipeline that reuses hard problems with partial step scaffolding, guiding exploration effectively without additional data generation. Together, our findings provide a principled foundation for understanding how RL shapes model behavior, offering practical insights for building more adaptive, data-efficient, and interpretable RL pipelines for reasoning tasks. Our code, data, and checkpoints are available at: https://sparkle-reasoning.github.io/.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a reviewer evaluation of the paper's framework, asserting motivation and actionable insight beyond aggregate accuracy. The related work abstract corroborates the three-axis design (plan following/execution, knowledge integration, chain of subproblems) and explicitly frames findings as 'insights beyond mere accuracy' motivated by the lack of granular understanding of RL, so the claim aligns without overreach; no independent proof is offered in the sentence itself.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "N/A",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The positive half of the claim is supported: the abstract confirms SPARKLE dissects RL effects along exactly the three named dimensions (plan following/execution, knowledge integration, chain of subproblems). The negative half -- that novelty is undermined by unclear differentiation from prior frameworks -- is not supported by the provided evidence, which names no prior framework and offers no positioning against prior work; the sentence also supplies no evidence of its own, so calibration of the comparative novelty judgment cannot be assessed.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The related work abstract confirms both components: SPARKLE is introduced as a fine-grained analysis framework across three dimensions (plan following, knowledge integration, chain of subproblems), and SparkleRL-PSS is a multi-stage RL pipeline reusing hard problems with partial step scaffolding without additional data generation. The paper's introduction describes exactly two stages, supporting the reviewer's 'two-stage' phrasing. The adjectives 'novel,' 'comprehensive,' and 'practical' match the paper's own characterizations, so the reviewer's strength of language is well calibrated.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "SPARKLE's three-axis framework is well-motivated and provides actionable insights into model behavior, distinguishing it from prior work focused on aggregate accuracy metrics.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a reviewer evaluation of the paper's framework, asserting motivation and actionable insight beyond aggregate accuracy. The related work abstract corroborates the three-axis design (plan following/execution, knowledge integration, chain of subproblems) and explicitly frames findings as 'insights beyond mere accuracy' motivated by the lack of granular understanding of RL, so the claim aligns without overreach; no independent proof is offered in the sentence itself.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 2.0,
+      "best_evidence": [
+        "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+          "score": 2.0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "SPARKLE offers a meaningful advance in diagnosing LLM reasoning capabilities, particularly in isolating plan-following, knowledge use, and subproblem resolution. However, the novelty is partially undermined by the lack of clear differentiation from prior frameworks.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The positive half of the claim is supported: the abstract confirms SPARKLE dissects RL effects along exactly the three named dimensions (plan following/execution, knowledge integration, chain of subproblems). The negative half -- that novelty is undermined by unclear differentiation from prior frameworks -- is not supported by the provided evidence, which names no prior framework and offers no positioning against prior work; the sentence also supplies no evidence of its own, so calibration of the comparative novelty judgment cannot be assessed.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.0,
+      "best_evidence": [
+        "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+          "score": 1.0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The paper introduces SPARKLE, a novel and comprehensive framework for evaluating LLM reasoning, and proposes SparkleRL-PSS, a practical two-stage RL pipeline.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The related work abstract confirms both components: SPARKLE is introduced as a fine-grained analysis framework across three dimensions (plan following, knowledge integration, chain of subproblems), and SparkleRL-PSS is a multi-stage RL pipeline reusing hard problems with partial step scaffolding without additional data generation. The paper's introduction describes exactly two stages, supporting the reviewer's 'two-stage' phrasing. The adjectives 'novel,' 'comprehensive,' and 'practical' match the paper's own characterizations, so the reviewer's strength of language is well calibrated.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 2.0,
+      "best_evidence": [
+        "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+          "score": 2.0,
+          "weight": 1.0
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 3,
+    "related_works": 1,
+    "pairs_attempted": 3,
+    "pairs_completed": 3,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 3,
+      "claims_with_any_attempt": 3,
+      "claims_with_any_success": 3,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 3,
+      "claims_with_scored_evidence": 3,
+      "claims_with_decisive_evidence": 3,
+      "claims_with_supporting_evidence": 3,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 1.0,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 1.0
+    }
+  },
+  "errors": []
+}

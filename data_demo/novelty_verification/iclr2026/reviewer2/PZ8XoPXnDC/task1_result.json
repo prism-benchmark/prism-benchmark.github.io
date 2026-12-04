@@ -1,0 +1,86 @@
+{
+  "paper": {
+    "core_task": "Studying whether vision models learn concepts hierarchically across easy-to-hard synthetic images, and using it for adaptive evaluation",
+    "contributions": [
+      {
+        "name": "A method for studying hierarchical learning dynamics via example difficulty",
+        "author_claim_text": "We present a new method to study the learning dynamics of modern visual recognition systems using the concept of example difficulty.",
+        "description": "A study methodology that probes whether image classifiers follow a human-like principle where hard examples are only classified correctly if easier ones are, using difficulty-controlled inputs and a hierarchical learning score over triplets.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "A synthetic dataset labeled with class, attribute, and difficulty",
+        "author_claim_text": "To do this, we create a new test set of synthetic images labeled with class, attribute, and difficulty level.",
+        "description": "A generative pipeline prompting GPT-4 and DALL-E 3 to produce 36,000 images spanning 100 ImageNet categories, 10 interpretable attributes, and three difficulty levels, annotated with class, attribute value, and difficulty for fine-grained error analysis.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "A GRE-style multi-round adaptive testing framework",
+        "author_claim_text": "Using this newly found property, we develop a multi-round adaptive test, inspired by GRE, which steers the future test images according to a model's ongoing performance.",
+        "description": "An adaptive evaluation procedure in which a first round of medium-difficulty items determines the difficulty distribution of later rounds, letting the benchmark skip too-easy or too-hard images and estimate full-set performance from roughly 25 percent of images.",
+        "source_hint": "Introduction §1"
+      }
+    ],
+    "key_terms": [
+      "example difficulty",
+      "hierarchical learning score",
+      "easy to hard progression",
+      "synthetic image generation",
+      "attribute-based annotations",
+      "adaptive testing",
+      "computerized adaptive testing",
+      "GRE-style evaluation",
+      "DALL-E 3 prompting",
+      "image classification benchmark"
+    ],
+    "must_have_entities": [
+      "ImageNet",
+      "ViT-B16",
+      "ConvNeXt",
+      "ResNet-101",
+      "Bradley-Terry model",
+      "Pearson correlation"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The use of generative models (GPT-4/DALL-E 3) to create a synthetically annotated dataset with explicit attribute-based difficulty labels is a significant technical contribution.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "dataset_overlap"
+      },
+      {
+        "claim_id": "C2",
+        "text": "Results are not compared to established synthetic benchmarks (ImageNet-D, PUG) or classical curriculum learning methods, making it unclear whether the proposed framework offers incremental improvements.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "ImageNet-D",
+          "PUG",
+          "classical curriculum learning methods"
+        ],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "The synthetic dataset and adaptive testing framework are notable, but the novelty is partially offset by gaps in addressing related work and validating assumptions.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": [
+      "ImageNet-D",
+      "PUG",
+      "Mayo et al. 2023",
+      "computerized adaptive testing (CAT)"
+    ]
+  }
+}

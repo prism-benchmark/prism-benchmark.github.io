@@ -1,0 +1,163 @@
+{
+  "mode": "per_contribution",
+  "paper_year": 2025,
+  "queries": [
+    {
+      "id": "C1",
+      "query": "Token-level reward learning PPO optimization RLHF alignment large language MDP formulation RLHF token-wise rewards",
+      "status": "ok",
+      "count": 10
+    },
+    {
+      "id": "C2",
+      "query": "Token-level reward learning PPO optimization RLHF alignment large language reinforced token optimization algorithm sample complexity guarantees",
+      "status": "ok",
+      "count": 5
+    },
+    {
+      "id": "C3",
+      "query": "Token-level reward learning PPO optimization RLHF alignment large language practical token-wise reward extraction DPO PPO training",
+      "status": "ok",
+      "count": 5
+    }
+  ],
+  "candidate_pool_top30": [
+    {
+      "cand_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+      "title": "DPO Meets PPO: Reinforced Token Optimization for RLHF",
+      "year": 2024,
+      "venue": "International Conference on Machine Learning",
+      "abstract": "In the classical Reinforcement Learning from Human Feedback (RLHF) framework, Proximal Policy Optimization (PPO) is employed to learn from sparse, sentence-level rewards -- a challenging scenario in traditional deep reinforcement learning. Despite the great successes of PPO in the alignment of large language models, its open-source implementation is still largely sub-optimal. To address these issues, we introduce a framework that models RLHF problems as a Markov decision process (MDP), enabling the capture of fine-grained token-wise information. Under this framework, we introduce an algorithm Reinforced Token Optimization (\\texttt{RTO}), which learns the token-wise reward function from preference data and performs policy optimization based on this learned token-wise reward signal. Theoretically, \\texttt{RTO} is proven to have the capability of finding the near-optimal policy sample-efficiently. For its practical implementation, \\texttt{RTO} innovatively integrates Direct Preference Optimization (DPO) and PPO. DPO, originally derived from sparse sentence rewards, surprisingly provides us with a token-wise characterization of response quality, which is seamlessly incorporated into our subsequent PPO training stage. Extensive experiments demonstrate that \\texttt{RTO} performs better than PPO and other direct preference learning algorithms. In particular, RTO outperforms PPO by 7.5 points on the AlpacaEval 2 benchmark and by 4.1 points on Arena-Hard. Our code and models are available at \\href{https://github.com/zkshan2002/RTO}{https://github.com/zkshan2002/RTO}.",
+      "url": "https://www.semanticscholar.org/paper/16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+      "title": "AlignDistil: Token-Level Language Model Alignment as Adaptive Policy Distillation",
+      "year": 2025,
+      "venue": "Annual Meeting of the Association for Computational Linguistics",
+      "abstract": "In modern large language models (LLMs), LLM alignment is of crucial importance and is typically achieved through methods such as reinforcement learning from human feedback (RLHF) and direct preference optimization (DPO). However, in most existing methods for LLM alignment, all tokens in the response are optimized using a sparse, response-level reward or preference annotation. The ignorance of token-level rewards may erroneously punish high-quality tokens or encourage low-quality tokens, resulting in suboptimal performance and slow convergence speed. To address this issue, we propose AlignDistil, an RLHF-equivalent distillation method for token-level reward optimization. Specifically, we introduce the reward learned by DPO into the RLHF objective and theoretically prove the equivalence between this objective and a token-level distillation process, where the teacher distribution linearly combines the logits from the DPO model and a reference model. On this basis, we further bridge the accuracy gap between the reward from the DPO model and the pure reward model, by building a contrastive DPO reward with a normal and a reverse DPO model. Moreover, to avoid under- and over-optimization on different tokens, we design a token adaptive logit extrapolation mechanism to construct an appropriate teacher distribution for each token. Experimental results demonstrate the superiority of our AlignDistil over existing methods and showcase fast convergence due to its token-level distributional reward optimization.",
+      "url": "https://www.semanticscholar.org/paper/a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8",
+      "title": "Entropy-Regularized Token-Level Policy Optimization for Large Language Models",
+      "year": 2024,
+      "venue": "arXiv.org",
+      "abstract": "",
+      "url": "https://www.semanticscholar.org/paper/8f7f1431cc26f6332e6c7bc02c622008b78ee2c8",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "ee3c57d53327c5f84a8f3988f592c6e2479c1924",
+      "title": "Inverse-Q*: Token Level Reinforcement Learning for Aligning Large Language Models Without Preference Data",
+      "year": 2024,
+      "venue": "Conference on Empirical Methods in Natural Language Processing",
+      "abstract": "Reinforcement Learning from Human Feedback (RLHF) has proven effective in aligning large language models with human intentions, yet it often relies on complex methodologies like Proximal Policy Optimization (PPO) that require extensive hyper-parameter tuning and present challenges in sample efficiency and stability. In this paper, we introduce Inverse-Q*, an innovative framework that transcends traditional RL methods by optimizing token-level reinforcement learning without the need for additional reward or value models. Inverse-Q* leverages direct preference optimization techniques but extends them by estimating the conditionally optimal policy directly from the model's responses, facilitating more granular and flexible policy shaping. Our approach reduces reliance on human annotation and external supervision, making it especially suitable for low-resource settings. We present extensive experimental results demonstrating that Inverse-Q* not only matches but potentially exceeds the effectiveness of PPO in terms of convergence speed and the alignment of model responses with human preferences. Our findings suggest that Inverse-Q* offers a practical and robust alternative to conventional RLHF approaches, paving the way for more efficient and adaptable model training approaches.",
+      "url": "https://www.semanticscholar.org/paper/ee3c57d53327c5f84a8f3988f592c6e2479c1924",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "6edfc4c682ce7c99e53de6ee238e2a4523500c1c",
+      "title": "T-REG: Preference Optimization with Token-Level Reward Regularization",
+      "year": 2024,
+      "venue": "Annual Meeting of the Association for Computational Linguistics",
+      "abstract": "Reinforcement learning from human feedback (RLHF) has been crucial in aligning large language models (LLMs) with human values. Traditionally, RLHF involves generating responses to a query and using a reward model to assign a reward to the entire response. However, this approach faces challenges due to its reliance on a single, sparse reward, which makes it challenging for the model to identify which parts of the sequence contribute most significantly to the final reward. Recent methods have attempted to address this limitation by introducing token-level rewards. However, these methods often rely on either a trained credit assignment model or AI annotators, raising concerns about the quality and reliability of the rewards. In this paper, we propose token-level reward regularization (T-REG), a novel approach that leverages both sequence-level and token-level rewards for preference optimization. Harnessing the self-refinement capabilities of LLMs, our method uses contrastive prompting to enable LLMs to self-generate token-level rewards. These self-generated rewards then act as reward regularization, guiding the model to more effectively distribute sequence-level rewards across tokens. This facilitates better token-level credit assignment and enhances alignment performance. Experiments on the instruction following benchmarks, including Alpaca Eval 2 and Arena-Hard, show that our method consistently outperforms baseline methods by up to 3.8% and 4.4%, respectively. We will release the code and models at https://github.com/wzhouad/T-REG.",
+      "url": "https://www.semanticscholar.org/paper/6edfc4c682ce7c99e53de6ee238e2a4523500c1c",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "c19a0968c68ddb96cac97be0ab84cc709cc3ab60",
+      "title": "Aligning Large Language Models via Fine-grained Supervision",
+      "year": 2024,
+      "venue": "Annual Meeting of the Association for Computational Linguistics",
+      "abstract": "Pre-trained large-scale language models (LLMs) excel at producing coherent articles, yet their outputs may be untruthful, toxic, or fail to align with user expectations. Current approaches focus on using reinforcement learning with human feedback (RLHF) to improve model alignment, which works by transforming coarse human preferences of LLM outputs into a feedback signal that guides the model learning process. However, because this approach operates on sequence-level feedback, it lacks the precision to identify the exact parts of the output affecting user preferences. To address this gap, we propose a method to enhance LLM alignment through fine-grained token-level supervision. Specifically, we ask annotators to minimally edit less preferred responses within the standard reward modeling dataset to make them more favorable, ensuring changes are made only where necessary while retaining most of the original content. The refined dataset is used to train a token-level reward model, which is then used for training our fine-grained Proximal Policy Optimization (PPO) model. Our experiment results demonstrate that this approach can achieve up to an absolute improvement of $5.1\\%$ in LLM performance, in terms of win rate against the reference model, compared with the traditional PPO model.",
+      "url": "https://www.semanticscholar.org/paper/c19a0968c68ddb96cac97be0ab84cc709cc3ab60",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "ff0d7585386f88c32a6dcf3440944a37aef9bec3",
+      "title": "Entropy-Regularized Token-Level Policy Optimization for Language Agent Reinforcement",
+      "year": 2024,
+      "venue": "",
+      "abstract": "Large Language Models (LLMs) have shown promise as intelligent agents in interactive decision-making tasks. Traditional approaches often depend on meticulously designed prompts, high-quality examples, or additional reward models for in-context learning, supervised fine-tuning, or RLHF. Reinforcement learning (RL) presents a dynamic alternative for LLMs to overcome these dependencies by engaging directly with task-specific environments. Nonetheless, it faces significant hurdles: 1) instability stemming from the exponentially vast action space requiring exploration; 2) challenges in assigning token-level credit based on action-level reward signals, resulting in discord between maximizing rewards and accurately modeling corpus data. In response to these challenges, we introduce Entropy-Regularized Token-level Policy Optimization (ETPO), an entropy-augmented RL method tailored for optimizing LLMs at the token level. At the heart of ETPO is our novel per-token soft Bellman update, designed to harmonize the RL process with the principles of language modeling. This methodology decomposes the Q-function update from a coarse action-level view to a more granular token-level perspective, backed by theoretical proof of optimization consistency. Crucially, this decomposition renders linear time complexity in action exploration. We assess the effectiveness of ETPO within a simulated environment that models data science code generation as a series of multi-step interactive tasks; results underline ETPO's potential as a robust method for refining the interactive decision-making capabilities of language agents. For a more detailed preliminary work describing our motivation for token-level decomposition and applying it in PPO methods, please refer to arXiv:2405.15821.",
+      "url": "https://www.semanticscholar.org/paper/ff0d7585386f88c32a6dcf3440944a37aef9bec3",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "758fc4cb9100f83ed68f30850af2af824e2a9f6f",
+      "title": "Learning Explainable Dense Reward Shapes via Bayesian Optimization",
+      "year": 2025,
+      "venue": "arXiv.org",
+      "abstract": "Current reinforcement learning from human feedback (RLHF) pipelines for large language model (LLM) alignment typically assign scalar rewards to sequences, using the final token as a surrogate indicator for the quality of the entire sequence. However, this leads to sparse feedback and suboptimal token-level credit assignment. In this work, we frame reward shaping as an optimization problem focused on token-level credit assignment. We propose a reward-shaping function leveraging explainability methods such as SHAP and LIME to estimate per-token rewards from the reward model. To learn parameters of this shaping function, we employ a bilevel optimization framework that integrates Bayesian Optimization and policy training to handle noise from the token reward estimates. Our experiments show that achieving a better balance of token-level reward attribution leads to performance improvements over baselines on downstream tasks and finds an optimal policy faster during training. Furthermore, we show theoretically that explainability methods that are feature additive attribution functions maintain the optimal policy as the original reward.",
+      "url": "https://www.semanticscholar.org/paper/758fc4cb9100f83ed68f30850af2af824e2a9f6f",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "f279b73a1f6034be4261009f2810a01b9f2fb6e3",
+      "title": "Pairwise Proximal Policy Optimization: Harnessing Relative Feedback for LLM Alignment",
+      "year": 2023,
+      "venue": "arXiv.org",
+      "abstract": "Large Language Models (LLMs) can acquire extensive world knowledge through pre-training on large corpora. However, due to exposure to low-quality data, LLMs may exhibit harmful behavior without aligning with human values. The dominant approach for steering LLMs towards beneficial behavior involves Reinforcement Learning with Human Feedback (RLHF), with Proximal Policy Optimization (PPO) serving as the default RL optimizer. Despite its effectiveness, PPO has limitations when optimizing rewards trained from comparison-based loss. Primarily, PPO is not invariant to equivalent reward functions containing identical preference information due to the need to calibrate the reward scale. Additionally, PPO's necessity for token-wise updates introduces complexity in both function approximation and algorithm design compared to trajectory-wise optimization. This paper proposes a new framework, reinforcement learning with relative feedback, and a novel trajectory-wise policy gradient algorithm, Pairwise Proximal Policy Optimization (P3O) that operates directly on comparative rewards. We show theoretically that P3O is invariant to equivalent rewards and avoids the complexity of PPO. Empirical evaluations demonstrate that P3O outperforms PPO in the KL-Reward trade-off and can align with human preferences as well as or better than prior methods. In summary, this work introduces a simpler yet effective approach for aligning LLMs to human preferences through relative feedback.",
+      "url": "https://www.semanticscholar.org/paper/f279b73a1f6034be4261009f2810a01b9f2fb6e3",
+      "open_access_pdf_url": "https://arxiv.org/pdf/2310.00212",
+      "embedding": null
+    },
+    {
+      "cand_id": "13f9dd2c7d259460699b0d2ca9acf52351535d91",
+      "title": "Align to Structure: Aligning Large Language Models with Structural Information",
+      "year": 2025,
+      "venue": "AAAI Conference on Artificial Intelligence",
+      "abstract": "Generating long, coherent text remains a challenge for large language models (LLMs), as they lack hierarchical planning and structured organization in discourse generation. We introduce Structural Alignment, a novel method that aligns LLMs with human-like discourse structures to enhance long-form text generation. By integrating linguistically grounded discourse frameworks into reinforcement learning, our approach guides models to produce coherent and well-organized outputs. We employ a dense reward scheme within a Proximal Policy Optimization framework, assigning fine-grained, token-level rewards based on the discourse distinctiveness relative to human writing. Two complementary reward models are evaluated: the first improves readability by scoring surface-level textual features to provide explicit structuring, while the second reinforces deeper coherence and rhetorical sophistication by analyzing global discourse patterns through hierarchical discourse motifs, outperforming both standard and RLHF-enhanced models in tasks such as essay generation and long-document summarization.",
+      "url": "https://www.semanticscholar.org/paper/13f9dd2c7d259460699b0d2ca9acf52351535d91",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "397daca238170af0bbc7a35d52bcd8382a690f2d",
+      "title": "Lean and Mean: Decoupled Value Policy Optimization with Global Value Guidance",
+      "year": 2025,
+      "venue": "arXiv.org",
+      "abstract": "",
+      "url": "https://www.semanticscholar.org/paper/397daca238170af0bbc7a35d52bcd8382a690f2d",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "71a669fae411865d8c617c402386665512bf4cec",
+      "title": "GRADE: Replacing Policy Gradients with Backpropagation for LLM Alignment",
+      "year": 2025,
+      "venue": "arXiv.org",
+      "abstract": "Reinforcement learning from human feedback (RLHF) has become the dominant paradigm for aligning large language models with human preferences. However, policy gradient methods such as PPO suffer from high variance gradient estimates, requiring careful hyperparameter tuning and extensive computational resources. We introduce GRADE (Gumbel-softmax Relaxation for Alignment via Differentiable Estimation), a method that replaces high-variance policy gradient estimation with direct backpropagation through a differentiable relaxation of the discrete token sampling process. Using the Gumbel-Softmax reparameterization with straight-through estimation (GRADE-STE), we enable end-to-end gradient flow from reward signals through generated tokens to model parameters. On sentiment-controlled text generation using the IMDB dataset, GRADE-STE achieves a test reward of 0.763 +- 0.344 compared to PPO's 0.510 +- 0.313 and REINFORCE's 0.617 +- 0.378, representing a 50% relative improvement over PPO. Critically, GRADE-STE exhibits gradient variance over 14 times lower than REINFORCE and maintains stable training dynamics throughout optimization. Our rigorous evaluation with proper train/validation/test splits demonstrates that these improvements generalize to held-out data, with GRADE-STE showing the best generalization characteristics among all methods tested. GRADE offers a simpler, more stable, and more effective alternative to reinforcement learning for LLM alignment.",
+      "url": "https://www.semanticscholar.org/paper/71a669fae411865d8c617c402386665512bf4cec",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "b76d2d4da4b70489d85cd1fbf2ff3a7ebbadc578",
+      "title": "Towards Bridging the Reward-Generation Gap in Direct Alignment Algorithms",
+      "year": 2025,
+      "venue": "Annual Meeting of the Association for Computational Linguistics",
+      "abstract": "Direct Alignment Algorithms (DAAs), such as Direct Preference Optimization (DPO) and Simple Preference Optimization (SimPO), have emerged as efficient alternatives to Reinforcement Learning from Human Feedback (RLHF) algorithms for aligning large language models (LLMs) with human preferences. However, DAAs suffer from a fundamental limitation we identify as the\"reward-generation gap\", a discrepancy between training objectives and autoregressive decoding dynamics. In this paper, we consider that one contributor to the reward-generation gap is the mismatch between the inherent importance of prefix tokens during the LLM generation process and how this importance is reflected in the implicit reward functions of DAAs. To bridge the gap, we adopt a token-level MDP perspective of DAAs to analyze its limitations and introduce a simple yet effective approach called Prefix-Oriented Equal-length Training (POET), which truncates both preferred and dispreferred responses to match the shorter one's length. We conduct experiments with DPO and SimPO, two representative DAAs, demonstrating that POET improves over their standard implementations, achieving up to 11.8 points in AlpacaEval 2 and overall improvements across downstream tasks. These results underscore the need to mitigate the reward-generation gap in DAAs by better aligning training objectives with autoregressive decoding dynamics.",
+      "url": "https://www.semanticscholar.org/paper/b76d2d4da4b70489d85cd1fbf2ff3a7ebbadc578",
+      "open_access_pdf_url": "",
+      "embedding": null
+    }
+  ],
+  "stats": {
+    "total_candidates": 20,
+    "after_dedup": 15,
+    "after_nontechnical_filter": 15,
+    "after_year_filter": 13,
+    "final": 13
+  }
+}

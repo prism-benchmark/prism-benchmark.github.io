@@ -1,0 +1,150 @@
+{
+  "paper_id": "IfWKVF6LfY",
+  "metadata": {
+    "decision": "Accept (spotlight poster)",
+    "avg_rating": null,
+    "avg_confidence": null,
+    "num_reviewers": 4
+  },
+  "reviewer_id": "DeepReview_LLM",
+  "status": "success",
+  "atomic_comments": [
+    {
+      "arc_id": "ARC_01",
+      "section": "Weaknesses",
+      "comment_type": "observation",
+      "content": "The paper omits a discussion of Inverse-Q* (inverse-Q learning for offline preference-based RL), which also learns token-level (action-level) reward functions for RLHF and formulates RLHF as an MDP, just like the proposed method. The reviewer argues the authors' dismissal of it as differing only in implementation details (KL-regularization, use of action-value functions) is insufficient and that a detailed discussion plus experimental comparison is required.",
+      "anchor_quote": "inverse-Q learning [1] also learns token-level (or action-level) reward functions for RLHF... [1] also formulates RLHF as an MDP problem, which is exactly the same as this paper.",
+      "D1_actionability": 2,
+      "D2_specificity": 2,
+      "D3_justification": 2,
+      "D4_solution": 2,
+      "D5_tone": 2
+    },
+    {
+      "arc_id": "ARC_02",
+      "section": "Weaknesses",
+      "comment_type": "observation",
+      "content": "The paper lacks citations of and comparison with key DPO follow-up works that can be viewed as token-level reward approaches: listwise reward models for DPO, statistical rejection sampling for DPO, and multi-objective DPO. The absence of these makes the true novelty of the proposed approach hard to assess.",
+      "anchor_quote": "several important follow-up works to DPO are also missing... The lack of discussion and comparison with these methods makes it difficult to assess the true novelty and contribution of the proposed approach.",
+      "D1_actionability": 2,
+      "D2_specificity": 2,
+      "D3_justification": 2,
+      "D4_solution": 2,
+      "D5_tone": 2
+    },
+    {
+      "arc_id": "ARC_03",
+      "section": "Suggestions",
+      "comment_type": "observation",
+      "content": "The authors should give a detailed theoretical contrast with inverse-Q learning that goes beyond implementation details: since both frame RLHF as an MDP, the paper should explicitly contrast how each handles the reward function and policy optimization, and clarify why a reward function was chosen over an action-value function and what advantages that brings in their setting.",
+      "anchor_quote": "the specific ways in which they handle the reward function and policy optimization should be clearly contrasted. Furthermore, the authors should clarify why they chose to use a reward function directly, rather than an action-value function",
+      "D1_actionability": 2,
+      "D2_specificity": 2,
+      "D3_justification": 2,
+      "D4_solution": 2,
+      "D5_tone": 2
+    },
+    {
+      "arc_id": "ARC_04",
+      "section": "Suggestions",
+      "comment_type": "observation",
+      "content": "The paper mentions using a KL regularization term but gives insufficient detail on how it is implemented and how it affects the training process. A thorough discussion of its practical implications is needed, including how the method behaves under different hyperparameter settings and different reward models.",
+      "anchor_quote": "they do not provide sufficient details on how this is implemented and how it affects the training process",
+      "D1_actionability": 2,
+      "D2_specificity": 2,
+      "D3_justification": 2,
+      "D4_solution": 2,
+      "D5_tone": 2
+    },
+    {
+      "arc_id": "ARC_05",
+      "section": "Suggestions",
+      "comment_type": "observation",
+      "content": "The paper should discuss the limitations of its approach and directions for future research to give a more balanced view of the work, rather than presenting only positive results.",
+      "anchor_quote": "The authors should also discuss the limitations of their approach and potential directions for future research. This would help to provide a more balanced and comprehensive view of their work.",
+      "D1_actionability": 2,
+      "D2_specificity": 2,
+      "D3_justification": 2,
+      "D4_solution": 2,
+      "D5_tone": 2
+    },
+    {
+      "arc_id": "ARC_06",
+      "section": "Suggestions",
+      "comment_type": "observation",
+      "content": "The paper would benefit from including experimental comparisons with the DPO variants mentioned (listwise reward model, statistical rejection sampling, multi-objective DPO), and the reviewer suggests the authors assess whether the listwise reward model could be integrated into the proposed framework and how that would affect performance.",
+      "anchor_quote": "The authors should also consider including experimental comparisons with these methods to provide a more comprehensive evaluation of their approach.",
+      "D1_actionability": 2,
+      "D2_specificity": 2,
+      "D3_justification": 2,
+      "D4_solution": 2,
+      "D5_tone": 2
+    },
+    {
+      "arc_id": "ARC_07",
+      "section": "Questions",
+      "comment_type": "observation",
+      "content": "The reviewer asks how the KL regularization term is concretely computed in the proposed method: whether it is calculated between the LLM policy and the SFT policy at each token.",
+      "anchor_quote": "how is the KL regularization term handled? Is it calculated between the LLM policy and the SFT policy at each token?",
+      "D1_actionability": 2,
+      "D2_specificity": 2,
+      "D3_justification": 2,
+      "D4_solution": 2,
+      "D5_tone": 2
+    },
+    {
+      "arc_id": "ARC_08",
+      "section": "Questions",
+      "comment_type": "observation",
+      "content": "The reviewer asks how hyperparameters were selected in the experiments and whether they were chosen based on validation performance, which bears on the fairness of the reported empirical improvements.",
+      "anchor_quote": "how are the hyperparameters selected? Are they selected based on the validation performance?",
+      "D1_actionability": 2,
+      "D2_specificity": 2,
+      "D3_justification": 2,
+      "D4_solution": 2,
+      "D5_tone": 2
+    },
+    {
+      "arc_id": "ARC_09",
+      "section": "Strengths",
+      "comment_type": "observation",
+      "content": "The reviewer acknowledges the method is novel and interesting with potential for large impact, that the paper is well written and easy to follow, and that the empirical improvement is significant. These positive assessments frame the weaknesses as addressable revision points rather than fatal flaws, consistent with the rating of 6.",
+      "anchor_quote": "The proposed method is novel, interesting, and has the potential for large impact. The paper is well written and easy to follow. The empirical improvement is significant.",
+      "D1_actionability": 2,
+      "D2_specificity": 2,
+      "D3_justification": 2,
+      "D4_solution": 2,
+      "D5_tone": 2
+    },
+    {
+      "arc_id": "ARC_10",
+      "section": "Weaknesses",
+      "comment_type": "observation",
+      "content": "The reviewer's core argument is that the paper's claim of novelty is undermined by undisclosed or insufficiently discussed prior work; the requested remedy is detailed discussion plus experimental comparisons. The rating of 6 with confidence 4 signals a leaning-toward-accept paper contingent on these revisions being addressed.",
+      "anchor_quote": "The lack of discussion and comparison with these methods makes it difficult to assess the true novelty and contribution of the proposed approach.",
+      "D1_actionability": 2,
+      "D2_specificity": 2,
+      "D3_justification": 2,
+      "D4_solution": 2,
+      "D5_tone": 2
+    }
+  ],
+  "metrics": {
+    "MCS": 1.0,
+    "AR": 1.0,
+    "SD": 1.0,
+    "CD": 1.0,
+    "D1_actionability_mean": 2.0,
+    "D2_specificity_mean": 2.0,
+    "D3_justification_mean": 2.0,
+    "D4_solution_mean": 2.0,
+    "D5_tone_mean": 2.0,
+    "n_arcs": 10,
+    "n_weaknesses": 0,
+    "n_strengths": 0,
+    "n_questions": 0,
+    "n_suggestions": 0,
+    "n_observations": 10
+  }
+}

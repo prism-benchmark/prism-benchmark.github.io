@@ -1,0 +1,663 @@
+{
+  "paper_id": "b74kufhhsk",
+  "micro_flaws": {
+    "micro_flaws": [
+      {
+        "flaw_id": "F01",
+        "macro_topic": "1. Novelty & Contribution - Limited Novelty",
+        "core_summary": "The proposed method is essentially a combination of existing techniques (LoRA fine-tuning and point-based editing) without introducing genuinely new methods.",
+        "raw_arguments": {
+          "Human_1": "The dynamically lora adapter is simply using lora on Unet for fine-tuning the diffusion model, which seems incremental and naive.",
+          "LLM_Reviewer": "The proposed method is a combination of existing methods. The LoRA method has been used in many previous works to improve the performance of image editing methods. The point-based image editing methods have also been well studied in previous works. ... This is not a novel idea."
+        }
+      },
+      {
+        "flaw_id": "F02",
+        "macro_topic": "1. Novelty & Contribution - Lack of Significance/Impact",
+        "core_summary": "Experiments do not demonstrate a clear, notable advantage over other methods, undermining the claimed state-of-the-art impact.",
+        "raw_arguments": {
+          "Human_1": "the experiments do not show that the method significantly overperforms other methods by a notable margin. I think this field still lacks high-quality data at scale, and fancy tricks or heuristic design can only bring incremental improvements.",
+          "Human_2": "If m-MD is indeed superior to MD, then the proposed method does not achieve state-of-the-art performance in any metric presented in Table 2."
+        }
+      },
+      {
+        "flaw_id": "F03",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Lack of Intuition/Justification",
+        "core_summary": "The paper introduces a complex multi-module design without providing clear motivation or justification for why each module is necessary.",
+        "raw_arguments": {
+          "Human_1": "The paper proposes three modules with complex design, while I do not see strong motivations to do so. I personally do not like papers that introduce intricate methods without clear justification."
+        }
+      },
+      {
+        "flaw_id": "F04",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Lack of Intuition/Justification",
+        "core_summary": "The observed phenomenon that LoRA can move the handle point toward targets without the DOO step is counter-intuitive and lacks explanation.",
+        "raw_arguments": {
+          "Human_4": "There lacks a intuition behind this phenomenon. Finetuning LoRA for one moving step is very likely to cause LoRA to overfit to that specific step, so it is quite counter-intuitive in this point."
+        }
+      },
+      {
+        "flaw_id": "F05",
+        "macro_topic": "4. Experimental Design & Evaluation - Missing/Weak Baselines",
+        "core_summary": "The GoodDrag baseline, which uses an additional dataset and new metrics, is missing from the quantitative comparison.",
+        "raw_arguments": {
+          "Human_2": "For DragDiffusion and DragNoise, the same dataset and metrics are used, whereas GoodDrag includes an additional dataset and new metrics. However, these are missing from the quantitative comparison."
+        }
+      },
+      {
+        "flaw_id": "F06",
+        "macro_topic": "4. Experimental Design & Evaluation - Limited/Biased Datasets",
+        "core_summary": "The newly introduced dataset (other selected images) lacks sufficient detail.",
+        "raw_arguments": {
+          "Human_2": "The paper mentions other selected images, more details are needed for this new dataset."
+        }
+      },
+      {
+        "flaw_id": "F07",
+        "macro_topic": "4. Experimental Design & Evaluation - Questionable Evaluation Metrics",
+        "core_summary": "The m-MD metric is not clearly defined and its superiority over the standard MD metric is not justified.",
+        "raw_arguments": {
+          "Human_2": "For m-MD, further clarification is required on how it is computed and why it is an improvement over MD.",
+          "Human_4": "Although mean distance is widely used to evaluate the dragging result, it cannot always reflect the true quality of the editing. A more appropriate metric is the human evaluation, which is widely adopted in text-to-image and text-to-video generation methods."
+        }
+      },
+      {
+        "flaw_id": "F08",
+        "macro_topic": "4. Experimental Design & Evaluation - Questionable Evaluation Metrics",
+        "core_summary": "The runtime comparison is unfair because initialization (reconstruction fine-tuning) time is excluded for DragLoRA but its treatment for baselines is unclear.",
+        "raw_arguments": {
+          "Human_3": "in terms of MD and m-MD metrics, the proposed method is indeed on top. However, I think it is not very fair to compare by runtime. The authors write in Section 4.3 that for DragLoRA, only the time required for finetuning for editing was included in the comparison table, and the time for initializing this finetuning (actually finetuning on reconstruction) was not included."
+        }
+      },
+      {
+        "flaw_id": "F09",
+        "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation",
+        "core_summary": "The contribution of the adaptive switching scheme (ASS) is not quantified in terms of time and optimization steps saved.",
+        "raw_arguments": {
+          "Human_4": "it would be best to show how much time and how many optimization steps can be saved by adopting ASS."
+        }
+      },
+      {
+        "flaw_id": "F10",
+        "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues",
+        "core_summary": "The drag-step plots in Figure 1 and Figure 8 misleadingly make DragLoRA appear far more efficient than it actually is.",
+        "raw_arguments": {
+          "Human_4": "the plot is misleading in terms of drag steps. The plot shows that the DragLoRA finishes editing with fewer drag steps than DragDiffusion, implying DragLoRA is faster and more efficient than DragDiffusion. This is not true according to the results in Table 1, which shows that DragLoRA and DragDiffusion have similar inference times. ... All steps in the while loop are ignored, which makes DragLoRA appear to be much more efficient."
+        }
+      },
+      {
+        "flaw_id": "F11",
+        "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues",
+        "core_summary": "Highlighted qualitative results in Figure 4 show unrealistic outputs, raising doubts about the practical visual quality of the method.",
+        "raw_arguments": {
+          "Human_3": "in Figure 4, the first and third rows show results that are better than the baselines, but the proposed method outputs a rather unrealistic image. The girl in the first row has unrealistic facial features and the camera has lost its shape. Given that these images are highlighted as the best, there are questions about the real quality of the method and how applicable it is in practice."
+        }
+      },
+      {
+        "flaw_id": "F12",
+        "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues",
+        "core_summary": "The proposed method performs poorly on the drag-back evaluation, indicating that it does not preserve the semantic information of the original image well.",
+        "raw_arguments": {
+          "LLM_Reviewer": "the proposed method does not perform well on this metric. The LPIPS score is high and the CLIP score is low. This indicates that the proposed method does not preserve the semantic information of the original image well."
+        }
+      },
+      {
+        "flaw_id": "F13",
+        "macro_topic": "5. Related work & Citations - Missing Recent/Concurrent Works",
+        "core_summary": "Recent relevant works (GDrag and SDE-Drag) are not discussed or cited.",
+        "raw_arguments": {
+          "Human_3": "GDrag [1] is one of the latest published methods that shows high metrics on a drag-editing task. The SDE-Drag [2] article showed that using SDE instead of ODE improves the quality of various types of editing, including drag-editing."
+        }
+      },
+      {
+        "flaw_id": "F14",
+        "macro_topic": "2. Clarity & Presentation - Unclear Math/ Notations",
+        "core_summary": "Ambiguous or incomplete notation, including a symbol collision between target points and timestep, an un-evaluated latent equation, and undefined loss weightings.",
+        "raw_arguments": {
+          "Human_1": "target points \"t\" and timestep \"t\" should used different denotation.",
+          "Human_4": "In the right column of Ln200, \"we adopt the initla latent input $z_{35}^{0}$\" should be \"we adopt the initla latent input $z_{35}^{0} = z_{35}$\"",
+          "Human_4_b": "In Section 4.1 Implementation Details, $\\lambda_{Mask}$ and $\\lambda_{DSS}$ are not defined in the previous section."
+        }
+      },
+      {
+        "flaw_id": "F15",
+        "macro_topic": "2. Clarity & Presentation - Grammar & Typos",
+        "core_summary": "Multiple spelling errors in the main text.",
+        "raw_arguments": {
+          "Human_3": "Typos: 127: InstanceDrag → InstantDrag; 305: DragDiffuaion → DragDiffusion; 660: Aadption → Adaption"
+        }
+      },
+      {
+        "flaw_id": "F16",
+        "macro_topic": "2. Clarity & Presentation - General writing & Clarity issues",
+        "core_summary": "The Preliminaries section is not sufficiently accessible to readers unfamiliar with Motion Supervision and Point Tracking.",
+        "raw_arguments": {
+          "Human_1": "I also highly recommend to make the Preliminaries section easy-to-understand to help readers who are unfamiliar with Motion Supervision and Point Tracking."
+        }
+      },
+      {
+        "flaw_id": "F17",
+        "macro_topic": "2. Clarity & Presentation - Poor Figures/Tables Quality",
+        "core_summary": "Several characters render as '?' in Figures 2 and 3.",
+        "raw_arguments": {
+          "Human_2": "In Figures 2 and 3, some characters appear as \"?\"."
+        }
+      },
+      {
+        "flaw_id": "F18",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Methodological Flaws",
+        "core_summary": "The sign/direction of the DSS/DDS loss in Equation 8 may be wrong relative to the intended bias subtraction.",
+        "raw_arguments": {
+          "Human_4": "shouldn't the DSS loss be $(\\epsilon^{drag} - \\epsilon^{ori})\\frac{\\partial \\hat{z_{0}}}{\\partial \\Delta \\theta}$ rather than $(\\epsilon^{ori} - \\epsilon^{drag})\\frac{\\partial \\hat{z_{0}}}{\\partial \\Delta \\theta}$ as shown in equation 8?"
+        }
+      },
+      {
+        "flaw_id": "F19",
+        "macro_topic": "3. Applicability, Scalability & Limitations - Lack of Discussion on Limitations",
+        "core_summary": "The paper does not discuss its own limitations.",
+        "raw_arguments": {
+          "Human_2": "The paper lacks discussion about its limitations."
+        }
+      },
+      {
+        "flaw_id": "F20",
+        "macro_topic": "3. Applicability, Scalability & Limitations - Scalability & Complexity Concerns",
+        "core_summary": "The method relies on the outdated SD-1.5 base model, whose quality is inferior to modern models such as SD3 and Flux.",
+        "raw_arguments": {
+          "Human_3": "The method is based on the outdated sd-1.5 model, the quality of which is initially inferior to such models as SD3, Flux."
+        }
+      },
+      {
+        "flaw_id": "F21",
+        "macro_topic": "7. Reproducibility & Open Science - Insufficient Implementation Details",
+        "core_summary": "The constants used in the pseudocode are not explained, nor is their selection or intuition justified.",
+        "raw_arguments": {
+          "Human_3": "How were the constants used in the pseudocode selected? What is their intuition? How did they get out? Is there an analysis of them?"
+        }
+      }
+    ]
+  },
+  "evaluations": {
+    "evaluations": {
+      "F01": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F02": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F03": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F04": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F05": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F06": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F07": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F08": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F09": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F10": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F11": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F12": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F13": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F14": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F15": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F16": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F17": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F18": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F19": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F20": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F21": {
+        "is_valid": true,
+        "severity": "Minor"
+      }
+    }
+  },
+  "metrics_report": {
+    "cfi": {
+      "Severity_Points": {
+        "Critical": 2.0,
+        "Minor": 1.0,
+        "None": 0.0
+      },
+      "Flaw_Weights_Summary": {
+        "F01": {
+          "weight": 0.4,
+          "severity": "Minor",
+          "consensus_count": 2
+        },
+        "F02": {
+          "weight": 0.4,
+          "severity": "Critical",
+          "consensus_count": 2
+        },
+        "F04": {
+          "weight": 0.2,
+          "severity": "Critical",
+          "consensus_count": 1
+        },
+        "F06": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F08": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F10": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F11": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F15": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F16": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F17": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F18": {
+          "weight": 0.2,
+          "severity": "Critical",
+          "consensus_count": 1
+        },
+        "F20": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F21": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        }
+      },
+      "Ground_Truth_Summary": {
+        "Total_Valid_Flaws": 13,
+        "Total_Critical_Flaws": 3,
+        "Total_Minor_Flaws": 10,
+        "Total_Critical_ConsensusWeight": 0.8,
+        "Total_Minor_ConsensusWeight": 2.2
+      },
+      "Reviewer_Rankings": [
+        {
+          "Reviewer_ID": "Human_1",
+          "Critical_Recall": 0.3333,
+          "Minor_Recall": 0.2,
+          "Critical_Recall_ConsensusWeighted": 0.5,
+          "Minor_Recall_ConsensusWeighted": 0.2727,
+          "Detected_Critical_Flaws": 1,
+          "Detected_Minor_Flaws": 2,
+          "Detected_Critical_ConsensusWeight": 0.4,
+          "Detected_Minor_ConsensusWeight": 0.6,
+          "Total_Valid_Flaws_Found": 3
+        },
+        {
+          "Reviewer_ID": "Human_2",
+          "Critical_Recall": 0.3333,
+          "Minor_Recall": 0.2,
+          "Critical_Recall_ConsensusWeighted": 0.5,
+          "Minor_Recall_ConsensusWeighted": 0.1818,
+          "Detected_Critical_Flaws": 1,
+          "Detected_Minor_Flaws": 2,
+          "Detected_Critical_ConsensusWeight": 0.4,
+          "Detected_Minor_ConsensusWeight": 0.4,
+          "Total_Valid_Flaws_Found": 3
+        },
+        {
+          "Reviewer_ID": "Human_4",
+          "Critical_Recall": 0.6667,
+          "Minor_Recall": 0.1,
+          "Critical_Recall_ConsensusWeighted": 0.5,
+          "Minor_Recall_ConsensusWeighted": 0.0909,
+          "Detected_Critical_Flaws": 2,
+          "Detected_Minor_Flaws": 1,
+          "Detected_Critical_ConsensusWeight": 0.4,
+          "Detected_Minor_ConsensusWeight": 0.2,
+          "Total_Valid_Flaws_Found": 3
+        },
+        {
+          "Reviewer_ID": "Human_3",
+          "Critical_Recall": 0.0,
+          "Minor_Recall": 0.5,
+          "Critical_Recall_ConsensusWeighted": 0.0,
+          "Minor_Recall_ConsensusWeighted": 0.4545,
+          "Detected_Critical_Flaws": 0,
+          "Detected_Minor_Flaws": 5,
+          "Detected_Critical_ConsensusWeight": 0,
+          "Detected_Minor_ConsensusWeight": 1.0,
+          "Total_Valid_Flaws_Found": 5
+        },
+        {
+          "Reviewer_ID": "LLM_Reviewer",
+          "Critical_Recall": 0.0,
+          "Minor_Recall": 0.1,
+          "Critical_Recall_ConsensusWeighted": 0.0,
+          "Minor_Recall_ConsensusWeighted": 0.1818,
+          "Detected_Critical_Flaws": 0,
+          "Detected_Minor_Flaws": 1,
+          "Detected_Critical_ConsensusWeight": 0,
+          "Detected_Minor_ConsensusWeight": 0.4,
+          "Total_Valid_Flaws_Found": 1
+        }
+      ]
+    },
+    "cps": {
+      "Severity_Map": {
+        "Critical": 2.0,
+        "Minor": 1.0,
+        "None": 0.0
+      },
+      "Canonical_Issue_Bank": {
+        "issues": [
+          {
+            "issue_id": "F01",
+            "shared_severity": "Minor",
+            "canonical_summary": "The proposed method is essentially a combination of existing techniques (LoRA fine-tuning and point-based editing) without introducing genuinely new methods.",
+            "macro_topic": "1. Novelty & Contribution - Limited Novelty"
+          },
+          {
+            "issue_id": "F02",
+            "shared_severity": "Critical",
+            "canonical_summary": "Experiments do not demonstrate a clear, notable advantage over other methods, undermining the claimed state-of-the-art impact.",
+            "macro_topic": "1. Novelty & Contribution - Lack of Significance/Impact"
+          },
+          {
+            "issue_id": "F04",
+            "shared_severity": "Critical",
+            "canonical_summary": "The observed phenomenon that LoRA can move the handle point toward targets without the DOO step is counter-intuitive and lacks explanation.",
+            "macro_topic": "6. Methodology & Theoretical Soundness - Lack of Intuition/Justification"
+          },
+          {
+            "issue_id": "F06",
+            "shared_severity": "Minor",
+            "canonical_summary": "The newly introduced dataset (other selected images) lacks sufficient detail.",
+            "macro_topic": "4. Experimental Design & Evaluation - Limited/Biased Datasets"
+          },
+          {
+            "issue_id": "F08",
+            "shared_severity": "Minor",
+            "canonical_summary": "The runtime comparison is unfair because initialization (reconstruction fine-tuning) time is excluded for DragLoRA but its treatment for baselines is unclear.",
+            "macro_topic": "4. Experimental Design & Evaluation - Questionable Evaluation Metrics"
+          },
+          {
+            "issue_id": "F10",
+            "shared_severity": "Minor",
+            "canonical_summary": "The drag-step plots in Figure 1 and Figure 8 misleadingly make DragLoRA appear far more efficient than it actually is.",
+            "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues"
+          },
+          {
+            "issue_id": "F11",
+            "shared_severity": "Minor",
+            "canonical_summary": "Highlighted qualitative results in Figure 4 show unrealistic outputs, raising doubts about the practical visual quality of the method.",
+            "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues"
+          },
+          {
+            "issue_id": "F15",
+            "shared_severity": "Minor",
+            "canonical_summary": "Multiple spelling errors in the main text.",
+            "macro_topic": "2. Clarity & Presentation - Grammar & Typos"
+          },
+          {
+            "issue_id": "F16",
+            "shared_severity": "Minor",
+            "canonical_summary": "The Preliminaries section is not sufficiently accessible to readers unfamiliar with Motion Supervision and Point Tracking.",
+            "macro_topic": "2. Clarity & Presentation - General writing & Clarity issues"
+          },
+          {
+            "issue_id": "F17",
+            "shared_severity": "Minor",
+            "canonical_summary": "Several characters render as '?' in Figures 2 and 3.",
+            "macro_topic": "2. Clarity & Presentation - Poor Figures/Tables Quality"
+          },
+          {
+            "issue_id": "F18",
+            "shared_severity": "Critical",
+            "canonical_summary": "The sign/direction of the DSS/DDS loss in Equation 8 may be wrong relative to the intended bias subtraction.",
+            "macro_topic": "6. Methodology & Theoretical Soundness - Methodological Flaws"
+          },
+          {
+            "issue_id": "F20",
+            "shared_severity": "Minor",
+            "canonical_summary": "The method relies on the outdated SD-1.5 base model, whose quality is inferior to modern models such as SD3 and Flux.",
+            "macro_topic": "3. Applicability, Scalability & Limitations - Scalability & Complexity Concerns"
+          },
+          {
+            "issue_id": "F21",
+            "shared_severity": "Minor",
+            "canonical_summary": "The constants used in the pseudocode are not explained, nor is their selection or intuition justified.",
+            "macro_topic": "7. Reproducibility & Open Science - Insufficient Implementation Details"
+          }
+        ]
+      },
+      "Reviewer_Rankings": [
+        {
+          "Reviewer_ID": "Human_4",
+          "Raw_CPS": 5.2619,
+          "ICPS": 5.2619,
+          "nCPS": 1.0,
+          "Total_Arguments": 4,
+          "Critical_Count": 2,
+          "Minor_Count": 2,
+          "Section_Breakdown": [
+            {
+              "section": "Methods and Evaluation Criteria",
+              "n_args": 2,
+              "CPS_s": 3.2619,
+              "ICPS_s": 3.2619,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Experimental Designs or Analyses",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Other Comments or Suggestions",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 1.0
+        },
+        {
+          "Reviewer_ID": "Human_3",
+          "Raw_CPS": 5.0,
+          "ICPS": 5.0,
+          "nCPS": 1.0,
+          "Total_Arguments": 5,
+          "Critical_Count": 0,
+          "Minor_Count": 5,
+          "Section_Breakdown": [
+            {
+              "section": "Claims and Evidence",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Experimental Designs or Analyses",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Weaknesses",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Other Comments or Suggestions",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Questions for Authors",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.9127
+        },
+        {
+          "Reviewer_ID": "Human_2",
+          "Raw_CPS": 4.0,
+          "ICPS": 4.0,
+          "nCPS": 1.0,
+          "Total_Arguments": 3,
+          "Critical_Count": 1,
+          "Minor_Count": 2,
+          "Section_Breakdown": [
+            {
+              "section": "Experimental Designs or Analyses",
+              "n_args": 1,
+              "CPS_s": 2.0,
+              "ICPS_s": 2.0,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Other Strengths and Weaknesses",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Other Comments or Suggestions",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.5794
+        },
+        {
+          "Reviewer_ID": "Human_1",
+          "Raw_CPS": 4.2619,
+          "ICPS": 4.7619,
+          "nCPS": 0.895,
+          "Total_Arguments": 4,
+          "Critical_Count": 2,
+          "Minor_Count": 2,
+          "Section_Breakdown": [
+            {
+              "section": "Methods and Evaluation Criteria",
+              "n_args": 3,
+              "CPS_s": 3.2619,
+              "ICPS_s": 3.7619,
+              "nCPS_s": 0.8671
+            },
+            {
+              "section": "Other Strengths and Weaknesses",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.6667
+        },
+        {
+          "Reviewer_ID": "LLM_Reviewer",
+          "Raw_CPS": 2.2619,
+          "ICPS": 2.6309,
+          "nCPS": 0.8597,
+          "Total_Arguments": 2,
+          "Critical_Count": 1,
+          "Minor_Count": 1,
+          "Section_Breakdown": [
+            {
+              "section": "Weaknesses",
+              "n_args": 2,
+              "CPS_s": 2.2619,
+              "ICPS_s": 2.6309,
+              "nCPS_s": 0.8597
+            }
+          ],
+          "CPS_norm": 0.0
+        }
+      ]
+    },
+    "mode": "all"
+  }
+}

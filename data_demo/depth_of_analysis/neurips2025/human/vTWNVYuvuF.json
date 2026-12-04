@@ -1,0 +1,445 @@
+{
+  "paper_id": "vTWNVYuvuF",
+  "dataset": "neurips2025",
+  "reviews_analysis": {
+    "Human_ZAcsclj1Oo": [
+      {
+        "argument": "This paper proposes a number of methods for analyzing strengths and weaknesses of language model reasoning, and uses these methods to explore the effect of RL training (through GRPO) on reasoning in math domains.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "They also propose and evaluate a method for training through RL on difficult problems based on providing partial solution scaffolds.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The first angle they explore deals with planning versus executing – they test models with and without plans being provided, and surprisingly find that providing plans can often actually hurt the performance of models, especially base (non-RL) models, presumably because models are better at following the plans that they come up with instead of provided plans.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The second angle they study is on the ability to recall relevant background knowledge – they test models with and without relevant theorems/definitions/etc being provided in the prompt, and find RL based methods are much more strongly able to make use of provided knowledge (in fact it often hurts the base models!).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The third angle looks into the problems with providing plans (the first angle) in more detail by exploring how well the model can solve a subproblem given the ground truth solution prefix up to that subproblem.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "They find that models are far better at solving overall problems than solving the subproblem sequence.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Overall I'm very positive on this paper, I think that it's an excellent fit for NeurIPS.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "It is beautifully written and presents a series of interesting results pertaining to a very hot area in the field right now (effects of RL on language models).",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper reads like an excellent example of good science – clear questions, well-designed experiments, beautifully presented.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "I'm not an expert in RL for LLMs and may not know all the related work, but given my understanding this is a solid, original contribution to the field.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "I find the overall framework compelling.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "It's true that we need to move beyond accuracy based metrics, and I think that this is a nice breakdown into different aspects of the problem (planning, background knowledge, ability to execute plans).",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 0
+      },
+      {
+        "argument": "The dataset construction pipeline including a final check by graduate students with a math background is an excellent step of verification and one that many papers don't do.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "And likewise during the hard-solution curation there's a graduate student verification step to find flawed solutions.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Section 6 is a nice presentation of a number of interesting results.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The ordering and flow of the section made it quite easy to read.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The results in 6.1 on training on scaffolded problems shows that the proposed method provides a reasonable boost.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "However I feel the main contribution of the paper is primarily in the other results.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The result in 6.3 that externally provided plans decrease performance for many base/RL models over many domains (but that RL models are more robust to this) is particularly interesting – the idea that actually models are particularly good at following their own plans, and being forced into an externally provided plan can decrease performance.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "I appreciated the granular explanation of why that trend doesn't hold for GSM8K.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The section 6.4 result that external knowledge harms the base model but helps the RL models was also really interesting, as was the 6.5 results on models having more trouble solving all subproblems than overall tasks.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "6.6 was an important analysis to include for shedding a bit more light on the 6.3/6.4 result trends, showing how they vary with problem difficulty.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The writing of Section 3.1 is excellent, each of the axes is presented quite clearly.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The style works well – leading with a sentence about the more general reasoning phenomenon the axis is trying to capture then getting very concrete and specific.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 1
+      },
+      {
+        "argument": "And the high quality writing carries through the rest of the paper.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The figures are also beautiful, the paper overall has a very high level of polish.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "difficulty -> difficult",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Figure 6 isn't labelled as \"Figure 6\" anywhere",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Figure 6a caption: \"stable\" -> \"stability\"",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 2
+      },
+      {
+        "argument": "I wonder if 6.6 could be moved up to be right after 6.4, since it's about how 6.3/6.4 vary with difficulty?",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Possibly 6.5 could fit well right after 6.3, since it's a bit of a look in detail into how things break down when solving human-provided problems.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Just a thought / suggestion though, may or may not be better.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      }
+    ],
+    "Human_sQVOEm5LhV": [
+      {
+        "argument": "By not focusing on benchmark accuracy alone, the paper reveals some qualitative behaviours, which can be quantitatively measured, that are enhanced by RL finetuning.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "These insights provide intuitive insights into the general capabilities that translate to improved performance on reasoning tasks.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 0
+      },
+      {
+        "argument": "The results also demonstrate that the proposed problem difficulty curriculum and solution augmentation do indeed improve learning from hard problems.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The dual focus of analysing reasoning behaviours and improving learning from hard problems is disjointed.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The proposed framework is also not comprehensive, as it fails to account for aspects such as the faithfulness of reasoning.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "While the paper reveals that problem decomposition is not useful, this unintuitive result warrants further investigation, or could even motivate an approach to making better use of problem decomposition.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The impact of additional training is not accounted for;",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "comparisons to SFT would and other offline methods such as DPO would be necessary to robustly show that it is RL training specifically that reinforces these behaviours.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Though not necessarily a weakness, the findings of the paper are not particularly surprising and so their impact may be minimal.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      }
+    ],
+    "Human_dnj5nZGYsg": [
+      {
+        "argument": "This paper analyzes various interventions in RLVF posttraining on top of Qwen-2.5-Math-7B in order to better understand what limits reasoning performance: planning, knowledge, problem decomposition, or problem difficulty.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The paper proposes a new dataset of 2,564 questions called SPARKLE which augments popular math benchmarks (such as GSM8K, MATH, AIME, etc.) with (1) a suggested plan for solving the problem; (2) relevant knowledge/concepts needed to solve the problem; and (3) a set of subproblems and corresponding answers that need to be solved in the course of solving the whole problem.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Ablations that either include or exclude the plans, knowledge, and subproblems demonstrate that: plans harm the base model's performance while leaving the RL-trained model performance unchanged;",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "knowledge harms base model performance but slightly improves RL-trained model performance;",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "and all models seem unable to reliably solve subproblems.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Additionally, the paper demonstrates that continued RL training on the most difficult problems augmented with hints can lead to the best performance.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Clarity: I think the paper is structured well and it very clearly lays out the dimensions that are being studied.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "Significance: understanding RL reasoning performance at a more fine-grained level—beyond just accuracy on various benchmarks—is an important and burgeoning area of research.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Originality: The various findings with Qwen 7B are very interesting and I believe will be of interest to the RLVF community:",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "(1) RL performance can be boosted on hard problems if partial solutions are available;",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "(2) performance of RL-trained models seems to be limited more by knowledge retrieval ability rather than planning ability; and",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "(3) all models struggle with solving decomposed problems.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Quality: there are a number of unsupported or overly broad claims.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "I detail these in the \"Questions\" section below, but will call out the two most important ones:",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 0
+      },
+      {
+        "argument": "The paper is missing an important baseline, which is to compare to Qwen-2.5-7B-Math-Instruct.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Some of the claims made in the paper about the base model may just be due to poor instruction-following capability, and it's not clear whether the RL-trained models do better because they are better at instruction-following or because they've been trained with RLVF.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Including an instruction-tuned baseline would help to clarify this.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "There are no error bars or statistical tests reported in the paper, and some of the claims are made based on very small differences that could be due just to statistical error.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Clarity: there are a number of missing details that make it difficult to fully evaluate the paper.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "I detail these in the \"Questions\" section below, but most importantly, there needs to be more detail about (1) how the SPARKLE dataset was constructed, and (2) how the \"partial solution guidance\" works.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Quality: only a single model (Qwen-2.5-7B-Math) is studied in the paper, which limits the generality of the claims.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      }
+    ],
+    "Human_kA5g0pHjoc": [
+      {
+        "argument": "This paper employs LLMs to synthesize three complementary components for mathematical questions, namely, the planning skeleton, relevant knowledge, and sub - problems.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "By leveraging these complementary elements, along with the original questions, as input information, the paper attempts to analysis diverse aspects of the performance of LLMs in mathematical reasoning, extending beyond mere accuracy.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "This paper adopts a multi-stage training approach to explore the influence of question difficulty on the efficacy of training.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Through the augmentation of partial-solution guidance, challenging problems can be made relevant for reinforcement learning (RL) training.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper is well written.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Analysis of mathmatical reasoning beyond accuracy is a welcoming topic",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Overreliance on LLM-generated annotations for metrics analysis, relying on a single LLM (GPT-4.1) for annotation may embed biases and artifacts.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The claim that \"RL improves plan flexibility\" is conflated with \"SFT struggles with LLM-generated plans,\" leaving open whether the deficit is model- or input-specific.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "No direct comparison between LLM-generated vs. human-generated plans leaves ambiguity on input quality's role.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      }
+    ]
+  },
+  "usage_stats": {
+    "prompt_tokens": 14563,
+    "completion_tokens": 8434,
+    "total_tokens": 22997
+  }
+}

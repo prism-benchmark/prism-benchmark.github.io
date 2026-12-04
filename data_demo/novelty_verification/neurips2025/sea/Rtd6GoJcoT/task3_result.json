@@ -1,0 +1,183 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The paper introduces Orochi, a universal foundational model for biomedical image processing, addressing the limitations of existing specialist models in terms of task perspective, degradation perspective, and data perspective."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The introduction of Task-related Joint-embedding Pre-training (TJP) for cross-task learning during pre-training."
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The paper introduces a novel approach to address limitations in biomedical image processing with Orochi, showing promising results."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+      "text": "Title: Orochi: Versatile Biomedical Image Processor\n\nAbstract: Deep learning has emerged as a pivotal tool for accelerating research in the life sciences, with the low-level processing of biomedical images (e.g., registration, fusion, restoration, super-resolution) being one of its most critical applications. Platforms such as ImageJ (Fiji) and napari have enabled the development of customized plugins for various models. However, these plugins are typically based on models that are limited to specific tasks and datasets, making them less practical for biologists. To address this challenge, we introduce Orochi, the first application-oriented, efficient, and versatile image processor designed to overcome these limitations. Orochi is pre-trained on patches/volumes extracted from the raw data of over 100 publicly available studies using our Random Multi-scale Sampling strategy. We further propose Task-related Joint-embedding Pre-Training (TJP), which employs biomedical task-related degradation for self-supervision rather than relying on Masked Image Modelling (MIM), which performs poorly in downstream tasks such as registration. To ensure computational efficiency, we leverage Mamba's linear computational complexity and construct Multi-head Hierarchy Mamba. Additionally, we provide a three-tier fine-tuning framework (Full, Normal, and Light) and demonstrate that Orochi achieves comparable or superior performance to current state-of-the-art specialist models, even with lightweight parameter-efficient options. We hope that our study contributes to the development of an all-in-one workflow, thereby relieving biologists from the overwhelming task of selecting among numerous models.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The review sentence accurately describes the paper: the abstract introduces Orochi as a versatile biomedical image processor that overcomes the limitations of task-specific specialist plugins, and the paper's introduction explicitly frames the motivation in three perspectives—task, degradation, and data—and calls for a universal foundational model. The reviewer's phrasing matches the paper's own claims without overstatement.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a reviewer restatement of one of the paper's stated contributions (TJP for cross-task pre-training). The abstract of the related work explicitly introduces Task-related Joint-embedding Pre-Training (TJP) using biomedical task-related degradation instead of MIM, so the claim is directly supported. The sentence itself supplies no independent evidence, hence proof=0, but its neutral descriptive strength matches the evidence, so calibration is accurate.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The reviewer's claim is a moderate assertion about the paper. The abstract supports it: Orochi is described as the first application-oriented, efficient, and versatile image processor (supporting 'novel approach to address limitations'), and it reports comparable or superior performance to state-of-the-art specialist models even under lightweight fine-tuning (supporting 'promising results'). The reviewer's hedged language ('promising') matches the strength of the reported evidence without overstating it.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The paper introduces Orochi, a universal foundational model for biomedical image processing, addressing the limitations of existing specialist models in terms of task perspective, degradation perspective, and data perspective.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The review sentence accurately describes the paper: the abstract introduces Orochi as a versatile biomedical image processor that overcomes the limitations of task-specific specialist plugins, and the paper's introduction explicitly frames the motivation in three perspectives—task, degradation, and data—and calls for a universal foundational model. The reviewer's phrasing matches the paper's own claims without overstatement.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 2.0,
+      "best_evidence": [
+        "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 2.0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The introduction of Task-related Joint-embedding Pre-training (TJP) for cross-task learning during pre-training.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a reviewer restatement of one of the paper's stated contributions (TJP for cross-task pre-training). The abstract of the related work explicitly introduces Task-related Joint-embedding Pre-Training (TJP) using biomedical task-related degradation instead of MIM, so the claim is directly supported. The sentence itself supplies no independent evidence, hence proof=0, but its neutral descriptive strength matches the evidence, so calibration is accurate.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 2.0,
+      "best_evidence": [
+        "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 2.0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The paper introduces a novel approach to address limitations in biomedical image processing with Orochi, showing promising results.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The reviewer's claim is a moderate assertion about the paper. The abstract supports it: Orochi is described as the first application-oriented, efficient, and versatile image processor (supporting 'novel approach to address limitations'), and it reports comparable or superior performance to state-of-the-art specialist models even under lightweight fine-tuning (supporting 'promising results'). The reviewer's hedged language ('promising') matches the strength of the reported evidence without overstating it.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 2.0,
+      "best_evidence": [
+        "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 2.0,
+          "weight": 1.0
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 3,
+    "related_works": 1,
+    "pairs_attempted": 3,
+    "pairs_completed": 3,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 3,
+      "claims_with_any_attempt": 3,
+      "claims_with_any_success": 3,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 3,
+      "claims_with_scored_evidence": 3,
+      "claims_with_decisive_evidence": 3,
+      "claims_with_supporting_evidence": 3,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 1.0,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 1.0
+    }
+  },
+  "errors": []
+}

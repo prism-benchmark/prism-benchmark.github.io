@@ -1,0 +1,104 @@
+{
+  "paper_id": "ZfNeovqQkn",
+  "source": "deepreview_neurips2025",
+  "source_format": "deepreview_json",
+  "reviews_analysis": {
+    "DEEPREVIEW_NEURIPS2025": [
+      {
+        "argument": "This paper proposes a novel approach to generalizable 3D Gaussian splatting from unposed images.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "By building upon the NoPoSplat framework and incorporating geometric consistency priors, the authors address the issue of geometric inconsistencies in Gaussian splatting.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The method demonstrates significant improvements in relative pose estimation and novel view synthesis.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper introduces a self-supervised method to predict geometrically consistent Gaussian splats from just two unposed images, which is an advancement in the field of novel-view synthesis.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper provides a systematic analysis and evaluation of the geometric meaningfulness of predicted Gaussian orientations and elongations, which is the first of its kind in the domain of generalizable Gaussian splatting.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The proposed method outperforms prior work in novel-view synthesis and establishes a new state-of-the-art in relative pose estimation from image pairs.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The method relies on the NoPoSplat framework, which might limit its ability to scale to more complex or different types of scenes.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Specifically, the reliance on a fixed canonical frame for Gaussian parameterization, as inherited from NoPoSplat, could lead to issues in scenes with significant non-rigid motion or topological changes.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "This limitation could manifest as artifacts or inconsistencies in the reconstructed geometry and appearance when applied to more diverse datasets.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The paper does not provide a detailed analysis of the computational resources required for training and inference, which could be a concern for practical applications.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The lack of information regarding memory footprint, training time per epoch, and inference latency makes it difficult to assess the method's feasibility for real-world deployment, especially on resource-constrained devices.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "A detailed breakdown of the computational cost associated with each stage of the pipeline (e.g., Gaussian parameter prediction, pose estimation, rendering) is needed.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The paper does not discuss how the method would perform in real-time applications or in scenarios with dynamic objects.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The computational complexity of the proposed approach, particularly the iterative optimization for pose estimation, raises concerns about its suitability for real-time applications.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Furthermore, the method's reliance on static scene assumptions could lead to significant performance degradation in the presence of dynamic objects, which are not explicitly addressed in the paper.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      }
+    ]
+  },
+  "usage_stats": {
+    "prompt_tokens": 3662,
+    "completion_tokens": 2078,
+    "total_tokens": 5740
+  }
+}

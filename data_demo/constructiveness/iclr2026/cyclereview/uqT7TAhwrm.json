@@ -1,0 +1,131 @@
+{
+  "paper_id": "uqT7TAhwrm",
+  "metadata": {
+    "decision": "Accept (Poster)",
+    "avg_rating": 4.5,
+    "individual_ratings": [
+      4.0,
+      4.0,
+      6.0,
+      4.0
+    ],
+    "num_reviewers": 4
+  },
+  "reviewer_id": "CycleReview_LLM",
+  "status": "success",
+  "atomic_comments": [
+    {
+      "arc_id": "ARC_01",
+      "section": "Summary",
+      "comment_type": "observation",
+      "content": "The method uses the input-dependent parameter Δ_t in Mamba as a signal for per-token importance when pruning visual tokens.",
+      "anchor_quote": "can be used to estimate the importance of each token",
+      "D1_actionability": 0,
+      "D2_specificity": 2,
+      "D3_justification": 0,
+      "D4_solution": 0,
+      "D5_tone": 1
+    },
+    {
+      "arc_id": "ARC_02",
+      "section": "Summary",
+      "comment_type": "strength",
+      "content": "The proposed method outperforms three baselines under the same FLOPs budget on the two Mamba-based models Cobra and RoboMamba.",
+      "anchor_quote": "achieves better performance than the baselines under the same FLOPs budget",
+      "D1_actionability": 0,
+      "D2_specificity": 1,
+      "D3_justification": 1,
+      "D4_solution": 0,
+      "D5_tone": 2
+    },
+    {
+      "arc_id": "ARC_03",
+      "section": "Weaknesses",
+      "comment_type": "weakness",
+      "content": "Experiments are confined to two Mamba-based models, leaving generalization to other MLLMs unclear.",
+      "anchor_quote": "experiments are limited to two Mamba-based models",
+      "D1_actionability": 1,
+      "D2_specificity": 1,
+      "D3_justification": 1,
+      "D4_solution": 1,
+      "D5_tone": 1
+    },
+    {
+      "arc_id": "ARC_04",
+      "section": "Weaknesses",
+      "comment_type": "weakness",
+      "content": "The paper provides no analysis of the computational cost of the proposed method.",
+      "anchor_quote": "does not provide any analysis of the computational cost",
+      "D1_actionability": 1,
+      "D2_specificity": 1,
+      "D3_justification": 0,
+      "D4_solution": 1,
+      "D5_tone": 1
+    },
+    {
+      "arc_id": "ARC_05",
+      "section": "Questions",
+      "comment_type": "question",
+      "content": "Reviewer asks how the method compares to other methods for pruning visual tokens in MLLMs.",
+      "anchor_quote": "How does the proposed method compare to other methods for pruning visual tokens in MLLMs?",
+      "D1_actionability": 1,
+      "D2_specificity": 1,
+      "D3_justification": 0,
+      "D4_solution": 1,
+      "D5_tone": 1
+    },
+    {
+      "arc_id": "ARC_06",
+      "section": "Questions",
+      "comment_type": "question",
+      "content": "Reviewer asks how the method compares to other methods for improving inference speed in MLLMs.",
+      "anchor_quote": "How does the proposed method compare to other methods for improving inference speed in MLLMs?",
+      "D1_actionability": 1,
+      "D2_specificity": 1,
+      "D3_justification": 0,
+      "D4_solution": 1,
+      "D5_tone": 1
+    },
+    {
+      "arc_id": "ARC_07",
+      "section": "Questions",
+      "comment_type": "question",
+      "content": "Reviewer asks what the computational costs of the proposed method are.",
+      "anchor_quote": "What are the computational costs of the proposed method?",
+      "D1_actionability": 1,
+      "D2_specificity": 1,
+      "D3_justification": 0,
+      "D4_solution": 1,
+      "D5_tone": 1
+    },
+    {
+      "arc_id": "ARC_08",
+      "section": "Questions",
+      "comment_type": "question",
+      "content": "Reviewer asks how the proposed method performs on other MLLMs beyond the two tested.",
+      "anchor_quote": "How does the proposed method perform on other MLLMs?",
+      "D1_actionability": 1,
+      "D2_specificity": 1,
+      "D3_justification": 0,
+      "D4_solution": 1,
+      "D5_tone": 1
+    }
+  ],
+  "metrics": {
+    "MCS": 0.4,
+    "AR": 0.75,
+    "SD": 0.0,
+    "CD": 0.0,
+    "D1_actionability_mean": 0.75,
+    "D2_specificity_mean": 1.125,
+    "D3_justification_mean": 0.25,
+    "D4_solution_mean": 0.75,
+    "D5_tone_mean": 1.125,
+    "n_arcs": 8,
+    "n_weaknesses": 2,
+    "n_strengths": 1,
+    "n_questions": 4,
+    "n_suggestions": 0,
+    "n_observations": 1
+  }
+}

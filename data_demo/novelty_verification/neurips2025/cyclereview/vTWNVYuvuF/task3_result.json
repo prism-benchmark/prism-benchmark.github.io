@@ -1,0 +1,230 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The paper introduces a novel framework for analyzing LLMs on mathematical reasoning tasks, which is a valuable contribution to the field."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The paper introduces a novel framework for analyzing LLMs on mathematical reasoning tasks."
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The paper proposes a novel framework for analyzing LLMs on mathematical reasoning tasks, which is a valuable contribution to the field."
+    },
+    {
+      "review_sentence_id": "C4",
+      "text": "The proposed analysis framework and benchmark are novel and useful for evaluating LLMs on mathematical reasoning tasks."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+      "text": "Title: Beyond Accuracy: Dissecting Mathematical Reasoning for LLMs Under Reinforcement Learning\n\nAbstract: Reinforcement learning (RL) has become the dominant paradigm for improving the performance of language models on complex reasoning tasks. Despite the substantial empirical gains demonstrated by RL-based training methods like GRPO, a granular understanding of why and how RL enhances performance is still lacking. To bridge this gap, we introduce SPARKLE, a fine-grained analytic framework to dissect the effects of RL across three key dimensions: (1) plan following and execution, (2) knowledge integration, and (3) chain of subproblems. Using this framework, we gain insights beyond mere accuracy. For instance, providing models with explicit human-crafted, step-by-step plans can surprisingly degrade performance on the most challenging benchmarks, yet RL-tuned models exhibit greater robustness, experiencing markedly smaller performance drops than base or SFT models. This suggests that RL may not primarily enhance the execution of external plans but rather empower models to formulate and follow internal strategies better suited to their reasoning processes. Conversely, we observe that RL enhances models'ability to integrate provided knowledge into their reasoning process, yielding consistent gains across diverse tasks. Finally, we study whether difficult problems -- those yielding no RL signals and mixed-quality reasoning traces -- can still be effectively used for training. We introduce SparkleRL-PSS, a multi-stage RL pipeline that reuses hard problems with partial step scaffolding, guiding exploration effectively without additional data generation. Together, our findings provide a principled foundation for understanding how RL shapes model behavior, offering practical insights for building more adaptive, data-efficient, and interpretable RL pipelines for reasoning tasks. Our code, data, and checkpoints are available at: https://sparkle-reasoning.github.io/.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is an evaluative claim about the paper's contribution. The related work's abstract confirms it introduces SPARKLE, a fine-grained analytic framework for dissecting RL effects on mathematical reasoning along three dimensions, so the claim of a novel analysis framework for math reasoning is supported. The 'valuable contribution' framing is a mild evaluative judgment consistent with the paper's stated contribution, so calibration is reasonable rather than overstated.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a reviewer claim summarizing the paper's contribution. The paper's own abstract and introduction introduce SPARKLE, a fine-grained analytic framework for dissecting mathematical reasoning under RL along three dimensions (plan following/execution, knowledge integration, chain of subproblems), which directly supports the claim that a framework for analyzing LLMs on math reasoning is introduced. The 'novel' qualifier matches the paper's self-described contribution, though novelty is asserted rather than independently verified here.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The review sentence is a reviewer claim that the paper introduces a novel analytical framework for LLM mathematical reasoning. The related work abstract confirms the paper introduces SPARKLE, a fine-grained analytic framework dissecting reasoning along plan-following, knowledge integration, and subproblem chains, filling a stated gap of only accuracy-level evaluation. This supports both the novelty ('novel framework') and value ('valuable contribution') characterizations, so the claim is aligned with the evidence and the reviewer's language is appropriately calibrated.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is an evaluative claim about the paper's contribution (novelty and usefulness of the SPARKLE framework and benchmark). The abstract directly supports both: the authors 'introduce SPARKLE, a fine-grained analytic framework' (novel) applied to mathematical reasoning, and report that it yields 'insights beyond mere accuracy' and 'practical insights for building more adaptive, data-efficient, and interpretable RL pipelines' (useful). The reviewer's moderate positive language matches the evidence, so calibration is accurate.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The paper introduces a novel framework for analyzing LLMs on mathematical reasoning tasks, which is a valuable contribution to the field.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is an evaluative claim about the paper's contribution. The related work's abstract confirms it introduces SPARKLE, a fine-grained analytic framework for dissecting RL effects on mathematical reasoning along three dimensions, so the claim of a novel analysis framework for math reasoning is supported. The 'valuable contribution' framing is a mild evaluative judgment consistent with the paper's stated contribution, so calibration is reasonable rather than overstated.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 2.0,
+      "best_evidence": [
+        "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+          "score": 2.0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The paper introduces a novel framework for analyzing LLMs on mathematical reasoning tasks.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a reviewer claim summarizing the paper's contribution. The paper's own abstract and introduction introduce SPARKLE, a fine-grained analytic framework for dissecting mathematical reasoning under RL along three dimensions (plan following/execution, knowledge integration, chain of subproblems), which directly supports the claim that a framework for analyzing LLMs on math reasoning is introduced. The 'novel' qualifier matches the paper's self-described contribution, though novelty is asserted rather than independently verified here.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 2.0,
+      "best_evidence": [
+        "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+          "score": 2.0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The paper proposes a novel framework for analyzing LLMs on mathematical reasoning tasks, which is a valuable contribution to the field.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The review sentence is a reviewer claim that the paper introduces a novel analytical framework for LLM mathematical reasoning. The related work abstract confirms the paper introduces SPARKLE, a fine-grained analytic framework dissecting reasoning along plan-following, knowledge integration, and subproblem chains, filling a stated gap of only accuracy-level evaluation. This supports both the novelty ('novel framework') and value ('valuable contribution') characterizations, so the claim is aligned with the evidence and the reviewer's language is appropriately calibrated.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 2.0,
+      "best_evidence": [
+        "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+          "score": 2.0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C4",
+      "text": "The proposed analysis framework and benchmark are novel and useful for evaluating LLMs on mathematical reasoning tasks.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is an evaluative claim about the paper's contribution (novelty and usefulness of the SPARKLE framework and benchmark). The abstract directly supports both: the authors 'introduce SPARKLE, a fine-grained analytic framework' (novel) applied to mathematical reasoning, and report that it yields 'insights beyond mere accuracy' and 'practical insights for building more adaptive, data-efficient, and interpretable RL pipelines' (useful). The reviewer's moderate positive language matches the evidence, so calibration is accurate.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 2.0,
+      "best_evidence": [
+        "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+          "score": 2.0,
+          "weight": 1.0
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 4,
+    "related_works": 1,
+    "pairs_attempted": 4,
+    "pairs_completed": 4,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 4,
+      "claims_with_any_attempt": 4,
+      "claims_with_any_success": 4,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 4,
+      "claims_with_scored_evidence": 4,
+      "claims_with_decisive_evidence": 4,
+      "claims_with_supporting_evidence": 4,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 1.0,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 1.0
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,115 @@
+{
+  "paper": {
+    "core_task": "Geometrically consistent generalizable Gaussian splatting from two unposed images for virtual depth rendering and relative pose estimation",
+    "contributions": [
+      {
+        "name": "A self-supervised generalizable Gaussian splatting network",
+        "author_claim_text": "We propose a novel self-supervised, generalizable splatting network that mitigates geometric inconsistencies in Gaussian splat recovery previously overlooked by the community.",
+        "description": "A generalizable splatting network, built on the NoPoSplat baseline, that predicts geometrically consistent 2D Gaussians from just two unposed images under self-supervision, achieving state-of-the-art relative pose estimation and zero-shot 3D reconstruction on ScanNet.",
+        "source_hint": "Conclusion"
+      },
+      {
+        "name": "An orientation consistency loss aligning Gaussians with local surface normals",
+        "author_claim_text": "Defining the ideal 3D Gaussian orientations to be dominant normals of the scene surfaces (as in [18]) helps resolve structural ambiguities to enable learning of the Gaussian orientations.",
+        "description": "A regularization term L_orient that supervises Gaussian orientations by matching the null-space normals of rank-deficient 2D Gaussian covariances against local surface normals estimated from the 3D means of neighboring pixel-aligned Gaussians, without requiring rasterization.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "A pixel alignment loss projecting Gaussian centers onto source pixels",
+        "author_claim_text": "we explicitly align each Gaussians to with its pixel's viewing ray.",
+        "description": "A loss L_align that enforces each Gaussian center to project onto its corresponding image pixel under known intrinsics and extrinsics, resolving ill-posedness of structure estimation under view-synthesis-only self-supervision and enabling accurate PnP-based relative pose estimation.",
+        "source_hint": "Method"
+      }
+    ],
+    "key_terms": [
+      "generalizable Gaussian splatting",
+      "pose-free splatting",
+      "self-supervised view synthesis",
+      "2D Gaussian parameterization",
+      "orientation consistency loss",
+      "pixel alignment loss",
+      "geometric consistency priors",
+      "relative pose estimation",
+      "novel view depth rendering",
+      "surface normal supervision",
+      "TSDF fusion",
+      "PnP pose estimation"
+    ],
+    "must_have_entities": [
+      "NoPoSplat",
+      "DUSt3R",
+      "MVSplat",
+      "pixelSplat",
+      "DepthSplat",
+      "RoMa",
+      "CoPoNeRF",
+      "ScanNet"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "This paper proposes a novel self-supervised, generalizable splatting network that mitigates geometric inconsistencies in Gaussian splat recovery previously overlooked by the community.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "This paper proposes a novel approach to generalizable 3D Gaussian splatting from unposed images. By building upon the NoPoSplat framework and incorporating geometric consistency priors, the authors address the issue of geometric inconsistencies in Gaussian splatting.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "NoPoSplat framework"
+        ],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "The paper introduces a self-supervised method to predict geometrically consistent Gaussian splats from just two unposed images, which is an advancement in the field of novel-view synthesis.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "task_similarity"
+      },
+      {
+        "claim_id": "C4",
+        "text": "The paper provides a systematic analysis and evaluation of the geometric meaningfulness of predicted Gaussian orientations and elongations, which is the first of its kind in the domain of generalizable Gaussian splatting.",
+        "stance": "novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "task_similarity"
+      },
+      {
+        "claim_id": "C5",
+        "text": "The proposed method outperforms prior work in novel-view synthesis and establishes a new state-of-the-art in relative pose estimation from image pairs.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "prior work"
+        ],
+        "evidence_expected": "results_similarity"
+      },
+      {
+        "claim_id": "C6",
+        "text": "The proposed method achieves SOTA performance on relative pose estimation and geometry evaluation.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "results_similarity"
+      }
+    ],
+    "all_citations_raw": [
+      "NoPoSplat",
+      "RE10k"
+    ]
+  }
+}

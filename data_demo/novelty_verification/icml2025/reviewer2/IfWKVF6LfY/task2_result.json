@@ -1,0 +1,53 @@
+{
+  "mode": "per_contribution",
+  "paper_year": 2025,
+  "queries": [
+    {
+      "id": "C1",
+      "query": "Improving RLHF large language alignment token-wise reward modeling PPO training token-wise MDP formulation RLHF theoretical justification",
+      "status": "ok",
+      "count": 1
+    },
+    {
+      "id": "C2",
+      "query": "Improving RLHF large language alignment token-wise reward modeling PPO training provably sample-efficient token-wise RLHF algorithm",
+      "status": "ok",
+      "count": 2
+    },
+    {
+      "id": "C3",
+      "query": "Improving RLHF large language alignment token-wise reward modeling PPO training practical token-wise reward extraction DPO PPO",
+      "status": "ok",
+      "count": 2
+    }
+  ],
+  "candidate_pool_top30": [
+    {
+      "cand_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+      "title": "DPO Meets PPO: Reinforced Token Optimization for RLHF",
+      "year": 2024,
+      "venue": "International Conference on Machine Learning",
+      "abstract": "In the classical Reinforcement Learning from Human Feedback (RLHF) framework, Proximal Policy Optimization (PPO) is employed to learn from sparse, sentence-level rewards -- a challenging scenario in traditional deep reinforcement learning. Despite the great successes of PPO in the alignment of large language models, its open-source implementation is still largely sub-optimal. To address these issues, we introduce a framework that models RLHF problems as a Markov decision process (MDP), enabling the capture of fine-grained token-wise information. Under this framework, we introduce an algorithm Reinforced Token Optimization (\\texttt{RTO}), which learns the token-wise reward function from preference data and performs policy optimization based on this learned token-wise reward signal. Theoretically, \\texttt{RTO} is proven to have the capability of finding the near-optimal policy sample-efficiently. For its practical implementation, \\texttt{RTO} innovatively integrates Direct Preference Optimization (DPO) and PPO. DPO, originally derived from sparse sentence rewards, surprisingly provides us with a token-wise characterization of response quality, which is seamlessly incorporated into our subsequent PPO training stage. Extensive experiments demonstrate that \\texttt{RTO} performs better than PPO and other direct preference learning algorithms. In particular, RTO outperforms PPO by 7.5 points on the AlpacaEval 2 benchmark and by 4.1 points on Arena-Hard. Our code and models are available at \\href{https://github.com/zkshan2002/RTO}{https://github.com/zkshan2002/RTO}.",
+      "url": "https://www.semanticscholar.org/paper/16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "f279b73a1f6034be4261009f2810a01b9f2fb6e3",
+      "title": "Pairwise Proximal Policy Optimization: Harnessing Relative Feedback for LLM Alignment",
+      "year": 2023,
+      "venue": "arXiv.org",
+      "abstract": "Large Language Models (LLMs) can acquire extensive world knowledge through pre-training on large corpora. However, due to exposure to low-quality data, LLMs may exhibit harmful behavior without aligning with human values. The dominant approach for steering LLMs towards beneficial behavior involves Reinforcement Learning with Human Feedback (RLHF), with Proximal Policy Optimization (PPO) serving as the default RL optimizer. Despite its effectiveness, PPO has limitations when optimizing rewards trained from comparison-based loss. Primarily, PPO is not invariant to equivalent reward functions containing identical preference information due to the need to calibrate the reward scale. Additionally, PPO's necessity for token-wise updates introduces complexity in both function approximation and algorithm design compared to trajectory-wise optimization. This paper proposes a new framework, reinforcement learning with relative feedback, and a novel trajectory-wise policy gradient algorithm, Pairwise Proximal Policy Optimization (P3O) that operates directly on comparative rewards. We show theoretically that P3O is invariant to equivalent rewards and avoids the complexity of PPO. Empirical evaluations demonstrate that P3O outperforms PPO in the KL-Reward trade-off and can align with human preferences as well as or better than prior methods. In summary, this work introduces a simpler yet effective approach for aligning LLMs to human preferences through relative feedback.",
+      "url": "https://www.semanticscholar.org/paper/f279b73a1f6034be4261009f2810a01b9f2fb6e3",
+      "open_access_pdf_url": "https://arxiv.org/pdf/2310.00212",
+      "embedding": null
+    }
+  ],
+  "stats": {
+    "total_candidates": 5,
+    "after_dedup": 2,
+    "after_nontechnical_filter": 2,
+    "after_year_filter": 2,
+    "final": 2
+  }
+}

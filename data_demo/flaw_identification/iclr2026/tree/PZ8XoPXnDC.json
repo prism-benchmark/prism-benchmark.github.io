@@ -1,0 +1,602 @@
+{
+  "paper_id": "PZ8XoPXnDC",
+  "micro_flaws": {
+    "micro_flaws": [
+      {
+        "flaw_id": "F01",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Methodological Flaws",
+        "core_summary": "The notion of task difficulty is defined by LLM-prompted attribute variations rather than a principled, scientifically grounded construct, so it may measure robustness to specific transformations instead of true classification difficulty.",
+        "raw_arguments": {
+          "Human_1": "The definition of the task difficulty in this paper is not well-motivated and formulated. It is mainly based on prompting an LLM to list 10 attribute types that describe the image content (e.g., quality, lightining, occlusion, texture, style, etc). Then, the same LLM was prompt to generate text descriptions with varying difficulty (easy, medium, hard) for this selected attribute. This process does not lead to scientifically sound definition for the image classification difficulty and it seems that several important aspects of this difficulty are overlooked (e.g., inter-class similarity and intra-class variation).",
+          "Human_4": "The concept of difficulty is heuristic and attribute-based, for example, occlusion equals harder and visibility equals easier, but there is no psychometric model linking these levels to human perceptual effort or recognition time.",
+          "LLM_Reviewer": "How were the attributes selected for generating images, and what criteria were used to determine their relevance to classification difficulty?"
+        }
+      },
+      {
+        "flaw_id": "F02",
+        "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues",
+        "core_summary": "Other image factors (object size, position, illumination, background) vary simultaneously with the targeted attribute, so the easy/medium/hard triplets are confounded and difficulty is not isolated.",
+        "raw_arguments": {
+          "Human_4": "1. How is image difficulty defined? In Figure 1, although the leftmost dog has no occlusion and a simple background, its head is much smaller than in the other two examples. Factors such as object size and position in the image may also affect difficulty. How are these aspects systematically controlled or quantified? 4. Although the generation pipeline aims to control difficulty for attributes such as lighting, occlusion, style, and viewpoint, other factors like object size, illumination, and background still vary across samples. How can the authors ensure these uncontrolled factors do not influence difficulty, given that such triplets may be confounded?"
+        }
+      },
+      {
+        "flaw_id": "F03",
+        "macro_topic": "4. Experimental Design & Evaluation - Limited/Biased Datasets",
+        "core_summary": "The synthetic DALL-E 3 images come from a distribution far from the real pretrained-model training data, and the paper gives no empirical evidence that observed errors reflect task difficulty rather than domain shift or generation artifacts.",
+        "raw_arguments": {
+          "Human_1": "However, the way that the task is defined and the images are generated do not seem to be able to capture the distribution of real datasets. The studied visual recognition models are pretrained solely on real images. Do you expect a distribution shift with the generated images? When looking at Fig. 10 and 11, it is concerning that the Hard examples are not only hard for the attibute but they looked artificial and out-of-distribution (e.g., pixel art, cartoons, abstract painting-like images). On the other hand, the easy examples look visually more realistic and closer to the ImageNet training data distibutions. L061 states that the authors believe that the generated images are \"good enough to be used for evaluation\" but the paper does not provide any empirical evidence for that.",
+          "Human_4": "5. All findings are based on DALL-E 3 images, where potential artifacts, compositional biases, and prompt drift might affect results. The domain gap between AI-generated and real images is not considered and should be tested on real datasets such as ImageNet-C.",
+          "LLM_Reviewer": "6. What are the potential biases or limitations in the synthetic dataset, and how might these affect the generalizability of the findings to real-world scenarios?"
+        }
+      },
+      {
+        "flaw_id": "F04",
+        "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation",
+        "core_summary": "There is no validation that generated images actually realize the intended attribute at the intended difficulty level (e.g., no measured failure rate of the generation pipeline).",
+        "raw_arguments": {
+          "Human_2": "The greatest weakness of this work is relying entirely on a generative model to generate images of varying difficulty. How do we know that the types of changes the authors chose actually produce images with the intended difficulty level and attributes?",
+          "LLM_Reviewer": "4. What steps were taken to ensure that the synthetic images generated by DALL-E 3 accurately reflect the intended difficulty levels, and how was this validated?"
+        }
+      },
+      {
+        "flaw_id": "F05",
+        "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues",
+        "core_summary": "Absolute accuracies (60-80% over only 100 classes) are far below expectations for these pretrained backbones, and the paper never discusses whether this stems from syn-to-real shift or intended difficulty.",
+        "raw_arguments": {
+          "Human_1": "The classification results on the synthetic images look very low (60-80%) compared to what is expected on real images (e.g., ImageNet) using the pretrained models on only 100 classes. Once again, it is not clear if this is due to the syn-to-real domain shift or the intended difficulty. There is no discussion about this in the paper."
+        }
+      },
+      {
+        "flaw_id": "F06",
+        "macro_topic": "5. Related work & Citations - Missing Relevant Citations",
+        "core_summary": "The claim that no real datasets with difficulty annotations exist is inaccurate: prior work provides real-image difficulty data (viewing-time difficulty, ImageNet-X, ImageNet-C, ObjectNet, etc.) that is neither used nor properly discussed.",
+        "raw_arguments": {
+          "Human_1": "The paper claims clearly that no real datasets exist labeled with ground-truth difficulty and that's why the authors generated a synthetic one (L058-059). However, there are several papers in the literature that study the task difficulty from different pespectives for several tasks such as image classification [a,b,c], object detection [b], image segmentation [d] and text classification [e] and provide datasets with real images. It is not clear why the dataset from [a] was not used in this study. This should also be included in the related work section, where only [a] is mentioned.",
+          "Human_2": "This dataset seems to test model robustness to specific kinds of changes rather than difficulty. Similarity datasets have been built in prior works, such as ImageNet-C and ObjectNet."
+        }
+      },
+      {
+        "flaw_id": "F07",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Weak Theoretical Justification/Proofs",
+        "core_summary": "The human-like hierarchical pattern has a trivial alternative explanation — models are trained mostly on easy/in-distribution images — which the paper does not rule out before attributing the behavior to an emergent capability.",
+        "raw_arguments": {
+          "Human_3": "The main weakness is in the interpretation of the results. The authors suggest that a human-like behavior is emergent capability because models are not trained with an explicit curriculum in mind like humans. A different interpretation is that the patterns can be explained by the fact that models are mainly trained on easy images [1]. They are therefore much more likely to classify an easy image correctly than a difficult one which explains why they are much more likely to follow a human-like pattern. This can also explain the low confidence on difficult images which is simply because they are out of the training distribution."
+        }
+      },
+      {
+        "flaw_id": "F08",
+        "macro_topic": "4. Experimental Design & Evaluation - Missing/Weak Baselines",
+        "core_summary": "No comparison is made against curriculum-learning training regimes, which would contextualize how much of the observed easy-to-hard ordering is an inherent model property.",
+        "raw_arguments": {
+          "Human_4": "9. Since curriculum learning explicitly enforces an easy-to-hard order, comparing with such training regimes would help place the claim in context."
+        }
+      },
+      {
+        "flaw_id": "F09",
+        "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues",
+        "core_summary": "The human study is incomplete: only a subset was rated, pairwise selection replaced full rankings without justification, and no human accuracy baseline on the same test set is reported.",
+        "raw_arguments": {
+          "Human_4": "6. Human raters evaluated only a subset of the dataset and performed pairwise selections instead of full rankings. What is the reason for this design choice? 7. Human accuracy on the same test set under comparable conditions is missing, which prevents a direct comparison with model performance."
+        }
+      },
+      {
+        "flaw_id": "F10",
+        "macro_topic": "4. Experimental Design & Evaluation - Questionable Evaluation Metrics",
+        "core_summary": "The GRE-style adaptive estimate deviates too far from the true accuracy (up to 17.8% top-1 gap, and up to 0.7% even for the better models) to be considered a reliable evaluation tool.",
+        "raw_arguments": {
+          "Human_1": "Even though the idea is interesting, I do not think that the results of the paper suggest that this is a valid alternative. The MSE in Table 2 and the accuracies in Table 4 suggest that there is up to 17.8% difference in top1 accuracy between the real value and the estimated one. Maybe, this is a mistake in Table 4 for ResNet101, but even for the other models, the estimation is off by up to 0.7%."
+        }
+      },
+      {
+        "flaw_id": "F11",
+        "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues",
+        "core_summary": "The adaptive-testing thresholds and the 1-2-4 weighting are arbitrary and lack justification, and the results are sensitive to these hyperparameter choices.",
+        "raw_arguments": {
+          "Human_1": "It seems that the second round selection distribution is completely arbitrary. Table 4 suggests that the adaptive testing is sensitive to the different hyperparameters. I consider the accuracy difference of more than 1% between Old and New quite high, and therefore leading to an unreliable way to evaluate models.",
+          "Human_4": "8. The adaptive round thresholds and the 1-2-4 weighting scheme appear arbitrary and lack theoretical justification."
+        }
+      },
+      {
+        "flaw_id": "F12",
+        "macro_topic": "3. Applicability, Scalability & Limitations - General Applicability Issues",
+        "core_summary": "The adaptive framework presupposes predefined difficulty levels, and the paper does not explain how these would be defined or consistently annotated for other datasets and domains.",
+        "raw_arguments": {
+          "Human_4": "3. The GRE-inspired adaptive testing framework adjusts subsequent test images based on model performance and relies on predefined difficulty levels. When applying this framework to other datasets, how would these difficulty levels be defined or annotated, and how can the consistency of such labeling be ensured across different data domains?"
+        }
+      },
+      {
+        "flaw_id": "F13",
+        "macro_topic": "2. Clarity & Presentation - Other Presentation Issues",
+        "core_summary": "Reported numbers are internally inconsistent across the text, Figure 4, and Table 2 (ConvNeXt cited as 84% but shown below 80% and 70.2% in the table).",
+        "raw_arguments": {
+          "Human_1": "L 390-391 states that the accuracy of ResNet18 is 69% and the one of ConvNext is 84%. Figure 4 bottom right should show the ConveNext model but the classification accuracy of all models is below 80. Moreover, Table 2 shows that the accuracy of ConvNext is 70.2!"
+        }
+      },
+      {
+        "flaw_id": "F14",
+        "macro_topic": "7. Reproducibility & Open Science - General Reproducibility Concerns",
+        "core_summary": "The dataset is produced with proprietary models (GPT-4, DALL-E 3), so the exact images cannot be regenerated; open alternatives are not explored.",
+        "raw_arguments": {
+          "Human_1": "The synthetic dataset was generated using proprietary models (GPT-4 and DALLE-3) which affects the reproducibility of the dataset. Even if one has access to the prompt design and sampling process, we cannot guarantee the same seed, model version or other hidden changes. Could other open source models be used as alternative (e.g., Stable diffusion or FLUX.1 for image generation and LLaMa, Mistral or Qwen for the text descriptions)."
+        }
+      },
+      {
+        "flaw_id": "F15",
+        "macro_topic": "7. Reproducibility & Open Science - Insufficient Implementation Details",
+        "core_summary": "Key methodological details are missing — images per category, attribute/difficulty parameter choices, and the statistical procedure behind the 80-90% figures and its validation.",
+        "raw_arguments": {
+          "LLM_Reviewer": "The methodology lacks sufficient detail to ensure reproducibility, with key parameters such as the number of images per category, attribute selection, and difficulty level definitions not clearly justified. The statistical methods used to derive key findings, such as the 80-90% accuracy in the four expected categories, are not described, which weakens the credibility of the results. 1. Could the authors clarify the rationale behind the specific number of images generated per category and difficulty level, and how these choices align with the study's objectives? 2. What statistical methods were used to calculate the 80-90% accuracy in the four expected categories, and how were these results validated?"
+        }
+      },
+      {
+        "flaw_id": "F16",
+        "macro_topic": "5. Related work & Citations - Missing Comparisons with Prior Work",
+        "core_summary": "The adaptive testing framework is never compared against existing efficient model-evaluation methods, so its advantages and limitations relative to prior approaches are unclear.",
+        "raw_arguments": {
+          "LLM_Reviewer": "5. How does the proposed adaptive testing framework compare to existing methods for model evaluation, and what are its unique advantages or limitations?"
+        }
+      },
+      {
+        "flaw_id": "F17",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Weak Theoretical Justification/Proofs",
+        "core_summary": "The theoretical claims (a semantically meaningful notion of example difficulty, and human-model similarity in learning dynamics) are asserted rather than rigorously argued or substantiated.",
+        "raw_arguments": {
+          "LLM_Reviewer": "The theoretical underpinnings of the claims, such as the emergence of a \"semantically meaningful notion of example difficulty,\" are not sufficiently justified, and the assumptions about the similarity between human and model learning behavior are not rigorously substantiated."
+        }
+      },
+      {
+        "flaw_id": "F18",
+        "macro_topic": "4. Experimental Design & Evaluation - Questionable Evaluation Metrics",
+        "core_summary": "The confidence-based analysis in Sec. 3.2.1 relies on model confidence scores that may be poorly calibrated, making it an unreliable basis for the conclusions.",
+        "raw_arguments": {
+          "Human_3": "Sec 3.2.1 - if the models are not calibrated then it’s not an accurate measure."
+        }
+      }
+    ]
+  },
+  "evaluations": {
+    "evaluations": {
+      "F01": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F02": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F03": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F04": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F05": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F06": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F07": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F08": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F09": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F10": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F11": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F12": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F13": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F14": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F15": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F16": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F17": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F18": {
+        "is_valid": true,
+        "severity": "Minor"
+      }
+    }
+  },
+  "metrics_report": {
+    "cfi": {
+      "Severity_Points": {
+        "Critical": 2.0,
+        "Minor": 1.0,
+        "None": 0.0
+      },
+      "Flaw_Weights_Summary": {
+        "F01": {
+          "weight": 0.6,
+          "severity": "Critical",
+          "consensus_count": 3
+        },
+        "F02": {
+          "weight": 0.2,
+          "severity": "Critical",
+          "consensus_count": 1
+        },
+        "F03": {
+          "weight": 0.6,
+          "severity": "Critical",
+          "consensus_count": 3
+        },
+        "F05": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F06": {
+          "weight": 0.4,
+          "severity": "Minor",
+          "consensus_count": 2
+        },
+        "F07": {
+          "weight": 0.2,
+          "severity": "Critical",
+          "consensus_count": 1
+        },
+        "F08": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F09": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F10": {
+          "weight": 0.2,
+          "severity": "Critical",
+          "consensus_count": 1
+        },
+        "F11": {
+          "weight": 0.4,
+          "severity": "Minor",
+          "consensus_count": 2
+        },
+        "F12": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F14": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F16": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F17": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F18": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        }
+      },
+      "Ground_Truth_Summary": {
+        "Total_Valid_Flaws": 15,
+        "Total_Critical_Flaws": 5,
+        "Total_Minor_Flaws": 10,
+        "Total_Critical_ConsensusWeight": 1.8,
+        "Total_Minor_ConsensusWeight": 2.4
+      },
+      "Reviewer_Rankings": [
+        {
+          "Reviewer_ID": "Human_1",
+          "Critical_Recall": 0.6,
+          "Minor_Recall": 0.4,
+          "Critical_Recall_ConsensusWeighted": 0.7778,
+          "Minor_Recall_ConsensusWeighted": 0.5,
+          "Detected_Critical_Flaws": 3,
+          "Detected_Minor_Flaws": 4,
+          "Detected_Critical_ConsensusWeight": 1.4,
+          "Detected_Minor_ConsensusWeight": 1.2,
+          "Total_Valid_Flaws_Found": 7
+        },
+        {
+          "Reviewer_ID": "Human_4",
+          "Critical_Recall": 0.6,
+          "Minor_Recall": 0.4,
+          "Critical_Recall_ConsensusWeighted": 0.7778,
+          "Minor_Recall_ConsensusWeighted": 0.4167,
+          "Detected_Critical_Flaws": 3,
+          "Detected_Minor_Flaws": 4,
+          "Detected_Critical_ConsensusWeight": 1.4,
+          "Detected_Minor_ConsensusWeight": 1.0,
+          "Total_Valid_Flaws_Found": 7
+        },
+        {
+          "Reviewer_ID": "LLM_Reviewer",
+          "Critical_Recall": 0.4,
+          "Minor_Recall": 0.2,
+          "Critical_Recall_ConsensusWeighted": 0.6667,
+          "Minor_Recall_ConsensusWeighted": 0.1667,
+          "Detected_Critical_Flaws": 2,
+          "Detected_Minor_Flaws": 2,
+          "Detected_Critical_ConsensusWeight": 1.2,
+          "Detected_Minor_ConsensusWeight": 0.4,
+          "Total_Valid_Flaws_Found": 4
+        },
+        {
+          "Reviewer_ID": "Human_3",
+          "Critical_Recall": 0.2,
+          "Minor_Recall": 0.1,
+          "Critical_Recall_ConsensusWeighted": 0.1111,
+          "Minor_Recall_ConsensusWeighted": 0.0833,
+          "Detected_Critical_Flaws": 1,
+          "Detected_Minor_Flaws": 1,
+          "Detected_Critical_ConsensusWeight": 0.2,
+          "Detected_Minor_ConsensusWeight": 0.2,
+          "Total_Valid_Flaws_Found": 2
+        },
+        {
+          "Reviewer_ID": "Human_2",
+          "Critical_Recall": 0.0,
+          "Minor_Recall": 0.1,
+          "Critical_Recall_ConsensusWeighted": 0.0,
+          "Minor_Recall_ConsensusWeighted": 0.1667,
+          "Detected_Critical_Flaws": 0,
+          "Detected_Minor_Flaws": 1,
+          "Detected_Critical_ConsensusWeight": 0,
+          "Detected_Minor_ConsensusWeight": 0.4,
+          "Total_Valid_Flaws_Found": 1
+        }
+      ]
+    },
+    "cps": {
+      "Severity_Map": {
+        "Critical": 2.0,
+        "Minor": 1.0,
+        "None": 0.0
+      },
+      "Canonical_Issue_Bank": {
+        "issues": [
+          {
+            "issue_id": "F01",
+            "shared_severity": "Critical",
+            "canonical_summary": "The notion of task difficulty is defined by LLM-prompted attribute variations rather than a principled, scientifically grounded construct, so it may measure robustness to specific transformations instead of true classification difficulty.",
+            "macro_topic": "6. Methodology & Theoretical Soundness - Methodological Flaws"
+          },
+          {
+            "issue_id": "F02",
+            "shared_severity": "Critical",
+            "canonical_summary": "Other image factors (object size, position, illumination, background) vary simultaneously with the targeted attribute, so the easy/medium/hard triplets are confounded and difficulty is not isolated.",
+            "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues"
+          },
+          {
+            "issue_id": "F03",
+            "shared_severity": "Critical",
+            "canonical_summary": "The synthetic DALL-E 3 images come from a distribution far from the real pretrained-model training data, and the paper gives no empirical evidence that observed errors reflect task difficulty rather than domain shift or generation artifacts.",
+            "macro_topic": "4. Experimental Design & Evaluation - Limited/Biased Datasets"
+          },
+          {
+            "issue_id": "F05",
+            "shared_severity": "Minor",
+            "canonical_summary": "Absolute accuracies (60-80% over only 100 classes) are far below expectations for these pretrained backbones, and the paper never discusses whether this stems from syn-to-real shift or intended difficulty.",
+            "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues"
+          },
+          {
+            "issue_id": "F06",
+            "shared_severity": "Minor",
+            "canonical_summary": "The claim that no real datasets with difficulty annotations exist is inaccurate: prior work provides real-image difficulty data (viewing-time difficulty, ImageNet-X, ImageNet-C, ObjectNet, etc.) that is neither used nor properly discussed.",
+            "macro_topic": "5. Related work & Citations - Missing Relevant Citations"
+          },
+          {
+            "issue_id": "F07",
+            "shared_severity": "Critical",
+            "canonical_summary": "The human-like hierarchical pattern has a trivial alternative explanation — models are trained mostly on easy/in-distribution images — which the paper does not rule out before attributing the behavior to an emergent capability.",
+            "macro_topic": "6. Methodology & Theoretical Soundness - Weak Theoretical Justification/Proofs"
+          },
+          {
+            "issue_id": "F08",
+            "shared_severity": "Minor",
+            "canonical_summary": "No comparison is made against curriculum-learning training regimes, which would contextualize how much of the observed easy-to-hard ordering is an inherent model property.",
+            "macro_topic": "4. Experimental Design & Evaluation - Missing/Weak Baselines"
+          },
+          {
+            "issue_id": "F09",
+            "shared_severity": "Minor",
+            "canonical_summary": "The human study is incomplete: only a subset was rated, pairwise selection replaced full rankings without justification, and no human accuracy baseline on the same test set is reported.",
+            "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues"
+          },
+          {
+            "issue_id": "F10",
+            "shared_severity": "Critical",
+            "canonical_summary": "The GRE-style adaptive estimate deviates too far from the true accuracy (up to 17.8% top-1 gap, and up to 0.7% even for the better models) to be considered a reliable evaluation tool.",
+            "macro_topic": "4. Experimental Design & Evaluation - Questionable Evaluation Metrics"
+          },
+          {
+            "issue_id": "F11",
+            "shared_severity": "Minor",
+            "canonical_summary": "The adaptive-testing thresholds and the 1-2-4 weighting are arbitrary and lack justification, and the results are sensitive to these hyperparameter choices.",
+            "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues"
+          },
+          {
+            "issue_id": "F12",
+            "shared_severity": "Minor",
+            "canonical_summary": "The adaptive framework presupposes predefined difficulty levels, and the paper does not explain how these would be defined or consistently annotated for other datasets and domains.",
+            "macro_topic": "3. Applicability, Scalability & Limitations - General Applicability Issues"
+          },
+          {
+            "issue_id": "F14",
+            "shared_severity": "Minor",
+            "canonical_summary": "The dataset is produced with proprietary models (GPT-4, DALL-E 3), so the exact images cannot be regenerated; open alternatives are not explored.",
+            "macro_topic": "7. Reproducibility & Open Science - General Reproducibility Concerns"
+          },
+          {
+            "issue_id": "F16",
+            "shared_severity": "Minor",
+            "canonical_summary": "The adaptive testing framework is never compared against existing efficient model-evaluation methods, so its advantages and limitations relative to prior approaches are unclear.",
+            "macro_topic": "5. Related work & Citations - Missing Comparisons with Prior Work"
+          },
+          {
+            "issue_id": "F17",
+            "shared_severity": "Minor",
+            "canonical_summary": "The theoretical claims (a semantically meaningful notion of example difficulty, and human-model similarity in learning dynamics) are asserted rather than rigorously argued or substantiated.",
+            "macro_topic": "6. Methodology & Theoretical Soundness - Weak Theoretical Justification/Proofs"
+          },
+          {
+            "issue_id": "F18",
+            "shared_severity": "Minor",
+            "canonical_summary": "The confidence-based analysis in Sec. 3.2.1 relies on model confidence scores that may be poorly calibrated, making it an unreliable basis for the conclusions.",
+            "macro_topic": "4. Experimental Design & Evaluation - Questionable Evaluation Metrics"
+          }
+        ]
+      },
+      "Reviewer_Rankings": [
+        {
+          "Reviewer_ID": "Human_2",
+          "Raw_CPS": 4.6309,
+          "ICPS": 4.6309,
+          "nCPS": 1.0,
+          "Total_Arguments": 3,
+          "Critical_Count": 2,
+          "Minor_Count": 1,
+          "Section_Breakdown": [
+            {
+              "section": "Weaknesses",
+              "n_args": 2,
+              "CPS_s": 2.6309,
+              "ICPS_s": 2.6309,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Questions",
+              "n_args": 1,
+              "CPS_s": 2.0,
+              "ICPS_s": 2.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.5409
+        },
+        {
+          "Reviewer_ID": "Human_3",
+          "Raw_CPS": 3.0,
+          "ICPS": 3.0,
+          "nCPS": 1.0,
+          "Total_Arguments": 2,
+          "Critical_Count": 1,
+          "Minor_Count": 1,
+          "Section_Breakdown": [
+            {
+              "section": "Weaknesses",
+              "n_args": 1,
+              "CPS_s": 2.0,
+              "ICPS_s": 2.0,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Questions",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.0
+        },
+        {
+          "Reviewer_ID": "Human_4",
+          "Raw_CPS": 6.0151,
+          "ICPS": 6.0844,
+          "nCPS": 0.9886,
+          "Total_Arguments": 8,
+          "Critical_Count": 3,
+          "Minor_Count": 5,
+          "Section_Breakdown": [
+            {
+              "section": "Weaknesses",
+              "n_args": 8,
+              "CPS_s": 6.0151,
+              "ICPS_s": 6.0844,
+              "nCPS_s": 0.9886
+            }
+          ],
+          "CPS_norm": 1.0
+        },
+        {
+          "Reviewer_ID": "Human_1",
+          "Raw_CPS": 5.6251,
+          "ICPS": 5.7689,
+          "nCPS": 0.9751,
+          "Total_Arguments": 7,
+          "Critical_Count": 3,
+          "Minor_Count": 4,
+          "Section_Breakdown": [
+            {
+              "section": "Weaknesses",
+              "n_args": 7,
+              "CPS_s": 5.6251,
+              "ICPS_s": 5.7689,
+              "nCPS_s": 0.9751
+            }
+          ],
+          "CPS_norm": 0.8707
+        },
+        {
+          "Reviewer_ID": "LLM_Reviewer",
+          "Raw_CPS": 4.0794,
+          "ICPS": 4.5794,
+          "nCPS": 0.8908,
+          "Total_Arguments": 5,
+          "Critical_Count": 2,
+          "Minor_Count": 3,
+          "Section_Breakdown": [
+            {
+              "section": "Weaknesses",
+              "n_args": 5,
+              "CPS_s": 4.0794,
+              "ICPS_s": 4.5794,
+              "nCPS_s": 0.8908
+            }
+          ],
+          "CPS_norm": 0.358
+        }
+      ]
+    },
+    "mode": "all"
+  }
+}

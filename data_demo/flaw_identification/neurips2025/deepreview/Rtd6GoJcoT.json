@@ -1,0 +1,550 @@
+{
+  "paper_id": "Rtd6GoJcoT",
+  "micro_flaws": {
+    "micro_flaws": [
+      {
+        "flaw_id": "F01",
+        "macro_topic": "1. Novelty & Contribution - Limited Novelty",
+        "core_summary": "The paper's methodological contribution is an engineering assembly of existing components (Swin-like architecture, random cropping-like multi-scale sampling, off-the-shelf pretraining objectives) rather than a fundamentally new technique.",
+        "raw_arguments": {
+          "LLM_Reviewer": "The novelty is limited. The proposed network architecture is similar to the Swin-Transformer, and the random multi-scale sampling is similar to the random cropping.",
+          "Human_4": "The method section is focused on the engineering implementation details. There is no new technique introduced."
+        }
+      },
+      {
+        "flaw_id": "F02",
+        "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation",
+        "core_summary": "There is no systematic ablation or analysis demonstrating that the individual proposed components (e.g., the Perlin-noise deformation, the four assembled pre-training techniques) actually contribute to performance.",
+        "raw_arguments": {
+          "LLM_Reviewer": "The multi-scale smooth Perlin noise deformation is interesting, but it is not clear whether this strategy is effective. The authors should add more ablation studies to validate the effectiveness of the proposed techniques.",
+          "Human_4": "A long list of pre-training techniques are available in the community. Four pre-training techniques are assembled in this draft. The underlying motivations to choose these four can be discussed with more details and analyzed with more experiments."
+        }
+      },
+      {
+        "flaw_id": "F03",
+        "macro_topic": "4. Experimental Design & Evaluation - Questionable Evaluation Metrics",
+        "core_summary": "The image fusion evaluation is too thin: only three metrics are reported, and the headline fusion result is mixed (better SSIM but worse Qcv than BSAFusion), so it does not convincingly support the claimed superiority.",
+        "raw_arguments": {
+          "LLM_Reviewer": "The experimental results are not convincing. For example, in Table 4, Orochi achieves slightly better SSIM scores but worse Qcv scores compared to BSAFusion. The authors should provide more comprehensive experimental results and ablation studies to demonstrate the effectiveness of Orochi.",
+          "Human_2": "For the image fusion task, only three metrics are used to compare different methods, which is too small. Current image fusion studies typically utilize much more metrics."
+        }
+      },
+      {
+        "flaw_id": "F04",
+        "macro_topic": "4. Experimental Design & Evaluation - Limited/Biased Datasets",
+        "core_summary": "Each of the four tasks is evaluated on only one or a very small number of datasets, which cannot establish that the method generalizes across the highly heterogeneous space of biomedical imaging settings.",
+        "raw_arguments": {
+          "Human_2": "For each of the four tasks, evaluation is only performed on one or very small number of datasets. We know that because of the high heterogeneity of biomedical images, the performance on one dataset can hardly generalize to all other datasets with slightly different settings. The evaluation on each task is far from being enough to show that the proposed method is generally applicable for the specific task type under different settings."
+        }
+      },
+      {
+        "flaw_id": "F05",
+        "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation",
+        "core_summary": "Image registration spans many qualitatively different regimes (2D vs. 3D, intra- vs. inter-modality, rigid vs. large deformation, different body parts), and the registration experiments cover far too few of them to support a general-purpose claim.",
+        "raw_arguments": {
+          "Human_2": "For the image registration task, there are a large set of different setting which bring different kinds of difficulty. Such as, registration between 2D images or 3D volumes, registration between different modality pairs or within the same modality, registration of different body parts with significant or not deformation, etc. Much more experiments are needed to conclude that a model can be generally applied to image registration task."
+        }
+      },
+      {
+        "flaw_id": "F06",
+        "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues",
+        "core_summary": "Comparisons against specialist baselines are potentially unfair because the proposed model and the baselines are trained under different strategies/protocols in many of the experiments.",
+        "raw_arguments": {
+          "Human_2": "The training strategies of the proposed methods and the baselines are different in many experiments, which may make the comparison unfair."
+        }
+      },
+      {
+        "flaw_id": "F07",
+        "macro_topic": "1. Novelty & Contribution - Lack of Significance/Impact",
+        "core_summary": "The practical value of low-level processing tasks is questionable on its own, and the paper never demonstrates benefit on the high-level downstream tasks (classification, segmentation, detection) whose metrics actually reflect real-world utility.",
+        "raw_arguments": {
+          "Human_2": "Actually, the practical value of low-level tasks is relatively low, especially when comparing to high-level tasks, such as classification, segmentation, detection. Though there are commonly used metrics for evaluating low-level tasks, their practical meaning is more demonstrated in downstream high level tasks. For example, image fusion methods are usually evaluated in downstream detection/classification tasks.",
+          "Human_1": "I see no major weaknesses. However, I am curious to see how Orochi performs on downstream discriminative tasks like classification or even segmentation."
+        }
+      },
+      {
+        "flaw_id": "F08",
+        "macro_topic": "4. Experimental Design & Evaluation - Limited/Biased Datasets",
+        "core_summary": "The composition and balance of the >100TB pre-training corpus is not characterized (modalities, species, anatomy, normal vs. pathological, resolution ranges, artifacts), so the breadth of the claimed versatility cannot be assessed.",
+        "raw_arguments": {
+          "Human_3": "Limited detailed information on the diversity and balance of the pre-training dataset: While the paper highlights the large scale (100+ public studies, 100TB+ of data), it lacks clarity on the dataset's composition—such as imaging modalities, species, pathological vs. normal cases, resolution range, and artifact types. This makes it difficult to assess how broadly applicable the claimed versatility of Orochi truly is."
+        }
+      },
+      {
+        "flaw_id": "F09",
+        "macro_topic": "7. Reproducibility & Open Science - Insufficient Implementation Details",
+        "core_summary": "Key training-procedure details are missing: how the 100+ datasets are scheduled during training (joint multi-task, random subsetting, or sequential), plus training time, parameter counts, and compute resources for training and inference.",
+        "raw_arguments": {
+          "LLM_Reviewer": "The authors should provide more details about the training process, such as the training time, the number of parameters, and the computational resources required for training and inference. This information is important for the reproducibility of the results and the practical application of the proposed method.",
+          "Human_4": "There are 100+ datasets with various tasks. When training the model, are all of them used at once for multi-task learning? Or, are a subset of them randomly sampled in each epoch? Or, is each of them iterated during the training? Some details on the training strategies can be added."
+        }
+      },
+      {
+        "flaw_id": "F10",
+        "macro_topic": "3. Applicability, Scalability & Limitations - Lack of Discussion on Limitations",
+        "core_summary": "The paper does not analyze failure cases or otherwise discuss the model's limitations in realistic deployment scenarios (and the Limitations section is absent).",
+        "raw_arguments": {
+          "Human_3": "Failure cases are not discussed, making it difficult to understand the model's limitations in real-world scenarios.",
+          "Human_4": "No discussion in the paper."
+        }
+      },
+      {
+        "flaw_id": "F11",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Lack of Intuition/Justification",
+        "core_summary": "It is not justified why features learned on one biomedical modality (e.g., microscopy cell images) should transfer to a modality with a very large domain gap (e.g., brain MRI).",
+        "raw_arguments": {
+          "Human_4": "Biomedical image modalities can be quite different. The reader is not clear why features learned on one modality (e.g., microscopy cell images) can be used for the other modality with a large domain difference (e.g., MRI on brain images);"
+        }
+      },
+      {
+        "flaw_id": "F12",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Other Methodology Issues",
+        "core_summary": "It is unclear how tasks that require paired images of the same object across modalities are supported given the heterogeneous, independently collected 100+ datasets.",
+        "raw_arguments": {
+          "Human_4": "Some biomedical image tasks requires paired images of different modalities on the same object. As the collected 100+ datasets are quite heterogeneous, how can this problem be solved?"
+        }
+      },
+      {
+        "flaw_id": "F13",
+        "macro_topic": "2. Clarity & Presentation - General writing & Clarity issues",
+        "core_summary": "A set of wording and stylistic issues hurts readability: the ambiguous use of \"study\" (read as \"exam\" in medical imaging), the dataset scale not being stated early, the informal term \"Crappifier,\" the capitalization at L172, the sentence fragment at L201, and the confusing \"Pre-train Strategies V.S Performance\" table title.",
+        "raw_arguments": {
+          "Human_1": "L172: Change \"down-sample\" -> \"Down-sampling\". L201 is not a complete sentence: \"Resulting in more than 30...\" perhaps simply remove the period and write \"resulting\". Table 5: The title is confusing, \"Pre-train Strategies V.S Performance\". Should this read \"Vs.\" as in \"versus\"?"
+        }
+      },
+      {
+        "flaw_id": "F14",
+        "macro_topic": "2. Clarity & Presentation - Poor Figures/Tables Quality",
+        "core_summary": "Figure 5 is visually appealing but hard to read due to font/color choices and size.",
+        "raw_arguments": {
+          "Human_1": "Figure 5: Visually appealing, but difficult to read. Perhaps a different font/color choice is needed or the figure should be enlarged."
+        }
+      },
+      {
+        "flaw_id": "F15",
+        "macro_topic": "2. Clarity & Presentation - Other Presentation Issues",
+        "core_summary": "The main method section is misplaced in emphasis: the Mamba + Swin-Transformer backbone and fine-tuning are relegated entirely to the supplementary while engineering details occupy the main text.",
+        "raw_arguments": {
+          "Human_4": "The backbone model uses Mamba and Swin-Transformer. Though they are not the new contributions in the draft, the backbone and fine-tuning can be briefly described in the main method section, rather than putting them entirely in the supplemental materials. A lot of engineering details in the current method section can be moved to supplement."
+        }
+      }
+    ]
+  },
+  "evaluations": {
+    "evaluations": {
+      "F01": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F02": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F03": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F04": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F05": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F06": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F07": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F08": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F09": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F10": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F11": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F12": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F13": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F14": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F15": {
+        "is_valid": true,
+        "severity": "Minor"
+      }
+    }
+  },
+  "metrics_report": {
+    "cfi": {
+      "Severity_Points": {
+        "Critical": 2.0,
+        "Minor": 1.0,
+        "None": 0.0
+      },
+      "Flaw_Weights_Summary": {
+        "F01": {
+          "weight": 0.4,
+          "severity": "Critical",
+          "consensus_count": 2
+        },
+        "F02": {
+          "weight": 0.4,
+          "severity": "Critical",
+          "consensus_count": 2
+        },
+        "F03": {
+          "weight": 0.4,
+          "severity": "Critical",
+          "consensus_count": 2
+        },
+        "F04": {
+          "weight": 0.2,
+          "severity": "Critical",
+          "consensus_count": 1
+        },
+        "F05": {
+          "weight": 0.2,
+          "severity": "Critical",
+          "consensus_count": 1
+        },
+        "F07": {
+          "weight": 0.4,
+          "severity": "Minor",
+          "consensus_count": 2
+        },
+        "F08": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F09": {
+          "weight": 0.4,
+          "severity": "Minor",
+          "consensus_count": 2
+        },
+        "F10": {
+          "weight": 0.4,
+          "severity": "Minor",
+          "consensus_count": 2
+        },
+        "F11": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F13": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F14": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F15": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        }
+      },
+      "Ground_Truth_Summary": {
+        "Total_Valid_Flaws": 13,
+        "Total_Critical_Flaws": 5,
+        "Total_Minor_Flaws": 8,
+        "Total_Critical_ConsensusWeight": 1.6,
+        "Total_Minor_ConsensusWeight": 2.2
+      },
+      "Reviewer_Rankings": [
+        {
+          "Reviewer_ID": "LLM_Reviewer",
+          "Critical_Recall": 0.6,
+          "Minor_Recall": 0.125,
+          "Critical_Recall_ConsensusWeighted": 0.75,
+          "Minor_Recall_ConsensusWeighted": 0.1818,
+          "Detected_Critical_Flaws": 3,
+          "Detected_Minor_Flaws": 1,
+          "Detected_Critical_ConsensusWeight": 1.2,
+          "Detected_Minor_ConsensusWeight": 0.4,
+          "Total_Valid_Flaws_Found": 4
+        },
+        {
+          "Reviewer_ID": "Human_4",
+          "Critical_Recall": 0.4,
+          "Minor_Recall": 0.5,
+          "Critical_Recall_ConsensusWeighted": 0.5,
+          "Minor_Recall_ConsensusWeighted": 0.5455,
+          "Detected_Critical_Flaws": 2,
+          "Detected_Minor_Flaws": 4,
+          "Detected_Critical_ConsensusWeight": 0.8,
+          "Detected_Minor_ConsensusWeight": 1.2,
+          "Total_Valid_Flaws_Found": 6
+        },
+        {
+          "Reviewer_ID": "Human_2",
+          "Critical_Recall": 0.6,
+          "Minor_Recall": 0.125,
+          "Critical_Recall_ConsensusWeighted": 0.5,
+          "Minor_Recall_ConsensusWeighted": 0.1818,
+          "Detected_Critical_Flaws": 3,
+          "Detected_Minor_Flaws": 1,
+          "Detected_Critical_ConsensusWeight": 0.8,
+          "Detected_Minor_ConsensusWeight": 0.4,
+          "Total_Valid_Flaws_Found": 4
+        },
+        {
+          "Reviewer_ID": "Human_1",
+          "Critical_Recall": 0.0,
+          "Minor_Recall": 0.375,
+          "Critical_Recall_ConsensusWeighted": 0.0,
+          "Minor_Recall_ConsensusWeighted": 0.3636,
+          "Detected_Critical_Flaws": 0,
+          "Detected_Minor_Flaws": 3,
+          "Detected_Critical_ConsensusWeight": 0,
+          "Detected_Minor_ConsensusWeight": 0.8,
+          "Total_Valid_Flaws_Found": 3
+        },
+        {
+          "Reviewer_ID": "Human_3",
+          "Critical_Recall": 0.0,
+          "Minor_Recall": 0.25,
+          "Critical_Recall_ConsensusWeighted": 0.0,
+          "Minor_Recall_ConsensusWeighted": 0.2727,
+          "Detected_Critical_Flaws": 0,
+          "Detected_Minor_Flaws": 2,
+          "Detected_Critical_ConsensusWeight": 0,
+          "Detected_Minor_ConsensusWeight": 0.6,
+          "Total_Valid_Flaws_Found": 2
+        }
+      ]
+    },
+    "cps": {
+      "Severity_Map": {
+        "Critical": 2.0,
+        "Minor": 1.0,
+        "None": 0.0
+      },
+      "Canonical_Issue_Bank": {
+        "issues": [
+          {
+            "issue_id": "F01",
+            "shared_severity": "Critical",
+            "canonical_summary": "The paper's methodological contribution is an engineering assembly of existing components (Swin-like architecture, random cropping-like multi-scale sampling, off-the-shelf pretraining objectives) rather than a fundamentally new technique.",
+            "macro_topic": "1. Novelty & Contribution - Limited Novelty"
+          },
+          {
+            "issue_id": "F02",
+            "shared_severity": "Critical",
+            "canonical_summary": "There is no systematic ablation or analysis demonstrating that the individual proposed components (e.g., the Perlin-noise deformation, the four assembled pre-training techniques) actually contribute to performance.",
+            "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation"
+          },
+          {
+            "issue_id": "F03",
+            "shared_severity": "Critical",
+            "canonical_summary": "The image fusion evaluation is too thin: only three metrics are reported, and the headline fusion result is mixed (better SSIM but worse Qcv than BSAFusion), so it does not convincingly support the claimed superiority.",
+            "macro_topic": "4. Experimental Design & Evaluation - Questionable Evaluation Metrics"
+          },
+          {
+            "issue_id": "F04",
+            "shared_severity": "Critical",
+            "canonical_summary": "Each of the four tasks is evaluated on only one or a very small number of datasets, which cannot establish that the method generalizes across the highly heterogeneous space of biomedical imaging settings.",
+            "macro_topic": "4. Experimental Design & Evaluation - Limited/Biased Datasets"
+          },
+          {
+            "issue_id": "F05",
+            "shared_severity": "Critical",
+            "canonical_summary": "Image registration spans many qualitatively different regimes (2D vs. 3D, intra- vs. inter-modality, rigid vs. large deformation, different body parts), and the registration experiments cover far too few of them to support a general-purpose claim.",
+            "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation"
+          },
+          {
+            "issue_id": "F07",
+            "shared_severity": "Minor",
+            "canonical_summary": "The practical value of low-level processing tasks is questionable on its own, and the paper never demonstrates benefit on the high-level downstream tasks (classification, segmentation, detection) whose metrics actually reflect real-world utility.",
+            "macro_topic": "1. Novelty & Contribution - Lack of Significance/Impact"
+          },
+          {
+            "issue_id": "F08",
+            "shared_severity": "Minor",
+            "canonical_summary": "The composition and balance of the >100TB pre-training corpus is not characterized (modalities, species, anatomy, normal vs. pathological, resolution ranges, artifacts), so the breadth of the claimed versatility cannot be assessed.",
+            "macro_topic": "4. Experimental Design & Evaluation - Limited/Biased Datasets"
+          },
+          {
+            "issue_id": "F09",
+            "shared_severity": "Minor",
+            "canonical_summary": "Key training-procedure details are missing: how the 100+ datasets are scheduled during training (joint multi-task, random subsetting, or sequential), plus training time, parameter counts, and compute resources for training and inference.",
+            "macro_topic": "7. Reproducibility & Open Science - Insufficient Implementation Details"
+          },
+          {
+            "issue_id": "F10",
+            "shared_severity": "Minor",
+            "canonical_summary": "The paper does not analyze failure cases or otherwise discuss the model's limitations in realistic deployment scenarios (and the Limitations section is absent).",
+            "macro_topic": "3. Applicability, Scalability & Limitations - Lack of Discussion on Limitations"
+          },
+          {
+            "issue_id": "F11",
+            "shared_severity": "Minor",
+            "canonical_summary": "It is not justified why features learned on one biomedical modality (e.g., microscopy cell images) should transfer to a modality with a very large domain gap (e.g., brain MRI).",
+            "macro_topic": "6. Methodology & Theoretical Soundness - Lack of Intuition/Justification"
+          },
+          {
+            "issue_id": "F13",
+            "shared_severity": "Minor",
+            "canonical_summary": "A set of wording and stylistic issues hurts readability: the ambiguous use of \"study\" (read as \"exam\" in medical imaging), the dataset scale not being stated early, the informal term \"Crappifier,\" the capitalization at L172, the sentence fragment at L201, and the confusing \"Pre-train Strategies V.S Performance\" table title.",
+            "macro_topic": "2. Clarity & Presentation - General writing & Clarity issues"
+          },
+          {
+            "issue_id": "F14",
+            "shared_severity": "Minor",
+            "canonical_summary": "Figure 5 is visually appealing but hard to read due to font/color choices and size.",
+            "macro_topic": "2. Clarity & Presentation - Poor Figures/Tables Quality"
+          },
+          {
+            "issue_id": "F15",
+            "shared_severity": "Minor",
+            "canonical_summary": "The main method section is misplaced in emphasis: the Mamba + Swin-Transformer backbone and fine-tuning are relegated entirely to the supplementary while engineering details occupy the main text.",
+            "macro_topic": "2. Clarity & Presentation - Other Presentation Issues"
+          }
+        ]
+      },
+      "Reviewer_Rankings": [
+        {
+          "Reviewer_ID": "LLM_Reviewer",
+          "Raw_CPS": 4.6925,
+          "ICPS": 4.6925,
+          "nCPS": 1.0,
+          "Total_Arguments": 4,
+          "Critical_Count": 3,
+          "Minor_Count": 1,
+          "Section_Breakdown": [
+            {
+              "section": "Weaknesses",
+              "n_args": 4,
+              "CPS_s": 4.6925,
+              "ICPS_s": 4.6925,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.5967
+        },
+        {
+          "Reviewer_ID": "Human_1",
+          "Raw_CPS": 2.6309,
+          "ICPS": 2.6309,
+          "nCPS": 1.0,
+          "Total_Arguments": 3,
+          "Critical_Count": 0,
+          "Minor_Count": 3,
+          "Section_Breakdown": [
+            {
+              "section": "Minor comments",
+              "n_args": 2,
+              "CPS_s": 1.6309,
+              "ICPS_s": 1.6309,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Weaknesses",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.1949
+        },
+        {
+          "Reviewer_ID": "Human_3",
+          "Raw_CPS": 1.6309,
+          "ICPS": 1.6309,
+          "nCPS": 1.0,
+          "Total_Arguments": 2,
+          "Critical_Count": 0,
+          "Minor_Count": 2,
+          "Section_Breakdown": [
+            {
+              "section": "Weakness",
+              "n_args": 2,
+              "CPS_s": 1.6309,
+              "ICPS_s": 1.6309,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.0
+        },
+        {
+          "Reviewer_ID": "Human_4",
+          "Raw_CPS": 6.7619,
+          "ICPS": 7.2619,
+          "nCPS": 0.9311,
+          "Total_Arguments": 7,
+          "Critical_Count": 2,
+          "Minor_Count": 5,
+          "Section_Breakdown": [
+            {
+              "section": "Strengths",
+              "n_args": 3,
+              "CPS_s": 2.6309,
+              "ICPS_s": 3.1309,
+              "nCPS_s": 0.8403
+            },
+            {
+              "section": "Questions",
+              "n_args": 3,
+              "CPS_s": 3.1309,
+              "ICPS_s": 3.1309,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Limitations",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 1.0
+        },
+        {
+          "Reviewer_ID": "Human_2",
+          "Raw_CPS": 4.1232,
+          "ICPS": 4.6925,
+          "nCPS": 0.8787,
+          "Total_Arguments": 4,
+          "Critical_Count": 3,
+          "Minor_Count": 1,
+          "Section_Breakdown": [
+            {
+              "section": "Weaknesses",
+              "n_args": 4,
+              "CPS_s": 4.1232,
+              "ICPS_s": 4.6925,
+              "nCPS_s": 0.8787
+            }
+          ],
+          "CPS_norm": 0.4857
+        }
+      ]
+    },
+    "mode": "all"
+  }
+}

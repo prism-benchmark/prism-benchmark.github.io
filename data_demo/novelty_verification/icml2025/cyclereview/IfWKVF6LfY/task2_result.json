@@ -1,0 +1,43 @@
+{
+  "mode": "per_contribution",
+  "paper_year": 2025,
+  "queries": [
+    {
+      "id": "C1",
+      "query": "RLHF large language token-wise dense rewards instead sentence-level rewards token-wise MDP formulation RLHF KL regularization",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "id": "C2",
+      "query": "RLHF large language token-wise dense rewards instead sentence-level rewards Reinforced Token Optimization algorithm sample-efficiency guarantees",
+      "status": "ok",
+      "count": 1
+    },
+    {
+      "id": "C3",
+      "query": "RLHF large language token-wise dense rewards instead sentence-level rewards practical DPO-based token-wise reward extraction PPO optimization",
+      "status": "ok",
+      "count": 1
+    }
+  ],
+  "candidate_pool_top30": [
+    {
+      "cand_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+      "title": "DPO Meets PPO: Reinforced Token Optimization for RLHF",
+      "year": 2024,
+      "venue": "International Conference on Machine Learning",
+      "abstract": "In the classical Reinforcement Learning from Human Feedback (RLHF) framework, Proximal Policy Optimization (PPO) is employed to learn from sparse, sentence-level rewards -- a challenging scenario in traditional deep reinforcement learning. Despite the great successes of PPO in the alignment of large language models, its open-source implementation is still largely sub-optimal. To address these issues, we introduce a framework that models RLHF problems as a Markov decision process (MDP), enabling the capture of fine-grained token-wise information. Under this framework, we introduce an algorithm Reinforced Token Optimization (\\texttt{RTO}), which learns the token-wise reward function from preference data and performs policy optimization based on this learned token-wise reward signal. Theoretically, \\texttt{RTO} is proven to have the capability of finding the near-optimal policy sample-efficiently. For its practical implementation, \\texttt{RTO} innovatively integrates Direct Preference Optimization (DPO) and PPO. DPO, originally derived from sparse sentence rewards, surprisingly provides us with a token-wise characterization of response quality, which is seamlessly incorporated into our subsequent PPO training stage. Extensive experiments demonstrate that \\texttt{RTO} performs better than PPO and other direct preference learning algorithms. In particular, RTO outperforms PPO by 7.5 points on the AlpacaEval 2 benchmark and by 4.1 points on Arena-Hard. Our code and models are available at \\href{https://github.com/zkshan2002/RTO}{https://github.com/zkshan2002/RTO}.",
+      "url": "https://www.semanticscholar.org/paper/16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+      "open_access_pdf_url": "",
+      "embedding": null
+    }
+  ],
+  "stats": {
+    "total_candidates": 2,
+    "after_dedup": 1,
+    "after_nontechnical_filter": 1,
+    "after_year_filter": 1,
+    "final": 1
+  }
+}

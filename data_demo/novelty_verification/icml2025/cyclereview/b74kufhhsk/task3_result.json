@@ -1,0 +1,456 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The main weakness of this paper is the lack of novelty. The proposed method is a combination of existing methods."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The LoRA method has been used in many previous works to improve the performance of image editing methods. The point-based image editing methods have also been well studied in previous works."
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The proposed method does not introduce any new techniques to improve the performance of image editing methods. The authors only use the LoRA to adapt the model parameters to improve the performance of the point-based image editing."
+    },
+    {
+      "review_sentence_id": "C4",
+      "text": "The integration of LoRA adapters into the drag-based editing pipeline is a creative approach that improves the precision and efficiency of user-guided deformations."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+      "text": "Title: DragLoRA: Online Optimization of LoRA Adapters for Drag-based Image Editing in Diffusion Model\n\nAbstract: Drag-based editing within pretrained diffusion model provides a precise and flexible way to manipulate foreground objects. Traditional methods optimize the input feature obtained from DDIM inversion directly, adjusting them iteratively to guide handle points towards target locations. However, these approaches often suffer from limited accuracy due to the low representation ability of the feature in motion supervision, as well as inefficiencies caused by the large search space required for point tracking. To address these limitations, we present DragLoRA, a novel framework that integrates LoRA (Low-Rank Adaptation) adapters into the drag-based editing pipeline. To enhance the training of LoRA adapters, we introduce an additional denoising score distillation loss which regularizes the online model by aligning its output with that of the original model. Additionally, we improve the consistency of motion supervision by adapting the input features using the updated LoRA, giving a more stable and accurate input feature for subsequent operations. Building on this, we design an adaptive optimization scheme that dynamically toggles between two modes, prioritizing efficiency without compromising precision. Extensive experiments demonstrate that DragLoRA significantly enhances the control precision and computational efficiency for drag-based image editing. The Codes of DragLoRA are available at: https://github.com/Sylvie-X/DragLoRA.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "cc5fbc17825c40e57e4a7d7e83f773052d9ead2b",
+      "text": "Title: StableDrag: Stable Dragging for Point-based Image Editing\n\nAbstract: Point-based image editing has attracted remarkable attention since the emergence of DragGAN. Recently, DragDiffusion further pushes forward the generative quality via adapting this dragging technique to diffusion models. Despite these great success, this dragging scheme exhibits two major drawbacks, namely inaccurate point tracking and incomplete motion supervision, which may result in unsatisfactory dragging outcomes. To tackle these issues, we build a stable and precise drag-based editing framework, coined as StableDrag, by designing a discirminative point tracking method and a confidence-based latent enhancement strategy for motion supervision. The former allows us to precisely locate the updated handle points, thereby boosting the stability of long-range manipulation, while the latter is responsible for guaranteeing the optimized latent as high-quality as possible across all the manipulation steps. Thanks to these unique designs, we instantiate two types of image editing models including StableDrag-GAN and StableDrag-Diff, which attains more stable dragging performance, through extensive qualitative experiments and quantitative assessment on DragBench.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "802798213d77a55f93d68e36d25675578d0de459",
+      "text": "Title: DragFlow: Unleashing DiT Priors with Region Based Supervision for Drag Editing\n\nAbstract: Drag-based image editing has long suffered from distortions in the target region, largely because the priors of earlier base models, Stable Diffusion, are insufficient to project optimized latents back onto the natural image manifold. With the shift from UNet-based DDPMs to more scalable DiT with flow matching (e.g., SD3.5, FLUX), generative priors have become significantly stronger, enabling advances across diverse editing tasks. However, drag-based editing has yet to benefit from these stronger priors. This work proposes the first framework to effectively harness FLUX's rich prior for drag-based editing, dubbed DragFlow, achieving substantial gains over baselines. We first show that directly applying point-based drag editing to DiTs performs poorly: unlike the highly compressed features of UNets, DiT features are insufficiently structured to provide reliable guidance for point-wise motion supervision. To overcome this limitation, DragFlow introduces a region-based editing paradigm, where affine transformations enable richer and more consistent feature supervision. Additionally, we integrate pretrained open-domain personalization adapters (e.g., IP-Adapter) to enhance subject consistency, while preserving background fidelity through gradient mask-based hard constraints. Multimodal large language models (MLLMs) are further employed to resolve task ambiguities. For evaluation, we curate a novel Region-based Dragging benchmark (ReD Bench) featuring region-level dragging instructions. Extensive experiments on DragBench-DR and ReD Bench show that DragFlow surpasses both point-based and region-based baselines, setting a new state-of-the-art in drag-based image editing. Code and dataset are available at https://github.com/Edennnnnnnnnn/DragFlow.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The reviewer's characterization as 'a combination of existing methods' has some basis: the paper builds on established components (LoRA adapters, drag-based editing via motion supervision and point tracking, denoising score distillation, adaptive optimization). However, the paper explicitly argues novelty through specific new designs not present in prior work: the DDS loss formulated for LoRA regularization, the adaptive toggling scheme between motion supervision and input adaptation, and LoRA-based online optimization replacing direct latent optimization. Calling this the 'main weakness' and asserting a flat 'lack of novelty' overstates the critique, since the paper presents concrete novel contributions beyond mere combination of prior techniques.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "cc5fbc17825c40e57e4a7d7e83f773052d9ead2b",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim about the paper (lack of novelty, mere combination of existing methods), but it is stated generically without naming which existing components are combined. The provided related work (StableDrag) only describes point tracking and confidence-based latent enhancement on top of DragDiffusion; it does not establish that DragLoRA's LoRA-based online adaptation, DDS regularization, and adaptive mode switching are pre-existing combinations. Evidence is therefore too vague and not conclusive either way, so alignment and calibration cannot be judged.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "802798213d77a55f93d68e36d25675578d0de459",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim about DragLoRA's lack of novelty, but it is unspecified which existing components are being recombined, and the supplied evidence (DragFlow abstract) concerns a different framework built on DiT/FLUX priors with region-based supervision and says nothing about DragLoRA's novelty or its relation to LoRA, DDS-style regularization, or input feature adaptation. With no evidence bearing on the claim and no concrete basis to judge its strength, the item is unverifiable as stated.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+      "classification": {
+        "claim": 0,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a generic background statement about prior work (LoRA used in image editing; point-based editing well studied) rather than a substantive claim about the paper under review. The related work evidence confirms LoRA adapters are integrated into the drag-editing pipeline and that many drag-based methods exist, but the sentence names no works, no comparison, and no verifiable proposition, so it cannot be checked against the evidence and carries no calibratable strength.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "cc5fbc17825c40e57e4a7d7e83f773052d9ead2b",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "accurate",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The sentence makes two general reviewer claims: that LoRA has been widely used in image editing, and that point-based image editing is well studied. The provided evidence (StableDrag) directly supports the second half, being a point-based drag editing method that builds on DragGAN/DragDiffusion and improves point tracking and motion supervision, confirming the area is well studied. However, the evidence says nothing about LoRA usage in image editing, so the first claim is unsupported by the supplied text. The claim is also background/premise framing rather than a verifiable claim about the paper's own contributions, and 'proof' is 0 since the sentence offers no evidence itself. The hedged, generic strength of language ('many previous works', 'well studied') is not overstated given the partial support, but the LoRA portion remains unverifiable from the provided evidence, so overall support is only partial.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "802798213d77a55f93d68e36d25675578d0de459",
+      "classification": {
+        "claim": 0,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "N/A",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a general contextual statement rather than a specific reviewer claim about the DragLoRA paper. The point-based image editing part is supported by the extensive list of drag-based editing works in the paper's related works section and by DragFlow's discussion of point-based editing. However, the claim that LoRA has been used in 'many previous works' for image editing is not substantiated by the provided DragFlow paper, which focuses on DiT priors and IP-Adapter rather than LoRA-based editing. The statement is vague and mixes a supported observation with an unsupported one, yielding partial alignment.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "contradicted",
+      "calibration": "overstated",
+      "score": -2,
+      "label": "UNSUPPORTED",
+      "explanation": "The reviewer claims the paper introduces no new techniques and only uses LoRA, but the abstract shows additional contributions: a denoising score distillation loss, LoRA-updated input feature adaptation, and an adaptive optimization scheme. The negative claim is therefore contradicted and stated too strongly.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "cc5fbc17825c40e57e4a7d7e83f773052d9ead2b",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer novelty criticism of the paper, but it cites no evidence. The supplied related work (StableDrag) only describes its own contributions (discriminative point tracking, confidence-based latent enhancement) and says nothing about whether LoRA-based adaptation in DragLoRA constitutes a new technique, so the claim cannot be verified or contradicted from the provided text. With no supporting evidence, the strength of the reviewer's blanket 'no new techniques' assertion also cannot be calibrated.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "802798213d77a55f93d68e36d25675578d0de459",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "C3 is a reviewer claim about the paper being reviewed, asserting that DragLoRA introduces no new techniques and merely applies LoRA for parameter adaptation. The provided related work (DragFlow) describes a different framework built on DiT priors, region-based supervision, IP-Adapter, and MLLMs; it does not address whether DragLoRA's techniques are novel or whether LoRA is its only contribution. No supporting or contradicting evidence about DragLoRA's novelty is available in the provided text, so the claim is unverifiable and the alignment is insufficient, leaving calibration undeterminable.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The reviewer's claim that integrating LoRA adapters improves precision and efficiency matches the paper's own framing: the abstract states LoRA adapters are integrated into the drag-based editing pipeline, that the adaptive scheme prioritizes efficiency without compromising precision, and that experiments show significantly enhanced control precision and computational efficiency. The 'creative' descriptor is a mild subjective judgment but does not overstate the technical claim, so calibration is accurate.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "cc5fbc17825c40e57e4a7d7e83f773052d9ead2b",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim about the paper's own contribution (integrating LoRA into drag-based editing to improve precision and efficiency). The retrieved related work, StableDrag, addresses dragging via discriminative point tracking and confidence-based latent enhancement, and never discusses LoRA adapters, so it neither supports nor contradicts the creativity/precision/efficiency assertion. With no relevant evidence, alignment and calibration cannot be judged.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "802798213d77a55f93d68e36d25675578d0de459",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "C4 is a reviewer claim about DragLoRA's LoRA-based design improving precision and efficiency, but the provided related work (DragFlow) never discusses LoRA adapters, drag-based pipelines built on LoRA, or efficiency of user-guided deformation; it concerns DiT/FLUX priors and region-based supervision. No evidence in the supplied text bears on the claim, so support and calibration cannot be assessed.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The main weakness of this paper is the lack of novelty. The proposed method is a combination of existing methods.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The reviewer's characterization as 'a combination of existing methods' has some basis: the paper builds on established components (LoRA adapters, drag-based editing via motion supervision and point tracking, denoising score distillation, adaptive optimization). However, the paper explicitly argues novelty through specific new designs not present in prior work: the DDS loss formulated for LoRA regularization, the adaptive toggling scheme between motion supervision and input adaptation, and LoRA-based online optimization replacing direct latent optimization. Calling this the 'main weakness' and asserting a flat 'lack of novelty' overstates the critique, since the paper presents concrete novel contributions beyond mere combination of prior techniques.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "cc5fbc17825c40e57e4a7d7e83f773052d9ead2b",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim about the paper (lack of novelty, mere combination of existing methods), but it is stated generically without naming which existing components are combined. The provided related work (StableDrag) only describes point tracking and confidence-based latent enhancement on top of DragDiffusion; it does not establish that DragLoRA's LoRA-based online adaptation, DDS regularization, and adaptive mode switching are pre-existing combinations. Evidence is therefore too vague and not conclusive either way, so alignment and calibration cannot be judged.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "802798213d77a55f93d68e36d25675578d0de459",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim about DragLoRA's lack of novelty, but it is unspecified which existing components are being recombined, and the supplied evidence (DragFlow abstract) concerns a different framework built on DiT/FLUX priors with region-based supervision and says nothing about DragLoRA's novelty or its relation to LoRA, DDS-style regularization, or input feature adaptation. With no evidence bearing on the claim and no concrete basis to judge its strength, the item is unverifiable as stated.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.3333333333333333,
+      "best_evidence": [
+        "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+        "cc5fbc17825c40e57e4a7d7e83f773052d9ead2b",
+        "802798213d77a55f93d68e36d25675578d0de459"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "cc5fbc17825c40e57e4a7d7e83f773052d9ead2b",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "802798213d77a55f93d68e36d25675578d0de459",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The LoRA method has been used in many previous works to improve the performance of image editing methods. The point-based image editing methods have also been well studied in previous works.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a generic background statement about prior work (LoRA used in image editing; point-based editing well studied) rather than a substantive claim about the paper under review. The related work evidence confirms LoRA adapters are integrated into the drag-editing pipeline and that many drag-based methods exist, but the sentence names no works, no comparison, and no verifiable proposition, so it cannot be checked against the evidence and carries no calibratable strength.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "cc5fbc17825c40e57e4a7d7e83f773052d9ead2b",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The sentence makes two general reviewer claims: that LoRA has been widely used in image editing, and that point-based image editing is well studied. The provided evidence (StableDrag) directly supports the second half, being a point-based drag editing method that builds on DragGAN/DragDiffusion and improves point tracking and motion supervision, confirming the area is well studied. However, the evidence says nothing about LoRA usage in image editing, so the first claim is unsupported by the supplied text. The claim is also background/premise framing rather than a verifiable claim about the paper's own contributions, and 'proof' is 0 since the sentence offers no evidence itself. The hedged, generic strength of language ('many previous works', 'well studied') is not overstated given the partial support, but the LoRA portion remains unverifiable from the provided evidence, so overall support is only partial.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "802798213d77a55f93d68e36d25675578d0de459",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a general contextual statement rather than a specific reviewer claim about the DragLoRA paper. The point-based image editing part is supported by the extensive list of drag-based editing works in the paper's related works section and by DragFlow's discussion of point-based editing. However, the claim that LoRA has been used in 'many previous works' for image editing is not substantiated by the provided DragFlow paper, which focuses on DiT priors and IP-Adapter rather than LoRA-based editing. The statement is vague and mixes a supported observation with an unsupported one, yielding partial alignment.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.0,
+      "best_evidence": [
+        "802798213d77a55f93d68e36d25675578d0de459",
+        "cc5fbc17825c40e57e4a7d7e83f773052d9ead2b",
+        "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "802798213d77a55f93d68e36d25675578d0de459",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "cc5fbc17825c40e57e4a7d7e83f773052d9ead2b",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The proposed method does not introduce any new techniques to improve the performance of image editing methods. The authors only use the LoRA to adapt the model parameters to improve the performance of the point-based image editing.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+          "score": -2,
+          "label": "UNSUPPORTED",
+          "explanation": "The reviewer claims the paper introduces no new techniques and only uses LoRA, but the abstract shows additional contributions: a denoising score distillation loss, LoRA-updated input feature adaptation, and an adaptive optimization scheme. The negative claim is therefore contradicted and stated too strongly.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "cc5fbc17825c40e57e4a7d7e83f773052d9ead2b",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer novelty criticism of the paper, but it cites no evidence. The supplied related work (StableDrag) only describes its own contributions (discriminative point tracking, confidence-based latent enhancement) and says nothing about whether LoRA-based adaptation in DragLoRA constitutes a new technique, so the claim cannot be verified or contradicted from the provided text. With no supporting evidence, the strength of the reviewer's blanket 'no new techniques' assertion also cannot be calibrated.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "802798213d77a55f93d68e36d25675578d0de459",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "C3 is a reviewer claim about the paper being reviewed, asserting that DragLoRA introduces no new techniques and merely applies LoRA for parameter adaptation. The provided related work (DragFlow) describes a different framework built on DiT priors, region-based supervision, IP-Adapter, and MLLMs; it does not address whether DragLoRA's techniques are novel or whether LoRA is its only contribution. No supporting or contradicting evidence about DragLoRA's novelty is available in the provided text, so the claim is unverifiable and the alignment is insufficient, leaving calibration undeterminable.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": -0.6666666666666666,
+      "best_evidence": [
+        "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+        "cc5fbc17825c40e57e4a7d7e83f773052d9ead2b",
+        "802798213d77a55f93d68e36d25675578d0de459"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+          "score": -2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "cc5fbc17825c40e57e4a7d7e83f773052d9ead2b",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "802798213d77a55f93d68e36d25675578d0de459",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C4",
+      "text": "The integration of LoRA adapters into the drag-based editing pipeline is a creative approach that improves the precision and efficiency of user-guided deformations.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The reviewer's claim that integrating LoRA adapters improves precision and efficiency matches the paper's own framing: the abstract states LoRA adapters are integrated into the drag-based editing pipeline, that the adaptive scheme prioritizes efficiency without compromising precision, and that experiments show significantly enhanced control precision and computational efficiency. The 'creative' descriptor is a mild subjective judgment but does not overstate the technical claim, so calibration is accurate.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "cc5fbc17825c40e57e4a7d7e83f773052d9ead2b",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim about the paper's own contribution (integrating LoRA into drag-based editing to improve precision and efficiency). The retrieved related work, StableDrag, addresses dragging via discriminative point tracking and confidence-based latent enhancement, and never discusses LoRA adapters, so it neither supports nor contradicts the creativity/precision/efficiency assertion. With no relevant evidence, alignment and calibration cannot be judged.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "802798213d77a55f93d68e36d25675578d0de459",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "C4 is a reviewer claim about DragLoRA's LoRA-based design improving precision and efficiency, but the provided related work (DragFlow) never discusses LoRA adapters, drag-based pipelines built on LoRA, or efficiency of user-guided deformation; it concerns DiT/FLUX priors and region-based supervision. No evidence in the supplied text bears on the claim, so support and calibration cannot be assessed.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.6666666666666666,
+      "best_evidence": [
+        "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+        "cc5fbc17825c40e57e4a7d7e83f773052d9ead2b",
+        "802798213d77a55f93d68e36d25675578d0de459"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "cc5fbc17825c40e57e4a7d7e83f773052d9ead2b",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "802798213d77a55f93d68e36d25675578d0de459",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 4,
+    "related_works": 3,
+    "pairs_attempted": 12,
+    "pairs_completed": 12,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 4,
+      "claims_with_any_attempt": 4,
+      "claims_with_any_success": 4,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 4,
+      "claims_with_scored_evidence": 4,
+      "claims_with_decisive_evidence": 1,
+      "claims_with_supporting_evidence": 1,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 0.25,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 3.0
+    }
+  },
+  "errors": []
+}

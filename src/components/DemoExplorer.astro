@@ -16,14 +16,42 @@ const dimensionLabels: Record<DemoDimension, string> = {
   constructiveness: "Constructiveness",
 };
 
+const dimensionHints: Record<DemoDimension, string> = {
+  depth: "Argument units & grounding",
+  novelty: "Claims vs. prior work",
+  flaws: "Verified flaws & recall",
+  constructiveness: "Comment-level D1–D5",
+};
+
 const sourceLabels: Record<DemoSource, string> = {
   human: "Human",
   sea: "SEA",
-  tree: "Tree",
+  tree: "TreeReview",
   reviewer2: "Reviewer2",
   deepreview: "DeepReview",
-  cyclereview: "CycleReview",
+  cyclereview: "CycleReviewer",
 };
+
+// Same palette as the spider chart on the paper page.
+const sourceColors: Record<DemoSource, string> = {
+  human: "#2563eb",
+  sea: "#d97706",
+  tree: "#0f766e",
+  reviewer2: "#dc2626",
+  deepreview: "#059669",
+  cyclereview: "#7c3aed",
+};
+
+function conferenceLabel(id: string) {
+  const match = id.match(/^([a-z]+)(\d{4})$/i);
+  if (!match) return id.toUpperCase();
+  const venue = match[1].toLowerCase() === "neurips" ? "NeurIPS" : match[1].toUpperCase();
+  return `${venue} ${match[2]}`;
+}
+
+function scoreLevel(value: unknown) {
+  return typeof value === "number" && Number.isFinite(value) ? String(value) : "na";
+}
 
 const constructivenessDims = [
   "Action",
@@ -94,7 +122,7 @@ type ConstructivenessPanel = {
 type EmptyPanel = { kind: "empty" };
 
 type PanelEntry = {
-  conference: string;
+  paper: string;
   source: DemoSource;
   dimension: DemoDimension;
   hidden: boolean;
@@ -106,29 +134,30 @@ type PanelEntry = {
     | ConstructivenessPanel;
 };
 
-const initialConference = dataset.conferences[0];
+const initialPaper = dataset.papers[0];
+const initialConference = initialPaper.conference;
 const initialSource: DemoSource = "sea";
 const initialAvailable =
-  dataset.availability[initialConference]?.[initialSource] ?? [];
+  dataset.availability[initialPaper.key]?.[initialSource] ?? [];
 const initialDimension: DemoDimension = (initialAvailable.includes("depth")
   ? "depth"
   : (initialAvailable[0] ?? "depth")) as DemoDimension;
 
 const panels: PanelEntry[] = [];
 
-for (const conference of dataset.conferences) {
+for (const paper of dataset.papers) {
   for (const source of dataset.sources) {
     for (const dimension of dataset.dimensions) {
-      const record = dataset.records[conference]?.[source]?.[dimension];
+      const record = dataset.records[paper.key]?.[source]?.[dimension];
       const hidden = !(
-        conference === initialConference &&
+        paper.key === initialPaper.key &&
         source === initialSource &&
         dimension === initialDimension
       );
 
       if (!record) {
         panels.push({
-          conference,
+          paper: paper.key,
           source,
           dimension,
           hidden,
@@ -146,7 +175,7 @@ for (const conference of dataset.conferences) {
           (aspectMap[key] = aspectMap[key] ?? []).push(item);
         }
         panels.push({
-          conference,
+          paper: paper.key,
           source,
           dimension,
           hidden,
@@ -169,7 +198,7 @@ for (const conference of dataset.conferences) {
       } else if (dimension === "novelty") {
         const data: any = record;
         panels.push({
-          conference,
+          paper: paper.key,
           source,
           dimension,
           hidden,
@@ -196,7 +225,7 @@ for (const conference of dataset.conferences) {
           (topicMap[item.topic] = topicMap[item.topic] ?? []).push(item);
         }
         panels.push({
-          conference,
+          paper: paper.key,
           source,
           dimension,
           hidden,
@@ -212,7 +241,7 @@ for (const conference of dataset.conferences) {
       } else {
         const data: any = record;
         panels.push({
-          conference,
+          paper: paper.key,
           source,
           dimension,
           hidden,
@@ -234,48 +263,99 @@ for (const conference of dataset.conferences) {
   }
 }
 
-const metadataByConference: Record<string, any> = {};
-for (const conference of dataset.conferences) {
-  metadataByConference[conference] =
-    dataset.records[conference]?.human?.constructiveness?.metadata ?? null;
+function decisionLabel(decision: unknown) {
+  const text = String(decision ?? "").toLowerCase();
+  if (text.includes("reject")) return "Reject";
+  if (text.includes("oral")) return "Oral";
+  if (text.includes("spotlight")) return "Spotlight";
+  return text ? "Poster" : "Paper";
 }
 
+const initialMeta = initialPaper.metadata;
+
 const availabilityJson = JSON.stringify(dataset.availability);
-const paperIdsJson = JSON.stringify(dataset.paperIds);
-const metadataJson = JSON.stringify(metadataByConference);
+const papersJson = JSON.stringify(
+  dataset.papers.map(({ key, conference, paperId, judge, metadata }) => ({
+    key,
+    conference,
+    paperId,
+    judge,
+    metadata,
+  })),
+);
 ---
 
 <div
   class="demo-explorer"
   data-initial-conference={initialConference}
+  data-initial-paper={initialPaper.key}
   data-initial-source={initialSource}
   data-initial-dimension={initialDimension}
 >
   <div class="demo-toolbar" aria-label="Demo controls">
-    <label>
-      <span>Conference</span>
-      <select data-role="conference">
+    <div class="demo-field">
+      <span class="demo-field-label" id="demo-conference-label">Conference</span>
+      <div class="demo-pills" role="radiogroup" aria-labelledby="demo-conference-label">
         {
           dataset.conferences.map((item) => (
-            <option value={item} selected={item === initialConference}>
-              {item.toUpperCase()}
-            </option>
+            <button
+              type="button"
+              role="radio"
+              class="demo-pill"
+              data-role="conference"
+              data-value={item}
+              aria-checked={item === initialConference ? "true" : "false"}
+            >
+              {conferenceLabel(item)}
+            </button>
           ))
         }
-      </select>
-    </label>
-    <label>
-      <span>Reviewer source</span>
-      <select data-role="source">
+      </div>
+    </div>
+    <div class="demo-field">
+      <span class="demo-field-label" id="demo-paper-label">Paper</span>
+      <div class="demo-pills" role="radiogroup" aria-labelledby="demo-paper-label">
+        {
+          dataset.papers.map((paper) => (
+            <button
+              type="button"
+              role="radio"
+              class="demo-pill demo-paper-pill"
+              data-role="paper"
+              data-value={paper.key}
+              data-conference={paper.conference}
+              data-decision={decisionLabel(paper.metadata?.decision).toLowerCase()}
+              aria-checked={paper.key === initialPaper.key ? "true" : "false"}
+              hidden={paper.conference !== initialConference}
+            >
+              <span class="demo-decision">{decisionLabel(paper.metadata?.decision)}</span>
+              <code>{paper.paperId}</code>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+    <div class="demo-field">
+      <span class="demo-field-label" id="demo-source-label">Reviewer</span>
+      <div class="demo-pills" role="radiogroup" aria-labelledby="demo-source-label">
         {
           dataset.sources.map((item) => (
-              <option value={item} selected={item === initialSource}>
-                {sourceLabels[item]}
-              </option>
-            ))
+            <button
+              type="button"
+              role="radio"
+              class="demo-pill"
+              data-role="source"
+              data-value={item}
+              aria-checked={item === initialSource ? "true" : "false"}
+              style={`--source-color: ${sourceColors[item]}`}
+            >
+              <span class="demo-dot" aria-hidden="true" />
+              {sourceLabels[item]}
+            </button>
+          ))
         }
-      </select>
-    </label>
+      </div>
+    </div>
   </div>
 
   <div class="demo-tabs" role="tablist" aria-label="PRISM dimensions">
@@ -289,7 +369,8 @@ const metadataJson = JSON.stringify(metadataByConference);
           data-dimension={item}
           type="button"
         >
-          {dimensionLabels[item]}
+          <strong>{dimensionLabels[item]}</strong>
+          <span>{dimensionHints[item]}</span>
         </button>
       ))
     }
@@ -301,24 +382,24 @@ const metadataJson = JSON.stringify(metadataByConference);
       <a
         class="demo-paper-link"
         data-meta="paperId"
-        href={`https://openreview.net/forum?id=${encodeURIComponent(dataset.paperIds[initialConference] ?? "")}`}
+        href={`https://openreview.net/forum?id=${encodeURIComponent(initialPaper.paperId)}`}
         target="_blank"
         rel="noopener noreferrer"
       >
-        {dataset.paperIds[initialConference]}
+        {initialPaper.paperId}
       </a>
     </div>
     <div class="demo-metric">
       <span>Decision</span>
       <strong data-meta="decision"
-        >{metadataByConference[initialConference]?.decision ?? "n/a"}</strong
+        >{initialMeta?.decision ?? "n/a"}</strong
       >
     </div>
     <div class="demo-metric">
       <span>Avg rating</span>
       <strong data-meta="avgRating"
         >{
-          formatMetric(metadataByConference[initialConference]?.avg_rating)
+          formatMetric(initialMeta?.avg_rating)
         }</strong
       >
     </div>
@@ -326,7 +407,7 @@ const metadataJson = JSON.stringify(metadataByConference);
       <span>Confidence</span>
       <strong data-meta="avgConfidence"
         >{
-          formatMetric(metadataByConference[initialConference]?.avg_confidence)
+          formatMetric(initialMeta?.avg_confidence)
         }</strong
       >
     </div>
@@ -334,9 +415,13 @@ const metadataJson = JSON.stringify(metadataByConference);
       <span>Reviewers</span>
       <strong data-meta="numReviewers"
         >{
-          formatMetric(metadataByConference[initialConference]?.num_reviewers)
+          formatMetric(initialMeta?.num_reviewers)
         }</strong
       >
+    </div>
+    <div class="demo-metric">
+      <span>Judge</span>
+      <strong data-meta="judge">{initialPaper.judge}</strong>
     </div>
   </section>
 
@@ -344,7 +429,7 @@ const metadataJson = JSON.stringify(metadataByConference);
     {
       panels.map((panel) => (
         <div
-          data-conference={panel.conference}
+          data-paper={panel.paper}
           data-source={panel.source}
           data-dimension={panel.dimension}
           hidden={panel.hidden}
@@ -364,7 +449,7 @@ const metadataJson = JSON.stringify(metadataByConference);
 
           {panel.data.kind === "depth" && (
             <div class="demo-panel-grid">
-              <section class="demo-card">
+              <section class="demo-card demo-summary">
                 <h2>Argument Coverage</h2>
                 <div class="demo-metrics">
                   <div class="demo-metric">
@@ -397,30 +482,42 @@ const metadataJson = JSON.stringify(metadataByConference);
                 <h2>Arguments By Aspect</h2>
                 <div class="demo-argument-list">
                   {panel.data.aspects.map((group) => (
-                    <div
+                    <details
                       class="demo-group"
                       data-aspect={String(group.aspect).toLowerCase()}
+                      open
                     >
-                      <h3>{group.aspect}</h3>
+                      <summary>
+                        <h3>{group.aspect}</h3>
+                        <span class="demo-count">{group.items.length}</span>
+                      </summary>
                       {group.items.map((item: any) => (
-                        <article class="demo-argument">
-                          <div>
+                        <article
+                          class="demo-argument"
+                          data-role={String(item.role).toLowerCase()}
+                        >
+                          <div class="demo-argument-head">
                             <span
                               class="demo-chip"
                               data-role={String(item.role).toLowerCase()}
                             >
                               {item.role}
                             </span>
-                            {item.grounding !== null && (
-                              <span class="demo-chip muted">
-                                G{item.grounding}
-                              </span>
-                            )}
+                            {String(item.role).toLowerCase() === "premise" &&
+                              item.grounding !== null && (
+                                <span
+                                  class="demo-chip demo-grounding"
+                                  data-level={String(item.grounding)}
+                                  title="Grounding level of this premise"
+                                >
+                                  Grounding {item.grounding}
+                                </span>
+                              )}
                           </div>
                           <p>{item.text}</p>
                         </article>
                       ))}
-                    </div>
+                    </details>
                   ))}
                 </div>
               </section>
@@ -444,7 +541,10 @@ const metadataJson = JSON.stringify(metadataByConference);
               <section class="demo-card demo-span">
                 <h2>Novelty Claims And Evidence</h2>
                 {panel.data.claims.map((claim) => (
-                  <article class="demo-claim">
+                  <article
+                    class="demo-claim"
+                    data-stance={String(claim.stance).toLowerCase()}
+                  >
                     <div class="demo-claim-head">
                       <strong>{claim.id}</strong>
                       <span
@@ -499,11 +599,24 @@ const metadataJson = JSON.stringify(metadataByConference);
 
           {panel.data.kind === "flaws" && (
             <div class="demo-panel-grid">
-              <section class="demo-card">
+              <section class="demo-card demo-summary">
                 <h2>Reviewer Ranking</h2>
+                <p class="demo-note">
+                  Recall of this paper's pooled verified flaws, per review.
+                </p>
                 {panel.data.rankings.map((row: any) => (
-                  <div class="demo-ranking">
-                    <strong>{row.reviewer}</strong>
+                  <div
+                    class="demo-ranking"
+                    data-self={row.reviewer === "LLM_Reviewer" ? "true" : undefined}
+                    style={row.reviewer === "LLM_Reviewer"
+                      ? `--source-color: ${sourceColors[panel.source]}`
+                      : undefined}
+                  >
+                    <strong>
+                      {row.reviewer === "LLM_Reviewer"
+                        ? sourceLabels[panel.source]
+                        : String(row.reviewer).replace(/_/g, " ")}
+                    </strong>
                     <div class="demo-row">
                       <span>Critical</span>
                       <span class="demo-bar" aria-hidden="true">
@@ -522,13 +635,16 @@ const metadataJson = JSON.stringify(metadataByConference);
                 ))}
               </section>
               <section class="demo-card demo-span">
-                <h2>Valid Issue Bank</h2>
+                <h2>Pooled Verified Flaws</h2>
                 {panel.data.topics.map((group) => (
                   <div class="demo-group">
                     <h3>{group.topic}</h3>
                     {group.items.map((issue: any) => (
-                      <article class="demo-argument">
-                        <div>
+                      <article
+                        class="demo-argument"
+                        data-severity={String(issue.severity).toLowerCase()}
+                      >
+                        <div class="demo-argument-head">
                           <span class="demo-chip">{issue.id}</span>
                           <span
                             class={`demo-chip severity-${String(issue.severity).toLowerCase()}`}
@@ -546,9 +662,10 @@ const metadataJson = JSON.stringify(metadataByConference);
           )}
 
           {panel.data.kind === "constructiveness" && (
-            <div class="demo-panel-grid">
+            <div class="demo-reviewer-list">
               {panel.data.reviewers.map((reviewer) => (
-                <section class="demo-card demo-reviewer">
+                <div class="demo-panel-grid">
+                <section class="demo-card demo-summary">
                   <h2>{reviewer.reviewerId}</h2>
                   <div class="demo-metrics compact">
                     <div class="demo-metric">
@@ -579,6 +696,14 @@ const metadataJson = JSON.stringify(metadataByConference);
                       </div>
                     ))}
                   </div>
+                  <p class="demo-note">
+                    Each comment is rated 0–2 on Actionability, Specificity,
+                    Justification, Solution and Tone; MCS is the mean
+                    comment score scaled to [0, 1].
+                  </p>
+                </section>
+                <section class="demo-card demo-span demo-comment-list">
+                  <h2>Atomic Review Comments ({reviewer.comments.length})</h2>
                   {reviewer.comments.map((comment: any) => (
                     <article
                       class="demo-argument"
@@ -610,9 +735,9 @@ const metadataJson = JSON.stringify(metadataByConference);
                       <div class="demo-score-cells">
                         {comment.scores.map(
                           (score: number | null, index: number) => (
-                            <span>
+                            <span data-level={scoreLevel(score)}>
                               {constructivenessDims[index]}{" "}
-                              {formatMetric(score)}
+                              <b>{formatMetric(score)}</b>
                             </span>
                           ),
                         )}
@@ -620,6 +745,7 @@ const metadataJson = JSON.stringify(metadataByConference);
                     </article>
                   ))}
                 </section>
+                </div>
               ))}
             </div>
           )}
@@ -638,142 +764,152 @@ const metadataJson = JSON.stringify(metadataByConference);
 <script
   is:inline
   type="application/json"
-  data-demo-paper-ids
-  set:html={paperIdsJson}
-/>
-<script
-  is:inline
-  type="application/json"
-  data-demo-metadata
-  set:html={metadataJson}
+  data-demo-papers
+  set:html={papersJson}
 />
 
 <script>
+  type DemoPaperInfo = {
+    key: string;
+    conference: string;
+    paperId: string;
+    judge: string;
+    metadata: {
+      decision?: string;
+      avg_rating?: number;
+      avg_confidence?: number;
+      num_reviewers?: number;
+    } | null;
+  };
+
   const root = document.querySelector<HTMLElement>(".demo-explorer");
   if (root) {
     const availability = JSON.parse(
       document.querySelector("[data-demo-availability]")?.textContent || "{}",
     ) as Record<string, Record<string, string[]>>;
-    const paperIds = JSON.parse(
-      document.querySelector("[data-demo-paper-ids]")?.textContent || "{}",
-    ) as Record<string, string>;
-    const metadata = JSON.parse(
-      document.querySelector("[data-demo-metadata]")?.textContent || "{}",
-    ) as Record<
-      string,
-      {
-        decision?: string;
-        avg_rating?: number;
-        avg_confidence?: number;
-        num_reviewers?: number;
-      } | null
-    >;
+    const papers = JSON.parse(
+      document.querySelector("[data-demo-papers]")?.textContent || "[]",
+    ) as DemoPaperInfo[];
 
-    const conferenceSelect = root.querySelector<HTMLSelectElement>(
-      'select[data-role="conference"]',
-    )!;
-    const sourceSelect = root.querySelector<HTMLSelectElement>(
-      'select[data-role="source"]',
-    )!;
+    const conferencePills = Array.from(
+      root.querySelectorAll<HTMLButtonElement>('button[data-role="conference"]'),
+    );
+    const paperPills = Array.from(
+      root.querySelectorAll<HTMLButtonElement>('button[data-role="paper"]'),
+    );
+    const sourcePills = Array.from(
+      root.querySelectorAll<HTMLButtonElement>('button[data-role="source"]'),
+    );
     const tabs = Array.from(
       root.querySelectorAll<HTMLButtonElement>('button[data-role="dimension"]'),
     );
     const panels = Array.from(
       root.querySelectorAll<HTMLElement>('[data-role="panels"] > div'),
     );
-    const metaTargets = {
-      paperId: root.querySelector<HTMLAnchorElement>('[data-meta="paperId"]'),
-      decision: root.querySelector<HTMLElement>('[data-meta="decision"]'),
-      avgRating: root.querySelector<HTMLElement>('[data-meta="avgRating"]'),
-      avgConfidence: root.querySelector<HTMLElement>(
-        '[data-meta="avgConfidence"]',
-      ),
-      numReviewers: root.querySelector<HTMLElement>(
-        '[data-meta="numReviewers"]',
-      ),
-    };
+    const meta = (name: string) =>
+      root.querySelector<HTMLElement>(`[data-meta="${name}"]`);
+    const paperLink = meta("paperId") as HTMLAnchorElement | null;
 
-    let conference = root.dataset.initialConference || conferenceSelect.value;
-    let source = root.dataset.initialSource || sourceSelect.value;
-    let dimension =
-      root.dataset.initialDimension ||
-      tabs.find((t) => t.classList.contains("active"))?.dataset.dimension ||
-      "depth";
+    let paper = root.dataset.initialPaper || papers[0]?.key || "";
+    let source = root.dataset.initialSource || sourcePills[0]?.dataset.value || "";
+    let dimension = root.dataset.initialDimension || "depth";
 
     function formatMetric(value: unknown) {
       if (typeof value !== "number" || !Number.isFinite(value)) return "n/a";
       return value % 1 === 0 ? String(value) : value.toFixed(2);
     }
 
-    function getAvailable(conf: string, src: string): string[] {
-      return availability[conf]?.[src] ?? [];
+    function getAvailable(paperKey: string, src: string): string[] {
+      return availability[paperKey]?.[src] ?? [];
     }
 
     function update() {
-      const available = getAvailable(conference, source);
+      const info = papers.find((p) => p.key === paper);
+      const available = getAvailable(paper, source);
       if (!available.includes(dimension)) {
         dimension = available[0] || dimension;
       }
 
       for (const tab of tabs) {
         const tabDim = tab.dataset.dimension || "";
-        const isAvail = available.includes(tabDim);
-        tab.disabled = !isAvail;
+        tab.disabled = !available.includes(tabDim);
         const isActive = tabDim === dimension;
         tab.classList.toggle("active", isActive);
         tab.setAttribute("aria-selected", isActive ? "true" : "false");
       }
 
       for (const panel of panels) {
-        const match =
-          panel.dataset.conference === conference &&
+        panel.hidden = !(
+          panel.dataset.paper === paper &&
           panel.dataset.source === source &&
-          panel.dataset.dimension === dimension;
-        panel.hidden = !match;
+          panel.dataset.dimension === dimension
+        );
       }
 
-      const meta = metadata[conference];
-      if (metaTargets.paperId) {
-        const paperId = paperIds[conference] || "";
-        metaTargets.paperId.textContent = paperId || "n/a";
-        if (paperId) {
-          metaTargets.paperId.href = `https://openreview.net/forum?id=${encodeURIComponent(paperId)}`;
+      if (paperLink) {
+        paperLink.textContent = info?.paperId || "n/a";
+        if (info) {
+          paperLink.href = `https://openreview.net/forum?id=${encodeURIComponent(info.paperId)}`;
         } else {
-          metaTargets.paperId.removeAttribute("href");
+          paperLink.removeAttribute("href");
         }
       }
-      if (metaTargets.decision)
-        metaTargets.decision.textContent = meta?.decision ?? "n/a";
-      if (metaTargets.avgRating)
-        metaTargets.avgRating.textContent = formatMetric(meta?.avg_rating);
-      if (metaTargets.avgConfidence)
-        metaTargets.avgConfidence.textContent = formatMetric(
-          meta?.avg_confidence,
-        );
-      if (metaTargets.numReviewers)
-        metaTargets.numReviewers.textContent = formatMetric(
-          meta?.num_reviewers,
-        );
+      const m = info?.metadata;
+      const set = (name: string, text: string) => {
+        const el = meta(name);
+        if (el) el.textContent = text;
+      };
+      set("decision", m?.decision ?? "n/a");
+      set("avgRating", formatMetric(m?.avg_rating));
+      set("avgConfidence", formatMetric(m?.avg_confidence));
+      set("numReviewers", formatMetric(m?.num_reviewers));
+      set("judge", info?.judge ?? "n/a");
 
-      for (const option of Array.from(sourceSelect.options)) {
-        const dims = getAvailable(conference, option.value);
-        option.disabled = dims.length === 0;
+      for (const pill of conferencePills) {
+        pill.setAttribute(
+          "aria-checked",
+          pill.dataset.value === info?.conference ? "true" : "false",
+        );
+      }
+      for (const pill of paperPills) {
+        pill.hidden = pill.dataset.conference !== info?.conference;
+        pill.setAttribute("aria-checked", pill.dataset.value === paper ? "true" : "false");
+      }
+      for (const pill of sourcePills) {
+        pill.disabled = getAvailable(paper, pill.dataset.value || "").length === 0;
+        pill.setAttribute(
+          "aria-checked",
+          pill.dataset.value === source ? "true" : "false",
+        );
       }
     }
 
-    conferenceSelect.addEventListener("change", () => {
-      conference = conferenceSelect.value;
-      if (getAvailable(conference, source).length === 0) {
+    function selectPaper(key: string) {
+      paper = key;
+      if (getAvailable(paper, source).length === 0) {
         source = "sea";
-        sourceSelect.value = source;
       }
       update();
-    });
+    }
 
-    sourceSelect.addEventListener("change", () => {
-      source = sourceSelect.value;
-      update();
-    });
+    for (const pill of conferencePills) {
+      pill.addEventListener("click", () => {
+        const first = papers.find((p) => p.conference === pill.dataset.value);
+        if (first) selectPaper(first.key);
+      });
+    }
+
+    for (const pill of paperPills) {
+      pill.addEventListener("click", () => selectPaper(pill.dataset.value || paper));
+    }
+
+    for (const pill of sourcePills) {
+      pill.addEventListener("click", () => {
+        if (pill.disabled) return;
+        source = pill.dataset.value || source;
+        update();
+      });
+    }
 
     for (const tab of tabs) {
       tab.addEventListener("click", () => {

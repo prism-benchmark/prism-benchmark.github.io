@@ -1,0 +1,529 @@
+{
+  "paper_id": "2UpXNbZDyt",
+  "dataset": "icml2025",
+  "reviews_analysis": {
+    "Human_0YMnnQQ1mK": [
+      {
+        "argument": "This paper proposes a method to find eigenfunctions of a given operator using neural networks.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The idea is to combine ideas from numerical linear algebra to train neural networks to fit underlying eigenufnctions: (1) power method, (2) deflation projection, and (3) filter transform.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The experiments are performed for different differential operators.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "I appreciate the authors' response and I have increased my score to 2.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "I believe the empirical results are promising and interesting (including the significantly smaller number of parameters), assuming the experiments were performed as described in the response.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "That said, I find that several descriptions, such as those of the objective functions, implementations, and differences from existing methods, remain ambiguous and could be significantly streamlined to demonstrate its merit.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "In the case of acceptance or future submission, please carefully revise the manuscript to address these issues.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "On top of the incompleteness of the methodology part (the missing comparison of STNet to (Yang et al. 2023) and missing justification of the loss function), I have a serious concern about the experimental results, which are detailed below.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "There are experiments for three PDEs, but the performance of baseline methods (especially NeuralEF and NeuralSVD) do not seem to be in the reasonable range; see below (Other Comments and Questions) for detailed comments.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Compared to the existing methods NeuralEF and NeuralSVD, the difference seems to be in the use of power method and the idea of filter transform, which is a nice addition to the learning framework.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "One thing unclear is the core difference of this STNet to the power method in (Yang et al., 2023).",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "A similar idea of the deflation technique was proposed to be applied to NeuralEF and NeuralSVD in the terminology of \"sequential nesting\" (Ryu et al., 2024).",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Compared to NeuralEF or NeuralSVD, where the objective function is well defined and characterizes the desired ordered eigenfunctions in the order of eigenvalues, the objective function of STNet is not properly described.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "Eq. (8) is mentioned as the optimization problem, but it is not computable as it does not have access to the underlying eigenfunction $v_i$'s.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "It is then mentioned in the first paragraph of Section 4.2 that `Since neural networks cannot directly implement the inverse operator, we enforce ... through a suitable loss function.`, but there is no loss function defined other than the loss in line 10 of Algorithm 2.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "It is not properly explained how this loss function is derived.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "There is no theoretical claim.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "There are some flaws and issues in the experimental setup.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This sentence is incorrect: `This variability primarily arises because NeuralEF and NeuralSVD employ a uniform grid to acquire data points, whereas STNet uses uniform random sampling.`",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The NeuralEF paper did not consider the operator eigenvalue problem, and there is no reason to say that \"NeuralEF employs a uniform grid\".",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Also, the NeuralSVD paper proposed to draw fresh sample for every minibatch from a sampling distribution, which doesn't necessarily be uniform; see Appendix D.3 for the implementation with importance sampling and Appendix E.1.2 for that Gaussian distribution was used for harmonic oscillator in (Ryu et al., 2024).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "At a higher level, NeuralEF and NeuralSVD are optimization frameworks to find eigenfunctions, and they do not need to be necessarily associated with a specific sampling scheme.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "This makes the comparisons in the paper questionable.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "It is also unclear if STNet used \"uniform random sampling\" or \"uniform grid\", as the description in p.14 for STNet also indicates that something like `For the 1-dimensional problem, the number of points is 20, 000, ...`.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "Many scientific and ML problems can be formulated via operator eigenvalue problems, and thus solving them in an efficient manner is of great importance.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 0
+      },
+      {
+        "argument": "Using neural networks can help circumvent the curse of dimensionality.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 0
+      },
+      {
+        "argument": "Improved techniques for operator eigenvalue problems are desirable and can lead to important breakthroughs, especially in physical simulations.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "References seem adequate.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      }
+    ],
+    "Human_Y4UnX2ypN6": [
+      {
+        "argument": "The paper introduces the Spectral Transformation Network for solving operator eigenvalue problems, addressing challenges posed by high-dimensional operators.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "STNet uses deflation projection to remove the subspace corresponding to already-computed eigenfunctions, ensuring that the network does not converge to the same eigenpair repeatedly and reducing the effective search space.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "STNet also uses filter transform to amplify eigenvalues in the target region while suppressing others, thereby increasing the spectral gap and accelerating convergence.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Experiments on the harmonic eigenvalue problem, the Schrodinger oscillator equation, and the Fokker–Planck equation demonstrate that STNet achieves SOTA accuracy, outperforming existing deep learning-based methods and traditional numerical approaches in high-dimensional settings.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "I thank the authors for the updated information.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "I maintain a positive score for this submission.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper presents a novel idea and is clearly written.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The experiments show significant improvements.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The claim that STNet achieves state-of-the-art accuracy in computing operator eigenvalues compared to existing deep learning and traditional methods is well supported by diverse experiments.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "STNet's performance improvement is significant.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The effectiveness of two components of STNet, deflation projection and filter transform, are both validated through ablation.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The baselines and evaluation criteria are appropriate for the operator eigenvalue problems at hand.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "There is no proof provided in the main paper.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "I did not verify the proofs in the appendix.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The experimental designs and analyses in the paper are sound to me.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "They provide convincing evidence for the superior performance of STNet, with appropriate benchmarks and metrics.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "I recommend that the authors add visualizations to clearly illustrate the effects of both deflation projection and filter transform.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "This would greatly enhance the reader's intuition and understanding of these mechanisms.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 0
+      },
+      {
+        "argument": "There are no significant connections to broader scientific literature in my view.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "I don't notice any essential references are missing.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      }
+    ],
+    "Human_C6Niuz7X24": [
+      {
+        "argument": "This paper focus on solving eigenvalue and eigenfunction problem.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Numerical methods suffer from the curse of dimensionality.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "There is a tread of attacking the problem with methods of deep learning, e.g. NeuralEF [1], NeuralSVD [2], etc.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The authors try to improve the existing methods in terms precision.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Their improvement is entirely based on two classic techniques in eigenvalue problems, i.e., deflation projection and filter transform.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The implementation is straightforwardly summarized in Algorithm 2.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "These techniques are complementary to and thus can be combined with the work on neural network side.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Based on diversified experiments, the proposed method exhibited promising results that outperformed all baseline models on accuracy with the same number of iterations.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The proposed method is of high value because of simplicity and effectiveness.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "It is purely based on classical techniques, e.g., deflation projection and filter transform, which is complementary to improvements on neural networks.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "In Section 2 Related Works, the last paragraph seems a little irrelevant or the connection to the subject of this paper is not well elaborated.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The current experiment does not contain comparison wrt convergence speed.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Would it be beneficial to present such comparison?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "I checked proofs in A.2 and A.3 and found no issues except a typo.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Line 613, $\\bf{A}_1=\\bf{A}-\\sigma \\bf{v}_1 \\bf{v}_1^H \\rightarrow \\bf{A}_1=\\bf{A}-\\sigma \\bf{v}_1 \\bf{v}_1^T$",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 2
+      }
+    ],
+    "Human_eWvQ9BBc3F": [
+      {
+        "argument": "The authors are interested in solving an eigenvalue problem for a differential operator.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "For the computation of first few eigenvalues it would actually be possible to use sparse grids to obtain accurate results in 5 dimensions.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "So if the goal is to compute first few eigenfunctions, the authors should compare this method against existing sparse grid methods to get high accuracy.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Difficult to follow derivation of the suggested method",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "and it is also unclear to me what the advantage is of a neural network based approach.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "I think the convergence behaviour is not well understood, which for the shift-and-invert method requires some spectral gap.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "This could have been exploited more.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Comparison to outside of learning based approaches seems not sufficient (see sparse grid comment and in lower dimensions this should be able to give very accurate results).",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors claim to approximate the eigenvalues with higher accuracy than competing approaches, which they do",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "but I am not sure about the overall performance as the competition seems really terrible.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors use interesting eigenvalue problems",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "but since they are always giving absolute errors this could be misleading",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "also the performance shown in this measure fails to give two decently converged eigenvalues for a one-dimensional problem.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Again the better results for higher dimensions could not be meaningful given that the errors are absolute.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "There are no proofs in the manuscript.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors compare for interesting eigenvalue problems and compare to other methods, albeit its not clear this is always done appropriately.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Notation for the neural network as $NN$ confusing as in the next line $N$ appears as the number of sampling points.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Most of the references are formatted poorly.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Capitalize the names of Krylov, Schur, Fokker, Planck, etc",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors cite the generic numerical literature for eigenvalue problems.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "There might be specific methods tailored for the PDE eigenvalue problems that the authors did not cite.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "All their references for EVPs are very generic, like books by Saad or Golub/van Loan.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      }
+    ]
+  },
+  "usage_stats": {
+    "prompt_tokens": 14356,
+    "completion_tokens": 7773,
+    "total_tokens": 22129
+  }
+}

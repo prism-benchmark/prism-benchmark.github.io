@@ -1,0 +1,242 @@
+{
+  "paper_id": "PZ8XoPXnDC",
+  "source": "reviewer2_iclr2026",
+  "source_format": "reviewer2_txt",
+  "reviews_analysis": {
+    "REVIEWER2_ICLR2026": [
+      {
+        "argument": "This paper explores whether modern vision models exhibit human-like learning dynamics—specifically, whether performance on easy examples correlates with performance on harder ones.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "To investigate this, the authors generate a synthetic dataset using GPT-4 and DALL-E 3, annotating images with class, attribute (e.g., occlusion), and difficulty levels.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "They find that most models (80–90% of cases) follow expected easy→hard response patterns, implying emergent structured learning.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Additionally, they propose a GRE-inspired adaptive testing framework to reduce evaluation costs by 75%, leveraging model performance to dynamically select test images.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The use of generative models (GPT-4/DALL-E 3) to create a synthetically annotated dataset with explicit attribute-based difficulty labels is a significant technical contribution.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "This addresses a gap in existing benchmarks, which lack fine-grained difficulty annotations tied to interpretable attributes (Section 3.1).",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The adaptation of computerized adaptive testing (CAT) principles to image classification is novel and practical, offering a computationally efficient way to evaluate models while maintaining accuracy (Section 3.2).",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The observation that models predominantly adhere to human-like easy→hard response patterns (80–90%) suggests emergent structured learning without explicit supervision—a compelling finding with implications for understanding neural network behavior.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The dataset is entirely synthetic, raising concerns about generalizability to real-world distributions.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "No comparison is made to real-world benchmarks (e.g., ImageNet-D, PUG) or human-labeled difficulty metrics (e.g., Mayo et al. 2023), weakening claims about broader applicability.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The core finding (models adhering to 4/8 expected patterns 80–90% of the time) lacks statistical rigor.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "No p-values, confidence intervals, or significance tests (e.g., chi-squared) are reported to substantiate this claim (Results Section).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The paper assumes that structured learning is *emergent* rather than arising from architectural biases (e.g., attention mechanisms prioritizing salient features).",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This is not empirically validated, leaving open whether the observed behavior stems from implicit supervision or inherent model design (Discussion, Section 1).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "While the paper emphasizes attribute-specific difficulty (e.g., occlusion), it does not explore interactions between attributes (e.g., occlusion + low lighting) or quantify how attribute independence is enforced in the synthetic pipeline (Section 3.1).",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "How are attribute-specific difficulty levels (e.g., \"heavily occluded\") quantified or validated?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Is there evidence that these synthetic images align with human-perceived difficulty (as referenced in Section 3.1)?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "What statistical tests (e.g., chi-squared, binomial tests) were applied to confirm the 80–90% adherence to expected patterns?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "What was the sample size, and what is the associated confidence interval?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Could the observed easy→hard correlation stem from architectural priors (e.g., attention mechanisms favoring salient features over occluded ones) rather than emergent learning?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "How was this possibility ruled out?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "How is attribute independence ensured in the synthetic pipeline?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Were combinations of attributes (e.g., occlusion + lighting) tested, and if not, why?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper does not address potential biases in the synthetic image generation process (e.g., DALL-E 3’s inability to capture certain attribute variations).",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Misaligned generations could skew results.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "Despite critiquing prior work for lacking interpretable attributes, the authors did not calibrate their synthetic difficulty labels with human judgments (e.g., via crowdsourcing or psychometric testing).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Results are not compared to established synthetic benchmarks (ImageNet-D, PUG) or classical curriculum learning methods, making it unclear whether the proposed framework offers incremental improvements.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Soundness: 3/4",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "While the methodology is creative, the lack of statistical validation for key claims and limited comparison to prior work undermines reproducibility and robustness.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Contribution: 3/4",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The synthetic dataset and adaptive testing framework are notable, but the novelty is partially offset by gaps in addressing related work and validating assumptions.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Confidence: 3/5",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Key experimental details (statistical rigor, synthetic data quality) remain unclear, limiting confidence in the conclusions.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Rating: 7/10",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper presents an interesting direction for studying model behavior but requires substantial revisions to address methodological gaps, improve statistical grounding, and benchmark against existing work.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The work makes a valuable contribution to understanding model learning dynamics and proposes useful tools (synthetic dataset, adaptive testing).",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "However, critical flaws—including unvalidated claims, reliance on synthetic data without real-world alignment, and insufficient comparison to prior art—significantly weaken its impact and credibility.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Addressing these issues would elevate the paper to a stronger accept level.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      }
+    ]
+  },
+  "usage_stats": {
+    "prompt_tokens": 13922,
+    "completion_tokens": 3798,
+    "total_tokens": 17720
+  }
+}

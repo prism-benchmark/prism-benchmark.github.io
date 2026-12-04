@@ -1,0 +1,85 @@
+{
+  "paper": {
+    "core_task": "Unified low-level biomedical image processing: restoration, super-resolution, registration, and fusion",
+    "contributions": [
+      {
+        "name": "A large-scale curated biomedical pretraining corpus with random multi-scale sampling",
+        "author_claim_text": "We curated raw-level datasets from over 100 studies, covering a wide range of imaging modalities from 2-5D -with a total data size over 100 terabytes.",
+        "description": "Aggregates raw biomedical images from more than 100 public studies spanning many modalities and 2D to 5D data, exceeding 100 TB, and converts them into training patches or volumes via a random multi-scale sampling procedure that resizes images and draws random windows to avoid storing and transmitting the full corpus.",
+        "source_hint": "Introduction §1, contribution 2"
+      },
+      {
+        "name": "A task-related joint-embedding self-supervised pre-training strategy with biomedical degradation designs",
+        "author_claim_text": "We propose Task-related Joint-embedding Pre-training (TJP), which directly learns the interrelations among various task-specific degradations rather than relying on common Masked Image Modelling (MIM).",
+        "description": "A pre-training objective in which several task-specific degradations (dual-mask occlusion, spatially varying Gaussian down-sampling, multi-scale Perlin-noise deformation, multi-stage Poisson-Gaussian-salt-pepper noise) act as mutual context, so the model learns the relations between degradations instead of plain masked image modelling. Also framed as a versatile foundational model for low-level biomedical tasks.",
+        "source_hint": "Introduction §1, contribution 3; Methods"
+      },
+      {
+        "name": "A linear-complexity multi-head hierarchical Mamba backbone with three-tier fine-tuning",
+        "author_claim_text": "we leverage the linear complexity of Mamba and design a multi-head hierarchical structure to minimize the costs of training and inference. Finally, for post-training, we introduce a three-tier fine-tuning framework",
+        "description": "Architecture combining Mamba blocks with Swin-style patch merging to give a hierarchical, linear-complexity encoder, paired with a three-tier post-training scheme ranging from full fine-tuning through a frozen-encoder convolution head to a lightweight depth-wise separable convolution head for parameter-efficient adaptation.",
+        "source_hint": "Introduction §1, contribution 3; Conclusion"
+      }
+    ],
+    "key_terms": [
+      "biomedical image restoration",
+      "biomedical image super-resolution",
+      "deformable image registration",
+      "multi-modality image fusion",
+      "self-supervised pre-training",
+      "joint-embedding predictive architecture",
+      "task-related degradation",
+      "random multi-scale sampling",
+      "Mamba state-space model",
+      "hierarchical multi-head architecture",
+      "parameter-efficient fine-tuning",
+      "Perlin noise deformation field"
+    ],
+    "must_have_entities": [
+      "Orochi",
+      "Mamba",
+      "Swin-Transformer",
+      "UniFMIR",
+      "TransMorph",
+      "MambaMorph",
+      "BSAFusion",
+      "Learn2Reg",
+      "Harvard Whole Brain Atlas",
+      "BioSR",
+      "Dice",
+      "SDlogJ"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The method section is focused on the engineering implementation details. There is no new technique introduced.",
+        "stance": "not_novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "Four pre-training techniques are assembled in this draft. The underlying motivations to choose these four can be discussed with more details and analyzed with more experiments.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "The backbone model uses Mamba and Swin-Transformer. Though they are not the new contributions in the draft, the backbone and fine-tuning can be briefly described in the main method section",
+        "stance": "not_novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": []
+  }
+}

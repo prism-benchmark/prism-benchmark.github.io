@@ -1,0 +1,143 @@
+{
+  "paper": {
+    "core_task": "Token-level reward learning and PPO optimization for RLHF alignment of large language models",
+    "contributions": [
+      {
+        "name": "An MDP formulation of RLHF with token-wise rewards",
+        "author_claim_text": "We propose a framework that models RLHF as a (KLregularized) MDP, offering a more precise token-wise characterization of the LLM's generation process.",
+        "description": "Recasts RLHF from a sentence-level contextual bandit into a KL-regularized Markov decision process over tokens, with a token-wise Bradley-Terry preference model, and argues theoretically that this formulation is superior to the bandit view.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "A reinforced token optimization algorithm with sample complexity guarantees",
+        "author_claim_text": "Under the MDP formulation of RLHF, we introduce Reinforced Token Optimization (RTO), which extracts tokenwise reward signals from offline preference data and subsequently performs RL training with respect to the learned token-wise rewards.",
+        "description": "Offline algorithm that learns a token-wise reward by maximum likelihood with a pessimistic penalty, then plans an optimal KL-regularized policy; proved to return a near-optimal policy with sample-efficient rates.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "A practical token-wise reward extraction using DPO for PPO training",
+        "author_claim_text": "we adopt a novel token-wise reward extraction approach from direct preference optimization (DPO; Rafailov et al., 2023). By assigning this DPO-based token-wise reward function to each token and then optimizing with PPO.",
+        "description": "Practical instantiation that reuses the DPO implicit reward as a per-token dense reward (plus a small sentence-level reward at the final token) and optimizes it with PPO, acting largely as reward shaping.",
+        "source_hint": "Introduction §1"
+      }
+    ],
+    "key_terms": [
+      "token-wise reward",
+      "Markov decision process",
+      "direct preference optimization",
+      "reward shaping",
+      "KL regularization",
+      "Bradley-Terry model",
+      "sample complexity",
+      "dense reward",
+      "offline preference data",
+      "data scaling"
+    ],
+    "must_have_entities": [
+      "Llama-3-8B",
+      "Pythia-2.8B",
+      "UltraFeedback",
+      "AlpacaEval 2",
+      "Arena-Hard",
+      "SimPO",
+      "OpenRLHF"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "Specifically, inverse-Q learning [1] also learns token-level (or action-level) reward functions for RLHF.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "Inverse-Q*: Learning a Q-function for Offline Preference-based Reinforcement Learning",
+          "[1]"
+        ],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "More importantly, [1] also formulates RLHF as an MDP problem, which is exactly the same as this paper.",
+        "stance": "not_novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "[1]"
+        ],
+        "evidence_expected": "theory_overlap"
+      },
+      {
+        "claim_id": "C3",
+        "text": "While the authors claim that [1] does not consider KL-regularization and uses action-value functions instead of reward functions, these are just implementation details.",
+        "stance": "not_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "[1]"
+        ],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C4",
+        "text": "For example, [2] proposes a listwise reward model for DPO, which can also be considered a token-level reward.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "[2]",
+          "Listwise Reward Models for Direct Preference Optimization"
+        ],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C5",
+        "text": "[3] proposes using statistical rejection sampling for DPO, which can also be considered a token-level reward model.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "low",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "[3]",
+          "Statistical Rejection Sampling Improves Preference Optimization"
+        ],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C6",
+        "text": "[4] also proposes a multi-objective DPO, which can be used to obtain fine-grained preference.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "low",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "[4]",
+          "Beyond One-Preference-at-a-Time: Multi-Objective Direct Preference Optimization for LLMs"
+        ],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C7",
+        "text": "The lack of discussion and comparison with these methods makes it difficult to assess the true novelty and contribution of the proposed approach.",
+        "stance": "unclear",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "[2]",
+          "[3]",
+          "[4]"
+        ],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": [
+      "[1] Inverse-Q*: Learning a Q-function for Offline Preference-based Reinforcement Learning",
+      "[2] Listwise Reward Models for Direct Preference Optimization",
+      "[3] Statistical Rejection Sampling Improves Preference Optimization",
+      "[4] Beyond One-Preference-at-a-Time: Multi-Objective Direct Preference Optimization for LLMs",
+      "[1]",
+      "[2]",
+      "[3]",
+      "[4]"
+    ]
+  }
+}

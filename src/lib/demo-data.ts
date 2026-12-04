@@ -31,11 +31,23 @@ const DIMENSION_DIRS: Record<DemoDimension, string> = {
 
 type JsonValue = Record<string, any>;
 
+// Judge that produced a paper's outputs, unless data_demo/judges.json names another.
+const DEFAULT_JUDGE = "Gemini 2.5 Flash Lite";
+
+export type DemoPaper = {
+  key: string;
+  conference: string;
+  paperId: string;
+  judge: string;
+  metadata: JsonValue | null;
+};
+
+// records and availability are keyed by DemoPaper.key.
 export type DemoDataset = {
   conferences: string[];
+  papers: DemoPaper[];
   sources: DemoSource[];
   dimensions: DemoDimension[];
-  paperIds: Record<string, string>;
   records: Record<string, Record<string, Partial<Record<DemoDimension, any>>>>;
   availability: Record<string, Record<DemoSource, DemoDimension[]>>;
 };
@@ -254,64 +266,85 @@ function discoverConferences(): string[] {
   return Array.from(seen).sort();
 }
 
-function discoverPaperId(conference: string): string | null {
-  // Prefer depth_of_analysis: file name = `${paperId}.json`
+function discoverPaperIds(conference: string): string[] {
+  // depth_of_analysis files are named `${paperId}.json`;
+  // novelty_verification has one subdirectory per paperId.
+  const ids = new Set<string>();
   const depthRoot = path.join(DATA_ROOT, "depth_of_analysis", conference);
   for (const source of listDirs(depthRoot)) {
-    const files = fs.existsSync(path.join(depthRoot, source))
-      ? fs.readdirSync(path.join(depthRoot, source))
-      : [];
-    const match = files.find((f) => f.endsWith(".json"));
-    if (match) return match.replace(/\.json$/, "");
+    for (const file of fs.readdirSync(path.join(depthRoot, source))) {
+      if (file.endsWith(".json")) ids.add(file.replace(/\.json$/, ""));
+    }
   }
-  // Fallback to novelty_verification: subdirectory name = paperId
   const noveltyRoot = path.join(DATA_ROOT, "novelty_verification", conference);
   for (const source of listDirs(noveltyRoot)) {
-    const sub = listDirs(path.join(noveltyRoot, source));
-    if (sub[0]) return sub[0];
+    for (const id of listDirs(path.join(noveltyRoot, source))) ids.add(id);
   }
-  return null;
+  return Array.from(ids);
+}
+
+// Oral first, then spotlight, poster, reject.
+function decisionRank(decision: unknown) {
+  const text = String(decision ?? "").toLowerCase();
+  if (text.includes("oral")) return 0;
+  if (text.includes("spotlight")) return 1;
+  if (text.includes("reject")) return 3;
+  return text ? 2 : 4;
 }
 
 export function loadDemoDataset(): DemoDataset {
   const conferences = discoverConferences();
-  const paperIds: Record<string, string> = {};
+  const judges = (readJson(path.join(DATA_ROOT, "judges.json")) ?? {}) as Record<string, string>;
+  const papers: DemoPaper[] = [];
   const records: DemoDataset["records"] = {};
   const availability: DemoDataset["availability"] = {};
 
   for (const conference of conferences) {
-    const paperId = discoverPaperId(conference);
-    if (!paperId) continue;
-    paperIds[conference] = paperId;
-    records[conference] = {};
-    availability[conference] = {} as Record<DemoSource, DemoDimension[]>;
+    const conferencePapers: DemoPaper[] = [];
+    for (const paperId of discoverPaperIds(conference)) {
+      const key = `${conference}/${paperId}`;
+      records[key] = {};
+      availability[key] = {} as Record<DemoSource, DemoDimension[]>;
 
-    for (const source of SOURCES) {
-      const entry: Partial<Record<DemoDimension, any>> = {};
-      entry.depth = normalizeDepth(DATA_ROOT, conference, source, paperId);
-      entry.novelty = normalizeNovelty(DATA_ROOT, conference, source, paperId);
-      entry.flaws = normalizeFlaws(DATA_ROOT, conference, source, paperId);
-      entry.constructiveness = normalizeConstructiveness(DATA_ROOT, conference, source, paperId);
-      records[conference][source] = entry;
-      availability[conference][source] = DIMENSIONS.filter((dimension) => {
-        const value = entry[dimension];
-        if (!value) return false;
-        // For constructiveness, require actual reviewer data (not just metadata)
-        if (dimension === "constructiveness") {
-          return Array.isArray(value.reviewers) && value.reviewers.length > 0;
-        }
-        return true;
+      for (const source of SOURCES) {
+        const entry: Partial<Record<DemoDimension, any>> = {};
+        entry.depth = normalizeDepth(DATA_ROOT, conference, source, paperId);
+        entry.novelty = normalizeNovelty(DATA_ROOT, conference, source, paperId);
+        entry.flaws = normalizeFlaws(DATA_ROOT, conference, source, paperId);
+        entry.constructiveness = normalizeConstructiveness(DATA_ROOT, conference, source, paperId);
+        records[key][source] = entry;
+        availability[key][source] = DIMENSIONS.filter((dimension) => {
+          const value = entry[dimension];
+          if (!value) return false;
+          // For constructiveness, require actual reviewer data (not just metadata)
+          if (dimension === "constructiveness") {
+            return Array.isArray(value.reviewers) && value.reviewers.length > 0;
+          }
+          return true;
+        });
+      }
+
+      conferencePapers.push({
+        key,
+        conference,
+        paperId,
+        judge: judges[paperId] ?? DEFAULT_JUDGE,
+        metadata: records[key].human?.constructiveness?.metadata ?? null,
       });
     }
+    conferencePapers.sort(
+      (a, b) =>
+        decisionRank(a.metadata?.decision) - decisionRank(b.metadata?.decision) ||
+        a.paperId.localeCompare(b.paperId),
+    );
+    papers.push(...conferencePapers);
   }
 
-  const presentConferences = conferences.filter((c) => paperIds[c]);
-
   return {
-    conferences: presentConferences,
+    conferences: conferences.filter((c) => papers.some((p) => p.conference === c)),
+    papers,
     sources: [...SOURCES],
     dimensions: [...DIMENSIONS],
-    paperIds,
     records,
     availability,
   };

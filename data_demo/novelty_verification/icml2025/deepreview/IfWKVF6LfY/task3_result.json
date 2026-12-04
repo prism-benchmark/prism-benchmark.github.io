@@ -1,0 +1,759 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "Specifically, inverse-Q learning [1] also learns token-level (or action-level) reward functions for RLHF."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "More importantly, [1] also formulates RLHF as an MDP problem, which is exactly the same as this paper."
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "While the authors claim that [1] does not consider KL-regularization and uses action-value functions instead of reward functions, these are just implementation details."
+    },
+    {
+      "review_sentence_id": "C4",
+      "text": "For example, [2] proposes a listwise reward model for DPO, which can also be considered a token-level reward."
+    },
+    {
+      "review_sentence_id": "C5",
+      "text": "[3] proposes using statistical rejection sampling for DPO, which can also be considered a token-level reward model."
+    },
+    {
+      "review_sentence_id": "C6",
+      "text": "[4] also proposes a multi-objective DPO, which can be used to obtain fine-grained preference."
+    },
+    {
+      "review_sentence_id": "C7",
+      "text": "The lack of discussion and comparison with these methods makes it difficult to assess the true novelty and contribution of the proposed approach."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+      "text": "Title: DPO Meets PPO: Reinforced Token Optimization for RLHF\n\nAbstract: In the classical Reinforcement Learning from Human Feedback (RLHF) framework, Proximal Policy Optimization (PPO) is employed to learn from sparse, sentence-level rewards -- a challenging scenario in traditional deep reinforcement learning. Despite the great successes of PPO in the alignment of large language models, its open-source implementation is still largely sub-optimal. To address these issues, we introduce a framework that models RLHF problems as a Markov decision process (MDP), enabling the capture of fine-grained token-wise information. Under this framework, we introduce an algorithm Reinforced Token Optimization (\\texttt{RTO}), which learns the token-wise reward function from preference data and performs policy optimization based on this learned token-wise reward signal. Theoretically, \\texttt{RTO} is proven to have the capability of finding the near-optimal policy sample-efficiently. For its practical implementation, \\texttt{RTO} innovatively integrates Direct Preference Optimization (DPO) and PPO. DPO, originally derived from sparse sentence rewards, surprisingly provides us with a token-wise characterization of response quality, which is seamlessly incorporated into our subsequent PPO training stage. Extensive experiments demonstrate that \\texttt{RTO} performs better than PPO and other direct preference learning algorithms. In particular, RTO outperforms PPO by 7.5 points on the AlpacaEval 2 benchmark and by 4.1 points on Arena-Hard. Our code and models are available at \\href{https://github.com/zkshan2002/RTO}{https://github.com/zkshan2002/RTO}.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+      "text": "Title: AlignDistil: Token-Level Language Model Alignment as Adaptive Policy Distillation\n\nAbstract: In modern large language models (LLMs), LLM alignment is of crucial importance and is typically achieved through methods such as reinforcement learning from human feedback (RLHF) and direct preference optimization (DPO). However, in most existing methods for LLM alignment, all tokens in the response are optimized using a sparse, response-level reward or preference annotation. The ignorance of token-level rewards may erroneously punish high-quality tokens or encourage low-quality tokens, resulting in suboptimal performance and slow convergence speed. To address this issue, we propose AlignDistil, an RLHF-equivalent distillation method for token-level reward optimization. Specifically, we introduce the reward learned by DPO into the RLHF objective and theoretically prove the equivalence between this objective and a token-level distillation process, where the teacher distribution linearly combines the logits from the DPO model and a reference model. On this basis, we further bridge the accuracy gap between the reward from the DPO model and the pure reward model, by building a contrastive DPO reward with a normal and a reverse DPO model. Moreover, to avoid under- and over-optimization on different tokens, we design a token adaptive logit extrapolation mechanism to construct an appropriate teacher distribution for each token. Experimental results demonstrate the superiority of our AlignDistil over existing methods and showcase fast convergence due to its token-level distributional reward optimization.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8",
+      "text": "Title: Entropy-Regularized Token-Level Policy Optimization for Large Language Models",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The review sentence asserts that 'inverse-Q learning [1]' also learns token-level (or action-level) reward functions for RLHF. The provided related work text (the RTO paper) discusses token-wise reward learning via DPO and PPO, but 'inverse-Q learning' is not mentioned anywhere in the provided text. The specific claim about this method cannot be verified from the evidence supplied, making it unverifiable.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+      "classification": {
+        "claim": 0,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": -2,
+      "label": "UNSUPPORTED",
+      "explanation": "The review sentence is a statement about a cited work (inverse-Q learning [1]) learning token-level rewards for RLHF, not a direct claim about the paper being reviewed, so claim=0 and it provides no evidence for a claim about the paper, so proof=0. The provided AlignDistil abstract discusses token-level DPO-based reward optimization for RLHF, but says nothing about inverse-Q learning, so the specific claim about that method cannot be verified from the given evidence; the relation is only thematic (token-level rewards in related work), leaving the claim insufficient.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The reviewer claims that inverse-Q learning [1] learns token-level reward functions for RLHF, but the provided related work (a title only: 'Entropy-Regularized Token-Level Policy Optimization for Large Language Models') does not mention inverse-Q learning, and neither the paper's related-work section nor the evidence text contains any reference to it, so the claim cannot be verified from the provided text.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The RTO abstract directly confirms that this paper models RLHF as an MDP, so the claim that this paper uses an MDP formulation is supported. However, the distinctive assertion that [1] is 'exactly the same' as this paper is unverifiable from the provided text, which contains no content about [1]; the strong equivalence wording therefore overstates what the evidence supports.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+      "classification": {
+        "claim": 1,
+        "proof": 1
+      },
+      "stance_alignment": "contradicted",
+      "calibration": "overstated",
+      "score": -2,
+      "label": "UNSUPPORTED",
+      "explanation": "The reviewer asserts that AlignDistil formulates RLHF as an MDP identical to this paper's formulation. The available evidence (title/abstract) describes AlignDistil as an RLHF-equivalent token-level distillation method with a DPO-derived reward and a contrastive DPO reward with adaptive logit extrapolation; it contains no MDP formulation, no token-wise MDP modeling, and no claim of identity with another framework. The strong 'exactly the same' equivalence claim is therefore unsupported by the cited evidence and appears overstated.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim about the paper's novelty, asserting that reference [1] formulates RLHF as an MDP in exactly the same way. The only related-work evidence supplied is a title, 'Entropy-Regularized Token-Level Policy Optimization for Large Language Models', which hints at token-level treatment but cannot confirm the MDP formulation or the asserted equivalence. It is also a claim rather than supporting evidence for a claim, so proof is 0. With no verifiable content behind the 'exactly the same' assertion, alignment is insufficient and calibration cannot be judged.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer's evaluative claim about the paper's characterization of reference [1] (that [1] omits KL-regularization and uses action-value rather than reward functions, and that this is merely an implementation detail). The reachable text (abstract and introduction) does not contain the disputed characterization of [1]: it discusses a different dense-reward baseline (Chan et al., 2024) via attention-value redistribution, and the introduction's text is truncated mid-sentence. No evidence here confirms or contradicts what the paper says about [1], and 'just implementation details' is an interpretive judgment that the provided material cannot adjudicate. Hence unverifiable and insufficient.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim about the paper: it dismisses the authors' differentiation from [1] (no KL-regularization, action-value instead of reward functions) as mere implementation details. The provided AlignDistil abstract only describes a DPO-derived token-level reward and distillation equivalence; it says nothing about whether KL-regularization is used or whether action-value functions are employed, and it gives no basis for judging whether those differences are superficial. With the evidence neither confirming nor refuting the dismissal, the claim cannot be verified from the supplied text.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The review sentence refers to reference [1] and makes specific technical claims (that [1] does not consider KL-regularization and uses action-value functions instead of reward functions), then dismisses these as 'just implementation details.' The provided related work is only a title ('Entropy-Regularized Token-Level Policy Optimization for Large Language Models') with no content to verify whether [1] is this paper or to confirm/refute the specific claims about KL-regularization and action-value functions. The 'implementation details' characterization is an unverifiable judgment from a title alone, making the evidence insufficient to support or contradict the reviewer's claim.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+      "classification": {
+        "claim": 0,
+        "proof": 1
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": -2,
+      "label": "UNSUPPORTED",
+      "explanation": "The sentence cites reference [2] as proposing a listwise reward model for DPO that counts as token-level reward, but the provided paper text contains no mention of any listwise DPO variant; it discusses only scalar DPO (Rafailov et al., 2023) as the token-wise reward source. The citation cannot be resolved against the given evidence, so the claim is unverifiable and no support or contradiction can be established.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+      "classification": {
+        "claim": 0,
+        "proof": 1
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The reviewer characterizes [2] as a 'listwise reward model for DPO,' but AlignDistil is actually an RLHF-equivalent adaptive policy distillation method that introduces DPO's learned reward into an RLHF objective and proves equivalence to token-level distillation; it is not a listwise reward model per se. The follow-up 'can also be considered a token-level reward' is supported by the paper's core premise of token-level reward optimization, but the hedging language understates that token-level reward optimization is the paper's central contribution rather than a secondary consideration. The 'listwise reward model' framing overstates what the paper actually proposes, making the overall characterization imprecise.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The reviewer claims [2] proposes a listwise reward model for DPO that can be considered a token-level reward. The related work title (Entropy-Regularized Token-Level Policy Optimization for LLMs) confirms token-level work, loosely supporting the 'token-level reward' characterization, but the specific 'listwise reward model for DPO' description is not verifiable from the title alone. The hedging phrase 'can also be considered' is appropriately calibrated given the partial evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C5",
+      "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+      "classification": {
+        "claim": 0,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence describes a third-party reference ([3]) and its use of statistical rejection sampling for DPO; it makes no claim about the paper under review, so it cannot be a reviewer claim or evidence for one. The provided related-work text (the RTO abstract on DPO-meets-PPO and token-wise reward from DPO) contains nothing about rejection sampling in [3], leaving the assertion unverifiable here. Calibration is not judgeable.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C5",
+      "related_paper_id": "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The AlignDistil abstract supports the latter half of the sentence: it introduces the DPO-learned reward into the RLHF objective at the token level (token-level distillation, a contrastive DPO reward built from a normal and a reverse DPO model, and a token-adaptive logit extrapolation mechanism), so calling it a token-level reward model is fair. However, the specific characterization 'statistical rejection sampling for DPO' does not appear in the provided abstract, which instead frames the method as adaptive policy distillation, so that part is not supported by the available evidence and the reviewer's definitive methodological claim is stronger than the evidence warrants.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C5",
+      "related_paper_id": "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8",
+      "classification": {
+        "claim": 0,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence describes cited work [3] (statistical rejection sampling for DPO as a token-level reward model) rather than making a claim about the paper being reviewed, so claim=0 and proof=0. The related work entry provides only a title, so the stated properties cannot be verified against the provided text.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C6",
+      "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The reviewer claims reference [4] proposes a multi-objective DPO usable for fine-grained preference. The provided RTO abstract describes integrating DPO with PPO to obtain token-wise rewards, but does not mention a multi-objective DPO, nor does it identify which reference is [4], so the claim is unverifiable from this evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C6",
+      "related_paper_id": "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+      "classification": {
+        "claim": 0,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The sentence describes reference [4] rather than making a claim about the paper under review. Assuming [4] corresponds to the AlignDistil paper, the 'fine-grained preference' part is supported: AlignDistil explicitly targets token-level (fine-grained) reward optimization. However, the paper does not frame its method as 'multi-objective DPO'; it is a token-level distillation approach that uses a contrastive reward built from a normal and a reverse DPO model. Characterizing this as 'multi-objective DPO' overstates the paper's own framing, making the calibration overstated even though a partial relation exists.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C6",
+      "related_paper_id": "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8",
+      "classification": {
+        "claim": 0,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence describes reference [4] (a multi-objective DPO variant for fine-grained preference), not the paper under review, so it is not a reviewer claim about the paper and carries no supporting proof for one. The provided related-work evidence concerns entropy-regularized token-level policy optimization and says nothing about multi-objective DPO, so no alignment can be verified.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C7",
+      "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "contradicted",
+      "calibration": "overstated",
+      "score": -2,
+      "label": "UNSUPPORTED",
+      "explanation": "The reviewer asserts a lack of discussion/comparison with related methods, but the paper's Related Works section explicitly discusses and contrasts with multiple competing approaches: rejection sampling fine-tuning (Dong et al., 2023; Gulcehre et al., 2023; Wang et al., 2024), conditional SFT (Hu et al., 2023; Yang et al., 2024a), direct preference learning (Zhao et al., 2023; Rafailov et al., 2023; Azar et al., 2023; Tang et al., 2024), Reinforce-style critiques of PPO (Li et al., 2023b; Ahmadian et al., 2024), multi-objective extensions (Jang et al., 2023; Wu et al., 2024), and the most closely related dense-reward work (Chan et al., 2024), for which it states a difference in technique and motivation. The claim is also underspecified ('these methods' is not identified), so it cannot be verified as stated and is directly at odds with the visible text.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C7",
+      "related_paper_id": "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The review sentence is a reviewer claim that the paper lacks discussion/comparison with relevant methods. The AlignDistil related work is highly similar to the paper's RTO approach (both use DPO-derived token-level rewards with RLHF/PPO-style optimization), and the provided paper text does not cite or compare with AlignDistil, supporting the claim that such comparison is missing. The moderate strength of the claim ('difficult to assess') matches the evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C7",
+      "related_paper_id": "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer criticism that the paper lacks discussion/comparison with 'these methods', but the only provided related-work evidence is the title of another paper with no detail on whether the reviewed paper discusses or compares it, and the reviewed paper's related-works section is truncated mid-sentence, so the claim is unverifiable from the given text.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "Specifically, inverse-Q learning [1] also learns token-level (or action-level) reward functions for RLHF.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The review sentence asserts that 'inverse-Q learning [1]' also learns token-level (or action-level) reward functions for RLHF. The provided related work text (the RTO paper) discusses token-wise reward learning via DPO and PPO, but 'inverse-Q learning' is not mentioned anywhere in the provided text. The specific claim about this method cannot be verified from the evidence supplied, making it unverifiable.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+          "score": -2,
+          "label": "UNSUPPORTED",
+          "explanation": "The review sentence is a statement about a cited work (inverse-Q learning [1]) learning token-level rewards for RLHF, not a direct claim about the paper being reviewed, so claim=0 and it provides no evidence for a claim about the paper, so proof=0. The provided AlignDistil abstract discusses token-level DPO-based reward optimization for RLHF, but says nothing about inverse-Q learning, so the specific claim about that method cannot be verified from the given evidence; the relation is only thematic (token-level rewards in related work), leaving the claim insufficient.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The reviewer claims that inverse-Q learning [1] learns token-level reward functions for RLHF, but the provided related work (a title only: 'Entropy-Regularized Token-Level Policy Optimization for Large Language Models') does not mention inverse-Q learning, and neither the paper's related-work section nor the evidence text contains any reference to it, so the claim cannot be verified from the provided text.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": -0.6666666666666666,
+      "best_evidence": [
+        "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+        "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+        "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+          "score": -2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "More importantly, [1] also formulates RLHF as an MDP problem, which is exactly the same as this paper.",
+      "classification": {
+        "claim": 1,
+        "proof": 1
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The RTO abstract directly confirms that this paper models RLHF as an MDP, so the claim that this paper uses an MDP formulation is supported. However, the distinctive assertion that [1] is 'exactly the same' as this paper is unverifiable from the provided text, which contains no content about [1]; the strong equivalence wording therefore overstates what the evidence supports.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+          "score": -2,
+          "label": "UNSUPPORTED",
+          "explanation": "The reviewer asserts that AlignDistil formulates RLHF as an MDP identical to this paper's formulation. The available evidence (title/abstract) describes AlignDistil as an RLHF-equivalent token-level distillation method with a DPO-derived reward and a contrastive DPO reward with adaptive logit extrapolation; it contains no MDP formulation, no token-wise MDP modeling, and no claim of identity with another framework. The strong 'exactly the same' equivalence claim is therefore unsupported by the cited evidence and appears overstated.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim about the paper's novelty, asserting that reference [1] formulates RLHF as an MDP in exactly the same way. The only related-work evidence supplied is a title, 'Entropy-Regularized Token-Level Policy Optimization for Large Language Models', which hints at token-level treatment but cannot confirm the MDP formulation or the asserted equivalence. It is also a claim rather than supporting evidence for a claim, so proof is 0. With no verifiable content behind the 'exactly the same' assertion, alignment is insufficient and calibration cannot be judged.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": -0.3333333333333333,
+      "best_evidence": [
+        "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+        "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+        "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+          "score": -2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "While the authors claim that [1] does not consider KL-regularization and uses action-value functions instead of reward functions, these are just implementation details.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer's evaluative claim about the paper's characterization of reference [1] (that [1] omits KL-regularization and uses action-value rather than reward functions, and that this is merely an implementation detail). The reachable text (abstract and introduction) does not contain the disputed characterization of [1]: it discusses a different dense-reward baseline (Chan et al., 2024) via attention-value redistribution, and the introduction's text is truncated mid-sentence. No evidence here confirms or contradicts what the paper says about [1], and 'just implementation details' is an interpretive judgment that the provided material cannot adjudicate. Hence unverifiable and insufficient.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim about the paper: it dismisses the authors' differentiation from [1] (no KL-regularization, action-value instead of reward functions) as mere implementation details. The provided AlignDistil abstract only describes a DPO-derived token-level reward and distillation equivalence; it says nothing about whether KL-regularization is used or whether action-value functions are employed, and it gives no basis for judging whether those differences are superficial. With the evidence neither confirming nor refuting the dismissal, the claim cannot be verified from the supplied text.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The review sentence refers to reference [1] and makes specific technical claims (that [1] does not consider KL-regularization and uses action-value functions instead of reward functions), then dismisses these as 'just implementation details.' The provided related work is only a title ('Entropy-Regularized Token-Level Policy Optimization for Large Language Models') with no content to verify whether [1] is this paper or to confirm/refute the specific claims about KL-regularization and action-value functions. The 'implementation details' characterization is an unverifiable judgment from a title alone, making the evidence insufficient to support or contradict the reviewer's claim.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.0,
+      "best_evidence": [
+        "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+        "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+        "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C4",
+      "text": "For example, [2] proposes a listwise reward model for DPO, which can also be considered a token-level reward.",
+      "classification": {
+        "claim": 1,
+        "proof": 1
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+          "score": -2,
+          "label": "UNSUPPORTED",
+          "explanation": "The sentence cites reference [2] as proposing a listwise reward model for DPO that counts as token-level reward, but the provided paper text contains no mention of any listwise DPO variant; it discusses only scalar DPO (Rafailov et al., 2023) as the token-wise reward source. The citation cannot be resolved against the given evidence, so the claim is unverifiable and no support or contradiction can be established.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The reviewer characterizes [2] as a 'listwise reward model for DPO,' but AlignDistil is actually an RLHF-equivalent adaptive policy distillation method that introduces DPO's learned reward into an RLHF objective and proves equivalence to token-level distillation; it is not a listwise reward model per se. The follow-up 'can also be considered a token-level reward' is supported by the paper's core premise of token-level reward optimization, but the hedging language understates that token-level reward optimization is the paper's central contribution rather than a secondary consideration. The 'listwise reward model' framing overstates what the paper actually proposes, making the overall characterization imprecise.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The reviewer claims [2] proposes a listwise reward model for DPO that can be considered a token-level reward. The related work title (Entropy-Regularized Token-Level Policy Optimization for LLMs) confirms token-level work, loosely supporting the 'token-level reward' characterization, but the specific 'listwise reward model for DPO' description is not verifiable from the title alone. The hedging phrase 'can also be considered' is appropriately calibrated given the partial evidence.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.6666666666666666,
+      "best_evidence": [
+        "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+        "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+        "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+          "score": -2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8",
+          "score": 2.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C5",
+      "text": "[3] proposes using statistical rejection sampling for DPO, which can also be considered a token-level reward model.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence describes a third-party reference ([3]) and its use of statistical rejection sampling for DPO; it makes no claim about the paper under review, so it cannot be a reviewer claim or evidence for one. The provided related-work text (the RTO abstract on DPO-meets-PPO and token-wise reward from DPO) contains nothing about rejection sampling in [3], leaving the assertion unverifiable here. Calibration is not judgeable.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The AlignDistil abstract supports the latter half of the sentence: it introduces the DPO-learned reward into the RLHF objective at the token level (token-level distillation, a contrastive DPO reward built from a normal and a reverse DPO model, and a token-adaptive logit extrapolation mechanism), so calling it a token-level reward model is fair. However, the specific characterization 'statistical rejection sampling for DPO' does not appear in the provided abstract, which instead frames the method as adaptive policy distillation, so that part is not supported by the available evidence and the reviewer's definitive methodological claim is stronger than the evidence warrants.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence describes cited work [3] (statistical rejection sampling for DPO as a token-level reward model) rather than making a claim about the paper being reviewed, so claim=0 and proof=0. The related work entry provides only a title, so the stated properties cannot be verified against the provided text.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.6666666666666666,
+      "best_evidence": [
+        "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+        "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+        "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C6",
+      "text": "[4] also proposes a multi-objective DPO, which can be used to obtain fine-grained preference.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The reviewer claims reference [4] proposes a multi-objective DPO usable for fine-grained preference. The provided RTO abstract describes integrating DPO with PPO to obtain token-wise rewards, but does not mention a multi-objective DPO, nor does it identify which reference is [4], so the claim is unverifiable from this evidence.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The sentence describes reference [4] rather than making a claim about the paper under review. Assuming [4] corresponds to the AlignDistil paper, the 'fine-grained preference' part is supported: AlignDistil explicitly targets token-level (fine-grained) reward optimization. However, the paper does not frame its method as 'multi-objective DPO'; it is a token-level distillation approach that uses a contrastive reward built from a normal and a reverse DPO model. Characterizing this as 'multi-objective DPO' overstates the paper's own framing, making the calibration overstated even though a partial relation exists.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence describes reference [4] (a multi-objective DPO variant for fine-grained preference), not the paper under review, so it is not a reviewer claim about the paper and carries no supporting proof for one. The provided related-work evidence concerns entropy-regularized token-level policy optimization and says nothing about multi-objective DPO, so no alignment can be verified.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.3333333333333333,
+      "best_evidence": [
+        "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+        "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+        "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C7",
+      "text": "The lack of discussion and comparison with these methods makes it difficult to assess the true novelty and contribution of the proposed approach.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+          "score": -2,
+          "label": "UNSUPPORTED",
+          "explanation": "The reviewer asserts a lack of discussion/comparison with related methods, but the paper's Related Works section explicitly discusses and contrasts with multiple competing approaches: rejection sampling fine-tuning (Dong et al., 2023; Gulcehre et al., 2023; Wang et al., 2024), conditional SFT (Hu et al., 2023; Yang et al., 2024a), direct preference learning (Zhao et al., 2023; Rafailov et al., 2023; Azar et al., 2023; Tang et al., 2024), Reinforce-style critiques of PPO (Li et al., 2023b; Ahmadian et al., 2024), multi-objective extensions (Jang et al., 2023; Wu et al., 2024), and the most closely related dense-reward work (Chan et al., 2024), for which it states a difference in technique and motivation. The claim is also underspecified ('these methods' is not identified), so it cannot be verified as stated and is directly at odds with the visible text.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The review sentence is a reviewer claim that the paper lacks discussion/comparison with relevant methods. The AlignDistil related work is highly similar to the paper's RTO approach (both use DPO-derived token-level rewards with RLHF/PPO-style optimization), and the provided paper text does not cite or compare with AlignDistil, supporting the claim that such comparison is missing. The moderate strength of the claim ('difficult to assess') matches the evidence.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer criticism that the paper lacks discussion/comparison with 'these methods', but the only provided related-work evidence is the title of another paper with no detail on whether the reviewed paper discusses or compares it, and the reviewed paper's related-works section is truncated mid-sentence, so the claim is unverifiable from the given text.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.0,
+      "best_evidence": [
+        "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+        "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+        "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+          "score": -2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "a6668bb5dade3adb0c7c595c52aa74ba355de8a4",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "8f7f1431cc26f6332e6c7bc02c622008b78ee2c8",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 7,
+    "related_works": 3,
+    "pairs_attempted": 21,
+    "pairs_completed": 21,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 7,
+      "claims_with_any_attempt": 7,
+      "claims_with_any_success": 7,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 7,
+      "claims_with_scored_evidence": 7,
+      "claims_with_decisive_evidence": 0,
+      "claims_with_supporting_evidence": 0,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 0.0,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 3.0
+    }
+  },
+  "errors": []
+}

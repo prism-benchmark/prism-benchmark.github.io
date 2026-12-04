@@ -1,0 +1,66 @@
+{
+  "paper_id": "b74kufhhsk",
+  "metadata": {
+    "decision": "Accept (poster)",
+    "avg_rating": null,
+    "individual_ratings": [],
+    "num_reviewers": 4
+  },
+  "reviewer_id": "CycleReview_LLM",
+  "status": "success",
+  "atomic_comments": [
+    {
+      "arc_id": "ARC_01",
+      "section": "Summary",
+      "comment_type": "observation",
+      "content": "The paper proposes adapting model parameters with LoRA to improve point-based image editing, and evaluates the method on DragBench against state-of-the-art methods.",
+      "anchor_quote": "This paper proposes a method to improve the performance of point-based image editing methods",
+      "D1_actionability": 0,
+      "D2_specificity": 1,
+      "D3_justification": 0,
+      "D4_solution": 0,
+      "D5_tone": 1
+    },
+    {
+      "arc_id": "ARC_02",
+      "section": "Weaknesses",
+      "comment_type": "weakness",
+      "content": "Lack of novelty: the proposed method is a combination of existing techniques (LoRA-based parameter adaptation and point-based image editing, both already well studied in prior work), so it introduces no new techniques.",
+      "anchor_quote": "The main weakness of this paper is the lack of novelty",
+      "D1_actionability": 0,
+      "D2_specificity": 1,
+      "D3_justification": 1,
+      "D4_solution": 0,
+      "D5_tone": 1
+    },
+    {
+      "arc_id": "ARC_03",
+      "section": "Weaknesses",
+      "comment_type": "weakness",
+      "content": "Weak drag-back performance: high LPIPS and low CLIP scores on the drag-back evaluation indicate that the method does not well preserve the semantic information of the original image.",
+      "anchor_quote": "The LPIPS score is high and the CLIP score is low",
+      "D1_actionability": 1,
+      "D2_specificity": 1,
+      "D3_justification": 1,
+      "D4_solution": 0,
+      "D5_tone": 1
+    }
+  ],
+  "metrics": {
+    "MCS": 0.3,
+    "AR": 0.3333,
+    "SD": 0.0,
+    "CD": 0.0,
+    "D1_actionability_mean": 0.3333,
+    "D2_specificity_mean": 1.0,
+    "D3_justification_mean": 0.6667,
+    "D4_solution_mean": 0.0,
+    "D5_tone_mean": 1.0,
+    "n_arcs": 3,
+    "n_weaknesses": 2,
+    "n_strengths": 0,
+    "n_questions": 0,
+    "n_suggestions": 0,
+    "n_observations": 1
+  }
+}

@@ -1,0 +1,601 @@
+{
+  "paper_id": "IfWKVF6LfY",
+  "dataset": "icml2025",
+  "reviews_analysis": {
+    "Human_P42hPwbiKa": [
+      {
+        "argument": "The paper presents RTO, a novel reward learning method for tuning LLMs from preference data.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Such a process involves two stages: reward modeling and an RL step (typically PPO).",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The main novelty of this paper lies in modifying the Bradley-Terry (BT) loss in the reward modeling step to yield a reshaped token-level reward instead of a single per-example reward.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "This allows the authors to establish a more direct connection to the second RL step.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "This results in theoretical results for the regret under the linear reward assumptions.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "A nice feature of their theoretical approach is that it explicitly considers the KL-regularized version of RL used for LLM fine-tuning, but not so common in general RL.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors main claims are that (1) they propose a framework for RLHF as an MDP; (2) demonstrate near optimal sample efficiency under this model; (3) achieve improvements in well-established benchmarks under the new reward model.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "I think the contribution should be made more precise and I found it very confusing at first read.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "It is true that the reward modeling step assumes a bandit structure, but this step is only for the reward learning stage, and the bandit structure itself is quite irrelevant.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The RL (PPO) step in current RLHF is already doing RL over a token-level MDP by assigning a reward per token (with zero reward but the last token).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "I also question that the current proposed reward modeling step is framed as an MDP.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This is so because the MLE objective in (4.1) is still at the trajectory level.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "There is simply no way to mathematically define it for a partial trajectory.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "If it was truly at the transition level, I could apply it over a random sample of transitions.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "But their framework still requires to randomly sample over trajectories. Could the authors comment on that?",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The authors themselves state that previous works studying RLHF under the MDP framework do not consider the KL constraint, which is an essential component of RLHF.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Hence, the initial claim in (1) should be made consistent with this statement.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Ultimately, I think this paper should be framed more simply as a reward modeling strategy for RLHF or a reward shaping strategy.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "I think this statement is slightly imprecise since the optimality bound of Theorem 4.2 depends on a tuning parameter lambda which is not part of the reward model r.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "I also don't understand very well the value of Assumption 4.1 (Linear reward) since the authors proposing exactly how to fit the reward model under the proposed modified BT/DPO at token-level.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Shouldn't the assumption be true or false by construction?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The experiments look promising, but they are also quite limited since they only apply to baseline Llama 8B and a relative small number of baselines.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "I skimmed over the theoretical derivation, but did not check them carefully.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Note that $\\xi$ in Assumption 3.1 is never defined.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Can you define it formally and provide an intuition since it is so important to the claim of sample complexity optimality?",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "Some additional experiments could improve the practical value of the method:",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Experiment with additional base LLMs; relying solely on Llama 8b is very limiting, and ideally there would be more baseline models and a larger LLM.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "It should be examined whether the performance gains also hold if an alternative RL method for step 2 is applied (e.g. RLOO), since PPO is probably not the state of the art.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "It should be examined how sensitive the performance is to the hyperparameter $\\beta_3$.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "I was a bit thrown off by the phrase “After examining the open-source implementation of PPO” in the introduction.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "I eventually understood the intention of the authors, but I don't know what open source has to do with it.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 0
+      },
+      {
+        "argument": "Second, PPO is not an ambiguous algorithm; in fact, the authors are implementing it in their paper without modification.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The real issue is the mismatch between the “sentence-level reward modeling stage” and the required token-level reward in PPO, which results in the potentially inefficient reward assignment to the last token only.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper is very timely given the centrality of LLM finetuning in modern AI methods across various fields.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "As far as I am aware, the paper conducts a comprehensive review.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      }
+    ],
+    "Human_lQBGDSdbsg": [
+      {
+        "argument": "The paper introduces Reinforced Token Optimization (RTO), a framework that integrates Direct Preference Optimization (DPO) and Proximal Policy Optimization (PPO) to improve Reinforcement Learning from Human Feedback (RLHF).",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors argue that existing RLHF implementations using PPO underperform due to a mismatch between sentence-level reward modeling (bandit formulation) and PPO's requirement for token-wise rewards.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "RTO addresses this by reformulating RLHF as a Markov Decision Process (MDP) with token-level rewards.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Key contributions include: MDP formulation.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Key contributions include: RTO algorithm.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Key contributions include: Theoretical guarantees.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Key contributions include: Empirical results.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Strengths: Novel integration of DPO and PPO.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Strengths: strong empirical results.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Strengths: addressing a critical RLHF limitation.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Weaknesses: Theoretical gaps.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Weaknesses: limited ablation studies.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Weaknesses: insufficient implementation details for reproducibility.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The claims are supported by theoretical analysis and empirical validation.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "MDP superiority: Theoretically justified via comparisons between bandit and MDP formulations (Section 3.3).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "RTO's effectiveness: Experiments on standard benchmarks (AlpacaEval 2, Arena-Hard) and ablation studies (e.g., data scaling) validate performance gains.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Token-wise reward extraction: The use of DPO to derive token-level rewards (Appendix D.1) is plausible but requires deeper scrutiny (see Q4/Q5).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Methods: RTO's integration of DPO and PPO is novel and addresses the token-wise reward gap in RLHF.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The MDP formulation aligns with LLMs' autoregressive nature.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Evaluation: Benchmarks (AlpacaEval 2, Arena-Hard) are standard for LLM alignment.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "However, details on baseline implementations (e.g., PPO hyperparameters) and statistical significance are unclear.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The paper claims RTO's sample efficiency (Section 4) but lacks formal proofs.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The theoretical analysis in Section 3.3 (MDP vs. bandit) is intuitive but not rigorously proven.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Appendix B mentions a \"near-optimal policy\" guarantee but does not provide a full proof.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Baselines: Comparisons with PPO, DPO, R-DPO, and SimPO are reasonable.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "But implementation details (e.g., reward models, KL penalties) are sparse.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Data efficiency: The claim that RTO achieves PPO-level performance with 1/8 of the data is compelling.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "But it requires validation across multiple seeds.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "Ablation studies: Limited analysis of RTO's components (e.g., DPO's role in token-wise rewards).",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The work builds on RLHF (Ziegler et al., 2019), PPO (Schulman et al., 2017), and DPO (Rafailov et al., 2023).",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "It advances the field by addressing the token-level reward sparsity problem, a known limitation of PPO in RLHF.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      }
+    ],
+    "Human_ySywgKhdci": [
+      {
+        "argument": "The authors propose a token-level MDP formulation for LLM post-training.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "They use the token-level action probabilities from a Direct Preference Optimization (DPO) trained LLM.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Authors argue that the current formulation of LLM post-training is closer to a contextual bandit than it is to a reinforcement learning, and hence does not utilize the full power of the RL machinery, i.e. credit assignment, advantage function etc.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Further, authors propose a practical implementation of their method: RTO, where practitioners can directly plug-in DPO token-level probability estimates in a standard PPO implementation.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "All reviewers seem to agree that this is an interesting paper for RL fine-tuning of LLM.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "My initial assessment of accept has not changed.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper is very well-written, especially the introduction and discussion of preliminary work.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "In my experience, most papers do not explicitly spell out that the most of the current setup for LLM post-training is in fact a contextual bandit setup, and not a MDP setup, so it's nice to see this assumption explicitly spelled out.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "In section 3.3., authors prove that the sentence-level MDP formulation is sample inefficient in terms of sample complexity, and a token-level formulation is required.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The paper has a nice mix of both solid theoretical analysis, and practical algorithm for implementation.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "In my experience, some papers (on this topic) are either purely empirical, or purely theoretical.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 0
+      },
+      {
+        "argument": "Nothing wrong with it, but it's nice to see a paper with a good mix of both.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The claims made by the authors, i.e. a token-level reward is better than sentence-level reward for LLM post-training is well supported by the experimental claims.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Authors compare with both \"RL-free\" methods like (DPO, SimPO), and the standard online RL-method (PPO).",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The proposed method is a very sensible extension of the existing sentence-level PPO fine-tuning, and the experimental setup is sound.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "I have checked the theoretical claims: Proposition 3.2 (sentence-level post-training has a much higher sample complexity than token-level post-training), Theorem 4.2 (Sub-optimality of token-level rewards), Eq. 4.7 (practical version of token-level rewards), and they all make sense to me.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The experimental design and the analysis of the proposed method RTO, including the sample efficiency, reward granularity are sound.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper improves the post-training method for LLMs, and given the significance of LLMs recently, the presented method can have a broad impact.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      }
+    ],
+    "Human_VzZDs5sOxh": [
+      {
+        "argument": "This paper develops an RLHF framework with a fine-grained token-wise reward characterization.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Specifically, they model RLHF as an MDP, offering a more precise token-wise characterization of the LLM's generation process.",
+        "role": "Premise",
+        "aspect": "Methodology",
+        "grounding_score": 1
+      },
+      {
+        "argument": "They introduce RTO algorithm, which extracts token-wise reward signals from offline preference data and subsequently performs RL training with respect to the learned token-wise rewards.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "In practice, they will introduce a practical implementation of RTO, which uses a token-wise reward extraction approach from DPO.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Thanks for the rebuttal.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "I do not have any further question.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "I will keep my original rating.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "See my comments in \"Questions For Authors\".",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The experiment looks good.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "There are typos in Section 5.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "One of the competitive methods is called token-wise DPO (TDPO).",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The authors used \"DDPO\" and \"DPPO\" in plots and discussions.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Are they all different?",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      }
+    ]
+  },
+  "usage_stats": {
+    "prompt_tokens": 15933,
+    "completion_tokens": 8537,
+    "total_tokens": 24470
+  }
+}

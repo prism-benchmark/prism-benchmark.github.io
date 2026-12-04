@@ -1,0 +1,91 @@
+{
+  "paper": {
+    "core_task": "Drag-based image editing via online-optimized LoRA adapters in a pre-trained Stable Diffusion model.",
+    "contributions": [
+      {
+        "name": "A LoRA-based online optimization adapter for drag-based image editing",
+        "author_claim_text": "We propose DragLoRA, a parameterized adapter enables online optimization following user's interactions.",
+        "description": "Integrates LoRA adapters into the drag-based editing pipeline and optimizes them online during user interactions, replacing direct latent feature optimization with dynamic model adaptation to improve fine-grained deformation while preserving pretrained diffusion priors.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "A dual-objective loss combining drag loss and denoising score distillation",
+        "author_claim_text": "We introduce a dual-objective framework that combines drag loss with a DDS loss, computed by comparing noise predictions of the original and LoRAaugmented Unets on perturbed features.",
+        "description": "Adds a delta denoising score (DDS) loss that compares noise predictions of the original UNet and the LoRA-augmented UNet on a re-perturbed feature, regularizing online LoRA training to preserve semantic fidelity, coupled with a cyclic denoise-renoise process.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "An adaptive two-mode optimization strategy for drag editing",
+        "author_claim_text": "We design an adaptive optimization strategy that dynamically toggles between two modes. By evaluating tracking quality, DragLoRA prioritizes efficient input feature updates when tracking succeeds and activates motion supervision for LoRA refinement when deviations occur.",
+        "description": "Dynamically toggles between a motion-supervision-plus-adaptation mode and an input-adaptation-only mode based on point-tracking quality, prioritizing efficient feature updates when tracking succeeds and triggering gradient-based LoRA refinement when tracking deviates, reducing redundant optimization steps.",
+        "source_hint": "Introduction §1"
+      }
+    ],
+    "key_terms": [
+      "LoRA adapter",
+      "drag-based image editing",
+      "motion supervision",
+      "point tracking",
+      "denoising score distillation loss",
+      "delta denoising score (DDS) loss",
+      "adaptive optimization",
+      "input latent feature adaptation",
+      "dual-objective optimization",
+      "Stable Diffusion",
+      "DDIM inversion",
+      "low-rank adaptation"
+    ],
+    "must_have_entities": [
+      "Stable Diffusion 1.5",
+      "LoRA",
+      "DragBench",
+      "Drag100",
+      "m-MD"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The paper presents a clear and novel technical approach by integrating LoRA adapters into a drag-based editing pipeline, which offers a fresh perspective on improving the efficiency and precision of such methods.",
+        "stance": "novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "The introduction of the DDS loss and the adaptive optimization strategy are well-motivated and address specific limitations in prior work.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "The paper makes a meaningful contribution by introducing DragLoRA, a novel framework that addresses specific limitations in drag-based image editing.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C4",
+        "text": "While the paper presents a novel and conceptually sound approach, the lack of detailed methodology, insufficient experimental validation, and limited discussion of broader implications prevent it from meeting the full acceptance criteria.",
+        "stance": "novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": [
+      "Hertz et al. (2022)",
+      "Zhang et al. (2023)",
+      "Pan et al. (2023)"
+    ]
+  }
+}

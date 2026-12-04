@@ -1,0 +1,93 @@
+{
+  "paper": {
+    "core_task": "Fine-grained analysis of how RL training shapes LLM mathematical reasoning across planning, knowledge use, and subproblem solving",
+    "contributions": [
+      {
+        "name": "A three-axis analysis framework for LLM reasoning evaluation",
+        "author_claim_text": "We introduce SPARKLE, a novel analysis framework to systematically evaluate plan following, knowledge utilization, and subproblem solving in LLM reasoning.",
+        "description": "A framework that decomposes LLM reasoning into three axes: plan-following and execution, knowledge utilization, and subproblem decomposition, enabling fine-grained diagnostic evaluation of how RL training affects each reasoning component.",
+        "source_hint": "Introduction"
+      },
+      {
+        "name": "An augmented mathematical reasoning benchmark with planning and knowledge annotations",
+        "author_claim_text": "We construct SPARKLE benchmark, augmented with planning skeletons, knowledge information and subproblem chains to support comprehensive reasoning analysis.",
+        "description": "A benchmark of 2,564 open-ended math problems drawn from existing datasets, each augmented with planning skeletons, relevant knowledge components, subproblem chains, and difficulty and domain annotations.",
+        "source_hint": "Introduction"
+      },
+      {
+        "name": "A multi-stage RL pipeline with partial step scaffolding",
+        "author_claim_text": "A simple yet effective multi-stage RL training approach with partial step scaffolding (SparkleRL-PSS) that reuses existing hard problems without additional data generation.",
+        "description": "A two-stage RL training method where stage one performs broad RL on diverse problems and stage two fine-tunes on identified hard problems with partial solution hints, avoiding new data generation.",
+        "source_hint": "Introduction"
+      }
+    ],
+    "key_terms": [
+      "reinforcement learning for LLM reasoning",
+      "plan-following evaluation",
+      "knowledge utilization analysis",
+      "subproblem decomposition",
+      "multi-stage RL training",
+      "partial step scaffolding",
+      "planning skeletons",
+      "reasoning benchmark augmentation",
+      "difficulty-aware RL"
+    ],
+    "must_have_entities": [
+      "Qwen-2.5-Math-7B",
+      "OlympiadBench",
+      "SparkleRL-PSS",
+      "DeepScaleR-Preview",
+      "NuminaMath"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "SPARKLE's three-axis framework is well-motivated and provides actionable insights into model behavior, distinguishing it from prior work focused on aggregate accuracy metrics.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [],
+        "evidence_expected": "task_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "SPARKLE offers a meaningful advance in diagnosing LLM reasoning capabilities, particularly in isolating plan-following, knowledge use, and subproblem resolution. However, the novelty is partially undermined by the lack of clear differentiation from prior frameworks.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": true,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "The paper introduces SPARKLE, a novel and comprehensive framework for evaluating LLM reasoning, and proposes SparkleRL-PSS, a practical two-stage RL pipeline.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": [
+      "[6, 30, 35]",
+      "[6]",
+      "[30]",
+      "Qwen-series models",
+      "LLaMA",
+      "Falcon",
+      "GRPO",
+      "PPO",
+      "DDPG",
+      "SAC",
+      "pass@k",
+      "SSR",
+      "AIME 2024",
+      "[2,15,37,47]",
+      "[32]",
+      "[49]",
+      "[15]"
+    ]
+  }
+}

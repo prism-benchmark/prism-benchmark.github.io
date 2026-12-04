@@ -1,0 +1,355 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "Novelty is limited, where the methods/motivation are borrowed from the transformer-based research work."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "Proposes a new pruning paradigm specifically designed for Mamba-based models rather than Transformer-based ones."
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The paper addresses a relevant and important problem: the inference inefficiency of Mamba-based MLLMs. It is intrinsically tied to the Mamba architecture by using the ∆t parameter for importance scoring, a concept not applicable to Transformers."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "765c52396143ecbe7ce5dfde777c4cd288efaf9c",
+      "text": "Title: STAR: Stage-Wise Attention-Guided Token Reduction for Efficient Large Vision-Language Models Inference\n\nAbstract: Although large vision-language models (LVLMs) leverage rich visual token representations to achieve strong performance on multimodal tasks, these tokens also introduce significant computational overhead during inference. Existing training-free token pruning methods typically adopt a single-stage strategy, focusing either on visual self-attention or visual-textual cross-attention. However, such localized perspectives often overlook the broader information flow across the model, leading to substantial performance degradation, especially under high pruning ratios. In this work, we propose STAR (Stage-wise Attention-guided token Reduction), a training-free, plug-and-play framework that approaches token pruning from a global perspective. Instead of pruning at a single point, STAR performs attention-guided reduction in two complementary stages: an early-stage pruning based on visual self-attention to remove redundant low-level features, and a later-stage pruning guided by cross-modal attention to discard task-irrelevant tokens. This holistic approach allows STAR to significantly reduce computational cost while better preserving task-critical information. Extensive experiments across multiple LVLM architectures and benchmarks show that STAR achieves strong acceleration while maintaining comparable, and in some cases even improved performance.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "619aa5c3e1a4d7fcf4f04a403960272ce8f718ba",
+      "text": "Title: RedVTP: Training-Free Acceleration of Diffusion Vision-Language Models Inference via Masked Token-Guided Visual Token Pruning\n\nAbstract: Vision-language models (VLMs) have achieved remarkable progress in multimodal reasoning and generation, yet their high computational demands remain a major challenge. Diffusion vision-language models (DVLMs) are particularly attractive because they enable parallel token decoding, but the large number of visual tokens still significantly hinders their inference efficiency. While visual token pruning has been extensively studied for autoregressive VLMs (AVLMs), it remains largely unexplored for DVLMs. In this work, we propose RedVTP, a response-driven visual token pruning strategy that leverages the inference dynamics of DVLMs. Our method estimates visual token importance using attention from the masked response tokens. Based on the observation that these importance scores remain consistent across steps, RedVTP prunes the less important visual tokens from the masked tokens after the first inference step, thereby maximizing inference efficiency. Experiments show that RedVTP improves token generation throughput of LLaDA-V and LaViDa by up to 186% and 28.05%, respectively, and reduces inference latency by up to 64.97% and 21.87%, without compromising-and in some cases improving-accuracy. Our code is available at https://github.com/Blacktower27/RedVTP.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "7f8707b63e67ad071896361d8b21807aabc89482",
+      "text": "Title: FastMMoE: Accelerating Multimodal Large Language Models through Dynamic Expert Activation and Routing-Aware Token Pruning\n\nAbstract: Multimodal large language models (MLLMs) have achieved impressive performance, but high-resolution visual inputs result in long sequences of visual tokens and substantial inference latency. Reducing redundant visual tokens is critical to ease computational/memory burdens while preserving performance, enabling MLLM deployment in resourceconstrained or latency-sensitive scenarios. Current visual token pruning methods mainly rely on attention-based redundancy analysis and are tailored to dense architectures. We propose Fast Multimodal Mixture-of-Experts (FastM-MoE), a training-free acceleration framework for mixture-ofexperts (MoE) based MLLMs, developed from a routing analysis perspective. FastMMoE combines two complementary strategies: (i) expert activation reduction for visual tokens to minimize unnecessary expert computation; and (ii) routingaware token pruning that leverages similarity in routing probability distributions to identify and remove highly redundant visual tokens. Experiments on large-scale MoE-MLLMs such as DeepSeek-VL2 and InternVL3.5 demonstrate that FastMMoE can reduce FLOPs by up to 55.0% while retaining approximately 95.5% of the original performance, consistently outperforming dense-model pruning baselines including FastV and SparseVLM across multiple retention rates. Code is released at https://github.com/MindVLA-Team/FastMMoE.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "765c52396143ecbe7ce5dfde777c4cd288efaf9c",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The sentence is a reviewer claim about the paper's limited novelty, not evidence. STAR supports the broader premise that a two-stage pruning scheme (early visual-attention stage plus later cross-modal stage) already exists in Transformer-based LVLMs, which resembles DTP's two-stage design. However, STAR's stages are attention-score based, whereas DTP derives importance from Mamba's input-dependent delta_t and its implicit attention matrix, and the paper explicitly motivates this as a departure from attention-dependent methods. So the evidence shows structural affinity rather than demonstrating that DTP's method/motivation is borrowed, and the unqualified 'borrowed' phrasing is stronger than this single related work can establish.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "619aa5c3e1a4d7fcf4f04a403960272ce8f718ba",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a reviewer novelty claim, not evidence. RedVTP shows that visual token pruning driven by attention/token-importance scores is a well-established line of work in attention-based (Transformer-family) VLMs, which is consistent with DTP's own framing that Transformer pruning methods exist and motivate its approach. However, it does not show that DTP's core mechanism (using Mamba's input-dependent Delta_t and a two-stage layer placement) is borrowed, since RedVTP targets diffusion VLMs with masked-response attention and is not among the Transformer MLLM works DTP builds on. Evidence therefore only partially supports the claim, and the flat assertion that novelty is 'limited' is stronger than this single related paper warrants.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "7f8707b63e67ad071896361d8b21807aabc89482",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The reviewer claims DTP's novelty is limited and its methods are borrowed from transformer-based research. The FastMMoE paper frames the broader token-pruning field as attention-based and tailored to dense architectures, which loosely echoes the reviewer's framing. However, FastMMoE targets MoE models and never addresses DTP or Mamba-specific pruning; the DTP paper itself explicitly differentiates its approach (using Mamba's input-dependent parameter Δ_t) from attention-based methods. The tangential evidence does not conclusively support the reviewer's strong 'borrowed' language, making the claim overstated relative to what the provided related work shows.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "765c52396143ecbe7ce5dfde777c4cd288efaf9c",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The sentence is a reviewer claim about the paper's contribution (a Mamba-specific pruning framework), not evidence itself. The related work (STAR) is a Transformer/LVLM token-reduction method, which is consistent with the premise that existing pruning relies on Transformer attention, so it partly corroborates the Transformer-vs-Mamba distinction. However, a single attention-guided, two-stage Transformer method cannot establish the stronger 'new pruning paradigm' novelty claim; note that STAR's own two-stage design (early self-attention pruning, late cross-attention pruning) is structurally similar to the described approach, leaving the distinctiveness unverified.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "619aa5c3e1a4d7fcf4f04a403960272ce8f718ba",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The review sentence claims DTP is a pruning paradigm specifically for Mamba-based models rather than Transformer-based ones. The related work RedVTP addresses visual token pruning for diffusion VLMs (LLaDA-V, LaViDa), which are Transformer-based architectures, and does not mention Mamba or state-space models. RedVTP neither supports nor contradicts the Mamba-specific design claim; it simply covers a different architectural family. No evidence in the provided related work addresses Mamba-based pruning, making the claim unverifiable against this particular source.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "7f8707b63e67ad071896361d8b21807aabc89482",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The review sentence claims the paper proposes a new pruning paradigm specifically designed for Mamba-based models rather than Transformer-based ones. The related work (FastMMoE) addresses MoE-based MLLMs via expert activation reduction and routing-aware token pruning, with no mention of Mamba or state-space models. It provides no evidence supporting or contradicting the Mamba-specific design claim, making the evidence insufficient to verify the review sentence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "765c52396143ecbe7ce5dfde777c4cd288efaf9c",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "N/A",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The STAR paper addresses token reduction in Transformer-based LVLMs using attention scores (visual self-attention and cross-modal attention), which is indirectly consistent with the review's claim that Mamba-based models need a distinct importance-estimation mechanism (the ∆t parameter) rather than attention. However, STAR never mentions Mamba, SSMs, or ∆t, and does not explicitly state that ∆t is inapplicable to Transformers. The relation is tangential: both papers tackle inference efficiency via two-stage, training-free token pruning, but the specific architectural claim in C3 is not directly supported or refuted by the STAR evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "619aa5c3e1a4d7fcf4f04a403960272ce8f718ba",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "C3 is a reviewer claim about the paper's problem framing and its use of the Mamba-specific Delta_t for importance scoring. The retrieved work (RedVTP) is a training-free visual token pruning method for diffusion VLMs that scores token importance via attention from masked response tokens; it neither discusses Mamba/Delta_t nor evaluates whether such scoring is inapplicable to Transformers, so it offers no direct support or contradiction for the claim. At most it shows that attention-derived importance is the prevailing paradigm in non-Mamba VLMs, which is only tangentially related. Evidence is therefore not conclusive enough to judge the claim's validity, so calibration cannot be assessed.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "7f8707b63e67ad071896361d8b21807aabc89482",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a reviewer assessment of the paper's problem framing and its Mamba-specific importance signal, so it counts as a claim rather than paper-supplied evidence. The related work (FastMMoE) corroborates the general premise that visual-token redundancy drives MLLM inference cost and that prevailing pruning methods rest on attention-based analysis tailored to dense architectures, which is consistent with the reviewer's contrast to Transformers. However, FastMMoE addresses MoE-based MLLMs and never discusses Mamba or the Delta-t parameter, so it cannot confirm that Delta-t is a genuinely novel or effective importance signal nor that the problem is 'important' for Mamba-based MLLMs specifically. Support is therefore indirect and non-conclusive; the reviewer's moderate wording is proportionate to that level of evidence.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "Novelty is limited, where the methods/motivation are borrowed from the transformer-based research work.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "765c52396143ecbe7ce5dfde777c4cd288efaf9c",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The sentence is a reviewer claim about the paper's limited novelty, not evidence. STAR supports the broader premise that a two-stage pruning scheme (early visual-attention stage plus later cross-modal stage) already exists in Transformer-based LVLMs, which resembles DTP's two-stage design. However, STAR's stages are attention-score based, whereas DTP derives importance from Mamba's input-dependent delta_t and its implicit attention matrix, and the paper explicitly motivates this as a departure from attention-dependent methods. So the evidence shows structural affinity rather than demonstrating that DTP's method/motivation is borrowed, and the unqualified 'borrowed' phrasing is stronger than this single related work can establish.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "619aa5c3e1a4d7fcf4f04a403960272ce8f718ba",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a reviewer novelty claim, not evidence. RedVTP shows that visual token pruning driven by attention/token-importance scores is a well-established line of work in attention-based (Transformer-family) VLMs, which is consistent with DTP's own framing that Transformer pruning methods exist and motivate its approach. However, it does not show that DTP's core mechanism (using Mamba's input-dependent Delta_t and a two-stage layer placement) is borrowed, since RedVTP targets diffusion VLMs with masked-response attention and is not among the Transformer MLLM works DTP builds on. Evidence therefore only partially supports the claim, and the flat assertion that novelty is 'limited' is stronger than this single related paper warrants.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "7f8707b63e67ad071896361d8b21807aabc89482",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The reviewer claims DTP's novelty is limited and its methods are borrowed from transformer-based research. The FastMMoE paper frames the broader token-pruning field as attention-based and tailored to dense architectures, which loosely echoes the reviewer's framing. However, FastMMoE targets MoE models and never addresses DTP or Mamba-specific pruning; the DTP paper itself explicitly differentiates its approach (using Mamba's input-dependent parameter Δ_t) from attention-based methods. The tangential evidence does not conclusively support the reviewer's strong 'borrowed' language, making the claim overstated relative to what the provided related work shows.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.6666666666666667,
+      "best_evidence": [
+        "619aa5c3e1a4d7fcf4f04a403960272ce8f718ba",
+        "7f8707b63e67ad071896361d8b21807aabc89482",
+        "765c52396143ecbe7ce5dfde777c4cd288efaf9c"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "619aa5c3e1a4d7fcf4f04a403960272ce8f718ba",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "7f8707b63e67ad071896361d8b21807aabc89482",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "765c52396143ecbe7ce5dfde777c4cd288efaf9c",
+          "score": 1.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "Proposes a new pruning paradigm specifically designed for Mamba-based models rather than Transformer-based ones.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "765c52396143ecbe7ce5dfde777c4cd288efaf9c",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The sentence is a reviewer claim about the paper's contribution (a Mamba-specific pruning framework), not evidence itself. The related work (STAR) is a Transformer/LVLM token-reduction method, which is consistent with the premise that existing pruning relies on Transformer attention, so it partly corroborates the Transformer-vs-Mamba distinction. However, a single attention-guided, two-stage Transformer method cannot establish the stronger 'new pruning paradigm' novelty claim; note that STAR's own two-stage design (early self-attention pruning, late cross-attention pruning) is structurally similar to the described approach, leaving the distinctiveness unverified.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "619aa5c3e1a4d7fcf4f04a403960272ce8f718ba",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The review sentence claims DTP is a pruning paradigm specifically for Mamba-based models rather than Transformer-based ones. The related work RedVTP addresses visual token pruning for diffusion VLMs (LLaDA-V, LaViDa), which are Transformer-based architectures, and does not mention Mamba or state-space models. RedVTP neither supports nor contradicts the Mamba-specific design claim; it simply covers a different architectural family. No evidence in the provided related work addresses Mamba-based pruning, making the claim unverifiable against this particular source.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "7f8707b63e67ad071896361d8b21807aabc89482",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The review sentence claims the paper proposes a new pruning paradigm specifically designed for Mamba-based models rather than Transformer-based ones. The related work (FastMMoE) addresses MoE-based MLLMs via expert activation reduction and routing-aware token pruning, with no mention of Mamba or state-space models. It provides no evidence supporting or contradicting the Mamba-specific design claim, making the evidence insufficient to verify the review sentence.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.3333333333333333,
+      "best_evidence": [
+        "765c52396143ecbe7ce5dfde777c4cd288efaf9c",
+        "619aa5c3e1a4d7fcf4f04a403960272ce8f718ba",
+        "7f8707b63e67ad071896361d8b21807aabc89482"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "765c52396143ecbe7ce5dfde777c4cd288efaf9c",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "619aa5c3e1a4d7fcf4f04a403960272ce8f718ba",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "7f8707b63e67ad071896361d8b21807aabc89482",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The paper addresses a relevant and important problem: the inference inefficiency of Mamba-based MLLMs. It is intrinsically tied to the Mamba architecture by using the ∆t parameter for importance scoring, a concept not applicable to Transformers.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "765c52396143ecbe7ce5dfde777c4cd288efaf9c",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The STAR paper addresses token reduction in Transformer-based LVLMs using attention scores (visual self-attention and cross-modal attention), which is indirectly consistent with the review's claim that Mamba-based models need a distinct importance-estimation mechanism (the ∆t parameter) rather than attention. However, STAR never mentions Mamba, SSMs, or ∆t, and does not explicitly state that ∆t is inapplicable to Transformers. The relation is tangential: both papers tackle inference efficiency via two-stage, training-free token pruning, but the specific architectural claim in C3 is not directly supported or refuted by the STAR evidence.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "619aa5c3e1a4d7fcf4f04a403960272ce8f718ba",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "C3 is a reviewer claim about the paper's problem framing and its use of the Mamba-specific Delta_t for importance scoring. The retrieved work (RedVTP) is a training-free visual token pruning method for diffusion VLMs that scores token importance via attention from masked response tokens; it neither discusses Mamba/Delta_t nor evaluates whether such scoring is inapplicable to Transformers, so it offers no direct support or contradiction for the claim. At most it shows that attention-derived importance is the prevailing paradigm in non-Mamba VLMs, which is only tangentially related. Evidence is therefore not conclusive enough to judge the claim's validity, so calibration cannot be assessed.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "7f8707b63e67ad071896361d8b21807aabc89482",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a reviewer assessment of the paper's problem framing and its Mamba-specific importance signal, so it counts as a claim rather than paper-supplied evidence. The related work (FastMMoE) corroborates the general premise that visual-token redundancy drives MLLM inference cost and that prevailing pruning methods rest on attention-based analysis tailored to dense architectures, which is consistent with the reviewer's contrast to Transformers. However, FastMMoE addresses MoE-based MLLMs and never discusses Mamba or the Delta-t parameter, so it cannot confirm that Delta-t is a genuinely novel or effective importance signal nor that the problem is 'important' for Mamba-based MLLMs specifically. Support is therefore indirect and non-conclusive; the reviewer's moderate wording is proportionate to that level of evidence.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.0,
+      "best_evidence": [
+        "7f8707b63e67ad071896361d8b21807aabc89482",
+        "765c52396143ecbe7ce5dfde777c4cd288efaf9c",
+        "619aa5c3e1a4d7fcf4f04a403960272ce8f718ba"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "7f8707b63e67ad071896361d8b21807aabc89482",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "765c52396143ecbe7ce5dfde777c4cd288efaf9c",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "619aa5c3e1a4d7fcf4f04a403960272ce8f718ba",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 3,
+    "related_works": 3,
+    "pairs_attempted": 9,
+    "pairs_completed": 9,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 3,
+      "claims_with_any_attempt": 3,
+      "claims_with_any_success": 3,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 3,
+      "claims_with_scored_evidence": 3,
+      "claims_with_decisive_evidence": 2,
+      "claims_with_supporting_evidence": 2,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 0.6667,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 3.0
+    }
+  },
+  "errors": []
+}

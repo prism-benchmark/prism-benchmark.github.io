@@ -1,0 +1,93 @@
+{
+  "mode": "per_contribution",
+  "paper_year": 2025,
+  "queries": [
+    {
+      "id": "C1",
+      "query": "Learning geometrically consistent generalizable Gaussian splats sparse unposed images pixel-aligned 2D Gaussian parameterization generalizable splatting",
+      "status": "ok",
+      "count": 9
+    },
+    {
+      "id": "C2",
+      "query": "Learning geometrically consistent generalizable Gaussian splats sparse unposed images surface-normal orientation regularization loss Gaussian orientations",
+      "status": "ok",
+      "count": 3
+    },
+    {
+      "id": "C3",
+      "query": "Learning geometrically consistent generalizable Gaussian splats sparse unposed images pixel-alignment loss Gaussian centers along viewing rays",
+      "status": "ok",
+      "count": 0
+    }
+  ],
+  "candidate_pool_top30": [
+    {
+      "cand_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+      "title": "G3Splat: Geometrically Consistent Generalizable Gaussian Splatting",
+      "year": 2025,
+      "venue": "arXiv.org",
+      "abstract": "3D Gaussians have become a powerful scene representation for real-time splatting and high-quality novel-view synthesis. This has motivated generalizable splatting -- methods that adapt feed-forward geometry prediction networks to produce per-pixel Gaussians from a set of images. However, most generalizable splatting pipelines are supervised primarily through a view-synthesis loss to predict Gaussian orientation, anisotropic scale, opacity, and appearance in addition to their locations. We show that this learning objective is under-constrained. Models trained with view synthesis alone produce splats whose orientations and scales have no geometric connotation. The result is that, while producing decent view-synthesis performance, nearly all generalizable splatting methods produce geometrically inaccurate and misaligned Gaussians. We introduce G3Splat, a geometry-consistent generalizable splatting framework that addresses these degeneracies through differentiable geometric priors on the predicted 3D Gaussians, making the learning problem well-posed. These priors encourage the per-pixel splats to remain on their viewing rays and to orient themselves in accordance with local surfaces. Our priors are architecture-agnostic and can be incorporated into any previously studied geometric backbone for generalizable splatting, as well as different scene representations. We test G3Splat with both DUSt3R-style and VGGT-style backbones to predict pixel-aligned full-rank 3DGS as well as surfel-like 2DGS. Trained on RE10K, G3Splat produces Gaussian splats with significantly higher geometric fidelity than baselines, providing state-of-the-art novel-view depth, mesh reconstruction, and relative pose estimation performance while preserving novel-view synthesis quality, as evaluated on datasets such as ACID and ScanNet. Code and pretrained models are released on our project page.",
+      "url": "https://www.semanticscholar.org/paper/d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "0c95221f2967ca7ea707dc80790b52d8879261de",
+      "title": "F3D-Gaus: Feed-forward 3D-aware Generation on ImageNet with Cycle-Consistent Gaussian Splatting",
+      "year": 2025,
+      "venue": "arXiv.org",
+      "abstract": "",
+      "url": "https://www.semanticscholar.org/paper/0c95221f2967ca7ea707dc80790b52d8879261de",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+      "title": "MeshSplat: Generalizable Sparse-View Surface Reconstruction via Gaussian Splatting",
+      "year": 2025,
+      "venue": "AAAI Conference on Artificial Intelligence",
+      "abstract": "Surface reconstruction has been widely studied in computer vision and graphics. However, existing surface reconstruction works struggle to recover accurate scene geometry when the input views are extremely sparse. To address this issue, we propose MeshSplat, a generalizable sparse-view surface reconstruction framework via Gaussian Splatting. Our key idea is to leverage 2DGS as a bridge, which connects novel view synthesis to learned geometric priors and then transfers these priors to achieve surface reconstruction. Specifically, we incorporate a feed-forward network to predict per-view pixel-aligned 2DGS, which enables the network to synthesize novel view images and thus eliminates the need for direct 3D ground-truth supervision. To improve the accuracy of 2DGS position and orientation prediction, we propose a Weighted Chamfer Distance Loss to regularize the depth maps, especially in overlapping areas of input views, and also a normal prediction network to align the orientation of 2DGS with normal vectors predicted by a monocular normal estimator. Extensive experiments validate the effectiveness of our proposed improvement, demonstrating that our method achieves state-of-the-art performance in generalizable sparse-view mesh reconstruction tasks.",
+      "url": "https://www.semanticscholar.org/paper/439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "b797ca445ca93ca4467642c4098c32aa4b15bd05",
+      "title": "Learning Efficient Fuse-and-Refine for Feed-Forward 3D Gaussian Splatting",
+      "year": 2025,
+      "venue": "Neural Information Processing Systems",
+      "abstract": "Recent advances in feed-forward 3D Gaussian Splatting have led to rapid improvements in efficient scene reconstruction from sparse views. However, most existing approaches construct Gaussian primitives directly aligned with the pixels in one or more of the input images. This leads to redundancies in the representation when input views overlap and constrains the position of the primitives to lie along the input rays without full flexibility in 3D space. Moreover, these pixel-aligned approaches do not naturally generalize to dynamic scenes, where effectively leveraging temporal information requires resolving both redundant and newly appearing content across frames. To address these limitations, we introduce a novel Fuse-and-Refine module that enhances existing feed-forward models by merging and refining the primitives in a canonical 3D space. At the core of our method is an efficient hybrid Splat-Voxel representation: from an initial set of pixel-aligned Gaussian primitives, we aggregate local features into a coarse-to-fine voxel hierarchy, and then use a sparse voxel transformer to process these voxel features and generate refined Gaussian primitives. By fusing and refining an arbitrary number of inputs into a consistent set of primitives, our representation effectively reduces redundancy and naturally adapts to temporal frames, enabling history-aware online reconstruction of dynamic scenes. Our approach achieves state-of-the-art performance in both static and streaming scene reconstructions while running at interactive rates (15 fps with 350ms delay) on a single H100 GPU.",
+      "url": "https://www.semanticscholar.org/paper/b797ca445ca93ca4467642c4098c32aa4b15bd05",
+      "open_access_pdf_url": "https://arxiv.org/pdf/2503.14698",
+      "embedding": null
+    },
+    {
+      "cand_id": "10a542a43605bf365d48ca7bbf19840e4dd8dde6",
+      "title": "GGHead: Fast and Generalizable 3D Gaussian Heads",
+      "year": 2024,
+      "venue": "ACM SIGGRAPH Conference and Exhibition on Computer Graphics and Interactive Techniques in Asia",
+      "abstract": "Learning 3D head priors from large 2D image collections is an important step towards high-quality 3D-aware human modeling. A core requirement is an efficient architecture that scales well to large-scale datasets and large image resolutions. Unfortunately, existing 3D GANs struggle to scale to generating samples at high resolutions due to their relatively slow train and render speeds, and typically have to rely on 2D superresolution networks at the expense of global 3D consistency. To address these challenges, we propose Generative Gaussian Heads (GGHead), which adopts the recent 3D Gaussian Splatting representation within a 3D GAN framework. To generate a 3D representation, we employ a powerful 2D CNN generator to predict Gaussian attributes in the UV space of a template head mesh. This way, GGHead exploits the regularity of the template’s UV layout, substantially facilitating the challenging task of predicting an unstructured set of 3D Gaussians. We further improve the geometric fidelity of the generated 3D representations with a novel total variation loss on rendered UV coordinates. Intuitively, this regularization encourages that neighboring rendered pixels should stem from neighboring Gaussians in the template’s UV space. Taken together, our pipeline can efficiently generate 3D heads trained only from single-view 2D image observations. Our proposed framework matches the quality of existing 3D head GANs on FFHQ while being both substantially faster and fully 3D consistent. As a result, we demonstrate real-time generation and rendering of high-quality 3D-consistent heads at 10242 resolution for the first time.",
+      "url": "https://www.semanticscholar.org/paper/10a542a43605bf365d48ca7bbf19840e4dd8dde6",
+      "open_access_pdf_url": "https://doi.org/10.1145/3680528.3687686",
+      "embedding": null
+    },
+    {
+      "cand_id": "9631faa667ee7b10bf59e7d18ba21b531faf8efd",
+      "title": "F3D-Gaus: Feed-forward 3D-aware Generation on ImageNet with Cycle-Aggregative Gaussian Splatting",
+      "year": 2025,
+      "venue": "",
+      "abstract": "This paper tackles the problem of generalizable 3D-aware generation from monocular datasets, e.g., ImageNet. The key challenge of this task is learning a robust 3D-aware representation without multi-view or dynamic data, while ensuring consistent texture and geometry across different viewpoints. Although some baseline methods are capable of 3D-aware generation, the quality of the generated images still lags behind state-of-the-art 2D generation approaches, which excel in producing high-quality, detailed images. To address this severe limitation, we propose a novel feed-forward pipeline based on pixel-aligned Gaussian Splatting, coined as F3D-Gaus, which can produce more realistic and reliable 3D renderings from monocular inputs. In addition, we introduce a self-supervised cycle-aggregative constraint to enforce cross-view consistency in the learned 3D representation. This training strategy naturally allows aggregation of multiple aligned Gaussian primitives and significantly alleviates the interpolation limitations inherent in single-view pixel-aligned Gaussian Splatting. Furthermore, we incorporate video model priors to perform geometry-aware refinement, enhancing the generation of fine details in wide-viewpoint scenarios and improving the model's capability to capture intricate 3D textures. Extensive experiments demonstrate that our approach not only achieves high-quality, multi-view consistent 3D-aware generation from monocular datasets, but also significantly improves training and inference efficiency.",
+      "url": "https://www.semanticscholar.org/paper/9631faa667ee7b10bf59e7d18ba21b531faf8efd",
+      "open_access_pdf_url": "",
+      "embedding": null
+    }
+  ],
+  "stats": {
+    "total_candidates": 12,
+    "after_dedup": 11,
+    "after_nontechnical_filter": 11,
+    "after_year_filter": 6,
+    "final": 6
+  }
+}

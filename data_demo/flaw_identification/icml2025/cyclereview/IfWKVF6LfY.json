@@ -1,0 +1,580 @@
+{
+  "paper_id": "IfWKVF6LfY",
+  "micro_flaws": {
+    "micro_flaws": [
+      {
+        "flaw_id": "F01",
+        "macro_topic": "1. Novelty & Contribution - Limited Novelty",
+        "core_summary": "The paper's claim of a novel MDP framework for RLHF is inconsistent with prior work already studying RLHF under an MDP, and the true contribution is better framed as a reward shaping strategy.",
+        "raw_arguments": {
+          "Human_1": "Hence, the initial claim in (1) should be made consistent with this statement. Ultimately, I think this paper should be framed more simply as a a reward modeling strategy for RLHF or a reward shaping strategy."
+        }
+      },
+      {
+        "flaw_id": "F02",
+        "macro_topic": "2. Clarity & Presentation - General writing & Clarity issues",
+        "core_summary": "The paper contains confusing phrasing in the introduction and inconsistent method naming (TDPO/DDPO/DPPO) in Section 5.",
+        "raw_arguments": {
+          "Human_1": "I was a bit thrown off by the phrase \"After examining the open-source implementation of PPO\" in the introduction. I eventually understood the intention of the authors. But first of all, I don't know what open source has to do with it.",
+          "Human_4": "There are typos in Section 5. One of the competitive methods is called token-wise DPO (TDPO). The authors used \"DDPO\" and \"DPPO\" in plots and discussions. Are they all different?"
+        }
+      },
+      {
+        "flaw_id": "F03",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Strong/Unrealistic Assumptions",
+        "core_summary": "Assumption 3.1 is not a rigorous assumption because its parameters A and ξ are never defined and lack conditions or stated ranges.",
+        "raw_arguments": {
+          "Human_1": "Note that $\\xi$ in Assumption 3.1 is never defined. What is it? Can you define it formally and provide an intuition since it is so import to the claim of sample complexity optimality?",
+          "Human_4": "Assumption 3.1 is not a rigorous assumption. The parameters $A$ and $\\xi$ have not been defined. What are their possible ranges of values? The current statement is not an assumption without conditions on $A$ and $\\xi$. In addition, it is helpful to add more discussions on the intuition of this assumption and why it makes sense in the considered problem."
+        }
+      },
+      {
+        "flaw_id": "F04",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Methodological Flaws",
+        "core_summary": "There is a gap between the theoretical Algorithm 1 and practical Algorithm 2: theorems are proved for Algorithm 1 but experiments use Algorithm 2, and it is unclear how the tuning parameter λ transfers.",
+        "raw_arguments": {
+          "Human_4": "There is a gap between the Algorithm 1 (Theoretical Version) and Algorithm 2 (Practical Version). The theorems were proved for Algorithm 1, whole all experiments were done based on Algorithm 2. If Algorithm 1 is not implementable in practice, why to introduce it? Can you prove the suboptimal gap bound for the Algorithm 2 directly?",
+          "Human_1": "How does the role of $\\lambda$ hyperparameter in the theoretical version carries to the practical version?"
+        }
+      },
+      {
+        "flaw_id": "F05",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Methodological Flaws",
+        "core_summary": "The near-optimal sample efficiency claim is imprecise because the optimality bound of Theorem 4.2 depends on a tuning parameter λ that is not part of the reward model.",
+        "raw_arguments": {
+          "Human_1": "I think this statement is slightly imprecise since the optimality bound of Theorem 4.2 depends on a tuning parameter lambda which is not part of the reward model r."
+        }
+      },
+      {
+        "flaw_id": "F06",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Lack of Intuition/Justification",
+        "core_summary": "The value of Assumption 4.1 (linear reward) is unclear because the authors propose fitting the reward model via modified BT/DPO at token-level, so the assumption should be true or false by construction.",
+        "raw_arguments": {
+          "Human_1": "I also don't understand very well the value of Assumption 4.1 (Linear reward) since the authors proposing exactly how to fit the reward model under the proposed modified BT/DPO at token-level. Shouldn't the assumption be true or false by construction?"
+        }
+      },
+      {
+        "flaw_id": "F07",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Strong/Unrealistic Assumptions",
+        "core_summary": "The scope of Assumption 4.1 is unclear: it is stated for linear reward models, but it is not discussed whether it extends to LLM-based reward models.",
+        "raw_arguments": {
+          "Human_3": "Is Assumption 4.1 valid for only linear reward models, or does it also apply for LLM-based reward model (with \\pi fixed, and \\theta parameter)?"
+        }
+      },
+      {
+        "flaw_id": "F08",
+        "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation",
+        "core_summary": "Experiments are limited to a single base model (Llama 8B) and lack detailed performance analysis on real-world datasets.",
+        "raw_arguments": {
+          "Human_1": "Relying solely on Llama 8b is very limiting. Ideally there would more baseline models and a larger LLM.",
+          "LLM_Reviewer": "The paper does not provide a detailed analysis of the performance of the proposed algorithm on real-world datasets."
+        }
+      },
+      {
+        "flaw_id": "F09",
+        "macro_topic": "4. Experimental Design & Evaluation - Missing/Weak Baselines",
+        "core_summary": "The paper tests only a small number of baselines, does not evaluate alternative RL methods such as RLOO, and does not compare against simpler reward-shaping alternatives.",
+        "raw_arguments": {
+          "Human_1": "If the main value of the framework is the reward shaping, could I obtain a similar performance by applying reward shaping techniques (e.g., potential based) to the sentence-level reward?"
+        }
+      },
+      {
+        "flaw_id": "F10",
+        "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation",
+        "core_summary": "The claim that RTO achieves PPO-level performance with 1/8 of the data is not validated across multiple random seeds.",
+        "raw_arguments": {
+          "Human_2": "The claim that RTO achieves PPO-level performance with 1/8 of the data is compelling but requires validation across multiple seeds."
+        }
+      },
+      {
+        "flaw_id": "F11",
+        "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation",
+        "core_summary": "Ablation studies are limited, with insufficient analysis of individual RTO components such as the role of DPO in producing token-wise rewards.",
+        "raw_arguments": {
+          "Human_2": "Limited analysis of RTO's components (e.g., DPO's role in token-wise rewards)."
+        }
+      },
+      {
+        "flaw_id": "F12",
+        "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues",
+        "core_summary": "SimPO outperforms PPO by a large margin in Table 1, which contradicts the literature suggesting online RL methods should outperform RL-free offline methods, and no explanation is provided.",
+        "raw_arguments": {
+          "Human_3": "SimPO method outperforms PPO by a large margin (Table 1). Do you have any intuition for this? Literature seem to suggest that RL-free offline methods are outperformed by online methods, such as PPO, but the results in this paper seem to suggest differently."
+        }
+      },
+      {
+        "flaw_id": "F13",
+        "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation",
+        "core_summary": "No sensitivity analysis is provided for the hyperparameter β3.",
+        "raw_arguments": {
+          "Human_1": "How sensitive is the performance to the hyperparameter $\\beta_3$?"
+        }
+      },
+      {
+        "flaw_id": "F14",
+        "macro_topic": "7. Reproducibility & Open Science - Insufficient Implementation Details",
+        "core_summary": "Baseline implementation details (PPO hyperparameters, KL penalties, reward scaling) and statistical significance are not clearly reported, hindering reproducibility.",
+        "raw_arguments": {
+          "Human_2": "Were PPO and DPO baselines trained with identical hyperparameters (e.g., KL penalty, reward scaling)?"
+        }
+      },
+      {
+        "flaw_id": "F15",
+        "macro_topic": "5. Related Work & Citations - Missing Comparisons with Prior Work",
+        "core_summary": "Highly related prior work on token-level DPO (Zeng et al., 2024) is only mentioned in the appendix without adequate discussion of differences and technical novelty.",
+        "raw_arguments": {
+          "Human_4": "A few highly related key references were only mentioned in Section A of the Appendix. For example, Zeng et al. (2024) also considered token-level DPO. Can authors add more discussions on the difference and the technical novelty beyond this paper?"
+        }
+      },
+      {
+        "flaw_id": "F16",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Other Methodology Issues",
+        "core_summary": "It is not empirically validated how DPO-derived token-wise rewards correlate with actual human preferences beyond aggregate benchmark scores.",
+        "raw_arguments": {
+          "Human_2": "How does DPO-derived token-wise reward correlate with human preferences? Is there empirical validation beyond benchmark scores?"
+        }
+      },
+      {
+        "flaw_id": "F17",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Weak Theoretical Justification/Proofs",
+        "core_summary": "The paper claims sample efficiency but lacks formal proofs: Section 3.3 analysis is intuitive but not rigorously proven, and Appendix B provides no full proof of the near-optimal policy guarantee.",
+        "raw_arguments": {
+          "Human_2": "The paper claims RTO's sample efficiency (Section 4) but lacks formal proofs. The theoretical analysis in Section 3.3 (MDP vs. bandit) is intuitive but not rigorously proven. Appendix B mentions a \"near-optimal policy\" guarantee but does not provide a full proof."
+        }
+      },
+      {
+        "flaw_id": "F18",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Methodological Flaws",
+        "core_summary": "The MDP framing of the reward modeling step is mathematically inconsistent: the MLE objective in Eq. (4.1) is at the trajectory level and cannot be defined for a partial trajectory or individual transitions.",
+        "raw_arguments": {
+          "Human_1": "I also question that the current proposed reward modeling step is framed as an MDP. This is so because the MLE objective in (4.1) is still at the trajectory level. There is simply no way to mathematically define it for a partial trajectory. If it was truly at the transition level, I could apply it over a random sample of transitions. But their framework still requires to randomly sample over trajectoreis."
+        }
+      }
+    ]
+  },
+  "evaluations": {
+    "evaluations": {
+      "F01": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F02": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F03": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F04": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F05": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F06": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F07": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F08": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F09": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F10": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F11": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F12": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F13": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F14": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F15": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F16": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F17": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F18": {
+        "is_valid": false,
+        "severity": "None"
+      }
+    }
+  },
+  "metrics_report": {
+    "cfi": {
+      "Severity_Points": {
+        "Critical": 2.0,
+        "Minor": 1.0,
+        "None": 0.0
+      },
+      "Flaw_Weights_Summary": {
+        "F01": {
+          "weight": 0.2,
+          "severity": "Critical",
+          "consensus_count": 1
+        },
+        "F02": {
+          "weight": 0.4,
+          "severity": "Minor",
+          "consensus_count": 2
+        },
+        "F04": {
+          "weight": 0.4,
+          "severity": "Critical",
+          "consensus_count": 2
+        },
+        "F06": {
+          "weight": 0.2,
+          "severity": "Critical",
+          "consensus_count": 1
+        },
+        "F07": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F08": {
+          "weight": 0.4,
+          "severity": "Critical",
+          "consensus_count": 2
+        },
+        "F09": {
+          "weight": 0.2,
+          "severity": "Critical",
+          "consensus_count": 1
+        },
+        "F10": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F12": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F13": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F14": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F15": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        }
+      },
+      "Ground_Truth_Summary": {
+        "Total_Valid_Flaws": 12,
+        "Total_Critical_Flaws": 5,
+        "Total_Minor_Flaws": 7,
+        "Total_Critical_ConsensusWeight": 1.4,
+        "Total_Minor_ConsensusWeight": 1.6
+      },
+      "Reviewer_Rankings": [
+        {
+          "Reviewer_ID": "Human_1",
+          "Critical_Recall": 1.0,
+          "Minor_Recall": 0.2857,
+          "Critical_Recall_ConsensusWeighted": 1.0,
+          "Minor_Recall_ConsensusWeighted": 0.375,
+          "Detected_Critical_Flaws": 5,
+          "Detected_Minor_Flaws": 2,
+          "Detected_Critical_ConsensusWeight": 1.4,
+          "Detected_Minor_ConsensusWeight": 0.6,
+          "Total_Valid_Flaws_Found": 7
+        },
+        {
+          "Reviewer_ID": "Human_4",
+          "Critical_Recall": 0.2,
+          "Minor_Recall": 0.2857,
+          "Critical_Recall_ConsensusWeighted": 0.2857,
+          "Minor_Recall_ConsensusWeighted": 0.375,
+          "Detected_Critical_Flaws": 1,
+          "Detected_Minor_Flaws": 2,
+          "Detected_Critical_ConsensusWeight": 0.4,
+          "Detected_Minor_ConsensusWeight": 0.6,
+          "Total_Valid_Flaws_Found": 3
+        },
+        {
+          "Reviewer_ID": "LLM_Reviewer",
+          "Critical_Recall": 0.2,
+          "Minor_Recall": 0.0,
+          "Critical_Recall_ConsensusWeighted": 0.2857,
+          "Minor_Recall_ConsensusWeighted": 0.0,
+          "Detected_Critical_Flaws": 1,
+          "Detected_Minor_Flaws": 0,
+          "Detected_Critical_ConsensusWeight": 0.4,
+          "Detected_Minor_ConsensusWeight": 0,
+          "Total_Valid_Flaws_Found": 1
+        },
+        {
+          "Reviewer_ID": "Human_2",
+          "Critical_Recall": 0.0,
+          "Minor_Recall": 0.2857,
+          "Critical_Recall_ConsensusWeighted": 0.0,
+          "Minor_Recall_ConsensusWeighted": 0.25,
+          "Detected_Critical_Flaws": 0,
+          "Detected_Minor_Flaws": 2,
+          "Detected_Critical_ConsensusWeight": 0,
+          "Detected_Minor_ConsensusWeight": 0.4,
+          "Total_Valid_Flaws_Found": 2
+        },
+        {
+          "Reviewer_ID": "Human_3",
+          "Critical_Recall": 0.0,
+          "Minor_Recall": 0.2857,
+          "Critical_Recall_ConsensusWeighted": 0.0,
+          "Minor_Recall_ConsensusWeighted": 0.25,
+          "Detected_Critical_Flaws": 0,
+          "Detected_Minor_Flaws": 2,
+          "Detected_Critical_ConsensusWeight": 0,
+          "Detected_Minor_ConsensusWeight": 0.4,
+          "Total_Valid_Flaws_Found": 2
+        }
+      ]
+    },
+    "cps": {
+      "Severity_Map": {
+        "Critical": 2.0,
+        "Minor": 1.0,
+        "None": 0.0
+      },
+      "Canonical_Issue_Bank": {
+        "issues": [
+          {
+            "issue_id": "F01",
+            "shared_severity": "Critical",
+            "canonical_summary": "The paper's claim of a novel MDP framework for RLHF is inconsistent with prior work already studying RLHF under an MDP, and the true contribution is better framed as a reward shaping strategy.",
+            "macro_topic": "1. Novelty & Contribution - Limited Novelty"
+          },
+          {
+            "issue_id": "F02",
+            "shared_severity": "Minor",
+            "canonical_summary": "The paper contains confusing phrasing in the introduction and inconsistent method naming (TDPO/DDPO/DPPO) in Section 5.",
+            "macro_topic": "2. Clarity & Presentation - General writing & Clarity issues"
+          },
+          {
+            "issue_id": "F04",
+            "shared_severity": "Critical",
+            "canonical_summary": "There is a gap between the theoretical Algorithm 1 and practical Algorithm 2: theorems are proved for Algorithm 1 but experiments use Algorithm 2, and it is unclear how the tuning parameter λ transfers.",
+            "macro_topic": "6. Methodology & Theoretical Soundness - Methodological Flaws"
+          },
+          {
+            "issue_id": "F06",
+            "shared_severity": "Critical",
+            "canonical_summary": "The value of Assumption 4.1 (linear reward) is unclear because the authors propose fitting the reward model via modified BT/DPO at token-level, so the assumption should be true or false by construction.",
+            "macro_topic": "6. Methodology & Theoretical Soundness - Lack of Intuition/Justification"
+          },
+          {
+            "issue_id": "F07",
+            "shared_severity": "Minor",
+            "canonical_summary": "The scope of Assumption 4.1 is unclear: it is stated for linear reward models, but it is not discussed whether it extends to LLM-based reward models.",
+            "macro_topic": "6. Methodology & Theoretical Soundness - Strong/Unrealistic Assumptions"
+          },
+          {
+            "issue_id": "F08",
+            "shared_severity": "Critical",
+            "canonical_summary": "Experiments are limited to a single base model (Llama 8B) and lack detailed performance analysis on real-world datasets.",
+            "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation"
+          },
+          {
+            "issue_id": "F09",
+            "shared_severity": "Critical",
+            "canonical_summary": "The paper tests only a small number of baselines, does not evaluate alternative RL methods such as RLOO, and does not compare against simpler reward-shaping alternatives.",
+            "macro_topic": "4. Experimental Design & Evaluation - Missing/Weak Baselines"
+          },
+          {
+            "issue_id": "F10",
+            "shared_severity": "Minor",
+            "canonical_summary": "The claim that RTO achieves PPO-level performance with 1/8 of the data is not validated across multiple random seeds.",
+            "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation"
+          },
+          {
+            "issue_id": "F12",
+            "shared_severity": "Minor",
+            "canonical_summary": "SimPO outperforms PPO by a large margin in Table 1, which contradicts the literature suggesting online RL methods should outperform RL-free offline methods, and no explanation is provided.",
+            "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues"
+          },
+          {
+            "issue_id": "F13",
+            "shared_severity": "Minor",
+            "canonical_summary": "No sensitivity analysis is provided for the hyperparameter β3.",
+            "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation"
+          },
+          {
+            "issue_id": "F14",
+            "shared_severity": "Minor",
+            "canonical_summary": "Baseline implementation details (PPO hyperparameters, KL penalties, reward scaling) and statistical significance are not clearly reported, hindering reproducibility.",
+            "macro_topic": "7. Reproducibility & Open Science - Insufficient Implementation Details"
+          },
+          {
+            "issue_id": "F15",
+            "shared_severity": "Minor",
+            "canonical_summary": "Highly related prior work on token-level DPO (Zeng et al., 2024) is only mentioned in the appendix without adequate discussion of differences and technical novelty.",
+            "macro_topic": "5. Related Work & Citations - Missing Comparisons with Prior Work"
+          }
+        ]
+      },
+      "Reviewer_Rankings": [
+        {
+          "Reviewer_ID": "Human_1",
+          "Raw_CPS": 8.7541,
+          "ICPS": 8.7541,
+          "nCPS": 1.0,
+          "Total_Arguments": 7,
+          "Critical_Count": 5,
+          "Minor_Count": 2,
+          "Section_Breakdown": [
+            {
+              "section": "Claims and Evidence",
+              "n_args": 4,
+              "CPS_s": 5.1232,
+              "ICPS_s": 5.1232,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Experimental Designs or Analyses",
+              "n_args": 2,
+              "CPS_s": 2.6309,
+              "ICPS_s": 2.6309,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Other Comments or Suggestions",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 1.0
+        },
+        {
+          "Reviewer_ID": "Human_4",
+          "Raw_CPS": 4.7619,
+          "ICPS": 4.7619,
+          "nCPS": 1.0,
+          "Total_Arguments": 4,
+          "Critical_Count": 2,
+          "Minor_Count": 2,
+          "Section_Breakdown": [
+            {
+              "section": "Questions for Authors",
+              "n_args": 3,
+              "CPS_s": 3.7619,
+              "ICPS_s": 3.7619,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Other Comments or Suggestions",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.4395
+        },
+        {
+          "Reviewer_ID": "Human_2",
+          "Raw_CPS": 2.0,
+          "ICPS": 2.0,
+          "nCPS": 1.0,
+          "Total_Arguments": 2,
+          "Critical_Count": 0,
+          "Minor_Count": 2,
+          "Section_Breakdown": [
+            {
+              "section": "Methods and Evaluation Criteria",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Experimental Designs or Analyses",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.0518
+        },
+        {
+          "Reviewer_ID": "LLM_Reviewer",
+          "Raw_CPS": 2.0,
+          "ICPS": 2.0,
+          "nCPS": 1.0,
+          "Total_Arguments": 1,
+          "Critical_Count": 1,
+          "Minor_Count": 0,
+          "Section_Breakdown": [
+            {
+              "section": "Weaknesses",
+              "n_args": 1,
+              "CPS_s": 2.0,
+              "ICPS_s": 2.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.0518
+        },
+        {
+          "Reviewer_ID": "Human_3",
+          "Raw_CPS": 1.6309,
+          "ICPS": 1.6309,
+          "nCPS": 1.0,
+          "Total_Arguments": 2,
+          "Critical_Count": 0,
+          "Minor_Count": 2,
+          "Section_Breakdown": [
+            {
+              "section": "Questions",
+              "n_args": 2,
+              "CPS_s": 1.6309,
+              "ICPS_s": 1.6309,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.0
+        }
+      ]
+    },
+    "mode": "all"
+  }
+}

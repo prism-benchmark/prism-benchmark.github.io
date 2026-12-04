@@ -1,0 +1,63 @@
+{
+  "mode": "per_contribution",
+  "paper_year": 2026,
+  "queries": [
+    {
+      "id": "C1",
+      "query": "Visual token pruning Mamba-based multimodal large language cut inference FLOPs delta-guided two-stage visual token pruning framework Mamba MLLMs",
+      "status": "ok",
+      "count": 3
+    },
+    {
+      "id": "C2",
+      "query": "Visual token pruning Mamba-based multimodal large language cut inference FLOPs layer-selection criterion token importance statistics",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "id": "C3",
+      "query": "Visual token pruning Mamba-based multimodal large language cut inference FLOPs empirical identification best internal Mamba parameter",
+      "status": "ok",
+      "count": 0
+    }
+  ],
+  "candidate_pool_top30": [
+    {
+      "cand_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+      "title": "EntropyPrune: Matrix Entropy Guided Visual Token Pruning for Multimodal Large Language Models",
+      "year": 2026,
+      "venue": "Conference on Empirical Methods in Natural Language Processing",
+      "abstract": "Multimodal large language models (MLLMs) incur substantial inference cost due to the processing of hundreds of visual tokens per image. Although token pruning has proven effective for accelerating inference, determining when and where to prune remains largely heuristic. Existing approaches typically rely on static, empirically selected layers, which limit interpretability and transferability across models. In this work, we introduce a matrix-entropy perspective and identify an\"Entropy Collapse Layer\"(ECL), where the information content of visual representations exhibits a sharp and consistent drop, which provides a principled criterion for selecting the pruning stage. Building on this observation, we propose EntropyPrune, a novel matrix-entropy-guided token pruning framework that quantifies the information value of individual visual tokens and prunes redundant ones without relying on attention maps. Moreover, to enable efficient computation, we exploit the spectral equivalence of dual Gram matrices, reducing the complexity of entropy computation and yielding up to a 64x theoretical speedup. Extensive experiments on diverse multimodal benchmarks demonstrate that EntropyPrune consistently outperforms state-of-the-art pruning methods in both accuracy and efficiency. On LLaVA-1.5-7B, our method achieves a 68.2% reduction in FLOPs while preserving 96.0% of the original performance. Furthermore, EntropyPrune generalizes effectively to high-resolution and video-based models, highlighting the strong robustness and scalability in practical MLLM acceleration. The code will be publicly available at https://github.com/YahongWang1/EntropyPrune.",
+      "url": "https://www.semanticscholar.org/paper/0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "4c66e2cb9ecdbd7dc452dbb0f319242fe476e2ea",
+      "title": "Structured Redundancy Modeling for Efficient Visual Token Pruning in High-Resolution MLLMs",
+      "year": 2026,
+      "venue": "European Conference on Computer Vision",
+      "abstract": "Recent high-resolution Multimodal Large Language Models (MLLMs) generate thousands of visual tokens per input, leading to a visual token explosion that introduces severe latency bottlenecks. While token pruning mitigates this issue, state-of-the-art subset-optimization methods typically rely on iterative subset construction to jointly capture visual diversity and instruction relevance. As visual token counts scale, this sequential dependency introduces significant selection overhead, severely limiting the translation of theoretical FLOPs reductions into actual wall-clock speedups. To address this limitation, we propose Single-Forward Pruner (SFPruner), a structural reformulation of visual token pruning that embeds redundancy control directly into the scoring space, bypassing the need for iterative combinatorial optimization. Our non-iterative framework achieves redundancy-aware importance selection in a single forward pass through two complementary mechanisms. First, to attenuate redundancy at the covariance level, we introduce a semantics-guided ridge leverage scheme. By integrating instruction relevance and visual saliency, this mechanism suppresses dominant covariance directions and mitigates representation bias. Second, ranking-based directional masking resolves residual overlap through asymmetric similarity competition, where higher-scoring tokens explicitly suppress redundant lower-scoring alternatives via parallel tensor operations. Extensive evaluations demonstrate that our approach maintains stable selection costs, reducing the token selection process by up to 110 ms, from 112.4 ms to just 2.5 ms at 512 tokens in Qwen2.5-VL. This structural efficiency successfully translates theoretical token reductions into tangible inference speedups while preserving highly competitive performance against state-of-the-art techniques under aggressive compression.",
+      "url": "https://www.semanticscholar.org/paper/4c66e2cb9ecdbd7dc452dbb0f319242fe476e2ea",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "a738e52886a469d268639a26b0e7231769e3ed6a",
+      "title": "From Inheritance to Saturation: Disentangling the Evolution of Visual Redundancy for Architecture-Aware MLLM Inference Acceleration",
+      "year": 2026,
+      "venue": "Annual Meeting of the Association for Computational Linguistics",
+      "abstract": "High-resolution Multimodal Large Language Models (MLLMs) face prohibitive computational costs during inference due to the explosion of visual tokens. Existing acceleration strategies, such as token pruning or layer sparsity, suffer from severe\"backbone dependency\", performing well on Vicuna or Mistral architectures (e.g., LLaVA) but causing significant performance degradation when transferred to architectures like Qwen. To address this, we leverage truncated matrix entropy to uncover a universal three-stage inference lifecycle, decoupling visual redundancy into universal Intrinsic Visual Redundancy (IVR) and architecture-dependent Secondary Saturation Redundancy (SSR). Guided by this insight, we propose HalfV, a framework that first mitigates IVR via a unified pruning strategy and then adaptively handles SSR based on its specific manifestation. Experiments demonstrate that HalfV achieves superior efficiency-performance trade-offs across diverse backbones. Notably, on Qwen25-VL, it retains 96.8\\% performance at a 4.1$\\times$ FLOPs speedup, significantly outperforming state-of-the-art baselines. Our code is available at https://github.com/civilizwa/HalfV.",
+      "url": "https://www.semanticscholar.org/paper/a738e52886a469d268639a26b0e7231769e3ed6a",
+      "open_access_pdf_url": "",
+      "embedding": null
+    }
+  ],
+  "stats": {
+    "total_candidates": 3,
+    "after_dedup": 3,
+    "after_nontechnical_filter": 3,
+    "after_year_filter": 3,
+    "final": 3
+  }
+}

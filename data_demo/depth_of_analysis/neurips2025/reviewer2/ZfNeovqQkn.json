@@ -1,0 +1,338 @@
+{
+  "paper_id": "ZfNeovqQkn",
+  "source": "reviewer2_neurips2025",
+  "source_format": "reviewer2_txt",
+  "reviews_analysis": {
+    "REVIEWER2_NEURIPS2025": [
+      {
+        "argument": "This paper presents a novel approach to generalizable 3D Gaussian Splatting (3DGS) aimed at addressing the challenges of overparametrization and instability in previous methods.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors identify that traditional 3DGS suffers from geometric ambiguity, leading to degenerate Gaussians with unstable orientations, scales, and opacities.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "To mitigate this, they introduce two key components: (1) a geometric consistency prior that aligns Gaussian orientations with surface normals, and (2) a pixel-alignment loss ensuring Gaussians correspond to specific image pixels.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "They implement these ideas within a modified version of the NoPoSplat framework, using 2D Gaussians rather than the conventional 3D variant.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The method is evaluated on multiple benchmarks—RealEstate10K, ScanNet, and ACID—and demonstrates superior performance in tasks such as novel-view synthesis, depth rendering, and relative pose estimation.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper concludes that their approach is the first to systematically analyze and address the geometric plausibility of predicted Gaussian orientations and elongations in a fully self-supervised setting.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper thoroughly identifies and analyzes the root causes of instability in existing 3DGS methods, particularly the overparametrization and lack of structural consistency in orientation/scale estimation.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This is supported by qualitative and quantitative comparisons (e.g., Figure 2, Table 1).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The proposed orientation loss (Equation 6) introduces a principled way to align Gaussian orientations with surface normals using local pixel neighborhoods, bypassing the need for rasterization.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "This is a notable departure from prior work and is backed up by empirical results showing improved geometric fidelity.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The method outperforms established baselines (such as NoPoSplat, MVSplat, and DUSt3R) on multiple metrics (e.g., AbsRel, AUC for pose estimation) across diverse datasets (RE10K, ScanNet, ACID).",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "These results are presented in Tables 1–3 and visually confirmed in Figures 1–4.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The authors commit to releasing their code and model, which increases the reproducibility and utility of their findings.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 0
+      },
+      {
+        "argument": "While the paper advocates for 2D Gaussians, it offers limited comparative analysis with 3D formulations.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "It is unclear whether the 2D parameterization sacrifices expressive power or if the benefits outweigh the drawbacks in practical applications, especially for non-planar geometries.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "There is little discussion of how the method behaves under challenging conditions such as dynamic scenes, occlusions, or extreme lighting variations.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This limits understanding of the method's robustness and applicability beyond the tested domains.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The results in Tables 1–3 are presented without error bars, confidence intervals, or statistical significance tests.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "This weakens the interpretation of the magnitude and reliability of the improvements achieved.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Some critical aspects of the implementation, such as the exact architecture modifications to NoPoSplat, the choice of hyperparameters (especially λa and λo), and the training procedure, are not fully elaborated.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "This hinders reproducibility and deeper scrutiny of the method.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The impact of individual components (e.g., orientation loss, alignment loss) is not isolated in a comprehensive ablation study.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "This makes it difficult to assess the contribution of each module to the final performance.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "What specific architectural changes were made to the NoPoSplat framework to accommodate the 2D Gaussian parameterization?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Please clarify the differences in the forward pass and how the 2DGS rasterizer differs from the standard 3DGS rasterizer.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "How were the weights λa and λo determined?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Were they tuned separately or together?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Is there sensitivity analysis on how varying these weights affects performance?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Could you provide an ablation study comparing the effects of the orientation loss (Lorient) and alignment loss (Lalign) individually?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This would help validate the necessity of each component.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Why was DepthSplat excluded from the main comparisons in Table 2?",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Could this exclusion potentially bias the evaluation towards 2DGS methods?",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "How did you handle scenes with non-planar structures or complex textures?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper discusses planar surfaces, but what is the behavior of the method on non-planar or highly textured surfaces?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Please provide the exact command line and environment specifications needed to reproduce the experiments.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This is essential for verifying the results and ensuring reproducibility.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The method is evaluated primarily on static scenes.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Its effectiveness on dynamic or temporally coherent scenes remains unexplored.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper does not investigate how performance degrades with poor-quality or occluded input images, which is a concern in real-world applications.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper omits any discussion of potential misuse, such as generating synthetic 3D environments for deceptive purposes (e.g., deepfake-like spatial manipulation).",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "While the paper mentions computational resources, it lacks detailed profiling of training/inference times and hardware requirements, making it hard to assess the practical feasibility of the method.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The metrics in Tables 1–3 are reported without clarification on how they were aggregated (e.g., mean, median, or over multiple runs).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "This raises questions about the statistical validity of the results.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper presents a sound and well-motivated approach to improving the stability and geometric accuracy of 3DGS.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The theoretical foundations are reasonable, and the proposed orientation and alignment losses appear to address known issues in the literature.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "However, certain implementation details and statistical validations are lacking, which somewhat limit the clarity and rigor of the claims.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper contributes a novel orientation loss and a pixel-alignment mechanism that improve the geometric consistency of 3DGS.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "These contributions are well-supported by empirical results and represent a step forward in the field.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "However, the novelty is partially built upon prior work, and the broader impact of the 2DGS parameterization is not fully explored.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Despite some gaps in statistical validation and implementation details, the paper is generally well-written, technically grounded, and presents compelling empirical results.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The proposed method appears to be a solid advancement in the area of generalizable 3DGS.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper makes a valuable contribution to the field of generalizable 3DGS by introducing geometric consistency priors that enhance the stability and accuracy of Gaussian splatting.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The results are impressive and well-documented, although the lack of statistical validation and detailed implementation descriptions slightly detract from the strength of the submission.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "With clarifications and additional details, this work deserves acceptance.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      }
+    ]
+  },
+  "usage_stats": {
+    "prompt_tokens": 11772,
+    "completion_tokens": 5322,
+    "total_tokens": 17094
+  }
+}

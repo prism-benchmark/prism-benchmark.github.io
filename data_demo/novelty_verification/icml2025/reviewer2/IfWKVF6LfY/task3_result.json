@@ -1,0 +1,121 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The paper advances the understanding of RLHF by introducing a novel MDP formulation and integrating DPO with PPO. However, the novelty is partially undermined by a lack of comparison with related work."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+      "text": "Title: DPO Meets PPO: Reinforced Token Optimization for RLHF\n\nAbstract: In the classical Reinforcement Learning from Human Feedback (RLHF) framework, Proximal Policy Optimization (PPO) is employed to learn from sparse, sentence-level rewards -- a challenging scenario in traditional deep reinforcement learning. Despite the great successes of PPO in the alignment of large language models, its open-source implementation is still largely sub-optimal. To address these issues, we introduce a framework that models RLHF problems as a Markov decision process (MDP), enabling the capture of fine-grained token-wise information. Under this framework, we introduce an algorithm Reinforced Token Optimization (\\texttt{RTO}), which learns the token-wise reward function from preference data and performs policy optimization based on this learned token-wise reward signal. Theoretically, \\texttt{RTO} is proven to have the capability of finding the near-optimal policy sample-efficiently. For its practical implementation, \\texttt{RTO} innovatively integrates Direct Preference Optimization (DPO) and PPO. DPO, originally derived from sparse sentence rewards, surprisingly provides us with a token-wise characterization of response quality, which is seamlessly incorporated into our subsequent PPO training stage. Extensive experiments demonstrate that \\texttt{RTO} performs better than PPO and other direct preference learning algorithms. In particular, RTO outperforms PPO by 7.5 points on the AlpacaEval 2 benchmark and by 4.1 points on Arena-Hard. Our code and models are available at \\href{https://github.com/zkshan2002/RTO}{https://github.com/zkshan2002/RTO}.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "f279b73a1f6034be4261009f2810a01b9f2fb6e3",
+      "text": "Title: Pairwise Proximal Policy Optimization: Harnessing Relative Feedback for LLM Alignment\n\nAbstract: Large Language Models (LLMs) can acquire extensive world knowledge through pre-training on large corpora. However, due to exposure to low-quality data, LLMs may exhibit harmful behavior without aligning with human values. The dominant approach for steering LLMs towards beneficial behavior involves Reinforcement Learning with Human Feedback (RLHF), with Proximal Policy Optimization (PPO) serving as the default RL optimizer. Despite its effectiveness, PPO has limitations when optimizing rewards trained from comparison-based loss. Primarily, PPO is not invariant to equivalent reward functions containing identical preference information due to the need to calibrate the reward scale. Additionally, PPO's necessity for token-wise updates introduces complexity in both function approximation and algorithm design compared to trajectory-wise optimization. This paper proposes a new framework, reinforcement learning with relative feedback, and a novel trajectory-wise policy gradient algorithm, Pairwise Proximal Policy Optimization (P3O) that operates directly on comparative rewards. We show theoretically that P3O is invariant to equivalent rewards and avoids the complexity of PPO. Empirical evaluations demonstrate that P3O outperforms PPO in the KL-Reward trade-off and can align with human preferences as well as or better than prior methods. In summary, this work introduces a simpler yet effective approach for aligning LLMs to human preferences through relative feedback.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "N/A",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The first half of the sentence (novel MDP formulation and DPO+PPO integration) is directly corroborated by the abstract, which describes modeling RLHF as an MDP with token-wise rewards and an RTO algorithm that integrates DPO and PPO. However, the second half — that novelty is 'partially undermined by a lack of comparison with related work' — is a comparative critique that the abstract alone cannot verify or refute, since the abstract names only PPO and 'other direct preference learning algorithms' without detailing the baseline set. Mixed support leaves the overall claim only partially aligned, and calibration cannot be assessed without the comparison evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "f279b73a1f6034be4261009f2810a01b9f2fb6e3",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "accurate",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The sentence is a reviewer evaluation of the paper: it credits the MDP formulation plus DPO-to-PPO token-wise reward transfer as a contribution and then criticizes missing comparison with related work. The provided related work (P3O) is directly on point: it targets PPO in RLHF, argues PPO's token-wise update requirement adds complexity, and proposes a trajectory-wise alternative operating on comparative rewards — a natural baseline the paper's related-work section does not discuss (it cites Li et al. 2023b, Ahmadian et al. 2024, Chan et al. 2024, Wu et al. 2024, Jang et al. 2023 instead). That supports the omission critique directionally, but one absent baseline is not conclusive proof of a systematic lack of comparison, and no experimental comparison evidence is given here, so support is partial. The hedged wording ('partially undermined') matches that limited evidence.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The paper advances the understanding of RLHF by introducing a novel MDP formulation and integrating DPO with PPO. However, the novelty is partially undermined by a lack of comparison with related work.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The first half of the sentence (novel MDP formulation and DPO+PPO integration) is directly corroborated by the abstract, which describes modeling RLHF as an MDP with token-wise rewards and an RTO algorithm that integrates DPO and PPO. However, the second half — that novelty is 'partially undermined by a lack of comparison with related work' — is a comparative critique that the abstract alone cannot verify or refute, since the abstract names only PPO and 'other direct preference learning algorithms' without detailing the baseline set. Mixed support leaves the overall claim only partially aligned, and calibration cannot be assessed without the comparison evidence.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "f279b73a1f6034be4261009f2810a01b9f2fb6e3",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The sentence is a reviewer evaluation of the paper: it credits the MDP formulation plus DPO-to-PPO token-wise reward transfer as a contribution and then criticizes missing comparison with related work. The provided related work (P3O) is directly on point: it targets PPO in RLHF, argues PPO's token-wise update requirement adds complexity, and proposes a trajectory-wise alternative operating on comparative rewards — a natural baseline the paper's related-work section does not discuss (it cites Li et al. 2023b, Ahmadian et al. 2024, Chan et al. 2024, Wu et al. 2024, Jang et al. 2023 instead). That supports the omission critique directionally, but one absent baseline is not conclusive proof of a systematic lack of comparison, and no experimental comparison evidence is given here, so support is partial. The hedged wording ('partially undermined') matches that limited evidence.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.0,
+      "best_evidence": [
+        "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+        "f279b73a1f6034be4261009f2810a01b9f2fb6e3"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "16d68add6cbad736e6a75b00d2bf8bd49e4dbd40",
+          "score": 1.0,
+          "weight": 0.5
+        },
+        {
+          "related_paper_id": "f279b73a1f6034be4261009f2810a01b9f2fb6e3",
+          "score": 1.0,
+          "weight": 0.5
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 1,
+    "related_works": 2,
+    "pairs_attempted": 2,
+    "pairs_completed": 2,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 1,
+      "claims_with_any_attempt": 1,
+      "claims_with_any_success": 1,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 1,
+      "claims_with_scored_evidence": 1,
+      "claims_with_decisive_evidence": 1,
+      "claims_with_supporting_evidence": 1,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 1.0,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 2.0
+    }
+  },
+  "errors": []
+}

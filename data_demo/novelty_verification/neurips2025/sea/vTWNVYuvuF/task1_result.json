@@ -1,0 +1,58 @@
+{
+  "paper": {
+    "core_task": "Fine-grained analysis of how reinforcement learning shapes LLM mathematical reasoning capabilities",
+    "contributions": [
+      {
+        "name": "A three-axis analytical framework for LLM reasoning evaluation",
+        "author_claim_text": "We introduce SPARKLE, a novel analysis framework to systematically evaluate plan following, knowledge utilization, and subproblem solving in LLM reasoning.",
+        "description": "Proposes a diagnostic framework that decomposes mathematical reasoning into three separately measurable axes: plan-following and execution, knowledge utilization, and subproblem decomposition, enabling comparison of models with and without externally supplied plans, knowledge, or subproblems.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "An augmented mathematical reasoning benchmark with planning and knowledge annotations",
+        "author_claim_text": "We construct SPARKLE benchmark, augmented with planning skeletons, knowledge information and subproblem chains to support comprehensive reasoning analysis.",
+        "description": "Builds a dataset by annotating existing math problem sets with high-level planning skeletons, requisite knowledge components, and chains of subproblems, produced through an LLM annotation-and-verification pipeline plus expert validation, yielding 2564 questions with difficulty and domain labels.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "A multi-stage RL training pipeline with partial step scaffolding",
+        "author_claim_text": "A simple yet effective multi-stage RL training approach with partial step scaffolding (SparkleRL-PSS) that reuses existing hard problems without additional data generation.",
+        "description": "Defines a two-stage curriculum-style RL procedure: broad GRPO training on diverse math problems, then further RL on curated hard problems whose inputs are augmented with partial solution chunks, keeping training on-policy instead of fine-tuning on full solution traces.",
+        "source_hint": "Introduction §1"
+      }
+    ],
+    "key_terms": [
+      "reinforcement learning for LLM reasoning",
+      "plan following and execution",
+      "knowledge utilization",
+      "chain of subproblems",
+      "fine-grained reasoning analysis",
+      "planning skeletons",
+      "partial step scaffolding",
+      "multi-stage curriculum RL",
+      "problem difficulty stratification",
+      "mathematical reasoning benchmarks"
+    ],
+    "must_have_entities": [
+      "SparkleRL-PSS",
+      "Qwen-2.5-Math-7B",
+      "Qwen2.5-32B",
+      "OlympiadBench",
+      "Avg@8"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "**Summary:**\nThe paper introduces SPARKLE, a novel three-dimensional analytical framework designed to dissect the reasoning capabilities of large language models (LLMs) in mathematics, focusing on plan-following, knowledge utilization, and problem decomposition.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": []
+  }
+}

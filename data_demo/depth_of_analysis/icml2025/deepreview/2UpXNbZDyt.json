@@ -1,0 +1,122 @@
+{
+  "paper_id": "2UpXNbZDyt",
+  "source": "deepreview_icml2025",
+  "source_format": "deepreview_json",
+  "reviews_analysis": {
+    "DEEPREVIEW_ICML2025": [
+      {
+        "argument": "In this paper, the authors introduce a novel neural network method, STNet, for solving operator eigenvalue problems.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "STNet incorporates two key techniques from traditional numerical methods: (1) deflation projection and (2) filter transform.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The authors justify the inclusion of these techniques with detailed theoretical explanations.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "To validate the effectiveness of STNet, the authors conduct a series of experiments and demonstrate a noticeable improvement in accuracy compared to existing methods.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The paper is well-written, with clear and detailed descriptions of the proposed method, including the use of pseudocode to aid understanding.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The proposed method is novel.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "While existing deep learning-based methods for solving eigenvalue problems often focus on designing network architectures or improving solution regularity through orthogonalization, STNet innovatively integrates techniques from traditional numerical methods, such as the power method, into a deep learning framework.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The authors provide a thorough analysis of the proposed method, with a detailed theoretical justification for incorporating the deflation projection and filter transform techniques.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The authors also conduct extensive experiments to demonstrate the effectiveness of STNet, showing a noticeable improvement in accuracy compared to existing methods.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The paper lacks a detailed analysis of the computational cost of STNet compared to existing methods.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors should provide a quantitative comparison of the computational time required by STNet and other methods for solving eigenvalue problems of similar complexity.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Specifically, a breakdown of the time spent in different stages of the algorithm (e.g., neural network training, deflation projection, filter transform) would be beneficial.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Furthermore, it is unclear how the computational cost scales with the dimensionality of the problem and the number of eigenvalues sought.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "A comparison with traditional methods should also include the cost of mesh generation and solution, not just the iterative solver.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The authors should provide a more detailed discussion of the potential limitations of STNet and suggest directions for future research.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "For example, the paper does not address the sensitivity of the method to the choice of neural network architecture or the hyperparameters of the training process.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Additionally, the method's performance on highly complex or non-linear operators is not explored, which could be a significant limitation in practical applications.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The authors should also discuss the potential for instability or convergence issues, especially when dealing with operators that have a continuous spectrum.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      }
+    ]
+  },
+  "usage_stats": {
+    "prompt_tokens": 4128,
+    "completion_tokens": 2544,
+    "total_tokens": 6672
+  }
+}

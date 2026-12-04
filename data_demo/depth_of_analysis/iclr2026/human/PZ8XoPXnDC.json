@@ -1,0 +1,594 @@
+{
+  "paper_id": "PZ8XoPXnDC",
+  "reviews_analysis": {
+    "Human_1": [
+      {
+        "argument": "This papers aims to study if pretrained visual recognition models for image classification show a similar structured learning behavior with humans (i.e., correctly classifying images follows an order of difficulty from easy to hard).",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The main hypothesis of the papers is that if a model fails to correctly predict the class of an image, it should also fail on a harder one and vice versa, if it succeeds on a difficult one, it should also succeed on an easier one.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "In order to study this, the authors collected a synthetic dataset with generated images using GPT4 and DALLE 3.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The dataset contains 100 object classes, 10 difficulty attibutes (e.g., occlusion, size, texture, viewpoint, rotation, etc..) and 3 difficulty levels (easy, medium hard).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Each of this was used to prompt GPT4 to produce a text description which was then used to generate the image.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The final dataset contains 36k images.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The paper shows the results of different image classification architectures (ResNet, ConvNext, ViT) and analyzes the behavior of the models across the difficulty levels.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The authors show that their expected hierarchical pattern occurs 80-90% of the time and as they claim this suggests that visual recognition models implicitly learn semantic concepts in a structed way of the task difficulty.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Also, the authors propose an adaptive testing pipeline similar to the GRE exam tests, where the difficulty of test images in one round depends on the model performance in the previous round.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Given the same number of images, the paper shows that this adaptive testing estimates better the true accuracy  comparing to a random selection.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper poses an interesting question about whether image classification models exhibit human-like learning behavior for difficult levels.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "In general the paper is clearly written and most of the parts are easy to follow.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "There are clear examples (with multiplications) that can help the reader understand the motivation of this study.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 0
+      },
+      {
+        "argument": "The authors find empirically that image classification models follow an easy-to-hard pattern 80-90% of the time.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The idea of an adaptive evaluation setup like the GRE tests is interesting and innovative and can potentially be a new tool for benchmarking models under a limited computation budget.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The direction of the paper is interesting, but in its current form, there are several major weaknesses that affect the justifications of the paper claims and the overall contributions.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The definition of the task difficulty in this paper is not well-motivated and formulated.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "It is mainly based on prompting an LLM to list 10 attribute types that describe the image content (e.g., quality, lightining, occlusion, texture, style, etc).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Then, the same LLM was prompt to generate text descriptions with varying difficulty (easy, medium, hard) for this selected attribute.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "This process does not lead to scientifically sound definition for the image classification difficulty and it seems that several important aspects of this difficulty are overlooked (e.g., inter-class similarity and intra-class variation).",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "In the literature, difficulty is either defined as model performance difficulty (how poorly a model performs on a given sample) or human difficulty (how hard an image is for a human to classify).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "The related work section (L123-135) discuss these alternatives only at a superficial level.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "I understand that using a synthetic dataset with generated images is easier and annotation-free.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "However, the way that the task is defined and the images are generated do not seem to be able to capture the distribution of real datasets.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The studied visual recognition models are pretrained solely on real images.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "Do you expect a distribution shift with the generated images?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "When looking at Fig. 10 and 11, it is concerning that the Hard examples are not only hard for the attibute but they looked artificial and out-of-distribution (e.g., pixel art, cartoons, abstract painting-like images).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "On the other hand, the easy examples look visually more realistic and closer to the ImageNet training data distibutions.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "L061 states that the authors believe that the generated images are \"good enough to be used for evaluation\" but the paper does not provide any empirical evidence for that.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Therefore, I am not convinced that the the results of the paper reflect only the task difficulty (as it is claimed) and not this distibution shift that occurs from the GPT prompting and the generation.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "It would be much more convincing if the study was done (fully or partially) on real images.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper claims clearly that no real datasets exist labeled with ground-truth difficulty and that's why the authors generated a synthetic one (L058-059).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "However, there are several papers in the literature that study the task difficulty from different pespectives for several tasks such as image classification [a,b,c], object detection [b], image segmentation [d] and text classification [e] and provide datasets with real images.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "It is not clear why the dataset from [a] was not used in this study.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "This should also be included in the related work section, where only [a] is mentioned.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The classification results on the synthetic images look very low (60-80%) compared to what is expected on real images (e.g., ImageNet) using the pretrained models on only 100 classes.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Once again, it is not clear if this is due to the syn-to-real domain shift or the intended difficulty.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "There is no discussion about this in the paper.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "L 390-391 states that the accuracy of ResNet18 is 69% and the one of ConvNext is 84%.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Figure 4 bottom right should show the ConveNext model but the classification accuracy of all models is below 80.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Moreover, Table 2 shows that the accuracy of ConvNext is 70.2!",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The synthetic dataset was generated using proprietary models (GPT-4 and DALLE-3) which affects the reproducibility of the dataset.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Even if one has access to the prompt design and sampling process, we cannot guarantee the same seed, model version or other hidden changes.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "Could other open source models be used as alternative (e.g., Stable diffusion or FLUX.1 for image generation and LLaMa, Mistral or Qwen for the text descriptions).",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Even though the idea is interesting, I do not think that the results of the paper suggest that this is a valid alternative.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The MSE in Table 2 and the accuracies in Table 4 suggest that there is up to 17.8% difference in top1 accuracy between the real value and the estimated one.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Maybe, this is a mistake in Table 4 for ResNet101, but even for the other models, the estimation is off by up to 0.7%.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "It seems that the second round selection distribution is completely arbitrary.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Table 4 suggests that the adaptive testing is sensitive to the different hyperparameters.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "I consider the accuracy difference of more than 1% between Old and New quite high, and therefore leading to an unreliable way to evaluate models.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      }
+    ],
+    "Human_2": [
+      {
+        "argument": "This paper investigates whether vision models exhibit human-like hierarchical learning patterns when classifying images of varying difficulty.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors generate a synthetic dataset of 36,000 images using GPT-4 and DALL-E 3, spanning 100 categories, 10 attributes, and 3 difficulty levels (easy/medium/hard).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "They introduce a hierarchical learning score to quantify the pattern of when models can or can't solve hard vs easy problems.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors find that models achieve 80-90% hierarchical learning scores.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The authors investigate an interesting question, and they present their dataset and experiments clearly",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The dataset and human evaluation could potentially be useful for curriculum learning research",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The greatest weakness of this work is relying entirely on a generative model to generate images of varying difficulty.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "How do we know that the types of changes the authors chose actually produce images with the intended difficulty level and attributes?",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "This dataset seems to test model robustness to specific kinds of changes rather than difficulty.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Similarity datasets have been built in prior works, such as ImageNet-C and ObjectNet.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      }
+    ],
+    "Human_3": [
+      {
+        "argument": "The paper describes a new image classification dataset where in addition to the class label, each image comes with a difficulty level classification for several different attributes (such as occlusion, size etc.).",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Armed with this dataset, the authors explore whether off-the-shelf vision models exhibit performance patterns similar to humans in the following sense: a model is highly unlikely to classify correctly a difficult image if it is wrong on a similar easy image.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "After confirming that this is indeed the case, the authors develop a dynamic model performance test in the spirit of GRE testing, where the model is tested on difficult images only if it is able to solve similar easy images.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "This leads to a significant reduction in the number of images a model needs to be evaluated on to accurately estimate its performance on the entire benchmark.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper is well-written and well-motivated.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The methodology for developing the dataset is reasonable.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The problem that is addressed is important and the findings are interesting even though they are not surprising to me.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The main weakness is in the interpretation of the results.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors suggest that a human-like behavior is emergent capability because models are not trained with an explicit curriculum in mind like humans.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "A different interpretation is that the patterns can be explained by the fact that models are mainly trained on easy images [1].",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "They are therefore much more likely to classify an easy image correctly than a difficult one which explains why they are much more likely to follow a human-like pattern.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "This can also explain the low confidence on difficult images which is simply because they are out of the training distribution.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      }
+    ],
+    "Human_4": [
+      {
+        "argument": "The paper studies whether vision models show human-like hierarchical learning.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "A synthetic dataset of 36,000 images is generated using GPT-4 and DALL·E 3 across 100 classes, 10 attributes, and three difficulty levels.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "A Hierarchical Learning Score measures whether model predictions follow the easy-to-hard consistency pattern, with most models achieving around 80-90%.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Based on this, the authors propose a GRE-style adaptive evaluation that reduces test size while maintaining accuracy.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Vision models display structured, human-like learning behavior and can be evaluated more efficiently.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper introduces a clear and original question on whether vision models exhibit human-like hierarchical learning behavior.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The use of GPT-4 and DALL·E 3 to generate an attribute-based dataset with graded difficulty is creative.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The adaptive GRE-style evaluation is practical and reduces testing cost.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "How is image difficulty defined?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "In Figure 1, although the leftmost dog has no occlusion and a simple background, its head is much smaller than in the other two examples.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Factors such as object size and position in the image may also affect difficulty.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "How are these aspects systematically controlled or quantified?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The concept of difficulty is heuristic and attribute-based, for example, occlusion equals harder and visibility equals easier, but there is no psychometric model linking these levels to human perceptual effort or recognition time.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The GRE-inspired adaptive testing framework adjusts subsequent test images based on model performance and relies on predefined difficulty levels.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "When applying this framework to other datasets, how would these difficulty levels be defined or annotated, and how can the consistency of such labeling be ensured across different data domains?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Although the generation pipeline aims to control difficulty for attributes such as lighting, occlusion, style, and viewpoint, other factors like object size, illumination, and background still vary across samples.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "How can the authors ensure these uncontrolled factors do not influence difficulty, given that such triplets may be confounded?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "All findings are based on DALL-E 3 images, where potential artifacts, compositional biases, and prompt drift might affect results.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The domain gap between AI-generated and real images is not considered and should be tested on real datasets such as ImageNet-C.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Human raters evaluated only a subset of the dataset and performed pairwise selections instead of full rankings.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "What is the reason for this design choice?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Human accuracy on the same test set under comparable conditions is missing, which prevents a direct comparison with model performance.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The adaptive round thresholds and the 1-2-4 weighting scheme appear arbitrary and lack theoretical justification.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Since curriculum learning explicitly enforces an easy-to-hard order, comparing with such training regimes would help place the claim in context.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      }
+    ]
+  },
+  "usage_stats": {
+    "prompt_tokens": 18223,
+    "completion_tokens": 10328,
+    "total_tokens": 28551
+  }
+}

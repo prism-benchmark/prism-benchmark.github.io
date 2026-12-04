@@ -1,0 +1,87 @@
+{
+  "paper": {
+    "core_task": "Analyzing how reinforcement learning shapes LLM mathematical reasoning via plan following, knowledge use, and subproblem solving.",
+    "contributions": [
+      {
+        "name": "A three-axis framework for fine-grained LLM reasoning evaluation",
+        "author_claim_text": "We introduce SPARKLE, a novel analysis framework to systematically evaluate plan following, knowledge utilization, and subproblem solving in LLM reasoning.",
+        "description": "A decomposed evaluation framework that assesses LLMs along plan-following and execution, knowledge use, and subproblem decomposition, isolating where reinforcement learning changes reasoning behavior.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "A benchmark augmented with planning skeletons, knowledge, and subproblem chains",
+        "author_claim_text": "We construct SPARKLE benchmark, augmented with planning skeletons, knowledge information and subproblem chains to support comprehensive reasoning analysis.",
+        "description": "A dataset built by annotating existing math benchmarks with planning skeletons, relevant knowledge, and decomposed subproblem chains, plus difficulty and domain labels, to enable fine-grained reasoning analysis.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "A multi-stage RL training approach with partial step scaffolding",
+        "author_claim_text": "A simple yet effective multi-stage RL training approach with partial step scaffolding (SparkleRL-PSS) that reuses existing hard problems without additional data generation.",
+        "description": "A two-stage reinforcement learning pipeline that first trains broadly on diverse problems then fine-tunes on hard problems using partial-solution hints, reusing existing data without generating new examples.",
+        "source_hint": "Introduction §1"
+      }
+    ],
+    "key_terms": [
+      "SPARKLE framework",
+      "plan following and execution",
+      "knowledge utilization",
+      "subproblem decomposition",
+      "multi-stage RL",
+      "partial step scaffolding",
+      "difficulty-aware training",
+      "mathematical reasoning",
+      "reinforcement learning"
+    ],
+    "must_have_entities": [
+      "Qwen-2.5-Math-7B",
+      "SPARKLE benchmark",
+      "OlympiadBench",
+      "Avg@8"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The paper introduces a novel framework for analyzing LLMs on mathematical reasoning tasks, which is a valuable contribution to the field.",
+        "stance": "novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "The paper introduces a novel framework for analyzing LLMs on mathematical reasoning tasks.",
+        "stance": "novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "The paper proposes a novel framework for analyzing LLMs on mathematical reasoning tasks, which is a valuable contribution to the field.",
+        "stance": "novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C4",
+        "text": "The proposed analysis framework and benchmark are novel and useful for evaluating LLMs on mathematical reasoning tasks.",
+        "stance": "novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "task_similarity"
+      }
+    ],
+    "all_citations_raw": [
+      "SPARKLE",
+      "SparkleRL-PSS",
+      "SPARKLE benchmark"
+    ]
+  }
+}

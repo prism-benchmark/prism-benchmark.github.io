@@ -1,0 +1,153 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "This paper introduces SPARKLE, a novel analysis framework designed to dissect the reasoning capabilities of large language models (LLMs), particularly those enhanced through reinforcement learning (RL)."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "207f714f4b9bc26b7e893238ba672be6ae699c7d",
+      "text": "Title: How and Why LLMs Generalize: A Fine-Grained Analysis of LLM Reasoning from Cognitive Behaviors to Low-Level Patterns\n\nAbstract: Large Language Models (LLMs) display strikingly different generalization behaviors: supervised fine-tuning (SFT) often narrows capability, whereas reinforcement-learning (RL) tuning tends to preserve it. The reasons behind this divergence remain unclear, as prior studies have largely relied on coarse accuracy metrics. We address this gap by introducing a novel benchmark that decomposes reasoning into atomic core skills such as calculation, fact retrieval, simulation, enumeration, and diagnostic, providing a concrete framework for addressing the fundamental question of what constitutes reasoning in LLMs. By isolating and measuring these core skills, the benchmark offers a more granular view of how specific cognitive abilities emerge, transfer, and sometimes collapse during post-training. Combined with analyses of low-level statistical patterns such as distributional divergence and parameter statistics, it enables a fine-grained study of how generalization evolves under SFT and RL across mathematical, scientific reasoning, and non-reasoning tasks. Our meta-probing framework tracks model behavior at different training stages and reveals that RL-tuned models maintain more stable behavioral profiles and resist collapse in reasoning skills, whereas SFT models exhibit sharper drift and overfit to surface patterns. This work provides new insights into the nature of reasoning in LLMs and points toward principles for designing training strategies that foster broad, robust generalization.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+      "text": "Title: Beyond Accuracy: Dissecting Mathematical Reasoning for LLMs Under Reinforcement Learning\n\nAbstract: Reinforcement learning (RL) has become the dominant paradigm for improving the performance of language models on complex reasoning tasks. Despite the substantial empirical gains demonstrated by RL-based training methods like GRPO, a granular understanding of why and how RL enhances performance is still lacking. To bridge this gap, we introduce SPARKLE, a fine-grained analytic framework to dissect the effects of RL across three key dimensions: (1) plan following and execution, (2) knowledge integration, and (3) chain of subproblems. Using this framework, we gain insights beyond mere accuracy. For instance, providing models with explicit human-crafted, step-by-step plans can surprisingly degrade performance on the most challenging benchmarks, yet RL-tuned models exhibit greater robustness, experiencing markedly smaller performance drops than base or SFT models. This suggests that RL may not primarily enhance the execution of external plans but rather empower models to formulate and follow internal strategies better suited to their reasoning processes. Conversely, we observe that RL enhances models'ability to integrate provided knowledge into their reasoning process, yielding consistent gains across diverse tasks. Finally, we study whether difficult problems -- those yielding no RL signals and mixed-quality reasoning traces -- can still be effectively used for training. We introduce SparkleRL-PSS, a multi-stage RL pipeline that reuses hard problems with partial step scaffolding, guiding exploration effectively without additional data generation. Together, our findings provide a principled foundation for understanding how RL shapes model behavior, offering practical insights for building more adaptive, data-efficient, and interpretable RL pipelines for reasoning tasks. Our code, data, and checkpoints are available at: https://sparkle-reasoning.github.io/.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "2a09b1865db96efdeca4183ad25257c01775d886",
+      "text": "Title: TableGPT-R1: Advancing Tabular Reasoning Through Reinforcement Learning\n\nAbstract: Tabular data serves as the backbone of modern data analysis and scientific research. While Large Language Models (LLMs) fine-tuned via Supervised Fine-Tuning (SFT) have significantly improved natural language interaction with such structured data, they often fall short in handling the complex, multi-step reasoning and robust code execution required for real-world table tasks. Reinforcement Learning (RL) offers a promising avenue to enhance these capabilities, yet its application in the tabular domain faces three critical hurdles: the scarcity of high-quality agentic trajectories with closed-loop code execution and environment feedback on diverse table structures, the extreme heterogeneity of feedback signals ranging from rigid SQL execution to open-ended data interpretation, and the risk of catastrophic forgetting of general knowledge during vertical specialization. To overcome these challenges and unlock advanced reasoning on complex tables, we introduce \\textbf{TableGPT-R1}, a specialized tabular model built on a systematic RL framework. Our approach integrates a comprehensive data engineering pipeline that synthesizes difficulty-stratified agentic trajectories for both supervised alignment and RL rollouts, a task-adaptive reward system that combines rule-based verification with a criteria-injected reward model and incorporates process-level step reward shaping with behavioral regularization, and a multi-stage training framework that progressively stabilizes reasoning before specializing in table-specific tasks. Extensive evaluations demonstrate that TableGPT-R1 achieves state-of-the-art performance on authoritative benchmarks, significantly outperforming baseline models while retaining robust general capabilities. Our model is available at https://huggingface.co/tablegpt/TableGPT-R1.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "207f714f4b9bc26b7e893238ba672be6ae699c7d",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The review sentence claims SPARKLE is a 'novel analysis framework' for dissecting LLM reasoning, particularly RL-enhanced models. The related work already introduces a fine-grained reasoning benchmark that decomposes reasoning into atomic skills (calculation, fact retrieval, simulation, enumeration, diagnostic) and explicitly compares SFT vs. RL tuning, tracking model behavior across training stages. The general paradigm of fine-grained LLM reasoning analysis with RL comparison is therefore not new. SPARKLE's specific three axes (plan-following, knowledge utilization, subproblem decomposition) differ from the related work's axes, so there is partial novelty, but the unqualified use of 'novel' overstates the contribution relative to the evidence. The related work shows a closely overlapping analytical approach already in the literature, making 'novel' a stronger claim than the evidence fully supports.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a reviewer claim describing the paper's contribution: SPARKLE as a novel framework for dissecting LLM reasoning, especially under RL. The related work abstract directly confirms this, stating 'we introduce SPARKLE, a fine-grained analytic framework to dissect the effects of RL across three key dimensions.' The reviewer's description matches the source's scope and framing without exaggeration, so the claim is aligned and the language is appropriately calibrated.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "2a09b1865db96efdeca4183ad25257c01775d886",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a descriptive reviewer claim about the paper's contribution (introducing the SPARKLE framework for analyzing LLM/RL reasoning), so claim=1 and it offers no supporting evidence itself (proof=0). The provided related work is TableGPT-R1, an RL framework for tabular reasoning, which says nothing about SPARKLE or a three-axis reasoning analysis framework; it neither supports nor contradicts the claim, leaving the evidence base unrelated and the claim unverifiable from it, hence insufficient with calibration not applicable.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "This paper introduces SPARKLE, a novel analysis framework designed to dissect the reasoning capabilities of large language models (LLMs), particularly those enhanced through reinforcement learning (RL).",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "207f714f4b9bc26b7e893238ba672be6ae699c7d",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The review sentence claims SPARKLE is a 'novel analysis framework' for dissecting LLM reasoning, particularly RL-enhanced models. The related work already introduces a fine-grained reasoning benchmark that decomposes reasoning into atomic skills (calculation, fact retrieval, simulation, enumeration, diagnostic) and explicitly compares SFT vs. RL tuning, tracking model behavior across training stages. The general paradigm of fine-grained LLM reasoning analysis with RL comparison is therefore not new. SPARKLE's specific three axes (plan-following, knowledge utilization, subproblem decomposition) differ from the related work's axes, so there is partial novelty, but the unqualified use of 'novel' overstates the contribution relative to the evidence. The related work shows a closely overlapping analytical approach already in the literature, making 'novel' a stronger claim than the evidence fully supports.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a reviewer claim describing the paper's contribution: SPARKLE as a novel framework for dissecting LLM reasoning, especially under RL. The related work abstract directly confirms this, stating 'we introduce SPARKLE, a fine-grained analytic framework to dissect the effects of RL across three key dimensions.' The reviewer's description matches the source's scope and framing without exaggeration, so the claim is aligned and the language is appropriately calibrated.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "2a09b1865db96efdeca4183ad25257c01775d886",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a descriptive reviewer claim about the paper's contribution (introducing the SPARKLE framework for analyzing LLM/RL reasoning), so claim=1 and it offers no supporting evidence itself (proof=0). The provided related work is TableGPT-R1, an RL framework for tabular reasoning, which says nothing about SPARKLE or a three-axis reasoning analysis framework; it neither supports nor contradicts the claim, leaving the evidence base unrelated and the claim unverifiable from it, hence insufficient with calibration not applicable.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.3333333333333333,
+      "best_evidence": [
+        "207f714f4b9bc26b7e893238ba672be6ae699c7d",
+        "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+        "2a09b1865db96efdeca4183ad25257c01775d886"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "207f714f4b9bc26b7e893238ba672be6ae699c7d",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "2a09b1865db96efdeca4183ad25257c01775d886",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 1,
+    "related_works": 3,
+    "pairs_attempted": 3,
+    "pairs_completed": 3,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 1,
+      "claims_with_any_attempt": 1,
+      "claims_with_any_success": 1,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 1,
+      "claims_with_scored_evidence": 1,
+      "claims_with_decisive_evidence": 1,
+      "claims_with_supporting_evidence": 1,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 1.0,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 3.0
+    }
+  },
+  "errors": []
+}

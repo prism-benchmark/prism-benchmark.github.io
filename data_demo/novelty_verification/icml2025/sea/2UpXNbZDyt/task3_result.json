@@ -1,0 +1,456 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The integration of spectral transformations with neural networks to solve operator eigenvalue problems is a novel and promising direction."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The paper introduces the Spectral Transformation Network (STNet), a novel approach to solving operator eigenvalue problems using neural networks. It integrates spectral transformations to improve the convergence of the power method, enhancing the accuracy and efficiency of eigenvalue computations."
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The methodology is novel and demonstrates substantial improvements in accuracy and efficiency over existing methods."
+    },
+    {
+      "review_sentence_id": "C4",
+      "text": "The authors might consider including comparisons with other relevant algorithms in their field of application, such as specialized models for quantum chemistry or physics-informed neural networks, to provide a broader perspective on the method's capabilities and limitations."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+      "text": "Title: STNet: Spectral Transformation Network for Solving Operator Eigenvalue Problem\n\nAbstract: Operator eigenvalue problems play a critical role in various scientific fields and engineering applications, yet numerical methods are hindered by the curse of dimensionality. Recent deep learning methods provide an efficient approach to address this challenge by iteratively updating neural networks. These methods'performance relies heavily on the spectral distribution of the given operator: larger gaps between the operator's eigenvalues will improve precision, thus tailored spectral transformations that leverage the spectral distribution can enhance their performance. Based on this observation, we propose the Spectral Transformation Network (STNet). During each iteration, STNet uses approximate eigenvalues and eigenfunctions to perform spectral transformations on the original operator, turning it into an equivalent but easier problem. Specifically, we employ deflation projection to exclude the subspace corresponding to already solved eigenfunctions, thereby reducing the search space and avoiding converging to existing eigenfunctions. Additionally, our filter transform magnifies eigenvalues in the desired region and suppresses those outside, further improving performance. Extensive experiments demonstrate that STNet consistently outperforms existing learning-based methods, achieving state-of-the-art performance in accuracy.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "937287f556bed5c47de4831efe54d1e369b2192f",
+      "text": "Title: Solving Engineering Eigenvalue Problems With Neural Networks Using the Rayleigh Quotient\n\nAbstract: From characterizing the speed of a thermal system's response to computing natural modes of vibration, eigenvalue analysis is ubiquitous in engineering. In spite of this, eigenvalue problems have received relatively little treatment compared to standard forward and inverse problems in the physics‐informed machine learning (PIML) literature. In particular, neural network discretizations of solutions to eigenvalue problems have seen only a handful of studies. Owing to their nonlinearity, neural network discretizations prevent the conversion of the continuous eigenvalue differential equation into a standard discrete eigenvalue problem. In this setting, eigenvalue analysis requires more specialized techniques. Using a neural network discretization of the eigenfunction, we show that a variational form of the eigenvalue problem called the “Rayleigh quotient,” in tandem with a Gram–Schmidt orthogonalization procedure, is a particularly simple and robust approach to find the eigenvalues and their corresponding eigenfunctions. This method is shown to be useful for finding sets of Laplacian eigenfunctions on irregular domains, parametric and nonlinear eigenproblems, and high‐dimensional eigenanalysis. We also discuss the utility of eigenfunctions as a spectral basis for approximating solutions to partial differential equations. Through various examples from engineering mechanics, the combination of the Rayleigh quotient objective, Gram–Schmidt procedure, and the neural network discretization of the eigenfunction is shown to offer unique advantages for handling continuous eigenvalue problems.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+      "text": "Title: Revisiting Orbital Minimization Method for Neural Operator Decomposition\n\nAbstract: Spectral decomposition of linear operators plays a central role in many areas of machine learning and scientific computing. Recent work has explored training neural networks to approximate eigenfunctions of such operators, enabling scalable approaches to representation learning, dynamical systems, and partial differential equations (PDEs). In this paper, we revisit a classical optimization framework from the computational physics literature known as the \\emph{orbital minimization method} (OMM), originally proposed in the 1990s for solving eigenvalue problems in computational chemistry. We provide a simple linear-algebraic proof of the consistency of the OMM objective, and reveal connections between this method and several ideas that have appeared independently across different domains. Our primary goal is to justify its broader applicability in modern learning pipelines. We adapt this framework to train neural networks to decompose positive semidefinite operators, and demonstrate its practical advantages across a range of benchmark tasks. Our results highlight how revisiting classical numerical methods through the lens of modern theory and computation can provide not only a principled approach for deploying neural networks in numerical simulation, but also effective and scalable tools for machine learning.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The reviewer's claim that integrating spectral transformations with neural networks for operator eigenvalue problems is 'novel and promising' is supported by the paper. The paper explicitly positions STNet as addressing a gap where existing approaches do not optimize spectral properties through transformations, and it introduces a specific combination of deflation projection and filter transform with neural networks not present in prior work (SpIN, NeuralEF, PMNN, etc.). 'Promising' is well-calibrated given the reported state-of-the-art results, and 'novel' is reasonable since no cited prior work combines these spectral transforms with neural networks in this way. The reviewer's moderate language matches the strength of the evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "937287f556bed5c47de4831efe54d1e369b2192f",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "accurate",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The review sentence claims that integrating spectral transformations with neural networks for operator eigenvalue problems is novel and promising. The related work confirms that neural networks applied to eigenvalue problems are an active and promising research area (supporting the 'promising' part), but it specifically employs a Rayleigh quotient with Gram-Schmidt orthogonalization rather than spectral transformations. The evidence does not directly address whether the spectral-transformation-plus-NN combination is novel, so the support is partial rather than conclusive.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a general reviewer assertion that combining spectral transformations with neural networks is novel and promising. The related work only revisits the orbital minimization method for training neural networks to decompose positive semidefinite operators; it neither employs spectral transformations (deflation/filtering) nor surveys that direction, so it cannot confirm or refute the novelty claim. Being broad and unverifiable against the provided evidence, the stance is insufficient and calibration cannot be judged.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence accurately summarizes the paper's core contribution. The abstract confirms STNet uses approximate eigenvalues/eigenfunctions to apply spectral transformations (deflation projection plus filter transform) that turn the original operator into an equivalent, easier problem, improving convergence and achieving state-of-the-art accuracy. The claim that this improves convergence and accuracy is directly supported; the added mention of efficiency is only implicitly supported, but the overall statement remains well-calibrated.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "937287f556bed5c47de4831efe54d1e369b2192f",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a descriptive reviewer claim about the paper's contribution (STNet with spectral transformations to speed up power-method convergence). The only related work supplied concerns the Rayleigh quotient + Gram-Schmidt approach for neural eigenproblems and says nothing about spectral transformations, deflation-based convergence acceleration, or STNet, so it neither supports nor contradicts the claim. Evidence is missing, hence insufficient and calibration not judgeable.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "C2 is a reviewer claim describing the paper's contribution (STNet integrating spectral transformations into power-method iterations to improve convergence and accuracy). The supplied related work is a separate OMM paper on neural operator decomposition; it neither supports nor contradicts any specific assertion about STNet's novelty or performance, so there is no evidence to verify the claim or judge its strength.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The review sentence is a reviewer claim (not evidence). The abstract supports the accuracy claim (\"consistently outperforms existing learning-based methods, achieving state-of-the-art performance in accuracy\") and asserts the method's novelty via deflation projection plus filter transform, but the review's additional claim of substantial efficiency improvements has no corresponding support in the provided text, so the compound claim is only partly supported and its strength exceeds what the evidence shows.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "937287f556bed5c47de4831efe54d1e369b2192f",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim about the paper, asserting novelty and substantial accuracy/efficiency gains, but it cites no evidence (no numbers, baselines, or comparisons), so proof is 0. The related work only describes a Rayleigh-quotient plus Gram-Schmidt neural approach and its advantages for continuous eigenvalue problems; it neither supports nor contradicts the claim of 'substantial improvements' over existing methods. The claim is too vague and the evidence too indirect to adjudicate, so calibration is not applicable.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim about the paper (novelty and substantial accuracy/efficiency gains), but the only provided related work is an unrelated paper on revisiting the orbital minimization method (OMM). It contains no results, baselines, or comparisons involving STNet, so it neither supports nor contradicts the claim. The claim is also vague ('novel', 'substantial improvements') with no quantified evidence given, making calibration unassessable.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a soft suggestion implying the paper lacks comparisons with quantum-chemistry specialized models or PINN-based methods. The related work cites these families (e.g., Carleo & Troyer 2017; PMNN, Ben-Shaul et al.), but the provided text only claims STNet outperforms 'existing learning-based methods' and shows no experimental comparison against quantum-chemistry or PINN methods, so the implied gap is unverifiable from the given text.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "937287f556bed5c47de4831efe54d1e369b2192f",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The reviewer suggests adding comparisons with physics-informed neural network (PINN) and quantum-chemistry methods. The related work is a Rayleigh-quotient, physics-informed neural network eigenvalue solver for engineering problems, which is exactly the kind of algorithm the reviewer names. Its existence supports the suggestion that such comparisons would give a broader perspective. The reviewer's hedged 'might consider' is appropriately calibrated for a constructive suggestion, not an overstated demand.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The review sentence is a soft reviewer suggestion that the authors add comparisons with quantum-chemistry or PINN-based methods. The OMM paper shows that specialized computational-chemistry algorithms for operator eigenvalue problems exist and are actively benchmarked, which gives some grounding to the suggestion, but it does not itself demonstrate that STNet lacks such comparisons or reveal specific capability gaps, so the support is partial rather than conclusive.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The integration of spectral transformations with neural networks to solve operator eigenvalue problems is a novel and promising direction.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The reviewer's claim that integrating spectral transformations with neural networks for operator eigenvalue problems is 'novel and promising' is supported by the paper. The paper explicitly positions STNet as addressing a gap where existing approaches do not optimize spectral properties through transformations, and it introduces a specific combination of deflation projection and filter transform with neural networks not present in prior work (SpIN, NeuralEF, PMNN, etc.). 'Promising' is well-calibrated given the reported state-of-the-art results, and 'novel' is reasonable since no cited prior work combines these spectral transforms with neural networks in this way. The reviewer's moderate language matches the strength of the evidence.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "937287f556bed5c47de4831efe54d1e369b2192f",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The review sentence claims that integrating spectral transformations with neural networks for operator eigenvalue problems is novel and promising. The related work confirms that neural networks applied to eigenvalue problems are an active and promising research area (supporting the 'promising' part), but it specifically employs a Rayleigh quotient with Gram-Schmidt orthogonalization rather than spectral transformations. The evidence does not directly address whether the spectral-transformation-plus-NN combination is novel, so the support is partial rather than conclusive.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a general reviewer assertion that combining spectral transformations with neural networks is novel and promising. The related work only revisits the orbital minimization method for training neural networks to decompose positive semidefinite operators; it neither employs spectral transformations (deflation/filtering) nor surveys that direction, so it cannot confirm or refute the novelty claim. Being broad and unverifiable against the provided evidence, the stance is insufficient and calibration cannot be judged.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.0,
+      "best_evidence": [
+        "65739099b833e22ee47581554b9236bf39a70222",
+        "937287f556bed5c47de4831efe54d1e369b2192f",
+        "8c11f5d6849626ddab3365d89eb0dccf5e38079d"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "937287f556bed5c47de4831efe54d1e369b2192f",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The paper introduces the Spectral Transformation Network (STNet), a novel approach to solving operator eigenvalue problems using neural networks. It integrates spectral transformations to improve the convergence of the power method, enhancing the accuracy and efficiency of eigenvalue computations.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence accurately summarizes the paper's core contribution. The abstract confirms STNet uses approximate eigenvalues/eigenfunctions to apply spectral transformations (deflation projection plus filter transform) that turn the original operator into an equivalent, easier problem, improving convergence and achieving state-of-the-art accuracy. The claim that this improves convergence and accuracy is directly supported; the added mention of efficiency is only implicitly supported, but the overall statement remains well-calibrated.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "937287f556bed5c47de4831efe54d1e369b2192f",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a descriptive reviewer claim about the paper's contribution (STNet with spectral transformations to speed up power-method convergence). The only related work supplied concerns the Rayleigh quotient + Gram-Schmidt approach for neural eigenproblems and says nothing about spectral transformations, deflation-based convergence acceleration, or STNet, so it neither supports nor contradicts the claim. Evidence is missing, hence insufficient and calibration not judgeable.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "C2 is a reviewer claim describing the paper's contribution (STNet integrating spectral transformations into power-method iterations to improve convergence and accuracy). The supplied related work is a separate OMM paper on neural operator decomposition; it neither supports nor contradicts any specific assertion about STNet's novelty or performance, so there is no evidence to verify the claim or judge its strength.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.6666666666666666,
+      "best_evidence": [
+        "65739099b833e22ee47581554b9236bf39a70222",
+        "937287f556bed5c47de4831efe54d1e369b2192f",
+        "8c11f5d6849626ddab3365d89eb0dccf5e38079d"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "937287f556bed5c47de4831efe54d1e369b2192f",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The methodology is novel and demonstrates substantial improvements in accuracy and efficiency over existing methods.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The review sentence is a reviewer claim (not evidence). The abstract supports the accuracy claim (\"consistently outperforms existing learning-based methods, achieving state-of-the-art performance in accuracy\") and asserts the method's novelty via deflation projection plus filter transform, but the review's additional claim of substantial efficiency improvements has no corresponding support in the provided text, so the compound claim is only partly supported and its strength exceeds what the evidence shows.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "937287f556bed5c47de4831efe54d1e369b2192f",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim about the paper, asserting novelty and substantial accuracy/efficiency gains, but it cites no evidence (no numbers, baselines, or comparisons), so proof is 0. The related work only describes a Rayleigh-quotient plus Gram-Schmidt neural approach and its advantages for continuous eigenvalue problems; it neither supports nor contradicts the claim of 'substantial improvements' over existing methods. The claim is too vague and the evidence too indirect to adjudicate, so calibration is not applicable.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim about the paper (novelty and substantial accuracy/efficiency gains), but the only provided related work is an unrelated paper on revisiting the orbital minimization method (OMM). It contains no results, baselines, or comparisons involving STNet, so it neither supports nor contradicts the claim. The claim is also vague ('novel', 'substantial improvements') with no quantified evidence given, making calibration unassessable.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.3333333333333333,
+      "best_evidence": [
+        "65739099b833e22ee47581554b9236bf39a70222",
+        "937287f556bed5c47de4831efe54d1e369b2192f",
+        "8c11f5d6849626ddab3365d89eb0dccf5e38079d"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "937287f556bed5c47de4831efe54d1e369b2192f",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C4",
+      "text": "The authors might consider including comparisons with other relevant algorithms in their field of application, such as specialized models for quantum chemistry or physics-informed neural networks, to provide a broader perspective on the method's capabilities and limitations.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a soft suggestion implying the paper lacks comparisons with quantum-chemistry specialized models or PINN-based methods. The related work cites these families (e.g., Carleo & Troyer 2017; PMNN, Ben-Shaul et al.), but the provided text only claims STNet outperforms 'existing learning-based methods' and shows no experimental comparison against quantum-chemistry or PINN methods, so the implied gap is unverifiable from the given text.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "937287f556bed5c47de4831efe54d1e369b2192f",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The reviewer suggests adding comparisons with physics-informed neural network (PINN) and quantum-chemistry methods. The related work is a Rayleigh-quotient, physics-informed neural network eigenvalue solver for engineering problems, which is exactly the kind of algorithm the reviewer names. Its existence supports the suggestion that such comparisons would give a broader perspective. The reviewer's hedged 'might consider' is appropriately calibrated for a constructive suggestion, not an overstated demand.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The review sentence is a soft reviewer suggestion that the authors add comparisons with quantum-chemistry or PINN-based methods. The OMM paper shows that specialized computational-chemistry algorithms for operator eigenvalue problems exist and are actively benchmarked, which gives some grounding to the suggestion, but it does not itself demonstrate that STNet lacks such comparisons or reveal specific capability gaps, so the support is partial rather than conclusive.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.3333333333333333,
+      "best_evidence": [
+        "937287f556bed5c47de4831efe54d1e369b2192f",
+        "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+        "65739099b833e22ee47581554b9236bf39a70222"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "937287f556bed5c47de4831efe54d1e369b2192f",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "8c11f5d6849626ddab3365d89eb0dccf5e38079d",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "65739099b833e22ee47581554b9236bf39a70222",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 4,
+    "related_works": 3,
+    "pairs_attempted": 12,
+    "pairs_completed": 12,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 4,
+      "claims_with_any_attempt": 4,
+      "claims_with_any_success": 4,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 4,
+      "claims_with_scored_evidence": 4,
+      "claims_with_decisive_evidence": 2,
+      "claims_with_supporting_evidence": 2,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 0.5,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 3.0
+    }
+  },
+  "errors": []
+}

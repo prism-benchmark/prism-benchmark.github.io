@@ -1,0 +1,68 @@
+{
+  "paper": {
+    "core_task": "Solving operator eigenvalue problems with neural networks guided by spectral transformations",
+    "contributions": [
+      {
+        "name": "A spectral transformation network for learning operator eigenfunctions",
+        "author_claim_text": "we propose the Spectral Transformation Network (STNet). By exploiting approximate eigenvalues and eigenvectors learned during the iterative process, STNet applies spectral transformations to the original operator",
+        "description": "Proposes STNet, a learning-based approach that approximates eigenfunctions with neural networks while applying spectral transformations to the operator during iteration, converting the eigenvalue problem into an equivalent, faster-converging one.",
+        "source_hint": "Introduction"
+      },
+      {
+        "name": "Deflation projection module excluding computed eigenfunction subspaces",
+        "author_claim_text": "we employ deflation projection to remove the subspace corresponding to already computed eigenfunctions. This not only narrows the search space but also prevents subsequent eigenfunctions from collapsing into the same subspace",
+        "description": "Uses already approximated eigenvalues and eigenfunctions to construct a deflation projection that removes the resolved subspace, constraining gradient descent to the orthogonal residual space and enabling computation of multiple distinct eigenvalues.",
+        "source_hint": "Introduction"
+      },
+      {
+        "name": "Filter transform amplifying the target eigenvalue region",
+        "author_claim_text": "our filter transform amplifies eigenvalues within the target region and suppresses those outside it, promoting rapid convergence to the desired eigenvalues",
+        "description": "Constructs a rational-function filter from approximate eigenvalues that enlarges eigenvalues in target intervals and suppresses others, widening the spectral gap and accelerating power-method-style iterations.",
+        "source_hint": "Introduction"
+      }
+    ],
+    "key_terms": [
+      "operator eigenvalue problem",
+      "neural eigenfunctions",
+      "spectral transformation",
+      "deflation projection",
+      "filter transform",
+      "power method",
+      "shift-invert",
+      "Rayleigh quotient",
+      "multi-eigenvalue computation",
+      "high-dimensional operators",
+      "automatic differentiation",
+      "uniform random sampling"
+    ],
+    "must_have_entities": [
+      "NeuralEF",
+      "NeuralSVD",
+      "finite difference method",
+      "Harmonic eigenvalue problem",
+      "Schrödinger oscillator equation",
+      "Fokker–Planck equation",
+      "absolute error",
+      "residual"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "STNet uses deflation projection to remove the subspace corresponding to already-computed eigenfunctions, ensuring that the network does not converge to the same eigenpair repeatedly and reducing the effective search space.",
+        "stance": "not_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": [
+      "arXiv:2402.03655",
+      "2402.03655",
+      "[1]",
+      "[2]"
+    ]
+  }
+}

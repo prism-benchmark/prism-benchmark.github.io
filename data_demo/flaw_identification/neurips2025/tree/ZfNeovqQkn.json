@@ -1,0 +1,694 @@
+{
+  "paper_id": "ZfNeovqQkn",
+  "micro_flaws": {
+    "micro_flaws": [
+      {
+        "flaw_id": "F01",
+        "macro_topic": "1. Novelty & Contribution - Limited Novelty",
+        "core_summary": "The paper's contribution amounts to plugging known regularization ideas (surfel-like/rank-2 Gaussians, normal consistency, curvature-style orientation regularization) into an existing NoPoSplat framework, so the technical novelty is marginal.",
+        "raw_arguments": {
+          "Human_1": "The contributions of this work are fundamentally limited to including regularizations in an existing framework. Even more so, regularizations such as these are also common (e.g. local normal consistency is a common term for mesh prediction, encouraging Gaussian to be like surfels is another common idea in recent work) — the contribution here is to merely apply these to the NoPoSplat framework.",
+          "Human_2": "This paper is somehow lacking novelty and contributions. The core parts are those two additional regularization terms, however, regarding the first loss, it shares similar high-level ideas with the ones in 2DGS, but with some technical adjustments.",
+          "Human_3": "However, the method itself is a relatively minor modification of NoPoSplat, with limited novelty.",
+          "Human_4": "I believe this paper lacks novelty, despite achieving state-of-the-art performance in geometric reconstruction and relative pose estimation. The *Orient Loss* is a common strategy in SDF-based methods, similar to the curvature loss used in Neuralangelo."
+        }
+      },
+      {
+        "flaw_id": "F02",
+        "macro_topic": "1. Novelty & Contribution - Lack of Significance/Impact",
+        "core_summary": "The empirical improvements over NoPoSplat are small (~2% on camera/depth/pose), and combined with the limited technical novelty this makes the overall impact of the work modest.",
+        "raw_arguments": {
+          "Human_1": "While the paper shows consistent improvements over NoPoSplat, these are relatively marginal e.g. improved 2% accuracy in camera estimation or depth prediction (and similarly minor gains in pose).",
+          "Human_2": "The result improvement is somehow tiny."
+        }
+      },
+      {
+        "flaw_id": "F03",
+        "macro_topic": "4. Experimental Design & Evaluation - Limited/Biased Datasets",
+        "core_summary": "Evaluation is restricted to indoor scene-level datasets with mostly flat surfaces, so the benefit (or possible harm) of the regularizers on high-curvature object-centric data such as Co3D or Objaverse is never tested.",
+        "raw_arguments": {
+          "Human_1": "The results are only shown on indoor scene-level datasets which predominantly have flat surfaces, but some of the regularizations e.g. local normal consistency maybe harmful in other domains e.g. object-centric datasets with high curvature in geometry. As such experiments on datasets like Co3D or Objaverse would have been very helpful in addition to reassure the reader about the contributions being broadly applicable."
+        }
+      },
+      {
+        "flaw_id": "F04",
+        "macro_topic": "4. Experimental Design & Evaluation - Missing/Weak Baselines",
+        "core_summary": "If ground-truth poses are in fact used during training, the paper should compare against feed-forward Gaussian Splatting models supervised with GT poses, e.g. Splatt3r; that comparison is absent.",
+        "raw_arguments": {
+          "Human_2": "if the 'known poses' are actually used during training, I would like to see the comparisons with other feed-forward reconstruction models using Gaussian Splatting supervised by GT poses during training like Splatt3r."
+        }
+      },
+      {
+        "flaw_id": "F05",
+        "macro_topic": "4. Experimental Design & Evaluation - Missing/Weak Baselines",
+        "core_summary": "FLARE, a closely related method, is not included in the comparisons.",
+        "raw_arguments": {
+          "Human_4": "I believe the paper should also include comparisons with FLARE, which is a closely related work."
+        }
+      },
+      {
+        "flaw_id": "F06",
+        "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues",
+        "core_summary": "The pose-estimation comparison against DUSt3R, MASt3R and RoMa is unfair because RE10K is outside their training data, so those numbers are zero-shot rather than like-for-like.",
+        "raw_arguments": {
+          "Human_4": "I find the pose estimation comparison with DUSt3R, MASt3R, and RoMa to be unfair. Since RE10K is not part of their training datasets, their results represent zero-shot performance, which makes the comparison less meaningful."
+        }
+      },
+      {
+        "flaw_id": "F07",
+        "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues",
+        "core_summary": "The rendered depth from the proposed method looks blurrier / less sharp than NoPoSplat and DepthSplat, particularly around object borders, which undercuts the claimed geometric gains.",
+        "raw_arguments": {
+          "Human_2": "In Figure 3 and 4, I understand that the depth should not be affected by the texture, but it seems the results from the proposed method is blurrier around the border regions.",
+          "Human_4": "Why do the rendered depth maps appear less sharp compared to those from NoPoSplat and DepthSplat?"
+        }
+      },
+      {
+        "flaw_id": "F08",
+        "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues",
+        "core_summary": "It is unexplained why the large PnP + RANSAC advantage in Table 1 shrinks substantially once photometric optimization is applied.",
+        "raw_arguments": {
+          "Human_1": "Could the authors provide some intuition on why there is a large improvement in Table 1 over NoPoSplat in the \"PnP + RANSAC\" but this larger gains reduces after the photometric optimization?"
+        }
+      },
+      {
+        "flaw_id": "F09",
+        "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues",
+        "core_summary": "The novel-view-synthesis evidence is puzzling (2DGS beating 3DGS, Orient Loss having little individual effect yet improving quality in combination), lacks qualitative comparisons, and omits DepthSplat's NVS numbers.",
+        "raw_arguments": {
+          "Human_4": "The novel view synthesis results shown in Table 4 of the supplementary material seem unusual. Why does 2DGS outperform 3DGS? Additionally, the *Orient Loss* appears to have little impact on novel view synthesis quality. Why does the combination of *Align Loss* and *Orient Loss* result in better rendering quality? I also suggest including qualitative comparisons in the novel view synthesis setting. Furthermore, what is the NVS performance of DepthSplat?"
+        }
+      },
+      {
+        "flaw_id": "F10",
+        "macro_topic": "2. Clarity & Presentation - Grammar & Typos",
+        "core_summary": "There are typographical errors in the manuscript, specifically around Line 210.",
+        "raw_arguments": {
+          "Human_2": "Typos in Line 210."
+        }
+      },
+      {
+        "flaw_id": "F11",
+        "macro_topic": "2. Clarity & Presentation - Unclear Math/ Notations",
+        "core_summary": "The normal coordinate conventions used here differ from those in MVSplat and NoPoSplat, and this discrepancy is not stated or reconciled.",
+        "raw_arguments": {
+          "Human_4": "The coordinate conventions for normals in MVSplat and NoPoSplat appear to differ from those used in this work. This should be clarified."
+        }
+      },
+      {
+        "flaw_id": "F12",
+        "macro_topic": "2. Clarity & Presentation - General writing & Clarity issues",
+        "core_summary": "The paper is internally inconsistent about whether it is pose-free: the introduction claims no poses are provided while a later section refers to 'known camera extrinsics'.",
+        "raw_arguments": {
+          "Human_2": "In Line 9, the authors claimed their goal is to learn pose-free generalizable splatting, which means no pose provided. But in Line 221, the authors said, 'with known camera extrinsics'. This makes me confused."
+        }
+      },
+      {
+        "flaw_id": "F13",
+        "macro_topic": "2. Clarity & Presentation - General writing & Clarity issues",
+        "core_summary": "The abstract and introduction do not articulate the novel contributions clearly or systematically, leaving the reader unable to gauge the work's significance.",
+        "raw_arguments": {
+          "LLM_Reviewer": "The paper lacks a clear and systematic articulation of its novel contributions, particularly in the abstract and introduction, which limits the reader's ability to grasp the significance of the work."
+        }
+      },
+      {
+        "flaw_id": "F14",
+        "macro_topic": "2. Clarity & Presentation - General writing & Clarity issues",
+        "core_summary": "Results are not explicitly tied back to the research hypotheses, and the discussion never builds a coherent narrative placing the findings in the broader literature.",
+        "raw_arguments": {
+          "LLM_Reviewer": "Additionally, the results are not clearly linked to the research hypotheses, and the discussion section fails to provide a coherent narrative that connects the findings to the broader field."
+        }
+      },
+      {
+        "flaw_id": "F15",
+        "macro_topic": "3. Applicability, Scalability & Limitations - Scalability & Complexity Concerns",
+        "core_summary": "Efficiency is never quantified: no memory usage, parameter counts, convergence speed, or wall-clock training time is reported, making the claimed stability advantage and the 24-A100 training budget impossible to assess against NoPoSplat's 8-GPU, 6-hour training.",
+        "raw_arguments": {
+          "Human_3": "The paper claims improved training stability with rank reduction but provides no supporting efficiency data, such as memory usage, parameter count, or convergence speed. Without such evidence, the rank-2 design appears more like a trade-off than an actual advantage.",
+          "Human_4": "I would like to know the training time for this method. In the supplementary material, the authors mention using 24 NVIDIA A100 GPUs, whereas NoPoSplat achieves training in 6 hours with only 8 GPUs.",
+          "LLM_Reviewer": "How does the proposed method compare to other recent approaches in terms of computational efficiency and scalability?"
+        }
+      },
+      {
+        "flaw_id": "F16",
+        "macro_topic": "3. Applicability, Scalability & Limitations - Scalability & Complexity Concerns",
+        "core_summary": "The pixel-wise Gaussian design is highly redundant, and adding more input views drives GPU memory up sharply, so the multi-view scaling behaviour is a genuine concern.",
+        "raw_arguments": {
+          "Human_4": "I think pixel-wise Gaussian primitives may be overly redundant, and introducing more views significantly increases GPU memory usage."
+        }
+      },
+      {
+        "flaw_id": "F17",
+        "macro_topic": "3. Applicability, Scalability & Limitations - Lack of Discussion on Limitations",
+        "core_summary": "The paper has no explicit Limitations section discussing the scope and failure modes of the method.",
+        "raw_arguments": {
+          "Human_3": "It is recommended to explicitly include a “Limitations” section."
+        }
+      },
+      {
+        "flaw_id": "F18",
+        "macro_topic": "3. Applicability, Scalability & Limitations - General Applicability Issues",
+        "core_summary": "Reducing the Gaussian covariance to rank-2 sacrifices representational expressiveness, preventing the model from modeling volume, thickness, or multi-normal regions, and the downstream consequences are not analyzed.",
+        "raw_arguments": {
+          "Human_3": "The rank reduction improves stability but also sacrifices expressiveness, making the model unsuitable for volumetric structures or multi-normal regions."
+        }
+      },
+      {
+        "flaw_id": "F19",
+        "macro_topic": "3. Applicability, Scalability & Limitations - General Applicability Issues",
+        "core_summary": "Behaviour under occlusions, dynamic objects, and low-texture regions is never characterized, so the operating envelope of the method remains unknown.",
+        "raw_arguments": {
+          "LLM_Reviewer": "What are the limitations of the proposed method in scenarios with occlusions, dynamic objects, or low-texture regions?"
+        }
+      },
+      {
+        "flaw_id": "F20",
+        "macro_topic": "7. Reproducibility & Open Science - Insufficient Implementation Details",
+        "core_summary": "Hyperparameters, the exact regularization terms and their weighting, and the training procedure are described too sparsely for the method to be reproduced.",
+        "raw_arguments": {
+          "LLM_Reviewer": "The methodology is not described in sufficient detail to allow for reproducibility, with missing information on hyperparameters, training procedures, and implementation specifics."
+        }
+      },
+      {
+        "flaw_id": "F21",
+        "macro_topic": "7. Reproducibility & Open Science - Missing Code/Data Repository",
+        "core_summary": "No demo or accompanying artifact was submitted alongside the paper.",
+        "raw_arguments": {
+          "Human_4": "No demo was submitted."
+        }
+      },
+      {
+        "flaw_id": "F22",
+        "macro_topic": "5. Related work & Citations - Missing Comparisons with Prior Work",
+        "core_summary": "The paper does not provide a detailed comparison against existing frameworks, so its positioning relative to prior work is unclear.",
+        "raw_arguments": {
+          "LLM_Reviewer": "The absence of a detailed comparison with existing frameworks and a discussion of the method's limitations further weakens the paper's impact."
+        }
+      },
+      {
+        "flaw_id": "F23",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Lack of Intuition/Justification",
+        "core_summary": "The paper never justifies why the geometric losses could not be applied directly to full-rank 3DGS; if they can, the rank-2 redesign is unnecessary and its motivation collapses.",
+        "raw_arguments": {
+          "Human_3": "More importantly, the paper doesn’t justify why these geometric losses can’t be applied directly to full-rank 3DGS. If they can, the rank-2 design becomes unnecessary."
+        }
+      }
+    ]
+  },
+  "evaluations": {
+    "evaluations": {
+      "F01": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F02": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F03": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F04": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F05": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F06": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F07": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F08": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F09": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F10": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F11": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F12": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F13": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F14": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F15": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F16": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F17": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F18": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F19": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F20": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F21": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F22": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F23": {
+        "is_valid": true,
+        "severity": "Minor"
+      }
+    }
+  },
+  "metrics_report": {
+    "cfi": {
+      "Severity_Points": {
+        "Critical": 2.0,
+        "Minor": 1.0,
+        "None": 0.0
+      },
+      "Flaw_Weights_Summary": {
+        "F01": {
+          "weight": 0.8,
+          "severity": "Critical",
+          "consensus_count": 4
+        },
+        "F02": {
+          "weight": 0.4,
+          "severity": "Critical",
+          "consensus_count": 2
+        },
+        "F03": {
+          "weight": 0.2,
+          "severity": "Critical",
+          "consensus_count": 1
+        },
+        "F05": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F07": {
+          "weight": 0.4,
+          "severity": "Minor",
+          "consensus_count": 2
+        },
+        "F08": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F09": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F10": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F11": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F12": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F15": {
+          "weight": 0.6,
+          "severity": "Critical",
+          "consensus_count": 3
+        },
+        "F16": {
+          "weight": 0.2,
+          "severity": "Critical",
+          "consensus_count": 1
+        },
+        "F17": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F18": {
+          "weight": 0.2,
+          "severity": "Critical",
+          "consensus_count": 1
+        },
+        "F19": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F23": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        }
+      },
+      "Ground_Truth_Summary": {
+        "Total_Valid_Flaws": 16,
+        "Total_Critical_Flaws": 6,
+        "Total_Minor_Flaws": 10,
+        "Total_Critical_ConsensusWeight": 2.4,
+        "Total_Minor_ConsensusWeight": 2.2
+      },
+      "Reviewer_Rankings": [
+        {
+          "Reviewer_ID": "Human_4",
+          "Critical_Recall": 0.5,
+          "Minor_Recall": 0.4,
+          "Critical_Recall_ConsensusWeighted": 0.6667,
+          "Minor_Recall_ConsensusWeighted": 0.4545,
+          "Detected_Critical_Flaws": 3,
+          "Detected_Minor_Flaws": 4,
+          "Detected_Critical_ConsensusWeight": 1.6,
+          "Detected_Minor_ConsensusWeight": 1.0,
+          "Total_Valid_Flaws_Found": 7
+        },
+        {
+          "Reviewer_ID": "Human_3",
+          "Critical_Recall": 0.5,
+          "Minor_Recall": 0.2,
+          "Critical_Recall_ConsensusWeighted": 0.6667,
+          "Minor_Recall_ConsensusWeighted": 0.1818,
+          "Detected_Critical_Flaws": 3,
+          "Detected_Minor_Flaws": 2,
+          "Detected_Critical_ConsensusWeight": 1.6,
+          "Detected_Minor_ConsensusWeight": 0.4,
+          "Total_Valid_Flaws_Found": 5
+        },
+        {
+          "Reviewer_ID": "Human_1",
+          "Critical_Recall": 0.5,
+          "Minor_Recall": 0.1,
+          "Critical_Recall_ConsensusWeighted": 0.5833,
+          "Minor_Recall_ConsensusWeighted": 0.0909,
+          "Detected_Critical_Flaws": 3,
+          "Detected_Minor_Flaws": 1,
+          "Detected_Critical_ConsensusWeight": 1.4,
+          "Detected_Minor_ConsensusWeight": 0.2,
+          "Total_Valid_Flaws_Found": 4
+        },
+        {
+          "Reviewer_ID": "Human_2",
+          "Critical_Recall": 0.3333,
+          "Minor_Recall": 0.3,
+          "Critical_Recall_ConsensusWeighted": 0.5,
+          "Minor_Recall_ConsensusWeighted": 0.3636,
+          "Detected_Critical_Flaws": 2,
+          "Detected_Minor_Flaws": 3,
+          "Detected_Critical_ConsensusWeight": 1.2,
+          "Detected_Minor_ConsensusWeight": 0.8,
+          "Total_Valid_Flaws_Found": 5
+        },
+        {
+          "Reviewer_ID": "LLM_Reviewer",
+          "Critical_Recall": 0.1667,
+          "Minor_Recall": 0.1,
+          "Critical_Recall_ConsensusWeighted": 0.25,
+          "Minor_Recall_ConsensusWeighted": 0.0909,
+          "Detected_Critical_Flaws": 1,
+          "Detected_Minor_Flaws": 1,
+          "Detected_Critical_ConsensusWeight": 0.6,
+          "Detected_Minor_ConsensusWeight": 0.2,
+          "Total_Valid_Flaws_Found": 2
+        }
+      ]
+    },
+    "cps": {
+      "Severity_Map": {
+        "Critical": 2.0,
+        "Minor": 1.0,
+        "None": 0.0
+      },
+      "Canonical_Issue_Bank": {
+        "issues": [
+          {
+            "issue_id": "F01",
+            "shared_severity": "Critical",
+            "canonical_summary": "The paper's contribution amounts to plugging known regularization ideas (surfel-like/rank-2 Gaussians, normal consistency, curvature-style orientation regularization) into an existing NoPoSplat framework, so the technical novelty is marginal.",
+            "macro_topic": "1. Novelty & Contribution - Limited Novelty"
+          },
+          {
+            "issue_id": "F02",
+            "shared_severity": "Critical",
+            "canonical_summary": "The empirical improvements over NoPoSplat are small (~2% on camera/depth/pose), and combined with the limited technical novelty this makes the overall impact of the work modest.",
+            "macro_topic": "1. Novelty & Contribution - Lack of Significance/Impact"
+          },
+          {
+            "issue_id": "F03",
+            "shared_severity": "Critical",
+            "canonical_summary": "Evaluation is restricted to indoor scene-level datasets with mostly flat surfaces, so the benefit (or possible harm) of the regularizers on high-curvature object-centric data such as Co3D or Objaverse is never tested.",
+            "macro_topic": "4. Experimental Design & Evaluation - Limited/Biased Datasets"
+          },
+          {
+            "issue_id": "F05",
+            "shared_severity": "Minor",
+            "canonical_summary": "FLARE, a closely related method, is not included in the comparisons.",
+            "macro_topic": "4. Experimental Design & Evaluation - Missing/Weak Baselines"
+          },
+          {
+            "issue_id": "F07",
+            "shared_severity": "Minor",
+            "canonical_summary": "The rendered depth from the proposed method looks blurrier / less sharp than NoPoSplat and DepthSplat, particularly around object borders, which undercuts the claimed geometric gains.",
+            "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues"
+          },
+          {
+            "issue_id": "F08",
+            "shared_severity": "Minor",
+            "canonical_summary": "It is unexplained why the large PnP + RANSAC advantage in Table 1 shrinks substantially once photometric optimization is applied.",
+            "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues"
+          },
+          {
+            "issue_id": "F09",
+            "shared_severity": "Minor",
+            "canonical_summary": "The novel-view-synthesis evidence is puzzling (2DGS beating 3DGS, Orient Loss having little individual effect yet improving quality in combination), lacks qualitative comparisons, and omits DepthSplat's NVS numbers.",
+            "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues"
+          },
+          {
+            "issue_id": "F10",
+            "shared_severity": "Minor",
+            "canonical_summary": "There are typographical errors in the manuscript, specifically around Line 210.",
+            "macro_topic": "2. Clarity & Presentation - Grammar & Typos"
+          },
+          {
+            "issue_id": "F11",
+            "shared_severity": "Minor",
+            "canonical_summary": "The normal coordinate conventions used here differ from those in MVSplat and NoPoSplat, and this discrepancy is not stated or reconciled.",
+            "macro_topic": "2. Clarity & Presentation - Unclear Math/ Notations"
+          },
+          {
+            "issue_id": "F12",
+            "shared_severity": "Minor",
+            "canonical_summary": "The paper is internally inconsistent about whether it is pose-free: the introduction claims no poses are provided while a later section refers to 'known camera extrinsics'.",
+            "macro_topic": "2. Clarity & Presentation - General writing & Clarity issues"
+          },
+          {
+            "issue_id": "F15",
+            "shared_severity": "Critical",
+            "canonical_summary": "Efficiency is never quantified: no memory usage, parameter counts, convergence speed, or wall-clock training time is reported, making the claimed stability advantage and the 24-A100 training budget impossible to assess against NoPoSplat's 8-GPU, 6-hour training.",
+            "macro_topic": "3. Applicability, Scalability & Limitations - Scalability & Complexity Concerns"
+          },
+          {
+            "issue_id": "F16",
+            "shared_severity": "Critical",
+            "canonical_summary": "The pixel-wise Gaussian design is highly redundant, and adding more input views drives GPU memory up sharply, so the multi-view scaling behaviour is a genuine concern.",
+            "macro_topic": "3. Applicability, Scalability & Limitations - Scalability & Complexity Concerns"
+          },
+          {
+            "issue_id": "F17",
+            "shared_severity": "Minor",
+            "canonical_summary": "The paper has no explicit Limitations section discussing the scope and failure modes of the method.",
+            "macro_topic": "3. Applicability, Scalability & Limitations - Lack of Discussion on Limitations"
+          },
+          {
+            "issue_id": "F18",
+            "shared_severity": "Critical",
+            "canonical_summary": "Reducing the Gaussian covariance to rank-2 sacrifices representational expressiveness, preventing the model from modeling volume, thickness, or multi-normal regions, and the downstream consequences are not analyzed.",
+            "macro_topic": "3. Applicability, Scalability & Limitations - General Applicability Issues"
+          },
+          {
+            "issue_id": "F19",
+            "shared_severity": "Minor",
+            "canonical_summary": "Behaviour under occlusions, dynamic objects, and low-texture regions is never characterized, so the operating envelope of the method remains unknown.",
+            "macro_topic": "3. Applicability, Scalability & Limitations - General Applicability Issues"
+          },
+          {
+            "issue_id": "F23",
+            "shared_severity": "Minor",
+            "canonical_summary": "The paper never justifies why the geometric losses could not be applied directly to full-rank 3DGS; if they can, the rank-2 redesign is unnecessary and its motivation collapses.",
+            "macro_topic": "6. Methodology & Theoretical Soundness - Lack of Intuition/Justification"
+          }
+        ]
+      },
+      "Reviewer_Rankings": [
+        {
+          "Reviewer_ID": "Human_4",
+          "Raw_CPS": 6.4356,
+          "ICPS": 6.4356,
+          "nCPS": 1.0,
+          "Total_Arguments": 7,
+          "Critical_Count": 3,
+          "Minor_Count": 4,
+          "Section_Breakdown": [
+            {
+              "section": "Weaknesses",
+              "n_args": 6,
+              "CPS_s": 5.4356,
+              "ICPS_s": 5.4356,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Questions",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 1.0
+        },
+        {
+          "Reviewer_ID": "Human_1",
+          "Raw_CPS": 5.2619,
+          "ICPS": 5.2619,
+          "nCPS": 1.0,
+          "Total_Arguments": 4,
+          "Critical_Count": 3,
+          "Minor_Count": 1,
+          "Section_Breakdown": [
+            {
+              "section": "Weaknesses",
+              "n_args": 3,
+              "CPS_s": 4.2619,
+              "ICPS_s": 4.2619,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Questions",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.1458
+        },
+        {
+          "Reviewer_ID": "Human_3",
+          "Raw_CPS": 5.6232,
+          "ICPS": 5.6925,
+          "nCPS": 0.9878,
+          "Total_Arguments": 5,
+          "Critical_Count": 3,
+          "Minor_Count": 2,
+          "Section_Breakdown": [
+            {
+              "section": "Strengths (may include weaknesses)",
+              "n_args": 4,
+              "CPS_s": 4.6232,
+              "ICPS_s": 4.6925,
+              "nCPS_s": 0.9852
+            },
+            {
+              "section": "Limitations",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.4087
+        },
+        {
+          "Reviewer_ID": "Human_2",
+          "Raw_CPS": 5.0616,
+          "ICPS": 5.1925,
+          "nCPS": 0.9748,
+          "Total_Arguments": 5,
+          "Critical_Count": 2,
+          "Minor_Count": 3,
+          "Section_Breakdown": [
+            {
+              "section": "Weaknesses",
+              "n_args": 4,
+              "CPS_s": 4.0616,
+              "ICPS_s": 4.1925,
+              "nCPS_s": 0.9688
+            },
+            {
+              "section": "Questions",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.0
+        },
+        {
+          "Reviewer_ID": "LLM_Reviewer",
+          "Raw_CPS": 5.3928,
+          "ICPS": 5.7619,
+          "nCPS": 0.9359,
+          "Total_Arguments": 5,
+          "Critical_Count": 2,
+          "Minor_Count": 3,
+          "Section_Breakdown": [
+            {
+              "section": "Weaknesses",
+              "n_args": 3,
+              "CPS_s": 3.1309,
+              "ICPS_s": 3.1309,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Questions",
+              "n_args": 2,
+              "CPS_s": 2.2619,
+              "ICPS_s": 2.6309,
+              "nCPS_s": 0.8597
+            }
+          ],
+          "CPS_norm": 0.241
+        }
+      ]
+    },
+    "mode": "all"
+  }
+}

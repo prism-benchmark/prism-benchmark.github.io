@@ -1,0 +1,183 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The method section is focused on the engineering implementation details. There is no new technique introduced."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "Four pre-training techniques are assembled in this draft. The underlying motivations to choose these four can be discussed with more details and analyzed with more experiments."
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The backbone model uses Mamba and Swin-Transformer. Though they are not the new contributions in the draft, the backbone and fine-tuning can be briefly described in the main method section"
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+      "text": "Title: Orochi: Versatile Biomedical Image Processor\n\nAbstract: Deep learning has emerged as a pivotal tool for accelerating research in the life sciences, with the low-level processing of biomedical images (e.g., registration, fusion, restoration, super-resolution) being one of its most critical applications. Platforms such as ImageJ (Fiji) and napari have enabled the development of customized plugins for various models. However, these plugins are typically based on models that are limited to specific tasks and datasets, making them less practical for biologists. To address this challenge, we introduce Orochi, the first application-oriented, efficient, and versatile image processor designed to overcome these limitations. Orochi is pre-trained on patches/volumes extracted from the raw data of over 100 publicly available studies using our Random Multi-scale Sampling strategy. We further propose Task-related Joint-embedding Pre-Training (TJP), which employs biomedical task-related degradation for self-supervision rather than relying on Masked Image Modelling (MIM), which performs poorly in downstream tasks such as registration. To ensure computational efficiency, we leverage Mamba's linear computational complexity and construct Multi-head Hierarchy Mamba. Additionally, we provide a three-tier fine-tuning framework (Full, Normal, and Light) and demonstrate that Orochi achieves comparable or superior performance to current state-of-the-art specialist models, even with lightweight parameter-efficient options. We hope that our study contributes to the development of an all-in-one workflow, thereby relieving biologists from the overwhelming task of selecting among numerous models.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "contradicted",
+      "calibration": "overstated",
+      "score": -2,
+      "label": "UNSUPPORTED",
+      "explanation": "The reviewer's categorical assertion that 'no new technique is introduced' is contradicted by the paper's own stated contributions, which explicitly introduce several novel techniques: Task-related Joint-embedding Pre-training (TJP) that learns interrelations among task-specific degradations rather than relying on MIM, Random Multi-scale Sampling for raw-data patch/volume extraction, a three-tier fine-tuning framework (Full/Normal/Light), and the Multi-head Hierarchy Mamba architecture. The methods section does foreground degradation designs, but that does not make the paper devoid of new techniques; the evidence directly refutes the 'no new technique' claim, and the absolute wording is overstated.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The paper's Methods section does present four degradation-based pre-training techniques (Masked, Deformed, Noisy, Low-resolution), confirming the reviewer's factual observation. However, the paper does provide some motivation for the choice of task-related degradations over MIM and acknowledges page limitations, making the critique that motivations need more detailed discussion and experiments a reasonable but not fully verifiable judgment from the text alone.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The reviewer makes a claim about the paper's architecture, and the abstract supports the Mamba component (Multi-head Hierarchy Mamba), but the evidence shows Swin-Transformer only as inspiration for hierarchical design rather than a backbone component, so calling the backbone 'Mamba and Swin-Transformer' overstates the described architecture.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The method section is focused on the engineering implementation details. There is no new technique introduced.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": -2,
+          "label": "UNSUPPORTED",
+          "explanation": "The reviewer's categorical assertion that 'no new technique is introduced' is contradicted by the paper's own stated contributions, which explicitly introduce several novel techniques: Task-related Joint-embedding Pre-training (TJP) that learns interrelations among task-specific degradations rather than relying on MIM, Random Multi-scale Sampling for raw-data patch/volume extraction, a three-tier fine-tuning framework (Full/Normal/Light), and the Multi-head Hierarchy Mamba architecture. The methods section does foreground degradation designs, but that does not make the paper devoid of new techniques; the evidence directly refutes the 'no new technique' claim, and the absolute wording is overstated.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": -2.0,
+      "best_evidence": [
+        "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": -2.0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "Four pre-training techniques are assembled in this draft. The underlying motivations to choose these four can be discussed with more details and analyzed with more experiments.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The paper's Methods section does present four degradation-based pre-training techniques (Masked, Deformed, Noisy, Low-resolution), confirming the reviewer's factual observation. However, the paper does provide some motivation for the choice of task-related degradations over MIM and acknowledges page limitations, making the critique that motivations need more detailed discussion and experiments a reasonable but not fully verifiable judgment from the text alone.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 2.0,
+      "best_evidence": [
+        "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 2.0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The backbone model uses Mamba and Swin-Transformer. Though they are not the new contributions in the draft, the backbone and fine-tuning can be briefly described in the main method section",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The reviewer makes a claim about the paper's architecture, and the abstract supports the Mamba component (Multi-head Hierarchy Mamba), but the evidence shows Swin-Transformer only as inspiration for hierarchical design rather than a backbone component, so calling the backbone 'Mamba and Swin-Transformer' overstates the described architecture.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.0,
+      "best_evidence": [
+        "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 1.0,
+          "weight": 1.0
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 3,
+    "related_works": 1,
+    "pairs_attempted": 3,
+    "pairs_completed": 3,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 3,
+      "claims_with_any_attempt": 3,
+      "claims_with_any_success": 3,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 3,
+      "claims_with_scored_evidence": 3,
+      "claims_with_decisive_evidence": 3,
+      "claims_with_supporting_evidence": 2,
+      "claims_with_contradicting_evidence": 1,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 1.0,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 1.0
+    }
+  },
+  "errors": []
+}

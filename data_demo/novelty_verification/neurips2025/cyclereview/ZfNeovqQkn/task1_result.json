@@ -1,0 +1,108 @@
+{
+  "paper": {
+    "core_task": "Learn generalizable, pixel-aligned geometrically consistent 3D Gaussians from sparse unposed images for pose estimation and novel-view depth.",
+    "contributions": [
+      {
+        "name": "A surface-normal consistency orientation loss for generalizable Gaussian splatting",
+        "author_claim_text": "we propose to minimize two additional regularization losses: (i) a depth-surface normal consistency term L_orient to align the orientations of the Gaussians with the rendered depth",
+        "description": "A regularization loss that supervises predicted Gaussian orientations by enforcing consistency between the Gaussian normal and local surface normals estimated from neighboring pixel-aligned Gaussian means, avoiding rasterization and working under self-supervision.",
+        "source_hint": "Method"
+      },
+      {
+        "name": "A pixel-alignment grid loss for pose-free generalizable splatting",
+        "author_claim_text": "a grid alignment loss L_align to ensure that the estimated Gaussians are aligned with the pixels of the provided images",
+        "description": "A projection-based loss that constrains each Gaussian center to lie on its defining pixel viewing ray, preventing geometrically degenerate splat configurations and improving PnP-based relative pose estimation.",
+        "source_hint": "Method"
+      },
+      {
+        "name": "A 2D surface-element Gaussian representation for generalizable splatting",
+        "author_claim_text": "In this work, we advocate the use of 2D Gaussians to represent the scene instead of the standard 3D Gaussians adopted by prevalent generalizable Gaussian splatting frameworks",
+        "description": "Parameterizing scene Gaussians as rank-deficient 2D disks whose null-space direction encodes the surface normal, reducing over-parametrization so self-supervised view-synthesis training yields meaningful orientations and scales.",
+        "source_hint": "Method"
+      }
+    ],
+    "key_terms": [
+      "generalizable Gaussian splatting",
+      "pixel-aligned Gaussians",
+      "2D surface elements",
+      "orientation regularization",
+      "alignment loss",
+      "surface normal consistency",
+      "self-supervised splatting",
+      "relative pose estimation",
+      "novel-view depth",
+      "TSDF mesh reconstruction",
+      "geometric consistency priors",
+      "over-parametrization"
+    ],
+    "must_have_entities": [
+      "NoPoSplat",
+      "MVSplat",
+      "DUSt3R",
+      "MASt3R",
+      "RoMA",
+      "pixelSplat",
+      "DepthSplat",
+      "CoPoNeRF",
+      "RealEstate10K",
+      "ScanNet"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "This paper proposes a new generalizable Gaussian splatting method, which is trained with a combination of view synthesis loss and two additional regularization terms.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "This paper introduces a novel generalizable Gaussian splatting method that addresses the limitations of existing approaches by incorporating geometric priors.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "existing approaches"
+        ],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "The method is based on the NoPoSplat framework and introduces two new regularization losses to improve the estimation of the 3D Gaussians.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "NoPoSplat"
+        ],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": [
+      "NoPoSplat",
+      "MVSplat",
+      "DepthSplat",
+      "DUSt3R",
+      "MASt3R",
+      "RoMA",
+      "PixelSplat",
+      "CoPoNeRF",
+      "RE10K",
+      "ScanNet",
+      "ACID",
+      "MegaDepth",
+      "Waymo",
+      "[1] CoPoNeRF: Coherent Point-NeRF for Generalizable View Synthesis",
+      "[2] PixelSplat: Generalizable View Synthesis from Sparse Views with Pixel-Alignment",
+      "[3] MVSplat: Multi-View Splatting with Depth-Aware Cost Volume",
+      "[1,2,3]",
+      "[1]",
+      "[2]",
+      "[3]"
+    ]
+  }
+}

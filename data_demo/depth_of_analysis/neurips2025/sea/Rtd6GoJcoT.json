@@ -1,0 +1,206 @@
+{
+  "paper_id": "Rtd6GoJcoT",
+  "source": "sea_neurips2025",
+  "source_format": "txt",
+  "reviews_analysis": {
+    "SEA_NEURIPS2025": [
+      {
+        "argument": "The paper introduces Orochi, a universal foundational model for biomedical image processing, addressing the limitations of existing specialist models in terms of task perspective, degradation perspective, and data perspective.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Orochi is designed to handle diverse low-level biomedical image processing tasks within a unified framework, learn generalized and robust features through task-related joint embedding pre-training, and address the high data processing costs of training and inference of multiple specialist models.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The model is built with Mamba blocks for efficiency, and a three-tier fine-tuning framework is proposed for efficient parameter tuning.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The paper also discusses the significance of low-level biomedical image processing and the limitations of current specialist models.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Orochi addresses the limitations of existing specialist models in biomedical image processing.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The use of Mamba blocks in the model architecture and the three-tier fine-tuning framework for efficient parameter tuning.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Comprehensive degradation designs used for self-supervision, including masked image degradation, deformed image degradation, noisy image degradation, and low-resolution image degradation.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Extensive use of unlabeled raw data from over 100 publicly available studies for training.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The introduction of Task-related Joint-embedding Pre-training (TJP) for cross-task learning during pre-training.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The paper lacks detailed information on the theoretical assumptions and proofs, relying on a Readme.md file for this information.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The experimental setting and details are not fully described in the main text; they are provided in the appendix.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The paper does not discuss the limitations of the work performed in a detailed manner, as mentioned in the NeurIPS paper checklist.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The error bars or other information about statistical significance are not reported, which is important for understanding the reliability of the results.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The paper does not report the compute resources required for the experiments in detail.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 1
+      },
+      {
+        "argument": "There is no discussion of the broader impacts or potential societal impacts of the work.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The paper does not describe any safeguards for responsible release of data or models that might have a high risk for misuse.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 1
+      },
+      {
+        "argument": "How does Orochi handle the limitations of specialist models in terms of task, degradation, and data perspectives?",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "What are the theoretical assumptions and proofs behind Orochi's design and performance?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "How does Orochi's performance compare to existing specialist models in terms of efficiency and effectiveness?",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "What are the potential limitations of Orochi's dataset-level, pre-training level, model-level, and post-training level designs?",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "How do the error bars or other indicators of statistical significance contribute to the understanding of Orochi's results?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "What is the total compute required for Orochi's experiments, and how does it scale with the size of the dataset?",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "How does Orochi's performance impact the broader field of biomedical image processing, and what are the potential societal implications of this advancement?",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Soundness result: 2 (fair)",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Presentation result: 3 (good)",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "Contribution result: 3 (good)",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Rating result: 4 (possibly reject, but has redeeming facets)",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Decision: Marginally below the acceptance threshold",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper introduces a novel approach to address limitations in biomedical image processing with Orochi, showing promising results.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "However, the lack of detailed theoretical analysis, experimental setup, statistical significance, compute resources, and broader impact discussion detracts from the overall quality and completeness of the submission.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The model's potential societal impacts and the need for responsible release of data and models are also not addressed.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 1
+      },
+      {
+        "argument": "These issues prevent the paper from meeting the high standards required for full acceptance.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      }
+    ]
+  },
+  "usage_stats": {
+    "prompt_tokens": 5368,
+    "completion_tokens": 3182,
+    "total_tokens": 8550
+  }
+}

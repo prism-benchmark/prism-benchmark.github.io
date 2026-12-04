@@ -1,0 +1,101 @@
+{
+  "paper": {
+    "core_task": "Self-supervised generalizable Gaussian splatting from two unposed images for geometrically consistent novel-view depth and reconstruction",
+    "contributions": [
+      {
+        "name": "A self-supervised generalizable splatting network with geometric consistency priors",
+        "author_claim_text": "We propose a novel self-supervised, generalizable splatting network that mitigates geometric inconsistencies in Gaussian splat recovery previously overlooked by the community.",
+        "description": "Trains a feed-forward network that maps two unposed images to pixel-aligned Gaussian splats using only a view-synthesis loss plus added geometric priors, so that predicted splats are structurally faithful rather than merely photometrically plausible.",
+        "source_hint": "Conclusion"
+      },
+      {
+        "name": "An orientation regularization loss aligning Gaussian normals with local surface",
+        "author_claim_text": "Defining the ideal 3D Gaussian orientations to be dominant normals of the scene surfaces (as in [18]) helps resolve structural ambiguities to enable learning of the Gaussian orientations.",
+        "description": "A rasterization-free loss that computes local surface normals from the 3D positions of neighbouring pixel-aligned Gaussians and penalises disagreement with each Gaussian orientation derived from its rank-deficient covariance null space.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "A pixel-alignment loss constraining Gaussians to their pixel viewing rays",
+        "author_claim_text": "Ensuring that the 3D Gaussians are pixel-aligned is extremely important with selfsupervision.",
+        "description": "Projects every predicted Gaussian centre through the camera intrinsics and extrinsics and penalises reprojection error to the pixel it belongs to, restoring the structural constraint that view-synthesis loss alone lacks and stabilising pose-free structure and relative pose estimation.",
+        "source_hint": "Introduction §1"
+      }
+    ],
+    "key_terms": [
+      "generalizable Gaussian splatting",
+      "2D Gaussian surface elements",
+      "pixel-aligned Gaussians",
+      "orientation regularization",
+      "surface normal consistency",
+      "grid alignment loss",
+      "pose-free relative pose estimation",
+      "self-supervised view synthesis",
+      "novel-view depth rendering",
+      "TSDF mesh reconstruction",
+      "rank-deficient Gaussian covariance"
+    ],
+    "must_have_entities": [
+      "NoPoSplat",
+      "MVSplat",
+      "pixelSplat",
+      "DepthSplat",
+      "DUSt3R",
+      "MASt3R",
+      "RoMa",
+      "CoPoNeRF",
+      "ScanNet",
+      "PnP+RANSAC",
+      "AbsRel"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "**Summary:**\nThe paper addresses the challenge of training generalizable Gaussian splatting networks for 3D scene recovery, focusing on improving the geometry of 3D Gaussian splats for novel-view synthesis.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "**Strengths:**\n- **Novel regularization techniques:** The paper introduces effective regularization terms to improve the learning of 3D Gaussian orientations and alignments, addressing a significant issue in existing generalizable splatting methods.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "**Weaknesses:**\n- **Limited novelty in architecture:** The paper's main contribution is in the regularization terms rather than in the architectural design of the network, which might not be considered highly innovative.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "low",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C4",
+        "text": "The paper makes a significant contribution to the field by proposing a novel approach to improve the geometric consistency of 3D Gaussian splats, which is a critical component for novel-view synthesis and 3D reconstruction tasks.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "results_similarity"
+      },
+      {
+        "claim_id": "C5",
+        "text": "The paper presents a well-designed study with a clear problem statement, a novel approach, and a thorough evaluation.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": []
+  }
+}

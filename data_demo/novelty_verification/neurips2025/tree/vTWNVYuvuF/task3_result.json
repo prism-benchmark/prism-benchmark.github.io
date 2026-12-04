@@ -1,0 +1,136 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The paper lacks a thorough comparison with prior work, which limits the demonstration of the novelty and broader relevance of its contributions."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The SPARKLE framework and benchmark offer a structured approach to dissecting reasoning components, which is a valuable contribution to the field."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+      "text": "Title: Beyond Accuracy: Dissecting Mathematical Reasoning for LLMs Under Reinforcement Learning\n\nAbstract: Reinforcement learning (RL) has become the dominant paradigm for improving the performance of language models on complex reasoning tasks. Despite the substantial empirical gains demonstrated by RL-based training methods like GRPO, a granular understanding of why and how RL enhances performance is still lacking. To bridge this gap, we introduce SPARKLE, a fine-grained analytic framework to dissect the effects of RL across three key dimensions: (1) plan following and execution, (2) knowledge integration, and (3) chain of subproblems. Using this framework, we gain insights beyond mere accuracy. For instance, providing models with explicit human-crafted, step-by-step plans can surprisingly degrade performance on the most challenging benchmarks, yet RL-tuned models exhibit greater robustness, experiencing markedly smaller performance drops than base or SFT models. This suggests that RL may not primarily enhance the execution of external plans but rather empower models to formulate and follow internal strategies better suited to their reasoning processes. Conversely, we observe that RL enhances models'ability to integrate provided knowledge into their reasoning process, yielding consistent gains across diverse tasks. Finally, we study whether difficult problems -- those yielding no RL signals and mixed-quality reasoning traces -- can still be effectively used for training. We introduce SparkleRL-PSS, a multi-stage RL pipeline that reuses hard problems with partial step scaffolding, guiding exploration effectively without additional data generation. Together, our findings provide a principled foundation for understanding how RL shapes model behavior, offering practical insights for building more adaptive, data-efficient, and interpretable RL pipelines for reasoning tasks. Our code, data, and checkpoints are available at: https://sparkle-reasoning.github.io/.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim asserting insufficient comparison with prior work, but the provided evidence is only the paper's abstract, which describes the SPARKLE framework and SparkleRL-PSS contributions. An abstract cannot establish whether the paper's body lacks a thorough related-work comparison, so the claim is unverifiable from the supplied text and calibration cannot be judged.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a positive reviewer claim about the paper (claim=1) and offers no independent evidentiary support (proof=0). The related work's abstract describes SPARKLE as a fine-grained analytic framework that dissects the effects of RL across three dimensions (plan following/execution, knowledge integration, chain of subproblems) to bridge the gap of lacking granular understanding, directly supporting the reviewer's characterization of a structured approach to dissecting reasoning components; the 'valuable contribution' phrasing is appropriately matched by the paper's own gap-filling positioning.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The paper lacks a thorough comparison with prior work, which limits the demonstration of the novelty and broader relevance of its contributions.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim asserting insufficient comparison with prior work, but the provided evidence is only the paper's abstract, which describes the SPARKLE framework and SparkleRL-PSS contributions. An abstract cannot establish whether the paper's body lacks a thorough related-work comparison, so the claim is unverifiable from the supplied text and calibration cannot be judged.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.0,
+      "best_evidence": [
+        "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+          "score": 0.0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The SPARKLE framework and benchmark offer a structured approach to dissecting reasoning components, which is a valuable contribution to the field.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a positive reviewer claim about the paper (claim=1) and offers no independent evidentiary support (proof=0). The related work's abstract describes SPARKLE as a fine-grained analytic framework that dissects the effects of RL across three dimensions (plan following/execution, knowledge integration, chain of subproblems) to bridge the gap of lacking granular understanding, directly supporting the reviewer's characterization of a structured approach to dissecting reasoning components; the 'valuable contribution' phrasing is appropriately matched by the paper's own gap-filling positioning.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 2.0,
+      "best_evidence": [
+        "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "a8c5f91c6ad306734187f6e85a60a4a1ffb456c3",
+          "score": 2.0,
+          "weight": 1.0
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 2,
+    "related_works": 1,
+    "pairs_attempted": 2,
+    "pairs_completed": 2,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 2,
+      "claims_with_any_attempt": 2,
+      "claims_with_any_success": 2,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 2,
+      "claims_with_scored_evidence": 2,
+      "claims_with_decisive_evidence": 1,
+      "claims_with_supporting_evidence": 1,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 0.5,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 1.0
+    }
+  },
+  "errors": []
+}

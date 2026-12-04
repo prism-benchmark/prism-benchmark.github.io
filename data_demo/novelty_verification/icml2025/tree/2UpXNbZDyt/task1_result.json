@@ -1,0 +1,105 @@
+{
+  "paper": {
+    "core_task": "Solving operator eigenvalue problems (approximating eigenvalues and eigenfunctions of differential operators) with deep learning",
+    "contributions": [
+      {
+        "name": "A spectral transformation network for operator eigenvalue problems",
+        "author_claim_text": "we propose the Spectral Transformation Network (STNet). By exploiting approximate eigenvalues and eigenvectors learned during the iterative process, STNet applies spectral transformations to the original operator",
+        "description": "A neural-network iterative solver for differential-operator eigenvalue problems that applies spectral transformations using learned approximate eigenvalues and eigenvectors, reshaping the spectrum into an equivalent problem that converges faster.",
+        "source_hint": "Introduction"
+      },
+      {
+        "name": "A deflation projection module for computing multiple eigenvalues",
+        "author_claim_text": "Concretely, we employ deflation projection to remove the subspace corresponding to already computed eigenfunctions. This not only narrows the search space but also prevents subsequent eigenfunctions from collapsing into the same subspace.",
+        "description": "A projection built from previously computed eigenvalues and eigenfunctions that removes the resolved eigensubspace from the search, preventing later eigenfunctions from collapsing onto known ones and enabling multiple distinct eigenvalues.",
+        "source_hint": "Introduction"
+      },
+      {
+        "name": "A rational-function filter transform for targeted eigenvalue convergence",
+        "author_claim_text": "our filter transform amplifies eigenvalues within the target region and suppresses those outside it, promoting rapid convergence to the desired eigenvalues.",
+        "description": "A spectral filter (rational function) that amplifies eigenvalues in a target interval and suppresses others, reshaping the spectrum so the iterative solver converges more rapidly to the desired eigenvalues without changing the eigenvectors.",
+        "source_hint": "Introduction"
+      }
+    ],
+    "key_terms": [
+      "operator eigenvalue problem",
+      "deflation projection",
+      "filter transform",
+      "spectral transformation",
+      "power method",
+      "shift-invert strategy",
+      "Rayleigh quotient",
+      "neural network eigenfunction approximation",
+      "multilayer perceptron",
+      "rational function filter"
+    ],
+    "must_have_entities": [
+      "STNet",
+      "NeuralEF",
+      "NeuralSVD",
+      "SpIN",
+      "Harmonic operator",
+      "Schrödinger oscillator equation",
+      "Fokker-Planck equation"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The paper presents a novel approach to improving the convergence of eigenvalue problems using deep learning, which is a significant contribution to the field.",
+        "stance": "novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "The related work section is also insufficient in contrasting STNet with existing methods, which reduces the clarity of its novelty and contribution to the field.",
+        "stance": "unclear",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "Additionally, the paper should include a more thorough comparison with existing methods, such as SpIN, NeuralEF, and PMNN, to clearly demonstrate the novelty and advantages of STNet.",
+        "stance": "unclear",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "SpIN",
+          "NeuralEF",
+          "PMNN"
+        ],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C4",
+        "text": "The paper makes a meaningful contribution by proposing a novel method for improving the convergence of eigenvalue problems using deep learning. The integration of deflation projection and filter transform techniques is a notable advancement in the field.",
+        "stance": "novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C5",
+        "text": "While the paper presents a novel idea with potential value, the lack of detailed methodology, insufficient experimental validation, and limited discussion of the broader implications prevent it from meeting the standards required for acceptance.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": [
+      "SpIN",
+      "NeuralEF",
+      "PMNN",
+      "STNet"
+    ]
+  }
+}

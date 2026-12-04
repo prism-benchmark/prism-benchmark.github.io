@@ -1,0 +1,456 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The paper introduces a novel approach to evaluating the learning dynamics of visual recognition models by considering the difficulty of images."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The authors create a new synthetic dataset annotated with class, attribute, and difficulty labels."
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The authors propose an adaptive testing framework that reduces evaluation time while preserving reliability. This is a practical contribution that can be used to improve the efficiency of model evaluation."
+    },
+    {
+      "review_sentence_id": "C4",
+      "text": "The idea of using synthetic images to study the learning dynamics of vision models is interesting."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "9f984b48d57a7e0704c4cb46264e9f697cf60e42",
+      "text": "Title: Language-biased image classification: evaluation based on semantic representations\n\nAbstract: Humans show language-biased image recognition for a word-embedded image, known as picture-word interference. Such interference depends on hierarchical semantic categories and reflects that human language processing highly interacts with visual processing. Similar to humans, recent artificial models jointly trained on texts and images, e.g., OpenAI CLIP, show language-biased image classification. Exploring whether the bias leads to interference similar to those observed in humans can contribute to understanding how much the model acquires hierarchical semantic representations from joint learning of language and vision. The present study introduces methodological tools from the cognitive science literature to assess the biases of artificial models. Specifically, we introduce a benchmark task to test whether words superimposed on images can distort the image classification across different category levels and, if it can, whether the perturbation is due to the shared semantic representation between language and vision. Our dataset is a set of word-embedded images and consists of a mixture of natural image datasets and hierarchical word labels with superordinate/basic category levels. Using this benchmark test, we evaluate the CLIP model. We show that presenting words distorts the image classification by the model across different category levels, but the effect does not depend on the semantic relationship between images and embedded words. This suggests that the semantic word representation in the CLIP visual processing is not shared with the image representation, although the word representation strongly dominates for word-embedded images.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "1c63817779b7650680c23888758b59ab7b976e6e",
+      "text": "Title: A Survey of Machine Learning and Computer Vision with SVM",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "cc4393995c1aa5cecd852fc1a27428058fb2c39a",
+      "text": "Title: Hierarchical Manifold Sensing with Foveation and Adaptive Partitioning of the Dataset",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "9f984b48d57a7e0704c4cb46264e9f697cf60e42",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "contradicted",
+      "calibration": "N/A",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "C1 is a reviewer claim about the paper's novelty: evaluating learning dynamics via image difficulty. The related work (9f984b48) concerns language-biased image classification and picture-word interference in CLIP, with no notion of example difficulty, easy-to-hard progression, or learning-dynamics evaluation. It therefore provides no support for the claim, and the cited evidence is off-topic rather than confirming or refining it. Since no relevant evidence exists, calibration cannot be judged.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "1c63817779b7650680c23888758b59ab7b976e6e",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a novelty claim about the reviewed paper (it asserts a novel approach to evaluating learning dynamics via image difficulty), so claim=1 and proof=0 since it states rather than supports the claim. The provided related work is a generic survey of machine learning and computer vision with SVM; it contains nothing about example difficulty, learning dynamics of modern recognition models, or such evaluation methodology, so it neither supports nor contradicts the novelty assertion. Evidence is effectively missing, making the alignment insufficient and calibration N/A.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "cc4393995c1aa5cecd852fc1a27428058fb2c39a",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "C1 is a reviewer claim about the paper's contribution (novel difficulty-based evaluation of learning dynamics), not supporting evidence. The only related-work information provided is a title ('Hierarchical Manifold Sensing with Foveation and Adaptive Partitioning of the Dataset'), with no abstract or content addressing learning dynamics or image difficulty, so neither support for nor contradiction of the novelty claim can be established.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "9f984b48d57a7e0704c4cb46264e9f697cf60e42",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim summarizing a paper contribution (a synthetic dataset labeled with class, attribute, and difficulty). The supplied related work describes a different benchmark of word-embedded images with hierarchical word labels and says nothing about attribute- or difficulty-level annotations, so it neither supports nor contradicts the claim. Evidence for the claim is absent, and without relevant evidence the strength of wording cannot be assessed.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "1c63817779b7650680c23888758b59ab7b976e6e",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The review sentence is a factual claim about the paper's contribution (creating a synthetic dataset with class, attribute, and difficulty labels), which the paper itself states. However, the provided related work is a survey on SVMs in machine learning and computer vision, which is entirely unrelated to synthetic image generation or difficulty-annotated datasets. No supporting or contradicting evidence is present in the related work to verify the claim.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "cc4393995c1aa5cecd852fc1a27428058fb2c39a",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a descriptive assertion by the reviewer about the paper's dataset contribution (a synthetic dataset labeled with class, attribute, and difficulty). It is a claim, not evidence supporting a separate claim. The supplied related work is only a title of an unrelated paper (hierarchical manifold sensing with foveation), which provides no evidence to support, partially support, or contradict the statement, so the relationship is unverifiable from the given evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "9f984b48d57a7e0704c4cb46264e9f697cf60e42",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim about the paper's adaptive testing framework (a practical efficiency contribution). The provided related work concerns language-biased image classification and CLIP's semantic representations, which is unrelated to the adaptive evaluation framework, so no supporting evidence for the claim exists in the related work.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "1c63817779b7650680c23888758b59ab7b976e6e",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The review sentence is a claim about the paper's adaptive testing framework contribution. The related work is a survey on SVM in machine learning and computer vision, which is entirely unrelated to adaptive evaluation frameworks for image classifiers. No supporting or contradicting evidence can be drawn from the related work, making the claim unverifiable against it.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "cc4393995c1aa5cecd852fc1a27428058fb2c39a",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The review sentence is a valid claim about the paper's adaptive testing framework (the paper does describe a GRE-style adaptive test that approximates full-set scores using ~25% of images), but the related work cited as evidence is a separate paper on hierarchical manifold sensing with foveation and adaptive partitioning of datasets. That unrelated title provides no evidence for or against the claim about the adaptive evaluation framework, so the claim cannot be verified against the given related-work evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "9f984b48d57a7e0704c4cb46264e9f697cf60e42",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The review sentence is a subjective positive comment on the paper's use of synthetic images to study learning dynamics. The related work concerns language-biased image classification via word-embedded natural images (picture-word interference) and evaluates CLIP's semantic representations; it neither generates synthetic images nor addresses learning dynamics. The two topics are unrelated, so no evidence is available to support, contradict, or otherwise bear on the reviewer's remark.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "1c63817779b7650680c23888758b59ab7b976e6e",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The review sentence is a vague, subjective appraisal ('interesting') of the paper's use of synthetic images to study learning dynamics. The related work is an SVM survey title with no content addressing synthetic-image-based learning dynamics, novelty, or interest in that setting. There is no evidence in the related work to support, partial, or contradict the reviewer's claim, making it unverifiable against the provided evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "cc4393995c1aa5cecd852fc1a27428058fb2c39a",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer comment about the paper (claim) but is vague and offers no evidence (not a proof). The related work provides only a title, 'Hierarchical Manifold Sensing with Foveation and Adaptive Partitioning of the Dataset,' with no substantive content, so the claim that the synthetic-image approach is 'interesting' cannot be verified, supported, or contradicted.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The paper introduces a novel approach to evaluating the learning dynamics of visual recognition models by considering the difficulty of images.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "9f984b48d57a7e0704c4cb46264e9f697cf60e42",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "C1 is a reviewer claim about the paper's novelty: evaluating learning dynamics via image difficulty. The related work (9f984b48) concerns language-biased image classification and picture-word interference in CLIP, with no notion of example difficulty, easy-to-hard progression, or learning-dynamics evaluation. It therefore provides no support for the claim, and the cited evidence is off-topic rather than confirming or refining it. Since no relevant evidence exists, calibration cannot be judged.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "1c63817779b7650680c23888758b59ab7b976e6e",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a novelty claim about the reviewed paper (it asserts a novel approach to evaluating learning dynamics via image difficulty), so claim=1 and proof=0 since it states rather than supports the claim. The provided related work is a generic survey of machine learning and computer vision with SVM; it contains nothing about example difficulty, learning dynamics of modern recognition models, or such evaluation methodology, so it neither supports nor contradicts the novelty assertion. Evidence is effectively missing, making the alignment insufficient and calibration N/A.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "cc4393995c1aa5cecd852fc1a27428058fb2c39a",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "C1 is a reviewer claim about the paper's contribution (novel difficulty-based evaluation of learning dynamics), not supporting evidence. The only related-work information provided is a title ('Hierarchical Manifold Sensing with Foveation and Adaptive Partitioning of the Dataset'), with no abstract or content addressing learning dynamics or image difficulty, so neither support for nor contradiction of the novelty claim can be established.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.6666666666666666,
+      "best_evidence": [
+        "9f984b48d57a7e0704c4cb46264e9f697cf60e42",
+        "1c63817779b7650680c23888758b59ab7b976e6e",
+        "cc4393995c1aa5cecd852fc1a27428058fb2c39a"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "9f984b48d57a7e0704c4cb46264e9f697cf60e42",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "1c63817779b7650680c23888758b59ab7b976e6e",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "cc4393995c1aa5cecd852fc1a27428058fb2c39a",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The authors create a new synthetic dataset annotated with class, attribute, and difficulty labels.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "9f984b48d57a7e0704c4cb46264e9f697cf60e42",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim summarizing a paper contribution (a synthetic dataset labeled with class, attribute, and difficulty). The supplied related work describes a different benchmark of word-embedded images with hierarchical word labels and says nothing about attribute- or difficulty-level annotations, so it neither supports nor contradicts the claim. Evidence for the claim is absent, and without relevant evidence the strength of wording cannot be assessed.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "1c63817779b7650680c23888758b59ab7b976e6e",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The review sentence is a factual claim about the paper's contribution (creating a synthetic dataset with class, attribute, and difficulty labels), which the paper itself states. However, the provided related work is a survey on SVMs in machine learning and computer vision, which is entirely unrelated to synthetic image generation or difficulty-annotated datasets. No supporting or contradicting evidence is present in the related work to verify the claim.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "cc4393995c1aa5cecd852fc1a27428058fb2c39a",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a descriptive assertion by the reviewer about the paper's dataset contribution (a synthetic dataset labeled with class, attribute, and difficulty). It is a claim, not evidence supporting a separate claim. The supplied related work is only a title of an unrelated paper (hierarchical manifold sensing with foveation), which provides no evidence to support, partially support, or contradict the statement, so the relationship is unverifiable from the given evidence.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.0,
+      "best_evidence": [
+        "9f984b48d57a7e0704c4cb46264e9f697cf60e42",
+        "1c63817779b7650680c23888758b59ab7b976e6e",
+        "cc4393995c1aa5cecd852fc1a27428058fb2c39a"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "9f984b48d57a7e0704c4cb46264e9f697cf60e42",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "1c63817779b7650680c23888758b59ab7b976e6e",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "cc4393995c1aa5cecd852fc1a27428058fb2c39a",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The authors propose an adaptive testing framework that reduces evaluation time while preserving reliability. This is a practical contribution that can be used to improve the efficiency of model evaluation.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "9f984b48d57a7e0704c4cb46264e9f697cf60e42",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim about the paper's adaptive testing framework (a practical efficiency contribution). The provided related work concerns language-biased image classification and CLIP's semantic representations, which is unrelated to the adaptive evaluation framework, so no supporting evidence for the claim exists in the related work.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "1c63817779b7650680c23888758b59ab7b976e6e",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The review sentence is a claim about the paper's adaptive testing framework contribution. The related work is a survey on SVM in machine learning and computer vision, which is entirely unrelated to adaptive evaluation frameworks for image classifiers. No supporting or contradicting evidence can be drawn from the related work, making the claim unverifiable against it.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "cc4393995c1aa5cecd852fc1a27428058fb2c39a",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The review sentence is a valid claim about the paper's adaptive testing framework (the paper does describe a GRE-style adaptive test that approximates full-set scores using ~25% of images), but the related work cited as evidence is a separate paper on hierarchical manifold sensing with foveation and adaptive partitioning of datasets. That unrelated title provides no evidence for or against the claim about the adaptive evaluation framework, so the claim cannot be verified against the given related-work evidence.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.0,
+      "best_evidence": [
+        "9f984b48d57a7e0704c4cb46264e9f697cf60e42",
+        "1c63817779b7650680c23888758b59ab7b976e6e",
+        "cc4393995c1aa5cecd852fc1a27428058fb2c39a"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "9f984b48d57a7e0704c4cb46264e9f697cf60e42",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "1c63817779b7650680c23888758b59ab7b976e6e",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "cc4393995c1aa5cecd852fc1a27428058fb2c39a",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C4",
+      "text": "The idea of using synthetic images to study the learning dynamics of vision models is interesting.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "9f984b48d57a7e0704c4cb46264e9f697cf60e42",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The review sentence is a subjective positive comment on the paper's use of synthetic images to study learning dynamics. The related work concerns language-biased image classification via word-embedded natural images (picture-word interference) and evaluates CLIP's semantic representations; it neither generates synthetic images nor addresses learning dynamics. The two topics are unrelated, so no evidence is available to support, contradict, or otherwise bear on the reviewer's remark.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "1c63817779b7650680c23888758b59ab7b976e6e",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The review sentence is a vague, subjective appraisal ('interesting') of the paper's use of synthetic images to study learning dynamics. The related work is an SVM survey title with no content addressing synthetic-image-based learning dynamics, novelty, or interest in that setting. There is no evidence in the related work to support, partial, or contradict the reviewer's claim, making it unverifiable against the provided evidence.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "cc4393995c1aa5cecd852fc1a27428058fb2c39a",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer comment about the paper (claim) but is vague and offers no evidence (not a proof). The related work provides only a title, 'Hierarchical Manifold Sensing with Foveation and Adaptive Partitioning of the Dataset,' with no substantive content, so the claim that the synthetic-image approach is 'interesting' cannot be verified, supported, or contradicted.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.0,
+      "best_evidence": [
+        "9f984b48d57a7e0704c4cb46264e9f697cf60e42",
+        "1c63817779b7650680c23888758b59ab7b976e6e",
+        "cc4393995c1aa5cecd852fc1a27428058fb2c39a"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "9f984b48d57a7e0704c4cb46264e9f697cf60e42",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "1c63817779b7650680c23888758b59ab7b976e6e",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "cc4393995c1aa5cecd852fc1a27428058fb2c39a",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 4,
+    "related_works": 3,
+    "pairs_attempted": 12,
+    "pairs_completed": 12,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 4,
+      "claims_with_any_attempt": 4,
+      "claims_with_any_success": 4,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 4,
+      "claims_with_scored_evidence": 4,
+      "claims_with_decisive_evidence": 0,
+      "claims_with_supporting_evidence": 0,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 0.0,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 3.0
+    }
+  },
+  "errors": []
+}

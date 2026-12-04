@@ -1,0 +1,711 @@
+{
+  "paper_id": "vTWNVYuvuF",
+  "micro_flaws": {
+    "micro_flaws": [
+      {
+        "flaw_id": "F01",
+        "macro_topic": "4. Experimental Design & Evaluation - Missing/Weak Baselines",
+        "core_summary": "The paper lacks an instruction-tuned (and SFT/DPO) baseline, so it cannot establish that the observed behavioral changes are attributable to RL training rather than instruction-following ability or generic additional training.",
+        "raw_arguments": {
+          "Human_3": "The paper is missing an important baseline, which is to compare to Qwen-2.5-7B-Math-Instruct. Some of the claims made in the paper about the base model may just be due to poor instruction-following capability, and it’s not clear whether the RL-trained models do better because they are better at instruction-following or because they’ve been trained with RLVF. Including an instruction-tuned baseline would help to clarify this.",
+          "Human_2": "The impact of additional training is not accounted for; comparisons to SFT would and other offline methods such as DPO would be necessary to robustly show that it is RL training specifically that reinforces these behaviours."
+        }
+      },
+      {
+        "flaw_id": "F02",
+        "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues",
+        "core_summary": "Results are reported without error bars, confidence intervals, or statistical tests, and sample sizes for key metrics such as subproblem success rate are not given, leaving the reliability of the claims unverified.",
+        "raw_arguments": {
+          "Human_3": "There are no error bars or statistical tests reported in the paper, and some of the claims are made based on very small differences that could be due just to statistical error.",
+          "LLM_Reviewer": "Sample sizes for subproblem success rate (SSR) analysis (Section 5.5) are unspecified, making it unclear whether results are robust to variability."
+        }
+      },
+      {
+        "flaw_id": "F03",
+        "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues",
+        "core_summary": "The claim that knowledge integration drives performance on harder tasks rests on difficulty-stratified results that likely contain very few high-difficulty problems, and no difficulty distribution is reported to support the interpretation.",
+        "raw_arguments": {
+          "Human_3": "“Knowledge integration is a key driver of performance on harder tasks” (line 334) → I’m not sure this conclusion is correct. It is hard to know for sure without seeing the distribution of difficulty, but based on the pass@1 rates it looks like there might be very few problems at higher difficulty levels (e.g. maybe just one at difficulty 10, and three at difficulty 9?). If so, the fact that the solve rate *looks* high might just be the result of high variance.",
+          "Human_2": "Why does performance by difficulty level have a U-shape with knowledge augmentation?"
+        }
+      },
+      {
+        "flaw_id": "F04",
+        "macro_topic": "3. Applicability, Scalability & Limitations - General Applicability Issues",
+        "core_summary": "All experiments use a single model (Qwen-2.5-Math-7B), yet the paper states its conclusions and abstract claims in general terms about RL-tuned versus base models.",
+        "raw_arguments": {
+          "Human_3": "Some of the language used in the paper is overly broad given that only a single model (Qwen-2.5-Math-7B) was used. For example, the abstract says “RL-tuned models exhibit greater robustness… than their base counterparts” (line 11), but there is only one base model examined!",
+          "LLM_Reviewer": "Experiments are conducted exclusively on Qwen-series models. While this ensures consistency, it raises questions about generalizability. How do findings hold for other architectures (e.g., LLaMA, Falcon)?"
+        }
+      },
+      {
+        "flaw_id": "F05",
+        "macro_topic": "7. Reproducibility & Open Science - Insufficient Implementation Details",
+        "core_summary": "The construction of the SPARKLE dataset is described too sparsely — the generation and verification prompts, the guarantee of subproblem correctness/solvability, and how difficulty levels are assigned are all missing.",
+        "raw_arguments": {
+          "Human_3": "Significantly more detail is required to explain how SPARKLE is constructed. For example, which prompts are used to produce the plans/knowledge/decomposition? What prompts are used for the verification agent? How do you ensure that the subproblems all have correct answers and are solvable? How do you determine difficulty level?",
+          "LLM_Reviewer": "**Subproblem Definition**: Section 5.5 notes subproblem resolution is challenging, but it is unclear whether subproblems were extracted from ground-truth solutions (Section 2.2) or inferred by the model. This ambiguity affects interpretation of results."
+        }
+      },
+      {
+        "flaw_id": "F06",
+        "macro_topic": "7. Reproducibility & Open Science - Insufficient Implementation Details",
+        "core_summary": "The \"partial solution guidance\" procedure is not specified clearly enough to be understood or reproduced: no example prompt, no rule for choosing chunk boundaries, and no positioning relative to existing reverse-curriculum methods.",
+        "raw_arguments": {
+          "Human_3": "I don’t understand how the “partial solution guidance” works. Could you please provide an example of what the prompt looks like? How do you choose the boundaries for the “chunks”? How is it different from methods for reverse curriculum training, e.g. [https://arxiv.org/pdf/2402.05808](https://arxiv.org/pdf/2402.05808) ? (Some of the details are scattered throughout the paper, e.g. where the reasoning traces come from—it would be really helpful to include a dedicated section in the appendix restating some of those things and explaining the whole procedure in more detail)."
+        }
+      },
+      {
+        "flaw_id": "F07",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Methodological Flaws",
+        "core_summary": "It is not justified why partial-solution hints should be injected through RL rather than SFT, and providing step-by-step scaffolding may undermine the self-generated-strategy goal of RL.",
+        "raw_arguments": {
+          "Human_4": "How do you justify the conduction of providing partial solutions to the RL process? Partial solutions may train models to rely on step-by-step hints, reducing autonomy—contradicting RL’s goal of fostering self-generated strategies. Why not SFT instead if you have the \"gold standard\" solution?"
+        }
+      },
+      {
+        "flaw_id": "F08",
+        "macro_topic": "4. Experimental Design & Evaluation - Limited/Biased Datasets",
+        "core_summary": "The framework treats LLM-synthesized annotations (from a single LLM) as gold-standard labels for each reasoning dimension, with no quantified inter-annotator agreement or mitigation of the resulting bias.",
+        "raw_arguments": {
+          "Human_4": "The analysis framework is contingent upon the quality of the data synthesized by this LLM. This data serves as the gold standard for each aspect of reasoning, which can be brittle and biased. How do you ensure fairness and prevent bias?",
+          "LLM_Reviewer": "The paper acknowledges reliance on human annotations (Section A.1) but does not quantify inter-annotator agreement or mitigation strategies for biases (e.g., cultural familiarity with math terminology)."
+        }
+      },
+      {
+        "flaw_id": "F09",
+        "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues",
+        "core_summary": "The provenance and granularity of the plans used as inputs are ambiguous (LLM-generated vs. human-authored, high-level vs. low-level), and no comparison against human-written plans is provided to separate input-quality effects from model effects.",
+        "raw_arguments": {
+          "Human_4": "No direct comparison between LLM-generated vs. human-generated plans leaves ambiguity on input quality’s role.",
+          "LLM_Reviewer": "**Plan Operationalization**: Section 5.3 states RL-tuned models \"perform best with high-level plans.\" However, the criteria for defining \"high-level\" vs. \"low-level\" plans are unclear. Were plans manually crafted by humans or auto-generated?"
+        }
+      },
+      {
+        "flaw_id": "F10",
+        "macro_topic": "2. Clarity & Presentation - Other Presentation Issues",
+        "core_summary": "The paper bundles two loosely connected contributions — behavioral analysis and a training recipe for hard problems — without a clear organizing rationale, making the narrative feel disjointed.",
+        "raw_arguments": {
+          "Human_2": "The dual focus of analysing reasoning behaviours and improving learning from hard problems is disjointed.",
+          "Human_4": "How do the multi-staged training experiments integrate within your Sparkle framework? They appear to involve distinct objectives being presented within a single research paper. It seems as if two experiments are combined to amass the contributions of this paper."
+        }
+      },
+      {
+        "flaw_id": "F11",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Other Methodology Issues",
+        "core_summary": "The three-axis analysis framework is incomplete: it omits important properties of reasoning such as faithfulness of the generated chains of thought.",
+        "raw_arguments": {
+          "Human_2": "The proposed framework is also not comprehensive, as it fails to account for aspects such as the faithfulness of reasoning."
+        }
+      },
+      {
+        "flaw_id": "F12",
+        "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues",
+        "core_summary": "The negative finding on subproblem decomposition is counterintuitive yet left largely unexplained — no per-subproblem solve rates or subproblem-count statistics are given, and the policy conclusion drawn from it is not clearly the only reading.",
+        "raw_arguments": {
+          "Human_2": "While the paper reveals that problem decomposition is not useful, this unintuitive result warrants further investigation, or could even motivate an approach to making better use of problem decomposition.",
+          "Human_3": "“RL tuning methodologies should prioritize high level reasoning strategies rather than detailed subproblem processing” (line 325) → couldn’t you draw the opposite conclusion, i.e. that we should include more compositional training data to improve the models’ performance on solving compositional tasks like these?"
+        }
+      },
+      {
+        "flaw_id": "F13",
+        "macro_topic": "1. Novelty & Contribution - Lack of Significance/Impact",
+        "core_summary": "The main empirical findings are argued to be largely unsurprising, which limits the expected impact of the work.",
+        "raw_arguments": {
+          "Human_2": "Though not necessarily a weakness, the findings of the paper are not particularly surprising and so their impact may be minimal."
+        }
+      },
+      {
+        "flaw_id": "F14",
+        "macro_topic": "1. Novelty & Contribution - Limited Novelty",
+        "core_summary": "The claim that SPARKLE is the first framework to jointly analyze plan-following, knowledge use, and subproblem decomposition is not substantiated against prior frameworks that study overlapping dimensions.",
+        "raw_arguments": {
+          "LLM_Reviewer": "**Insufficient Differentiation From Prior Work**: The paper claims SPARKLE is the first framework to analyze plan-following, knowledge use, and subproblem decomposition, but prior work (e.g., [6, 30, 35]) has explored overlapping dimensions. For instance, [6] dissects knowledge retrieval vs. reasoning, and [30] investigates planning in reasoning. The paper lacks a clear comparison to these frameworks, weakening its novelty claim."
+        }
+      },
+      {
+        "flaw_id": "F15",
+        "macro_topic": "5. Related work & Citations - Missing Comparisons with Prior Work",
+        "core_summary": "The results are not discussed in relation to concurrent/prior work reporting similar findings on decomposition and subproblem solving.",
+        "raw_arguments": {
+          "Human_3": "It might be interesting to discuss your results in relation to [https://arxiv.org/pdf/2410.01748v1](https://arxiv.org/pdf/2410.01748v1) which I think has some similar findings."
+        }
+      },
+      {
+        "flaw_id": "F16",
+        "macro_topic": "3. Applicability, Scalability & Limitations - Lack of Discussion on Limitations",
+        "core_summary": "Limitations are deferred to an appendix instead of being discussed in the main text.",
+        "raw_arguments": {
+          "Human_2": "Limitations are discussed in an Appendix, but should feature in the main text."
+        }
+      },
+      {
+        "flaw_id": "F17",
+        "macro_topic": "3. Applicability, Scalability & Limitations - General Applicability Issues",
+        "core_summary": "The analysis is restricted to mathematical reasoning, and it is unclear how the framework and training pipeline would transfer to textual, logical, or code-based reasoning.",
+        "raw_arguments": {
+          "LLM_Reviewer": "**Domain Specificity**: The paper focuses exclusively on mathematical reasoning. It does not address how SPARKLE’s framework or SparkleRL-PSS might perform on tasks involving textual, logical, or code-based reasoning."
+        }
+      },
+      {
+        "flaw_id": "F18",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Weak Theoretical Justification/Proofs",
+        "core_summary": "No theoretical account is offered for why RL specifically should increase plan flexibility or knowledge utilization, e.g., via known RL phenomena.",
+        "raw_arguments": {
+          "LLM_Reviewer": "**Theoretical Underpinnings**: The paper lacks theoretical justification for why RL improves plan flexibility. Is there a connection to known RL phenomena (e.g., exploration-exploitation trade-offs, reward shaping)?"
+        }
+      },
+      {
+        "flaw_id": "F19",
+        "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues",
+        "core_summary": "Only GRPO is evaluated, so it is unknown whether the observed effects are specific to that algorithm or hold for other RL methods.",
+        "raw_arguments": {
+          "LLM_Reviewer": "**Algorithmic Generality**: The paper evaluates only GRPO (a variant of PPO). Would other RL algorithms (e.g., DDPG, SAC) behave differently under SPARKLE’s analysis?"
+        }
+      },
+      {
+        "flaw_id": "F20",
+        "macro_topic": "2. Clarity & Presentation - General writing & Clarity issues",
+        "core_summary": "The argument that improved sampling efficiency alone cannot explain the observed gains is asserted without a clear explanation or a decisive experiment.",
+        "raw_arguments": {
+          "Human_3": "“Improved sampling efficiency alone cannot fully explain the observed gains” (line 267) → Why not? I didn’t understand this argument, or how the subsequent experiments disprove it."
+        }
+      },
+      {
+        "flaw_id": "F21",
+        "macro_topic": "4. Experimental Design & Evaluation - Questionable Evaluation Metrics",
+        "core_summary": "The claim that RL-tuned models show greater flexibility in following provided plans is not backed by evidence that the models actually follow those plans instead of ignoring them.",
+        "raw_arguments": {
+          "Human_3": "“RL-tuned models show greater flexibility in following different plans compared to the base model” (line 285) → how do you know they are actually following the plan rather than just ignoring it and doing their own thing?"
+        }
+      },
+      {
+        "flaw_id": "F22",
+        "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation",
+        "core_summary": "Key hyperparameter choices, such as raising the KL coefficient between training stages, are justified heuristically with no ablation or sweep.",
+        "raw_arguments": {
+          "LLM_Reviewer": "Hyperparameter tuning (e.g., KL loss coefficient increase in Stage 2) is justified heuristically without ablation studies or validation."
+        }
+      },
+      {
+        "flaw_id": "F23",
+        "macro_topic": "2. Clarity & Presentation - Grammar & Typos",
+        "core_summary": "There are typographical errors in the text.",
+        "raw_arguments": {
+          "Human_1": "difficulty -> difficult"
+        }
+      },
+      {
+        "flaw_id": "F24",
+        "macro_topic": "2. Clarity & Presentation - Poor Figures/Tables Quality",
+        "core_summary": "Figure presentation has several defects: Figure 6 is never labeled in the text, its caption has a wording error and does not state which benchmark the results cover, and Figures 3–5 lack an aggregated \"all\" group.",
+        "raw_arguments": {
+          "Human_1": "Figure 6 isn't labelled as \"Figure 6\" anywhere",
+          "Human_3": "Are the results reported in Figure 6 over the entire SPARKLE benchmark? It would be helpful to be more clear about this in the captions and text."
+        }
+      },
+      {
+        "flaw_id": "F25",
+        "macro_topic": "2. Clarity & Presentation - Other Presentation Issues",
+        "core_summary": "The ordering of the results subsections (6.5, 6.6) separates the difficulty-stratified analysis from the plan/knowledge results it explains.",
+        "raw_arguments": {
+          "Human_1": "I wonder if 6.6 could be moved up to be right after 6.4, since it's about how 6.3/6.4 vary with difficulty? Possibly 6.5 could fit well right after 6.3, since it's a bit of a look in detail into how things break down when solving human-provided problems."
+        }
+      },
+      {
+        "flaw_id": "F26",
+        "macro_topic": "1. Novelty & Contribution - Lack of Significance/Impact",
+        "core_summary": "The practical motivation for training on hard problems with scaffolded hints is under-argued; it is unclear in which settings the Hard-Augmented result is useful.",
+        "raw_arguments": {
+          "Human_1": "On my minor weakness about the Hard-Augmented results, it'd be helpful to hear a bit more of what kind of settings motivate this, or where you see this result being useful?"
+        }
+      }
+    ]
+  },
+  "evaluations": {
+    "evaluations": {
+      "F01": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F02": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F03": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F04": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F05": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F06": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F07": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F08": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F09": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F10": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F11": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F12": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F13": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F14": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F15": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F16": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F17": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F18": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F19": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F20": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F21": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F22": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F23": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F24": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F25": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F26": {
+        "is_valid": true,
+        "severity": "Minor"
+      }
+    }
+  },
+  "metrics_report": {
+    "cfi": {
+      "Severity_Points": {
+        "Critical": 2.0,
+        "Minor": 1.0,
+        "None": 0.0
+      },
+      "Flaw_Weights_Summary": {
+        "F05": {
+          "weight": 0.4,
+          "severity": "Minor",
+          "consensus_count": 2
+        },
+        "F06": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F07": {
+          "weight": 0.2,
+          "severity": "Critical",
+          "consensus_count": 1
+        },
+        "F09": {
+          "weight": 0.4,
+          "severity": "Minor",
+          "consensus_count": 2
+        },
+        "F10": {
+          "weight": 0.4,
+          "severity": "Minor",
+          "consensus_count": 2
+        },
+        "F12": {
+          "weight": 0.4,
+          "severity": "Critical",
+          "consensus_count": 2
+        },
+        "F15": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F16": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F19": {
+          "weight": 0.2,
+          "severity": "Critical",
+          "consensus_count": 1
+        },
+        "F20": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F21": {
+          "weight": 0.2,
+          "severity": "Critical",
+          "consensus_count": 1
+        },
+        "F23": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F25": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F26": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        }
+      },
+      "Ground_Truth_Summary": {
+        "Total_Valid_Flaws": 14,
+        "Total_Critical_Flaws": 4,
+        "Total_Minor_Flaws": 10,
+        "Total_Critical_ConsensusWeight": 1.0,
+        "Total_Minor_ConsensusWeight": 2.6
+      },
+      "Reviewer_Rankings": [
+        {
+          "Reviewer_ID": "Human_3",
+          "Critical_Recall": 0.5,
+          "Minor_Recall": 0.4,
+          "Critical_Recall_ConsensusWeighted": 0.6,
+          "Minor_Recall_ConsensusWeighted": 0.3846,
+          "Detected_Critical_Flaws": 2,
+          "Detected_Minor_Flaws": 4,
+          "Detected_Critical_ConsensusWeight": 0.6,
+          "Detected_Minor_ConsensusWeight": 1.0,
+          "Total_Valid_Flaws_Found": 6
+        },
+        {
+          "Reviewer_ID": "Human_2",
+          "Critical_Recall": 0.25,
+          "Minor_Recall": 0.2,
+          "Critical_Recall_ConsensusWeighted": 0.4,
+          "Minor_Recall_ConsensusWeighted": 0.2308,
+          "Detected_Critical_Flaws": 1,
+          "Detected_Minor_Flaws": 2,
+          "Detected_Critical_ConsensusWeight": 0.4,
+          "Detected_Minor_ConsensusWeight": 0.6,
+          "Total_Valid_Flaws_Found": 3
+        },
+        {
+          "Reviewer_ID": "LLM_Reviewer",
+          "Critical_Recall": 0.25,
+          "Minor_Recall": 0.2,
+          "Critical_Recall_ConsensusWeighted": 0.2,
+          "Minor_Recall_ConsensusWeighted": 0.3077,
+          "Detected_Critical_Flaws": 1,
+          "Detected_Minor_Flaws": 2,
+          "Detected_Critical_ConsensusWeight": 0.2,
+          "Detected_Minor_ConsensusWeight": 0.8,
+          "Total_Valid_Flaws_Found": 3
+        },
+        {
+          "Reviewer_ID": "Human_4",
+          "Critical_Recall": 0.25,
+          "Minor_Recall": 0.2,
+          "Critical_Recall_ConsensusWeighted": 0.2,
+          "Minor_Recall_ConsensusWeighted": 0.3077,
+          "Detected_Critical_Flaws": 1,
+          "Detected_Minor_Flaws": 2,
+          "Detected_Critical_ConsensusWeight": 0.2,
+          "Detected_Minor_ConsensusWeight": 0.8,
+          "Total_Valid_Flaws_Found": 3
+        },
+        {
+          "Reviewer_ID": "Human_1",
+          "Critical_Recall": 0.0,
+          "Minor_Recall": 0.3,
+          "Critical_Recall_ConsensusWeighted": 0.0,
+          "Minor_Recall_ConsensusWeighted": 0.2308,
+          "Detected_Critical_Flaws": 0,
+          "Detected_Minor_Flaws": 3,
+          "Detected_Critical_ConsensusWeight": 0,
+          "Detected_Minor_ConsensusWeight": 0.6,
+          "Total_Valid_Flaws_Found": 3
+        }
+      ]
+    },
+    "cps": {
+      "Severity_Map": {
+        "Critical": 2.0,
+        "Minor": 1.0,
+        "None": 0.0
+      },
+      "Canonical_Issue_Bank": {
+        "issues": [
+          {
+            "issue_id": "F05",
+            "shared_severity": "Minor",
+            "canonical_summary": "The construction of the SPARKLE dataset is described too sparsely — the generation and verification prompts, the guarantee of subproblem correctness/solvability, and how difficulty levels are assigned are all missing.",
+            "macro_topic": "7. Reproducibility & Open Science - Insufficient Implementation Details"
+          },
+          {
+            "issue_id": "F06",
+            "shared_severity": "Minor",
+            "canonical_summary": "The \"partial solution guidance\" procedure is not specified clearly enough to be understood or reproduced: no example prompt, no rule for choosing chunk boundaries, and no positioning relative to existing reverse-curriculum methods.",
+            "macro_topic": "7. Reproducibility & Open Science - Insufficient Implementation Details"
+          },
+          {
+            "issue_id": "F07",
+            "shared_severity": "Critical",
+            "canonical_summary": "It is not justified why partial-solution hints should be injected through RL rather than SFT, and providing step-by-step scaffolding may undermine the self-generated-strategy goal of RL.",
+            "macro_topic": "6. Methodology & Theoretical Soundness - Methodological Flaws"
+          },
+          {
+            "issue_id": "F09",
+            "shared_severity": "Minor",
+            "canonical_summary": "The provenance and granularity of the plans used as inputs are ambiguous (LLM-generated vs. human-authored, high-level vs. low-level), and no comparison against human-written plans is provided to separate input-quality effects from model effects.",
+            "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues"
+          },
+          {
+            "issue_id": "F10",
+            "shared_severity": "Minor",
+            "canonical_summary": "The paper bundles two loosely connected contributions — behavioral analysis and a training recipe for hard problems — without a clear organizing rationale, making the narrative feel disjointed.",
+            "macro_topic": "2. Clarity & Presentation - Other Presentation Issues"
+          },
+          {
+            "issue_id": "F12",
+            "shared_severity": "Critical",
+            "canonical_summary": "The negative finding on subproblem decomposition is counterintuitive yet left largely unexplained — no per-subproblem solve rates or subproblem-count statistics are given, and the policy conclusion drawn from it is not clearly the only reading.",
+            "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues"
+          },
+          {
+            "issue_id": "F15",
+            "shared_severity": "Minor",
+            "canonical_summary": "The results are not discussed in relation to concurrent/prior work reporting similar findings on decomposition and subproblem solving.",
+            "macro_topic": "5. Related work & Citations - Missing Comparisons with Prior Work"
+          },
+          {
+            "issue_id": "F16",
+            "shared_severity": "Minor",
+            "canonical_summary": "Limitations are deferred to an appendix instead of being discussed in the main text.",
+            "macro_topic": "3. Applicability, Scalability & Limitations - Lack of Discussion on Limitations"
+          },
+          {
+            "issue_id": "F19",
+            "shared_severity": "Critical",
+            "canonical_summary": "Only GRPO is evaluated, so it is unknown whether the observed effects are specific to that algorithm or hold for other RL methods.",
+            "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues"
+          },
+          {
+            "issue_id": "F20",
+            "shared_severity": "Minor",
+            "canonical_summary": "The argument that improved sampling efficiency alone cannot explain the observed gains is asserted without a clear explanation or a decisive experiment.",
+            "macro_topic": "2. Clarity & Presentation - General writing & Clarity issues"
+          },
+          {
+            "issue_id": "F21",
+            "shared_severity": "Critical",
+            "canonical_summary": "The claim that RL-tuned models show greater flexibility in following provided plans is not backed by evidence that the models actually follow those plans instead of ignoring them.",
+            "macro_topic": "4. Experimental Design & Evaluation - Questionable Evaluation Metrics"
+          },
+          {
+            "issue_id": "F23",
+            "shared_severity": "Minor",
+            "canonical_summary": "There are typographical errors in the text.",
+            "macro_topic": "2. Clarity & Presentation - Grammar & Typos"
+          },
+          {
+            "issue_id": "F25",
+            "shared_severity": "Minor",
+            "canonical_summary": "The ordering of the results subsections (6.5, 6.6) separates the difficulty-stratified analysis from the plan/knowledge results it explains.",
+            "macro_topic": "2. Clarity & Presentation - Other Presentation Issues"
+          },
+          {
+            "issue_id": "F26",
+            "shared_severity": "Minor",
+            "canonical_summary": "The practical motivation for training on hard problems with scaffolded hints is under-argued; it is unclear in which settings the Hard-Augmented result is useful.",
+            "macro_topic": "1. Novelty & Contribution - Lack of Significance/Impact"
+          }
+        ]
+      },
+      "Reviewer_Rankings": [
+        {
+          "Reviewer_ID": "Human_1",
+          "Raw_CPS": 4.2619,
+          "ICPS": 4.2619,
+          "nCPS": 1.0,
+          "Total_Arguments": 4,
+          "Critical_Count": 1,
+          "Minor_Count": 3,
+          "Section_Breakdown": [
+            {
+              "section": "Weaknesses",
+              "n_args": 2,
+              "CPS_s": 1.6309,
+              "ICPS_s": 1.6309,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Questions",
+              "n_args": 2,
+              "CPS_s": 2.6309,
+              "ICPS_s": 2.6309,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.1098
+        },
+        {
+          "Reviewer_ID": "LLM_Reviewer",
+          "Raw_CPS": 4.1309,
+          "ICPS": 4.1309,
+          "nCPS": 1.0,
+          "Total_Arguments": 4,
+          "Critical_Count": 1,
+          "Minor_Count": 3,
+          "Section_Breakdown": [
+            {
+              "section": "Weaknesses",
+              "n_args": 3,
+              "CPS_s": 2.1309,
+              "ICPS_s": 2.1309,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Limitations Not Addressed By The Authors",
+              "n_args": 1,
+              "CPS_s": 2.0,
+              "ICPS_s": 2.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.0
+        },
+        {
+          "Reviewer_ID": "Human_4",
+          "Raw_CPS": 4.8928,
+          "ICPS": 5.2619,
+          "nCPS": 0.9299,
+          "Total_Arguments": 4,
+          "Critical_Count": 2,
+          "Minor_Count": 2,
+          "Section_Breakdown": [
+            {
+              "section": "Weaknesses",
+              "n_args": 2,
+              "CPS_s": 2.6309,
+              "ICPS_s": 2.6309,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Questions",
+              "n_args": 2,
+              "CPS_s": 2.2619,
+              "ICPS_s": 2.6309,
+              "nCPS_s": 0.8597
+            }
+          ],
+          "CPS_norm": 0.6389
+        },
+        {
+          "Reviewer_ID": "Human_3",
+          "Raw_CPS": 5.3235,
+          "ICPS": 5.8235,
+          "nCPS": 0.9141,
+          "Total_Arguments": 6,
+          "Critical_Count": 2,
+          "Minor_Count": 4,
+          "Section_Breakdown": [
+            {
+              "section": "Questions",
+              "n_args": 4,
+              "CPS_s": 3.6925,
+              "ICPS_s": 4.1925,
+              "nCPS_s": 0.8807
+            },
+            {
+              "section": "Weaknesses",
+              "n_args": 2,
+              "CPS_s": 1.6309,
+              "ICPS_s": 1.6309,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 1.0
+        },
+        {
+          "Reviewer_ID": "Human_2",
+          "Raw_CPS": 4.6925,
+          "ICPS": 5.1925,
+          "nCPS": 0.9037,
+          "Total_Arguments": 5,
+          "Critical_Count": 2,
+          "Minor_Count": 3,
+          "Section_Breakdown": [
+            {
+              "section": "Weaknesses",
+              "n_args": 4,
+              "CPS_s": 3.6925,
+              "ICPS_s": 4.1925,
+              "nCPS_s": 0.8807
+            },
+            {
+              "section": "Limitations",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.4709
+        }
+      ]
+    },
+    "mode": "all"
+  }
+}

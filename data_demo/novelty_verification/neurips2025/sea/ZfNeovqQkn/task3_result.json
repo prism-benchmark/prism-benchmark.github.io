@@ -1,0 +1,557 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "**Summary:**\nThe paper addresses the challenge of training generalizable Gaussian splatting networks for 3D scene recovery, focusing on improving the geometry of 3D Gaussian splats for novel-view synthesis."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "**Strengths:**\n- **Novel regularization techniques:** The paper introduces effective regularization terms to improve the learning of 3D Gaussian orientations and alignments, addressing a significant issue in existing generalizable splatting methods."
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "**Weaknesses:**\n- **Limited novelty in architecture:** The paper's main contribution is in the regularization terms rather than in the architectural design of the network, which might not be considered highly innovative."
+    },
+    {
+      "review_sentence_id": "C4",
+      "text": "The paper makes a significant contribution to the field by proposing a novel approach to improve the geometric consistency of 3D Gaussian splats, which is a critical component for novel-view synthesis and 3D reconstruction tasks."
+    },
+    {
+      "review_sentence_id": "C5",
+      "text": "The paper presents a well-designed study with a clear problem statement, a novel approach, and a thorough evaluation."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+      "text": "Title: G3Splat: Geometrically Consistent Generalizable Gaussian Splatting\n\nAbstract: 3D Gaussians have become a powerful scene representation for real-time splatting and high-quality novel-view synthesis. This has motivated generalizable splatting -- methods that adapt feed-forward geometry prediction networks to produce per-pixel Gaussians from a set of images. However, most generalizable splatting pipelines are supervised primarily through a view-synthesis loss to predict Gaussian orientation, anisotropic scale, opacity, and appearance in addition to their locations. We show that this learning objective is under-constrained. Models trained with view synthesis alone produce splats whose orientations and scales have no geometric connotation. The result is that, while producing decent view-synthesis performance, nearly all generalizable splatting methods produce geometrically inaccurate and misaligned Gaussians. We introduce G3Splat, a geometry-consistent generalizable splatting framework that addresses these degeneracies through differentiable geometric priors on the predicted 3D Gaussians, making the learning problem well-posed. These priors encourage the per-pixel splats to remain on their viewing rays and to orient themselves in accordance with local surfaces. Our priors are architecture-agnostic and can be incorporated into any previously studied geometric backbone for generalizable splatting, as well as different scene representations. We test G3Splat with both DUSt3R-style and VGGT-style backbones to predict pixel-aligned full-rank 3DGS as well as surfel-like 2DGS. Trained on RE10K, G3Splat produces Gaussian splats with significantly higher geometric fidelity than baselines, providing state-of-the-art novel-view depth, mesh reconstruction, and relative pose estimation performance while preserving novel-view synthesis quality, as evaluated on datasets such as ACID and ScanNet. Code and pretrained models are released on our project page.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+      "text": "Title: SelfSplat: Pose-Free and 3D Prior-Free Generalizable 3D Gaussian Splatting\n\nAbstract: We propose SelfSplat, a novel 3D Gaussian Splatting model designed to perform pose-free and 3D prior-free generalizable 3D reconstruction from unposed multi-view images. These settings are inherently ill-posed due to the lack of ground-truth data, learned geometric information, and the need to achieve accurate 3D reconstruction without finetuning, making it difficult for conventional methods to achieve high-quality results. Our model addresses these challenges by effectively integrating explicit 3D representations with self-supervised depth and pose estimation techniques, resulting in reciprocal improvements in both pose accuracy and 3D reconstruction quality. Furthermore, we incorporate a matching-aware pose estimation network and a depth refinement module to enhance geometry consistency across views, ensuring more accurate and stable 3D reconstructions. To present the performance of our method, we evaluated it on large-scale real-world datasets, including RealEstate10K, ACID, and DL3DV. SelfSplat achieves superior results over previous state-of-the-art methods in both appearance and geometry quality, also demonstrates strong cross-dataset generalization capabilities. Extensive ablation studies and analysis also validate the effectiveness of our proposed methods. Code and pretrained models are available at https://gynjn.github.io/selfsplat/.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+      "text": "Title: MeshSplat: Generalizable Sparse-View Surface Reconstruction via Gaussian Splatting\n\nAbstract: Surface reconstruction has been widely studied in computer vision and graphics. However, existing surface reconstruction works struggle to recover accurate scene geometry when the input views are extremely sparse. To address this issue, we propose MeshSplat, a generalizable sparse-view surface reconstruction framework via Gaussian Splatting. Our key idea is to leverage 2DGS as a bridge, which connects novel view synthesis to learned geometric priors and then transfers these priors to achieve surface reconstruction. Specifically, we incorporate a feed-forward network to predict per-view pixel-aligned 2DGS, which enables the network to synthesize novel view images and thus eliminates the need for direct 3D ground-truth supervision. To improve the accuracy of 2DGS position and orientation prediction, we propose a Weighted Chamfer Distance Loss to regularize the depth maps, especially in overlapping areas of input views, and also a normal prediction network to align the orientation of 2DGS with normal vectors predicted by a monocular normal estimator. Extensive experiments validate the effectiveness of our proposed improvement, demonstrating that our method achieves state-of-the-art performance in generalizable sparse-view mesh reconstruction tasks.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a reviewer's summary of the paper's scope, not supporting evidence, so it is a claim (1) without proof (0). The G3Splat abstract directly supports it: it states the paper tackles generalizable splatting networks whose view-synthesis-only training is under-constrained, and that the proposed method improves the geometric fidelity of the predicted splats (orientations, scales, alignment to local surfaces) while preserving novel-view synthesis quality. The reviewer's modest phrasing ('addresses the challenge... focusing on improving the geometry') matches the evidence without overclaiming.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a descriptive summary claim stating that the paper targets training generalizable Gaussian splatting networks for 3D scene recovery with emphasis on improving splat geometry for novel-view synthesis. The related work (SelfSplat) corroborates this framing: it describes the same ill-posed pose-free, self-supervised generalizable splatting setting and motivates geometric-consistency improvements in depth/pose estimation, consistent with the reviewed paper's stated focus on geometrically faithful Gaussians. The reviewer's restrained wording matches the evidence, so calibration is accurate.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "C1 is a neutral descriptive summary of the paper's focus (generalizable Gaussian splatting for 3D scene recovery, improving the geometry of 3D Gaussian splats for novel-view synthesis). It is a claim about the paper, not itself evidence (proof=0). The MeshSplat related work sits in the same domain—generalizable splatting via pixel-aligned 2D Gaussians that enable novel-view synthesis plus geometry/normal-aware surface reconstruction—so the summary's framing is supported. The language is measured and matches the evidence, so it is neither overstated nor understated.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+      "classification": {
+        "claim": 1,
+        "proof": 1
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The review sentence asserts the paper contributes effective regularization on Gaussian orientation and alignment. The related work abstract directly confirms this: G3Splat introduces differentiable geometric priors that keep splats on their viewing rays and orient them to local surfaces (architecture-agnostic), and reports significantly higher geometric fidelity. The reviewer's characterization of the contribution as novel and effective regularization terms matches the abstract's own description, so the strength of language is proportionate to the stated evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer strength claim about the paper under review (novel regularization for Gaussian orientation/alignment). The provided related-work evidence is the abstract of SelfSplat, a separate method, which neither describes nor validates the reviewed paper's proposed priors; it only confirms that pose-free, prior-free generalizable splatting is an active area. No evidence in the given text bears on whether the reviewed paper's regularization terms are effective, so support cannot be established and calibration is not judgeable.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The reviewer's claim is directly supported by the paper's abstract: the paper proposes a Weighted Chamfer Distance Loss to regularize depth maps and a normal-prediction network to align the orientation of pixel-aligned 2D Gaussians with monocular normal estimates, i.e. regularization terms that improve learning of Gaussian orientations and alignments. The abstract's statement that 'extensive experiments validate the effectiveness' matches the reviewer's wording of 'effective' regularization, and the framing of a significant problem in existing sparse-view methods is consistent with the stated motivation that existing works struggle to recover accurate geometry from extremely sparse views. The only minor imprecision is the reviewer's use of '3D Gaussian' where the paper's representation is 2D Gaussians (2DGS) in 3D space, which does not undermine the substance of the claim.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a reviewer claim about the paper (not evidence for another claim). The paper's own abstract states its geometric priors are architecture-agnostic and can be incorporated into any previously studied backbone, and it builds on NoPoSplat/DUSt3R-style backbones, directly supporting the claim that the main contribution is regularization rather than architectural design. The reviewer's hedged phrasing ('might not be considered highly innovative') matches the level of support, so the calibration is accurate.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim about the reviewed paper's limited architectural novelty, but the provided related-work evidence describes SelfSplat's architecture and does not establish what the reviewed paper's main contribution is, so the claim cannot be verified from this evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "N/A",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The sentence is a reviewer claim about the paper under review (novelty lies in regularization rather than architecture), with no supporting evidence offered in the sentence itself. The retrieved related work (MeshSplat) only shows that a comparable generalizable splatting method also centers its contribution on regularization losses/priors (Weighted Chamfer Distance Loss, monocular normal alignment) on top of a feed-forward 2DGS backbone; this is consistent with the idea that such work innovates in priors rather than architecture, but it does not verify anything about the reviewed paper's actual contribution split, so support is indirect and inconclusive.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The reviewer claim states the paper proposes a novel approach improving the geometric consistency of 3D Gaussian splats, critical for novel-view synthesis and 3D reconstruction. This aligns with G3Splat, which introduces a geometry-consistent generalizable splatting framework whose differentiable geometric priors make the under-constrained view-synthesis learning well-posed, encouraging per-pixel splats to stay on viewing rays and align with local surfaces, and yields state-of-the-art novel-view depth, mesh reconstruction, and relative pose estimation while preserving synthesis quality. The strength of 'significant contribution' and 'novel approach' is well-calibrated to these results, and the sentence is a claim rather than evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "C4 is a reviewer claim about the paper under review (not itself evidence). The paper's own text substantiates it: it introduces geometric-consistency priors (orientation-as-normal, pixel alignment, local-neighborhood consistency) for generalizable splatting on NoPoSplat, claims plausible scene geometry enabling accurate virtual depth rendering and TSDF mesh fusion, and reports state-of-the-art results in novel-view synthesis, relative pose estimation, and zero-shot ScanNet reconstruction. The related-work abstract (SelfSplat) independently emphasizes geometric consistency across views as key to stable reconstruction, supporting the claim that geometric consistency is a critical component of NVS and 3D reconstruction. No contradiction; the strength of language ('significant contribution', 'critical component') matches the reported evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a generic positive claim about the paper's significance and novelty regarding geometric consistency of 3D Gaussian splats, but it cites no evidence from the paper itself. The related work (MeshSplat) also targets geometric consistency of pixel-aligned 2DGS and surface reconstruction, which neither confirms the paper's claimed contribution nor its significance; it is at most loosely topical. With no verifiable support, the claim is too vague to assess and calibration cannot be judged.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C5",
+      "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a global, generic positive verdict ('well-designed', 'novel', 'thorough') rather than a specific, checkable claim about the paper, and it offers no evidence of its own. The related work text (the paper's abstract) does describe a clear problem statement (view-synthesis loss is under-constrained), a proposed framework (G3Splat with differentiable geometric priors), and evaluations on RE10K, ACID and ScanNet, which is broadly consistent with the sentence, but it is the paper's self-description and cannot substantiate vague quality judgments such as 'well-designed' or 'thorough'. With no concrete referent or supporting proof, alignment cannot be determined and calibration is not judgeable.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C5",
+      "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a generic, unspecific endorsement of the paper (good design, clear problem statement, novelty, thorough evaluation) with no concrete evidence attached. The related work is an unrelated paper (SelfSplat) whose abstract says nothing about the reviewed paper's problem statement, novelty, or evaluation quality, so it cannot confirm or contradict the claim. Too vague and unsupported to assess alignment or calibration.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C5",
+      "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "accurate",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The sentence is a reviewer claim of praise about the paper (MeshSplat), not evidence. The abstract does support a clear problem statement (sparse-view surface reconstruction with existing methods struggling on very few views), a proposed approach framed as novel (2DGS as a bridge, weighted Chamfer distance loss, normal prediction network), and a claim of extensive experiments. However, the reviewer's judgments that the study is 'well-designed' and the evaluation is 'thorough' are subjective quality assessments that the abstract alone does not conclusively verify, so support is partial rather than full. The reviewer's moderate strength of language is roughly commensurate with the available evidence, so calibration is accurate.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "**Summary:**\nThe paper addresses the challenge of training generalizable Gaussian splatting networks for 3D scene recovery, focusing on improving the geometry of 3D Gaussian splats for novel-view synthesis.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a reviewer's summary of the paper's scope, not supporting evidence, so it is a claim (1) without proof (0). The G3Splat abstract directly supports it: it states the paper tackles generalizable splatting networks whose view-synthesis-only training is under-constrained, and that the proposed method improves the geometric fidelity of the predicted splats (orientations, scales, alignment to local surfaces) while preserving novel-view synthesis quality. The reviewer's modest phrasing ('addresses the challenge... focusing on improving the geometry') matches the evidence without overclaiming.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a descriptive summary claim stating that the paper targets training generalizable Gaussian splatting networks for 3D scene recovery with emphasis on improving splat geometry for novel-view synthesis. The related work (SelfSplat) corroborates this framing: it describes the same ill-posed pose-free, self-supervised generalizable splatting setting and motivates geometric-consistency improvements in depth/pose estimation, consistent with the reviewed paper's stated focus on geometrically faithful Gaussians. The reviewer's restrained wording matches the evidence, so calibration is accurate.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "C1 is a neutral descriptive summary of the paper's focus (generalizable Gaussian splatting for 3D scene recovery, improving the geometry of 3D Gaussian splats for novel-view synthesis). It is a claim about the paper, not itself evidence (proof=0). The MeshSplat related work sits in the same domain—generalizable splatting via pixel-aligned 2D Gaussians that enable novel-view synthesis plus geometry/normal-aware surface reconstruction—so the summary's framing is supported. The language is measured and matches the evidence, so it is neither overstated nor understated.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 2.0,
+      "best_evidence": [
+        "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+        "dd1a1cfeedd186fd9494569073352e8e831657cd",
+        "439fd64f97ed3c33f0de95c80aa775fffe5b4fad"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+          "score": 2.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "**Strengths:**\n- **Novel regularization techniques:** The paper introduces effective regularization terms to improve the learning of 3D Gaussian orientations and alignments, addressing a significant issue in existing generalizable splatting methods.",
+      "classification": {
+        "claim": 1,
+        "proof": 1
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The review sentence asserts the paper contributes effective regularization on Gaussian orientation and alignment. The related work abstract directly confirms this: G3Splat introduces differentiable geometric priors that keep splats on their viewing rays and orient them to local surfaces (architecture-agnostic), and reports significantly higher geometric fidelity. The reviewer's characterization of the contribution as novel and effective regularization terms matches the abstract's own description, so the strength of language is proportionate to the stated evidence.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer strength claim about the paper under review (novel regularization for Gaussian orientation/alignment). The provided related-work evidence is the abstract of SelfSplat, a separate method, which neither describes nor validates the reviewed paper's proposed priors; it only confirms that pose-free, prior-free generalizable splatting is an active area. No evidence in the given text bears on whether the reviewed paper's regularization terms are effective, so support cannot be established and calibration is not judgeable.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The reviewer's claim is directly supported by the paper's abstract: the paper proposes a Weighted Chamfer Distance Loss to regularize depth maps and a normal-prediction network to align the orientation of pixel-aligned 2D Gaussians with monocular normal estimates, i.e. regularization terms that improve learning of Gaussian orientations and alignments. The abstract's statement that 'extensive experiments validate the effectiveness' matches the reviewer's wording of 'effective' regularization, and the framing of a significant problem in existing sparse-view methods is consistent with the stated motivation that existing works struggle to recover accurate geometry from extremely sparse views. The only minor imprecision is the reviewer's use of '3D Gaussian' where the paper's representation is 2D Gaussians (2DGS) in 3D space, which does not undermine the substance of the claim.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.3333333333333333,
+      "best_evidence": [
+        "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+        "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+        "dd1a1cfeedd186fd9494569073352e8e831657cd"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "**Weaknesses:**\n- **Limited novelty in architecture:** The paper's main contribution is in the regularization terms rather than in the architectural design of the network, which might not be considered highly innovative.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a reviewer claim about the paper (not evidence for another claim). The paper's own abstract states its geometric priors are architecture-agnostic and can be incorporated into any previously studied backbone, and it builds on NoPoSplat/DUSt3R-style backbones, directly supporting the claim that the main contribution is regularization rather than architectural design. The reviewer's hedged phrasing ('might not be considered highly innovative') matches the level of support, so the calibration is accurate.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim about the reviewed paper's limited architectural novelty, but the provided related-work evidence describes SelfSplat's architecture and does not establish what the reviewed paper's main contribution is, so the claim cannot be verified from this evidence.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The sentence is a reviewer claim about the paper under review (novelty lies in regularization rather than architecture), with no supporting evidence offered in the sentence itself. The retrieved related work (MeshSplat) only shows that a comparable generalizable splatting method also centers its contribution on regularization losses/priors (Weighted Chamfer Distance Loss, monocular normal alignment) on top of a feed-forward 2DGS backbone; this is consistent with the idea that such work innovates in priors rather than architecture, but it does not verify anything about the reviewed paper's actual contribution split, so support is indirect and inconclusive.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.0,
+      "best_evidence": [
+        "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+        "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+        "dd1a1cfeedd186fd9494569073352e8e831657cd"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C4",
+      "text": "The paper makes a significant contribution to the field by proposing a novel approach to improve the geometric consistency of 3D Gaussian splats, which is a critical component for novel-view synthesis and 3D reconstruction tasks.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The reviewer claim states the paper proposes a novel approach improving the geometric consistency of 3D Gaussian splats, critical for novel-view synthesis and 3D reconstruction. This aligns with G3Splat, which introduces a geometry-consistent generalizable splatting framework whose differentiable geometric priors make the under-constrained view-synthesis learning well-posed, encouraging per-pixel splats to stay on viewing rays and align with local surfaces, and yields state-of-the-art novel-view depth, mesh reconstruction, and relative pose estimation while preserving synthesis quality. The strength of 'significant contribution' and 'novel approach' is well-calibrated to these results, and the sentence is a claim rather than evidence.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "C4 is a reviewer claim about the paper under review (not itself evidence). The paper's own text substantiates it: it introduces geometric-consistency priors (orientation-as-normal, pixel alignment, local-neighborhood consistency) for generalizable splatting on NoPoSplat, claims plausible scene geometry enabling accurate virtual depth rendering and TSDF mesh fusion, and reports state-of-the-art results in novel-view synthesis, relative pose estimation, and zero-shot ScanNet reconstruction. The related-work abstract (SelfSplat) independently emphasizes geometric consistency across views as key to stable reconstruction, supporting the claim that geometric consistency is a critical component of NVS and 3D reconstruction. No contradiction; the strength of language ('significant contribution', 'critical component') matches the reported evidence.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a generic positive claim about the paper's significance and novelty regarding geometric consistency of 3D Gaussian splats, but it cites no evidence from the paper itself. The related work (MeshSplat) also targets geometric consistency of pixel-aligned 2DGS and surface reconstruction, which neither confirms the paper's claimed contribution nor its significance; it is at most loosely topical. With no verifiable support, the claim is too vague to assess and calibration cannot be judged.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.3333333333333333,
+      "best_evidence": [
+        "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+        "dd1a1cfeedd186fd9494569073352e8e831657cd",
+        "439fd64f97ed3c33f0de95c80aa775fffe5b4fad"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C5",
+      "text": "The paper presents a well-designed study with a clear problem statement, a novel approach, and a thorough evaluation.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a global, generic positive verdict ('well-designed', 'novel', 'thorough') rather than a specific, checkable claim about the paper, and it offers no evidence of its own. The related work text (the paper's abstract) does describe a clear problem statement (view-synthesis loss is under-constrained), a proposed framework (G3Splat with differentiable geometric priors), and evaluations on RE10K, ACID and ScanNet, which is broadly consistent with the sentence, but it is the paper's self-description and cannot substantiate vague quality judgments such as 'well-designed' or 'thorough'. With no concrete referent or supporting proof, alignment cannot be determined and calibration is not judgeable.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a generic, unspecific endorsement of the paper (good design, clear problem statement, novelty, thorough evaluation) with no concrete evidence attached. The related work is an unrelated paper (SelfSplat) whose abstract says nothing about the reviewed paper's problem statement, novelty, or evaluation quality, so it cannot confirm or contradict the claim. Too vague and unsupported to assess alignment or calibration.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The sentence is a reviewer claim of praise about the paper (MeshSplat), not evidence. The abstract does support a clear problem statement (sparse-view surface reconstruction with existing methods struggling on very few views), a proposed approach framed as novel (2DGS as a bridge, weighted Chamfer distance loss, normal prediction network), and a claim of extensive experiments. However, the reviewer's judgments that the study is 'well-designed' and the evaluation is 'thorough' are subjective quality assessments that the abstract alone does not conclusively verify, so support is partial rather than full. The reviewer's moderate strength of language is roughly commensurate with the available evidence, so calibration is accurate.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.3333333333333333,
+      "best_evidence": [
+        "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+        "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+        "dd1a1cfeedd186fd9494569073352e8e831657cd"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 5,
+    "related_works": 3,
+    "pairs_attempted": 15,
+    "pairs_completed": 15,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 5,
+      "claims_with_any_attempt": 5,
+      "claims_with_any_success": 5,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 5,
+      "claims_with_scored_evidence": 5,
+      "claims_with_decisive_evidence": 4,
+      "claims_with_supporting_evidence": 4,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 0.8,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 3.0
+    }
+  },
+  "errors": []
+}

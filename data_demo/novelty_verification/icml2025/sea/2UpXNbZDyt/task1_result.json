@@ -1,0 +1,97 @@
+{
+  "paper": {
+    "core_task": "Computing eigenvalues and eigenfunctions of differential operators using neural networks",
+    "contributions": [
+      {
+        "name": "A spectral transformation network for operator eigenvalue problems",
+        "author_claim_text": "we propose the Spectral Transformation Network (STNet). By exploiting approximate eigenvalues and eigenvectors learned during the iterative process, STNet applies spectral transformations to the original operator",
+        "description": "STNet adapts the iterative power method to neural networks that approximate eigenfunctions. During iterations it uses already-computed approximate eigenvalues and eigenfunctions to spectrally transform the operator, reformulating the problem so convergence to the desired eigenvalues is faster, enforcing the transformed update through a loss on uniformly random sampled points.",
+        "source_hint": "Introduction"
+      },
+      {
+        "name": "A deflation projection to exclude solved eigenfunction subspaces",
+        "author_claim_text": "we employ deflation projection to remove the subspace corresponding to already computed eigenfunctions. This not only narrows the search space but also prevents subsequent eigenfunctions from collapsing into the same subspace.",
+        "description": "A module that builds a projection from previously converged approximate eigenpairs, removing their span from the operator so later networks cannot collapse into the same subspace. It constrains the gradient-descent search space, improves orthogonality among multiple eigenfunction outputs, and is updated adaptively during iteration.",
+        "source_hint": "Introduction"
+      },
+      {
+        "name": "A rational filter transform for amplifying target eigenvalues",
+        "author_claim_text": "our filter transform amplifies eigenvalues within the target region and suppresses those outside it, promoting rapid convergence to the desired eigenvalues.",
+        "description": "A spectral filter built from approximate eigenvalues that amplifies eigenvalues inside tunable target intervals and suppresses the rest, so that shift-invert power-method behavior becomes a special case. Because neural networks cannot apply the inverse operator directly, the filter is enforced through a designed loss function rather than an actual inverse.",
+        "source_hint": "Introduction"
+      }
+    ],
+    "key_terms": [
+      "operator eigenvalue problem",
+      "neural network eigenfunction approximation",
+      "spectral transformation",
+      "deflation projection",
+      "rational filter transform",
+      "power method",
+      "shift-invert strategy",
+      "Rayleigh quotient",
+      "multiple eigenvalue computation",
+      "uniform random sampling",
+      "spectral gap",
+      "automatic differentiation"
+    ],
+    "must_have_entities": [
+      "STNet",
+      "NeuralEF",
+      "NeuralSVD",
+      "Harmonic eigenvalue problem",
+      "Schrodinger oscillator equation",
+      "Fokker-Planck equation"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The integration of spectral transformations with neural networks to solve operator eigenvalue problems is a novel and promising direction.",
+        "stance": "novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "The paper introduces the Spectral Transformation Network (STNet), a novel approach to solving operator eigenvalue problems using neural networks. It integrates spectral transformations to improve the convergence of the power method, enhancing the accuracy and efficiency of eigenvalue computations.",
+        "stance": "novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "The methodology is novel and demonstrates substantial improvements in accuracy and efficiency over existing methods.",
+        "stance": "novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "existing methods"
+        ],
+        "evidence_expected": "results_similarity"
+      },
+      {
+        "claim_id": "C4",
+        "text": "The authors might consider including comparisons with other relevant algorithms in their field of application, such as specialized models for quantum chemistry or physics-informed neural networks, to provide a broader perspective on the method's capabilities and limitations.",
+        "stance": "unclear",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "specialized models for quantum chemistry",
+          "physics-informed neural networks"
+        ],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": [
+      "Spectral Transformation Network (STNet)",
+      "physics-informed neural networks",
+      "specialized models for quantum chemistry"
+    ]
+  }
+}

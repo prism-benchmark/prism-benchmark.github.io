@@ -1,0 +1,85 @@
+{
+  "paper": {
+    "core_task": "Point-based drag image editing in pretrained Stable Diffusion models",
+    "contributions": [
+      {
+        "name": "An online LoRA adapter optimization framework for drag editing",
+        "author_claim_text": "We propose DragLoRA, a parameterized adapter enables online optimization following user's interactions. By replacing direct latent feature optimization with dynamic model adaptation, DragLoRA enhances finegrained deformation capacity while preserving the pretrained diffusion priors.",
+        "description": "An adapter-based framework that replaces direct optimization of inverted latent features with online training of LoRA weights inside the UNet attention layers, so deformation control is decoupled from static latents while pretrained diffusion priors are retained.",
+        "source_hint": "Introduction §1 contribution list"
+      },
+      {
+        "name": "A dual-objective drag loss plus denoising score distillation loss",
+        "author_claim_text": "We introduce a dual-objective framework that combines drag loss with a DDS loss, computed by comparing noise predictions of the original and LoRAaugmented Unets on perturbed features.",
+        "description": "A joint training objective pairing the drag motion-supervision loss with a delta denoising score loss that compares noise predictions of the LoRA-augmented and frozen UNets on re-noised predictions, together with a cyclic denoise-renoise input feature adaptation that propagates handle updates into the latent space.",
+        "source_hint": "Introduction §1 contribution list"
+      },
+      {
+        "name": "An adaptive optimization strategy toggling between two editing modes",
+        "author_claim_text": "We design an adaptive optimization strategy that dynamically toggles between two modes. By evaluating tracking quality, DragLoRA prioritizes efficient input feature updates when tracking succeeds and activates motion supervision for LoRA refinement when deviations occur, minimizing redundant optimization steps.",
+        "description": "A switching scheme that uses point-tracking confidence metrics to decide whether to run only input feature adaptation or to additionally backpropagate and refine LoRA parameters, plus constrained point-tracking search regions for efficiency.",
+        "source_hint": "Introduction §1 contribution list"
+      }
+    ],
+    "key_terms": [
+      "drag-based image editing",
+      "Low-Rank Adaptation (LoRA)",
+      "motion supervision",
+      "point tracking",
+      "denoising score distillation loss",
+      "Stable Diffusion",
+      "DDIM inversion",
+      "input latent feature adaptation",
+      "adaptive optimization scheme",
+      "handle points"
+    ],
+    "must_have_entities": [
+      "DragLoRA",
+      "Stable Diffusion 1.5",
+      "DragBench",
+      "Drag100",
+      "m-MD"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The main weakness of this paper is the lack of novelty. The proposed method is a combination of existing methods.",
+        "stance": "not_novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "The LoRA method has been used in many previous works to improve the performance of image editing methods. The point-based image editing methods have also been well studied in previous works.",
+        "stance": "not_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "The proposed method does not introduce any new techniques to improve the performance of image editing methods. The authors only use the LoRA to adapt the model parameters to improve the performance of the point-based image editing.",
+        "stance": "not_novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C4",
+        "text": "The integration of LoRA adapters into the drag-based editing pipeline is a creative approach that improves the precision and efficiency of user-guided deformations.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": []
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "paper": {
+    "core_task": "unified low-level biomedical image processing (restoration, super-resolution, registration, fusion)",
+    "contributions": [
+      {
+        "name": "A versatile foundational model for low-level biomedical image tasks",
+        "author_claim_text": "To the best of our knowledge, Orochi is the first versatile foundational model addressing these issues.",
+        "description": "A generalist model handling diverse low-level biomedical imaging tasks within one framework, replacing multiple specialist models and cross-task learning for robustness and efficiency.",
+        "source_hint": "Introduction"
+      },
+      {
+        "name": "A task-related joint-embedding pre-training strategy with tailored degradations",
+        "author_claim_text": "We propose Task-related Joint-embedding Pre-training (TJP), which directly learns the interrelations among various task-specific degradations rather than relying on common Masked Image Modelling (MIM).",
+        "description": "Self-supervised pre-training that learns joint reconstruction from multiple task-specific degradation views (dual-masking, deformation, noise, low-resolution) rather than standard MIM.",
+        "source_hint": "Introduction"
+      },
+      {
+        "name": "A multi-scale data pipeline with a three-tier fine-tuning framework",
+        "author_claim_text": "We curated raw-level datasets from over 100 studies, covering a wide range of imaging modalities from 2-5D -with a total data size over 100 terabytes.",
+        "description": "Curated raw dataset from 100+ studies using random multi-scale sampling, plus a Mamba-based hierarchical backbone and three-tier PEFT fine-tuning (Full, Normal, Light).",
+        "source_hint": "Introduction"
+      }
+    ],
+    "key_terms": [
+      "versatile foundational model",
+      "biomedical image processing",
+      "low-level tasks",
+      "joint-embedding pre-training",
+      "Mamba",
+      "multi-scale sampling",
+      "parameter-efficient fine-tuning",
+      "image registration",
+      "image fusion",
+      "super-resolution",
+      "restoration"
+    ],
+    "must_have_entities": [
+      "Orochi",
+      "Mamba",
+      "Swin-Transformer",
+      "InverseSR",
+      "BSAFusion",
+      "TransMorph",
+      "MambaMorph",
+      "Learn2Reg",
+      "BioSR",
+      "Dice",
+      "Q_abf",
+      "Q_cv",
+      "SDlogJ"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The TJP approach, involving dual-masking and joint degradation reconstruction, is theoretically grounded and distinguishes Orochi from prior self-supervised methods like MIM and JEPA. The formulation in Equations 5–6 enables the model to learn complementary information across masked views, leading to stronger fusion performance.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "MIM",
+          "JEPA"
+        ],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "Is there theoretical grounding for assuming that joint degradation modeling improves cross-task generalization, or is this purely empirical?",
+        "stance": "unclear",
+        "confidence_lang": "high",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "I-JEPA [40]"
+        ],
+        "evidence_expected": "theory_overlap"
+      }
+    ],
+    "all_citations_raw": [
+      "JEPA [40]",
+      "MIM [37]",
+      "I-JEPA [40]",
+      "BSAFusion [25]",
+      "LoRA [46]",
+      "MIM and JEPA",
+      "[1,2,3]",
+      "[4]",
+      "[5]",
+      "[6,4,7,8,9]",
+      "[10,11,12,13,5]",
+      "[14,15,16,17,18,19,20,21,22,23,24,25]",
+      "[26,27,28,29,30,31,32,33]",
+      "[34,35,36]",
+      "[37,38,39,40]",
+      "[40]",
+      "[41]",
+      "[42,41,43,44]",
+      "[36]",
+      "[45]",
+      "[46]",
+      "[47]",
+      "[48]",
+      "[37]",
+      "[11]",
+      "[25]"
+    ]
+  }
+}

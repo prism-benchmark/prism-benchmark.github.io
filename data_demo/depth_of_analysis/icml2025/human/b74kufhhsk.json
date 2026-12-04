@@ -1,0 +1,865 @@
+{
+  "paper_id": "b74kufhhsk",
+  "dataset": "icml2025",
+  "reviews_analysis": {
+    "Human_BFsLOUSHAN": [
+      {
+        "argument": "This paper introduces DragLoRA, a framework that integrates LoRA into drag-based editing.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Instead of optimizing the input feature obtained from DDIM inversion, the paper claims to improve accuracy and efficiency by utilizing lora adaptation.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "A denoising score distillation loss is proposed to align the outputs with the original model , ensuring stable and accurate features for motion supervision.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "An adaptive optimization scheme enhances both precision and computational efficiency.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The experiments show that DragLoRA boosts efficiency in drag-based editing benchmarks.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "I also highly recommend to make the Preliminaries section easy-to-understand to help readers who are unfamiliar with Motion Supervision and Point Tracking.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper proposes three modules: A dynamically lora adapter integrated into UNet for optimizing the editing task, a DDS Loss that claimed by the paper to establish \"semantic fidelity\" by comparing noise predictions of the original and LoRA-enhanced UNet, and \"Adaptive Optimization\", which is a strategy that dynamically switches between efficient input updates and motion supervision based on tracking quality.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The dynamically lora adapter is simply using lora on Unet for fine-tuning the diffusion model,",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "which seems incremental and naive.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper proposes three modules with complex design, while I do not see strong motivations to do so.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "I personally do not like papers that introduce intricate methods without clear justification.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Furthermore, the experiments do not show that the method significantly overperforms other methods by a notable margin.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "I think this field still lacks high-quality data at scale, and fancy tricks or heuristic design can only bring incremental improvements.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The experimental result is based on a well-established benchmark: DragBench and Drag100.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The paper also conducts a sufficient comparison with other methods.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The ablation study also verifies the effectiveness.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "target points \"t\" and timestep \"t\" should used different denotation.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper has discussed essential references",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      }
+    ],
+    "Human_L0L69DerKo": [
+      {
+        "argument": "This paper introduces the DragLoRA framework to enhance point tracking in drag-based image editing, thereby improving editing precision.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "It proposes a DDS loss combined with drag loss, along with a cyclic denoise-renoise process to maintain semantic fidelity with the source image.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Additionally, an adaptive optimization scheme is employed to minimize further LoRA adjustments, improving overall efficiency.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The DragLoRA framework enhances the point tracking stage, which is crucial for achieving high image quality and precise drag-editing results.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Various point tracking schemes for drag editing are discussed, and the proposed search strategy is more advanced compared to the vanilla method",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "In quantitative comparisons, the proposed method is evaluated against many approaches, demonstrating both high image fidelity and time efficiency.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper mentions other selected images, more details are needed for this new dataset.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "For m-MD, further clarification is required on how it is computed and why it is an improvement over MD.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "Based on Table 2, which presents the quantitative comparison on DragBench, the paper claims to achieve state-of-the-art editing quality.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "However, for 1-LPIPS, STABLEDRAG and EASYDRAG outperform the proposed method, while for m-MD, GoodDrag performs better.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "In Lines 366–367 of the Evaluation Metrics section, the paper states that m-MD reduces uncertainty errors compared to MD.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "If m-MD is indeed superior to MD, then the proposed method does not achieve state-of-the-art performance in any metric presented in Table 2.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "All claims are supported by clear evidence.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The method and evaluation criteria make sense for the problem.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "No theoretical claims.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "In the experiments section, the paper selects DragDiffusion, DragNoise, and GoodDrag as the main comparison methods.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "For DragDiffusion and DragNoise, the same dataset and metrics are used, whereas GoodDrag includes an additional dataset and new metrics.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "However, these are missing from the quantitative comparison.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "In Figures 2 and 3, some characters appear as \"?\".",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The paper lacks discussion about its limitations.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "Essential references are all discussed.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      }
+    ],
+    "Human_fun33WGtte": [
+      {
+        "argument": "The authors presented the DragLoRA method for efficient and more accurate drag-editing, which is specified by a mask of the area to be edited and pairs of points specifying the direction of shift editing.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The method is based on the use of LoRA adaptors for simultaneous gradual shifting towards target points, but at the same time keeping the model prediction with adaptors close to the original model ones.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 1
+      },
+      {
+        "argument": "For this purpose, the authors use dual-objective LoRA optimization (DOO), combining feature shift loss and DDS loss.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 1
+      },
+      {
+        "argument": "In addition, the authors propose an adaptive switching scheme (ASS), the idea of which is to choose a strategy with or without updating the adapter weights depending on how far the handle point is from the target point.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The authors also propose Input Latent Feature Adaptation (ILFA) mechanism, which is to renoise the latent once by 1 step and then noise with Gaussian noise.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The authors do this adaptation at each step of the algorithm regardless of whether there is an optimization step, and the goal is to ensure coherent updates on LoRA parameters across iterations.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Finally, the authors use Efficient Point Tracking (EPT) to efficiently select the next handle points, reducing the complete enumeration.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The proposed method requires fewer optimization steps compared to existing methods and preserves the details of the original image better.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "A clear and reasonable idea of the method.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The method is based on the outdated sd-1.5 model, the quality of which is initially inferior to such models as SD3, Flux.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors provide an extensive comparison with existing methods, both quantitative and qualitative.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "However, there are questions about the visual quality of the method.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "In Figure 4, the first and third rows show results that are better than the baselines, but the proposed method outputs a rather unrealistic image.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The girl in the first row has unrealistic facial features and the camera has lost its shape.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Given that these images are highlighted as the best, there are questions about the real quality of the method and how applicable it is in practice.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The proposed method solves the drag-editing problem, which has been widely spread recently, as it could simplify the image editing process for real users.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The problem has been studied many times and methods that solve it have been proposed, and there are also benchmarks such as DragBench in order to compare the methods proposed in the community.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The authors use just this benchmark for comparison.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "The metrics that the authors use are common and standard for this task.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "For the most part, there is no theoretical evidence in the article.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "However, the supplementary contains the derivation of formula 9 for latent updating using the Input Latent Feature Adaptation (ILFA) mechanism.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "I see no inaccuracies in this conclusion.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "For the experimental part of the work, the authors chose to compare the proposed method with baselines on the DragBench dataset.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The metrics chosen for quantitative comparison are 1-LPIPS, Mean Distance (MD) and masked Mean Distance.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Also, a comparison in terms of the running time and the number of parameters is added in Table 1.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "From the comparison, it is observed that in terms of MD and m-MD metrics, the proposed method is indeed on top.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "However, I think it is not very fair to compare by runtime.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors write in Section 4.3 that for DragLoRA, only the time required for finetuning for editing was included in the comparison table, and the time for initializing this finetuning (actually finetuning on reconstruction) was not included.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "In this regard, there is a question, for the DragDiffision method the corresponding time was also excluded in the comparison?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "What is the order of the time required for this step in general?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Is it possible to neglect it in the comparison on the basis of the fact that it can be done offline, although the user still has to wait for this time to upload his image?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors also offer an interesting analysis on the Drag-Back Pipeline.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The image is first edited with a set of point pairs and then edited again in the reverse direction of point shifts.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "This should ideally result in a reconstruction of the original image.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "The authors compare a subset of methods on this task and show in Table 2 that in terms of LPIPS and CLIP metrics, which are responsible for image preservation, the proposed method performs almost the best, which is supported by the visual comparison in Figure 5.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Finally, the authors conducted an ablation study (Table 3) in which the authors show the need for each of the four components of the method, which was supported by the visual comparison in Figure. 10.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "127: InstanceDrag → InstantDrag",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 2
+      },
+      {
+        "argument": "305: DragDiffuaion → DragDiffusion",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 2
+      },
+      {
+        "argument": "660: Aadption → Adaption",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The idea of optimizing weights by gradually shifting points in a given direction is not new and has been proposed as early as DragGan and DragDiffusion.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "However, the authors proposed a number of modifications that improved the quality of the Pipeline.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "As mentioned earlier, the proposed method consists of 4 main components.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 0
+      },
+      {
+        "argument": "DOO uses delta denoising score, which has been proposed earlier but not used as a component of loRA for optimization in drag-editing.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The combination of the two losses is rather a new approach for this task.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "ILFA has also not been presented in the literature before, but there was an attempt to use a close idea in GoodDrag.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "ASS is an entirely new idea, although it stands out for its simplicity.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Finally, EPT has already been proposed in papers such as CLIPDrag and FreeDrag and is not novel.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Overall the combination of these ideas has shown to be quite good, there are both completely new ideas as well as utilizing existing ones as separate components.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The main novelty is in the combination of these parts with each other, which gave a fairly high quality output.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "GDrag [1] is one of the latest published methods that shows high metrics on a drag-editing task.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The SDE-Drag [2] article showed that using SDE instead of ODE improves the quality of various types of editing, including drag-editing.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      }
+    ],
+    "Human_5PS5LKTfCB": [
+      {
+        "argument": "The paper proposes a new method, named DragLoRA, for drag-based image editing using a pre-trained Stable Diffusion model.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Specifically, the paper proposes two novel steps: DragLoRA online optimization (DOO) and Input Latent Feature Adaptation (ILFA).",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "In DOO, instead of optimizing the latent representation like the classic DragDiffusion, it optimizes the LoRA with feature drag loss and the DDS loss.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "In IFLA, the latent representation passes through DragLoRA and is renoised to adapt the latent representation to dragging.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Meanwhile, the paper also discovered that IFLA itself could occasionally achieve point moving, even without DOO steps.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Therefore, the paper proposes an adaptive switching scheme (ASS) based on point tracking: if IFLA itself can achieve reliable point moving, DOO can be skipped for this step until the result of point tracking reveals that IFLA cannot provide a good move, DOO is resumed to supervise point moving using optimization.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "DragLoRA is evaluated on the DragBench benchmark against previous methods and shows superior performance in the MD metric with comparable computational time.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "I appreciate the author's response, and it solved most of my concerns.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Therefore, I keep my original rating.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "All strengths and weaknesses are laid out in the previous sections.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Based on the results of experiments, DragLoRA improves the baseline on MD and m-MD metrics in the DragBench benchmark (Table 1).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The effectiveness of each proposed components: DOO, ILFA, ASS and EPT are demonstrated by the ablation study in Table 3 and Figure 10 in the supplementary material.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Therefore, the effectiveness of DragLoRA could not be denied.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "However, some points require further clarification to understand how they work, and I lay out my questions regarding this part in **Methods And Evaluation Criteria** section.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "Experiments are thorough in general, and they do substantiate the claims.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "However, I have some concerns and questions regarding the experiments, and I elaborate on these in **Experimental Designs Or Analysis** section.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Although the effectiveness of the proposed method is empirically demonstrated, further clarification is required on some points:",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper employs the DDS loss to reduce the performance degradation caused by LoRA optimization.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The original DSS loss aims to have a cleaner gradient than the SDS loss in editing direction by deducting bias from the editing SDS loss.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Mathematically, it is $\\nabla_{\\theta} L_{DSS} = \\nabla_{\\theta} L_{SDS}(\\hat{z}, c_{edit}) - \\nabla_{\\theta} L_{SDS}(z, c_{ori})$.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The bias is $\\nabla_{\\theta} L_{SDS}(z, c_{ori})$.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The intuition is that if the latent of the original image $z$ already aligns with the text $c_{ori}$, the derivative should be zero and any remaining value is bias.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "If we apply the analogy to this case, shouldn't the DSS loss be $(\\epsilon^{drag} - \\epsilon^{ori})\\frac{\\partial \\hat{z_{0}}}{\\partial \\Delta \\theta}$ rather than $(\\epsilon^{ori} - \\epsilon^{drag})\\frac{\\partial \\hat{z_{0}}}{\\partial \\Delta \\theta}$ as shown in equation 8?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The adaptive optimization scheme noticed that after DOO, LoTA can move the handle point toward the targets without DOO.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "There lacks a intuition behind this phenomenon.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "Finetuning LoRA for one moving step is very likely to cause LoRA to overfit to that specific step, so it is quite counter-intuitive in this point.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "This paper is an application paper with no significant theoretical contribution.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "In Table 1, it is shown that DragLoRA achieves better results than its baseline DragDiffusion with a comparable inference time.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Given the fact that DragLoRA has a more complicated pipeline and a larger number of parameters to optimize, I guess that the reason for DragLoRA to catch up DragDiffusion in inference time is ASS, which allows DragLoRA to skip several optimization steps.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Therefore, it would be best to show how much time and how many optimization steps can be saved by adopting ASS.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The curves that compare DragLoRA and DragDiffusion in Figure 1 and Figure 8 are good.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "It shows the variation of the quality of the handle point during the optimization process.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 0
+      },
+      {
+        "argument": "However, the plot is misleading in terms of drag steps.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The plot shows that the DragLoRA finishes editing with fewer drag steps than DragDiffusion, implying DragLoRA is faster and more efficient than DragDiffusion.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 1
+      },
+      {
+        "argument": "This is not true according to the results in Table 1, which shows that DragLoRA and DragDiffusion have similar inference times.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 2
+      },
+      {
+        "argument": "According to Algorithm 1, DragLoRA only increment drag step count $i$ when DOO is triggered.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 2
+      },
+      {
+        "argument": "All steps in the while loop are ignored, which makes DragLoRA appear to be much more efficient.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 1
+      },
+      {
+        "argument": "A more appropriate curve would be that the drag step still counts ILFA in the while loop but uses a different color for this section, indicating that these steps are faster than the optimization step.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "This can also reflect how many optimization steps are skipped.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 0
+      },
+      {
+        "argument": "Figure 7 in the supplementary material plots MinD vs drag steps for all methods.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 2
+      },
+      {
+        "argument": "It would be better if $d(h_{i}^{k}, t_{i})$ vs drag steps can also be plotted in a similar way as it will reflect how fast each method completes the dragging.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "Although mean distance is widely used to evaluate the dragging result, it cannot always reflect the true quality of the editing.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "A more appropriate metric is the human evaluation, which is widely adopted in text-to-image and text-to-video generation methods.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "However, it is inappropriate to ask for a human evaluation during the author-reviewer discussion period, and I simply want to share my opinion on it.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "There are several minor issues:",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "In the right column of Ln200, \"we adopt the initla latent input $z_{35}^{0}$\" should be \"we adopt the initla latent input $z_{35}^{0} = z_{35}\"",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "In Section 4.1 Implementation Details, $\\lambda_{Mask}$ and $\\lambda_{DSS}$ are not defined in the previous section.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The paper addresses the drag-based image editing problem using diffusion models.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 0
+      },
+      {
+        "argument": "It is built on top of DragDiffusion, which is one of the pioneering works in this direction.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The general pipeline of this work is similar to that of DragDiffusion, and it proposes its own innovation to improve the baseline.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "All relevant works have been included in the literature review.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      }
+    ]
+  },
+  "usage_stats": {
+    "prompt_tokens": 23559,
+    "completion_tokens": 14509,
+    "total_tokens": 38068
+  }
+}

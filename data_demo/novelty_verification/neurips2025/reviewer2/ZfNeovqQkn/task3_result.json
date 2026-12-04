@@ -1,0 +1,355 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "This paper presents a novel approach to generalizable 3D Gaussian Splatting (3DGS) aimed at addressing the challenges of overparametrization and instability in previous methods."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The proposed orientation loss (Equation 6) introduces a principled way to align Gaussian orientations with surface normals using local pixel neighborhoods, bypassing the need for rasterization. This is a notable departure from prior work and is backed up by empirical results showing improved geometric fidelity."
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The paper concludes that their approach is the first to systematically analyze and address the geometric plausibility of predicted Gaussian orientations and elongations in a fully self-supervised setting."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+      "text": "Title: G3Splat: Geometrically Consistent Generalizable Gaussian Splatting\n\nAbstract: 3D Gaussians have become a powerful scene representation for real-time splatting and high-quality novel-view synthesis. This has motivated generalizable splatting -- methods that adapt feed-forward geometry prediction networks to produce per-pixel Gaussians from a set of images. However, most generalizable splatting pipelines are supervised primarily through a view-synthesis loss to predict Gaussian orientation, anisotropic scale, opacity, and appearance in addition to their locations. We show that this learning objective is under-constrained. Models trained with view synthesis alone produce splats whose orientations and scales have no geometric connotation. The result is that, while producing decent view-synthesis performance, nearly all generalizable splatting methods produce geometrically inaccurate and misaligned Gaussians. We introduce G3Splat, a geometry-consistent generalizable splatting framework that addresses these degeneracies through differentiable geometric priors on the predicted 3D Gaussians, making the learning problem well-posed. These priors encourage the per-pixel splats to remain on their viewing rays and to orient themselves in accordance with local surfaces. Our priors are architecture-agnostic and can be incorporated into any previously studied geometric backbone for generalizable splatting, as well as different scene representations. We test G3Splat with both DUSt3R-style and VGGT-style backbones to predict pixel-aligned full-rank 3DGS as well as surfel-like 2DGS. Trained on RE10K, G3Splat produces Gaussian splats with significantly higher geometric fidelity than baselines, providing state-of-the-art novel-view depth, mesh reconstruction, and relative pose estimation performance while preserving novel-view synthesis quality, as evaluated on datasets such as ACID and ScanNet. Code and pretrained models are released on our project page.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "6e902f5e9bc8b7141186e6aaae553d17f69b275b",
+      "text": "Title: SkySplat: Generalizable 3D Gaussian Splatting from Multi-Temporal Sparse Satellite Images\n\nAbstract: Three-dimensional scene reconstruction from sparse-view satellite images is a long-standing and challenging task. While 3D Gaussian Splatting (3DGS) and its variants have recently attracted attention for its high efficiency, existing methods remain unsuitable for satellite images due to incompatibility with rational polynomial coefficient (RPC) models and limited generalization capability. Recent advances in generalizable 3DGS approaches show potential, but they perform poorly on multi-temporal sparse satellite images due to limited geometric constraints, transient objects, and radiometric inconsistencies. To address these limitations, we propose SkySplat, a novel self-supervised framework that integrates the RPC model into the generalizable 3DGS pipeline, enabling more effective use of sparse geometric cues for improved reconstruction. SkySplat relies only on RGB images and radiometric-robust relative height supervision, thereby eliminating the need for ground-truth height maps. Key components include a Cross-Self Consistency Module (CSCM), which mitigates transient object interference via consistency-based masking, and a multi-view consistency aggregation strategy that refines reconstruction results. Compared to per-scene optimization methods, SkySplat achieves an 86 times speedup over EOGS with higher accuracy. It also outperforms generalizable 3DGS baselines, reducing MAE from 13.18 m to 1.80 m on the DFC19 dataset significantly, and demonstrates strong cross-dataset generalization on the MVS3D benchmark.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+      "text": "Title: SelfSplat: Pose-Free and 3D Prior-Free Generalizable 3D Gaussian Splatting\n\nAbstract: We propose SelfSplat, a novel 3D Gaussian Splatting model designed to perform pose-free and 3D prior-free generalizable 3D reconstruction from unposed multi-view images. These settings are inherently ill-posed due to the lack of ground-truth data, learned geometric information, and the need to achieve accurate 3D reconstruction without finetuning, making it difficult for conventional methods to achieve high-quality results. Our model addresses these challenges by effectively integrating explicit 3D representations with self-supervised depth and pose estimation techniques, resulting in reciprocal improvements in both pose accuracy and 3D reconstruction quality. Furthermore, we incorporate a matching-aware pose estimation network and a depth refinement module to enhance geometry consistency across views, ensuring more accurate and stable 3D reconstructions. To present the performance of our method, we evaluated it on large-scale real-world datasets, including RealEstate10K, ACID, and DL3DV. SelfSplat achieves superior results over previous state-of-the-art methods in both appearance and geometry quality, also demonstrates strong cross-dataset generalization capabilities. Extensive ablation studies and analysis also validate the effectiveness of our proposed methods. Code and pretrained models are available at https://gynjn.github.io/selfsplat/.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "C1 is a descriptive reviewer claim that the paper presents a novel generalizable 3DGS approach targeting over-parametrization and instability of prior methods. The G3Splat abstract directly supports this: it states that view-synthesis-trained generalizable splatting methods yield geometrically degenerate, misaligned Gaussians, and that G3Splat introduces differentiable geometric priors to make the learning problem well-posed. The reviewer's moderate wording matches the evidence without overstating it.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "6e902f5e9bc8b7141186e6aaae553d17f69b275b",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "C1 is a faithful high-level summary of the paper being reviewed: its abstract/intro explicitly frame 3D Gaussians as 'grossly overparameterized' and note that prior self-supervised generalizable methods 'converge to geometrically degenerate Gaussians' and suffer 'unstable training,' with the contribution being geometric consistency priors to fix this — matching 'overparametrization and instability.' The related work (SkySplat) sits in the same generalizable-3DGS domain and likewise notes existing methods' limitations, directionally consistent with this framing. The language is modest and matches the evidence, so it is neither overstated nor understated.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a descriptive reviewer claim about the paper under review (it states the paper offers a novel generalizable 3DGS approach targeting overparametrization and instability) and it does not furnish evidence for any separate claim, so claim=1, proof=0. The related work (SelfSplat) is a distinct paper in the same generalizable 3DGS domain; it corroborates the field and the broader ill-posedness/instability challenge ('ensuring more accurate and stable 3D reconstructions'), which supports part of the claim, but it does not address the specific 'overparametrization' framing, so support is only partial. The reviewer's moderate 'aims at addressing' language is well-calibrated to that partial support.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The paper explicitly states it enforces consistency between Gaussian orientations and means by leveraging the local image neighborhood of pixel-aligned Gaussians, and defines ideal orientations as dominant surface normals — directly matching the reviewer's description of the orientation loss and its use of local pixel neighborhoods. The empirical claim is supported by the abstract, which reports G3Splat producing Gaussian splats with significantly higher geometric fidelity than baselines and state-of-the-art depth/mesh/pose results. The 'bypasses rasterization' detail is not literally stated in the provided text, but is consistent with the paper's differentiable geometric priors replacing standard priors on rendered depth/normal maps, and nothing contradicts it; the equation number (Eq. 6) is not verifiable from the provided excerpt. The reviewer's language ('principled', 'notable departure') is well-calibrated to the paper's own positioning as a departure from view-synthesis-only generalizable splatting.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "6e902f5e9bc8b7141186e6aaae553d17f69b275b",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim about the paper under review (that Equation 6 is a principled, rasterization-free orientation loss departing from prior work and empirically validated), but it supplies no supporting evidence itself. The retrieved related work, SkySplat, is a satellite-image generalizable 3DGS paper that says nothing about orientation losses, rasterization-free normal supervision, or Equation 6, so it neither supports nor contradicts the claim. Alignment and calibration cannot be assessed.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence makes reviewer claims about the paper's orientation loss and its empirical support, but provides no concrete evidence. The supplied related-work abstract describes SelfSplat and does not address Equation 6, rasterization-free orientation alignment, or geometric-fidelity results, so the claim cannot be verified from the given text.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "accurate",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The sentence is a descriptive reviewer claim reporting what the paper concludes, and it offers no supporting evidence itself. The related abstract does back the substance of the claim: it states that view-synthesis-only training leaves Gaussian orientation and anisotropic scale without geometric connotation, that nearly all generalizable splatting methods produce geometrically inaccurate Gaussians, and that the proposed priors fix this in a self-supervised, view-synthesis-only training setup. However, the abstract never asserts precedence, so the 'first' priority claim is not verified by the evidence. The reviewer's wording is neutral reportage ('the paper concludes'), which matches the available evidence, so calibration is not overstated, but the unverifiable novelty element keeps support only partial.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "6e902f5e9bc8b7141186e6aaae553d17f69b275b",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim about the paper (a faithful paraphrase of its novelty claim that it is the first generalizable splatting work to systematically analyze the geometric meaningfulness of Gaussian orientations/elongations). However, the provided related work (SkySplat, a self-supervised generalizable 3DGS framework for multi-temporal satellite imagery) concerns RPC integration, transient-object masking, and MAE accuracy; it says nothing about geometric plausibility of Gaussian orientations or elongations and does not claim first systematic analysis. It therefore provides no evidence for or against the claim, so the relation is unverifiable from this evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The SelfSplat related work addresses pose-free, self-supervised generalizable splatting with depth refinement and geometry consistency, but it does not specifically discuss systematic analysis of Gaussian orientations and elongations. The evidence is too tangential to verify or contradict the claim that the reviewed paper is 'the first to systematically analyze and address the geometric plausibility of predicted Gaussian orientations and elongations in a fully self-supervised setting.'",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "This paper presents a novel approach to generalizable 3D Gaussian Splatting (3DGS) aimed at addressing the challenges of overparametrization and instability in previous methods.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "C1 is a descriptive reviewer claim that the paper presents a novel generalizable 3DGS approach targeting over-parametrization and instability of prior methods. The G3Splat abstract directly supports this: it states that view-synthesis-trained generalizable splatting methods yield geometrically degenerate, misaligned Gaussians, and that G3Splat introduces differentiable geometric priors to make the learning problem well-posed. The reviewer's moderate wording matches the evidence without overstating it.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "6e902f5e9bc8b7141186e6aaae553d17f69b275b",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "C1 is a faithful high-level summary of the paper being reviewed: its abstract/intro explicitly frame 3D Gaussians as 'grossly overparameterized' and note that prior self-supervised generalizable methods 'converge to geometrically degenerate Gaussians' and suffer 'unstable training,' with the contribution being geometric consistency priors to fix this — matching 'overparametrization and instability.' The related work (SkySplat) sits in the same generalizable-3DGS domain and likewise notes existing methods' limitations, directionally consistent with this framing. The language is modest and matches the evidence, so it is neither overstated nor understated.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a descriptive reviewer claim about the paper under review (it states the paper offers a novel generalizable 3DGS approach targeting overparametrization and instability) and it does not furnish evidence for any separate claim, so claim=1, proof=0. The related work (SelfSplat) is a distinct paper in the same generalizable 3DGS domain; it corroborates the field and the broader ill-posedness/instability challenge ('ensuring more accurate and stable 3D reconstructions'), which supports part of the claim, but it does not address the specific 'overparametrization' framing, so support is only partial. The reviewer's moderate 'aims at addressing' language is well-calibrated to that partial support.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 2.0,
+      "best_evidence": [
+        "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+        "6e902f5e9bc8b7141186e6aaae553d17f69b275b",
+        "dd1a1cfeedd186fd9494569073352e8e831657cd"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "6e902f5e9bc8b7141186e6aaae553d17f69b275b",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+          "score": 2.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The proposed orientation loss (Equation 6) introduces a principled way to align Gaussian orientations with surface normals using local pixel neighborhoods, bypassing the need for rasterization. This is a notable departure from prior work and is backed up by empirical results showing improved geometric fidelity.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The paper explicitly states it enforces consistency between Gaussian orientations and means by leveraging the local image neighborhood of pixel-aligned Gaussians, and defines ideal orientations as dominant surface normals — directly matching the reviewer's description of the orientation loss and its use of local pixel neighborhoods. The empirical claim is supported by the abstract, which reports G3Splat producing Gaussian splats with significantly higher geometric fidelity than baselines and state-of-the-art depth/mesh/pose results. The 'bypasses rasterization' detail is not literally stated in the provided text, but is consistent with the paper's differentiable geometric priors replacing standard priors on rendered depth/normal maps, and nothing contradicts it; the equation number (Eq. 6) is not verifiable from the provided excerpt. The reviewer's language ('principled', 'notable departure') is well-calibrated to the paper's own positioning as a departure from view-synthesis-only generalizable splatting.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "6e902f5e9bc8b7141186e6aaae553d17f69b275b",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim about the paper under review (that Equation 6 is a principled, rasterization-free orientation loss departing from prior work and empirically validated), but it supplies no supporting evidence itself. The retrieved related work, SkySplat, is a satellite-image generalizable 3DGS paper that says nothing about orientation losses, rasterization-free normal supervision, or Equation 6, so it neither supports nor contradicts the claim. Alignment and calibration cannot be assessed.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence makes reviewer claims about the paper's orientation loss and its empirical support, but provides no concrete evidence. The supplied related-work abstract describes SelfSplat and does not address Equation 6, rasterization-free orientation alignment, or geometric-fidelity results, so the claim cannot be verified from the given text.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.6666666666666666,
+      "best_evidence": [
+        "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+        "6e902f5e9bc8b7141186e6aaae553d17f69b275b",
+        "dd1a1cfeedd186fd9494569073352e8e831657cd"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "6e902f5e9bc8b7141186e6aaae553d17f69b275b",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The paper concludes that their approach is the first to systematically analyze and address the geometric plausibility of predicted Gaussian orientations and elongations in a fully self-supervised setting.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The sentence is a descriptive reviewer claim reporting what the paper concludes, and it offers no supporting evidence itself. The related abstract does back the substance of the claim: it states that view-synthesis-only training leaves Gaussian orientation and anisotropic scale without geometric connotation, that nearly all generalizable splatting methods produce geometrically inaccurate Gaussians, and that the proposed priors fix this in a self-supervised, view-synthesis-only training setup. However, the abstract never asserts precedence, so the 'first' priority claim is not verified by the evidence. The reviewer's wording is neutral reportage ('the paper concludes'), which matches the available evidence, so calibration is not overstated, but the unverifiable novelty element keeps support only partial.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "6e902f5e9bc8b7141186e6aaae553d17f69b275b",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim about the paper (a faithful paraphrase of its novelty claim that it is the first generalizable splatting work to systematically analyze the geometric meaningfulness of Gaussian orientations/elongations). However, the provided related work (SkySplat, a self-supervised generalizable 3DGS framework for multi-temporal satellite imagery) concerns RPC integration, transient-object masking, and MAE accuracy; it says nothing about geometric plausibility of Gaussian orientations or elongations and does not claim first systematic analysis. It therefore provides no evidence for or against the claim, so the relation is unverifiable from this evidence.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The SelfSplat related work addresses pose-free, self-supervised generalizable splatting with depth refinement and geometry consistency, but it does not specifically discuss systematic analysis of Gaussian orientations and elongations. The evidence is too tangential to verify or contradict the claim that the reviewed paper is 'the first to systematically analyze and address the geometric plausibility of predicted Gaussian orientations and elongations in a fully self-supervised setting.'",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.3333333333333333,
+      "best_evidence": [
+        "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+        "6e902f5e9bc8b7141186e6aaae553d17f69b275b",
+        "dd1a1cfeedd186fd9494569073352e8e831657cd"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "6e902f5e9bc8b7141186e6aaae553d17f69b275b",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "dd1a1cfeedd186fd9494569073352e8e831657cd",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 3,
+    "related_works": 3,
+    "pairs_attempted": 9,
+    "pairs_completed": 9,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 3,
+      "claims_with_any_attempt": 3,
+      "claims_with_any_success": 3,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 3,
+      "claims_with_scored_evidence": 3,
+      "claims_with_decisive_evidence": 1,
+      "claims_with_supporting_evidence": 1,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 0.3333,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 3.0
+    }
+  },
+  "errors": []
+}

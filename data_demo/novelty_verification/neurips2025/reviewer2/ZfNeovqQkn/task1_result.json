@@ -1,0 +1,103 @@
+{
+  "paper": {
+    "core_task": "generalizable self-supervised Gaussian splatting from unposed image pairs for geometrically consistent 3D reconstruction and relative pose estimation",
+    "contributions": [
+      {
+        "name": "geometric consistency priors for generalizable Gaussian splatting",
+        "author_claim_text": "we propose to minimize two additional regularization losses: (i) a depth-surface normal consistency term L_orient to align the orientations of the Gaussians with the rendered depth; (ii) a grid alignment loss L_align",
+        "description": "Adds two regularization terms to the view-synthesis loss: an orientation loss that aligns each Gaussian orientation with a local surface normal derived from neighboring pixel-aligned Gaussian means, and an alignment loss that forces Gaussian centers to project back onto their source pixels. This stabilizes self-supervised training of generalizable splatting networks and yields plausible orientations, scales, and opacities.",
+        "source_hint": "Method (training objective)"
+      },
+      {
+        "name": "2D Gaussian parameterization for scene representation",
+        "author_claim_text": "In this work, we advocate the use of 2D Gaussians [18] to represent the scene instead of the standard 3D Gaussians adopted by prevalent generalizable Gaussian splatting frameworks.",
+        "description": "Replaces standard 3D splats with rank-deficient 2D Gaussian surface disks lying on scene surfaces, whose zero-eigenvalue direction encodes the predicted surface normal. This reduces the gross overparametrization of 3D Gaussians so that orientation and scale parameters remain geometrically meaningful under photometric-only supervision.",
+        "source_hint": "Method (Problem Definition)"
+      },
+      {
+        "name": "virtual depth rendering evaluation protocol",
+        "author_claim_text": "We propose a more holistic evaluation of the predicted scene structure by rendering multiple virtual depth maps from the reconstructed Gaussians and reporting Absolute Relative Error and depth accuracy for two different thresholds.",
+        "description": "Instead of scoring only input-view depth, renders depth maps from arbitrary virtual viewpoints using the predicted Gaussians and reports AbsRel and thresholded depth accuracy, measuring interpolation quality of the splat representation. The consistent virtual depths also allow TSDF fusion into textured meshes for comparison with baselines.",
+        "source_hint": "Experiments (Geometry Evaluation)"
+      }
+    ],
+    "key_terms": [
+      "generalizable Gaussian splatting",
+      "self-supervised view synthesis",
+      "2D Gaussians",
+      "surface normal consistency loss",
+      "pixel alignment loss",
+      "geometric consistency priors",
+      "Gaussian overparametrization",
+      "virtual depth rendering",
+      "relative pose estimation",
+      "TSDF mesh fusion"
+    ],
+    "must_have_entities": [
+      "NoPoSplat",
+      "MVSplat",
+      "pixelSplat",
+      "DepthSplat",
+      "DUSt3R",
+      "RoMA",
+      "RealEstate10K",
+      "ScanNet"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "This paper presents a novel approach to generalizable 3D Gaussian Splatting (3DGS) aimed at addressing the challenges of overparametrization and instability in previous methods.",
+        "stance": "novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "The proposed orientation loss (Equation 6) introduces a principled way to align Gaussian orientations with surface normals using local pixel neighborhoods, bypassing the need for rasterization. This is a notable departure from prior work and is backed up by empirical results showing improved geometric fidelity.",
+        "stance": "novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "prior work"
+        ],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "The paper concludes that their approach is the first to systematically analyze and address the geometric plausibility of predicted Gaussian orientations and elongations in a fully self-supervised setting.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": [
+      "MVSplat [3]",
+      "NoPoSplat [51]",
+      "RE10K dataset [57]",
+      "regularization priors [59,4]",
+      "per-pixel depth maps [3]",
+      "per-pixel 3D locations aligned to a common reference frame [51]",
+      "the representations and loss functions introduced in [3,51]",
+      "the recently proposed NoPoSplat framework [51]",
+      "DUSt3R",
+      "DepthSplat",
+      "RealEstate10K",
+      "ScanNet",
+      "ACID",
+      "TSDF",
+      "2DGS",
+      "3DGS",
+      "[3]",
+      "[51]",
+      "[57]",
+      "[59,4]",
+      "[3,51]"
+    ]
+  }
+}

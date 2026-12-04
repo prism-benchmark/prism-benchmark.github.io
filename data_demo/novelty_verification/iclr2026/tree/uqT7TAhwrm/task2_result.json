@@ -1,0 +1,87 @@
+{
+  "mode": "per_contribution",
+  "paper_year": 2026,
+  "queries": [
+    {
+      "id": "C1",
+      "query": "Visual token pruning Mamba-based multimodal large language reduce prefill-stage computational cost delta-guided two-stage visual token pruning framework Mamba-based MLLMs",
+      "status": "ok",
+      "count": 2
+    },
+    {
+      "id": "C2",
+      "query": "Visual token pruning Mamba-based multimodal large language reduce prefill-stage computational cost two-stage pruning layer placement strategy token importance",
+      "status": "ok",
+      "count": 5
+    }
+  ],
+  "candidate_pool_top30": [
+    {
+      "cand_id": "d865ada60ad77df54e0ae9ce3662e73c7c144bd4",
+      "title": "HAC: Hierarchical Attention Consensus for Visual Token Pruning in Large Vision-Language Models",
+      "year": 2026,
+      "venue": "IEEE International Joint Conference on Neural Network",
+      "abstract": "Visual token pruning has emerged as an effective strategy for reducing the computational cost of large vision-language model (LVLM) inference by decreasing the number of tokens processed in deep layers. Existing methods typically estimate token importance based on attention patterns from a single layer of the language model backbone, often selecting shallow layers for computational efficiency. However, we empirically observe that token importance rankings diverge substantially across network depth: the Spearman correlation between Layer 2 and Layer 30 attention distributions is only ρ = 0.48, with a mean token selection overlap of just 38% across diverse images. This cross-layer disagreement suggests that single-layer pruning may discard tokens consistently attended to by deeper processing stages. We propose Hierarchical Attention Consensus (HAC), a simple framework that aggregates normalized attention scores from multiple layers: shallow, intermediate and deep to identify tokens that maintain importance across the processing hierarchy. By preserving tokens with consistent cross-layer attention, HAC better captures tokens relevant to downstream tasks while filtering those with only layer-specific salience. The method requires no additional training and introduces minimal computational overhead. Experiments on vision-language benchmarks show that HAC consistently improves performance over single-layer baselines under the same computational budget, with gains concentrated on tasks requiring fine-grained visual understanding.",
+      "url": "https://www.semanticscholar.org/paper/d865ada60ad77df54e0ae9ce3662e73c7c144bd4",
+      "open_access_pdf_url": "https://doi.org/10.1109/ijcnn69854.2026.11729296",
+      "embedding": null
+    },
+    {
+      "cand_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+      "title": "EntropyPrune: Matrix Entropy Guided Visual Token Pruning for Multimodal Large Language Models",
+      "year": 2026,
+      "venue": "Conference on Empirical Methods in Natural Language Processing",
+      "abstract": "Multimodal large language models (MLLMs) incur substantial inference cost due to the processing of hundreds of visual tokens per image. Although token pruning has proven effective for accelerating inference, determining when and where to prune remains largely heuristic. Existing approaches typically rely on static, empirically selected layers, which limit interpretability and transferability across models. In this work, we introduce a matrix-entropy perspective and identify an\"Entropy Collapse Layer\"(ECL), where the information content of visual representations exhibits a sharp and consistent drop, which provides a principled criterion for selecting the pruning stage. Building on this observation, we propose EntropyPrune, a novel matrix-entropy-guided token pruning framework that quantifies the information value of individual visual tokens and prunes redundant ones without relying on attention maps. Moreover, to enable efficient computation, we exploit the spectral equivalence of dual Gram matrices, reducing the complexity of entropy computation and yielding up to a 64x theoretical speedup. Extensive experiments on diverse multimodal benchmarks demonstrate that EntropyPrune consistently outperforms state-of-the-art pruning methods in both accuracy and efficiency. On LLaVA-1.5-7B, our method achieves a 68.2% reduction in FLOPs while preserving 96.0% of the original performance. Furthermore, EntropyPrune generalizes effectively to high-resolution and video-based models, highlighting the strong robustness and scalability in practical MLLM acceleration. The code will be publicly available at https://github.com/YahongWang1/EntropyPrune.",
+      "url": "https://www.semanticscholar.org/paper/0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "b1bce63eb2ea1fea0b5decb2194a489f8c370ac5",
+      "title": "EvoPrune: Early-Stage Visual Token Pruning for Efficient MLLMs",
+      "year": 2026,
+      "venue": "arXiv.org",
+      "abstract": "Multimodal Large Language Models (MLLMs) have shown strong performance in vision-language tasks, but their inference efficiency is severely limited by the exponential growth of visual tokens in complex scenarios such as high-resolution images and videos. Existing visual token pruning methods mainly operate after visual encoding, overlooking the substantial computational cost incurred during the encoding stage. To address this issue, we propose EvoPrune, an early-stage visual token pruning method for MLLMs that performs pruning directly during visual encoding. Specifically, EvoPrune employs a layer-wise pruning strategy guided by token similarity, diversity, and attention-based importance to retain the most informative visual tokens at selected encoding layers. Extensive experiments on image and video benchmarks validate the effectiveness of EvoPrune. In particular, on the VideoMME dataset, EvoPrune achieves 2$\\times$ inference speedup with less than 1% performance degradation, demonstrating its potential for latency-sensitive MLLM deployment.",
+      "url": "https://www.semanticscholar.org/paper/b1bce63eb2ea1fea0b5decb2194a489f8c370ac5",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "c00f57c101169012da21ea8a0e7173d9c140f32f",
+      "title": "ShaRP: SHAllow-LayeR Pruning for Efficient Video Large Language Models",
+      "year": 2025,
+      "venue": "",
+      "abstract": "Video Large Language Models (VLLMs) incur substantial prefilling cost due to the large number of visual tokens. While attention-based token pruning offers a promising acceleration strategy, applying it at shallow decoder layers often causes severe performance degradation under high compression ratios, limiting its practical benefits. In this work, we uncover an overlooked failure mode in shallow-layer attention pruning: attention scores in early decoder layers can become unreliable indicators of token utility, resulting in unstable token selection under aggressive compression. We show that this effect arises from the joint influence of insufficient token interaction, content-agnostic positional bias, and redundancy among high-attention tokens, which together distort attention-based importance estimation before informative representations fully emerge. Motivated by this insight, we propose ShaRP, a unified pruning framework that restores reliable attention-based token selection by jointly improving local information aggregation, calibrating positional bias, and reducing redundancy. Extensive evaluations show that ShaRP preserves about 97.2% of the original performance while reducing TFLOPs by 86% and achieving a 5.1x speedup in the prefilling stage, providing a scalable solution for efficient training-free VLLM inference.",
+      "url": "https://www.semanticscholar.org/paper/c00f57c101169012da21ea8a0e7173d9c140f32f",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "765c52396143ecbe7ce5dfde777c4cd288efaf9c",
+      "title": "STAR: Stage-Wise Attention-Guided Token Reduction for Efficient Large Vision-Language Models Inference",
+      "year": 2025,
+      "venue": "arXiv.org",
+      "abstract": "Although large vision-language models (LVLMs) leverage rich visual token representations to achieve strong performance on multimodal tasks, these tokens also introduce significant computational overhead during inference. Existing training-free token pruning methods typically adopt a single-stage strategy, focusing either on visual self-attention or visual-textual cross-attention. However, such localized perspectives often overlook the broader information flow across the model, leading to substantial performance degradation, especially under high pruning ratios. In this work, we propose STAR (Stage-wise Attention-guided token Reduction), a training-free, plug-and-play framework that approaches token pruning from a global perspective. Instead of pruning at a single point, STAR performs attention-guided reduction in two complementary stages: an early-stage pruning based on visual self-attention to remove redundant low-level features, and a later-stage pruning guided by cross-modal attention to discard task-irrelevant tokens. This holistic approach allows STAR to significantly reduce computational cost while better preserving task-critical information. Extensive experiments across multiple LVLM architectures and benchmarks show that STAR achieves strong acceleration while maintaining comparable, and in some cases even improved performance.",
+      "url": "https://www.semanticscholar.org/paper/765c52396143ecbe7ce5dfde777c4cd288efaf9c",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "0200816dc463d534f3f2f60daed4051b4ead2822",
+      "title": "Look Less, Think Faster: Joint Token-Compute Adaptation for Multimodal LLMs",
+      "year": 2026,
+      "venue": "European Conference on Computer Vision",
+      "abstract": "Multimodal Large Language Models (MLLMs) have recently demonstrated strong performance across vision-language tasks. However, their high inference cost, arising from both the large number of input visual tokens and the heavy computation of the large language model (LLM), remains a key barrier to practical deployment. Recent work attempts to reduce the cost by adaptively optimizing individual dimensions, e.g., pruning redundant visual tokens or skipping LLM layers and heads. Nonetheless, prior approaches typically treat these dimensions independently and overlook a fundamental coupling: the available compute resources must be dynamically allocated across all dimensions based on the input content. To bridge the gap, we propose SmartVL, a unified adaptive inference framework that jointly controls vision token number and model compute capability in response to varying input contents and compute budgets. SmartVL introduces a vision-side token controller that dynamically selects informative visual tokens and an LLM-side compute controller that adaptively adjusts LLM computation. Importantly, these controllers are trained to coordinate with each other so that the overall inference cost satisfies a target budget. To allow this joint scheduling, we connect the controllers using a shared budget encoding and leverage a differentiable latency estimator for end-to-end training. This design enables SmartVL to learn cross-stage allocation strategies that adapt to both input complexity and runtime compute constraints. Experiments across multiple MLLM benchmarks demonstrate that, with joint scheduling, SmartVL consistently outperforms prior adaptive methods and achieves superior accuracy-efficiency Pareto frontiers. Project page: https://www.schaterji.io/publications/2026/jointtokencompute.",
+      "url": "https://www.semanticscholar.org/paper/0200816dc463d534f3f2f60daed4051b4ead2822",
+      "open_access_pdf_url": "",
+      "embedding": null
+    }
+  ],
+  "stats": {
+    "total_candidates": 7,
+    "after_dedup": 6,
+    "after_nontechnical_filter": 6,
+    "after_year_filter": 6,
+    "final": 6
+  }
+}

@@ -1,0 +1,416 @@
+{
+  "paper_id": "b74kufhhsk",
+  "source": "deepreview_icml2025",
+  "source_format": "deepreview_json",
+  "reviews_analysis": {
+    "DEEPREVIEW_ICML2025": [
+      {
+        "argument": "This paper introduces DragLoRA, a novel framework for drag-based image editing that enhances both the precision and efficiency of user-guided deformations.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Unlike previous methods that directly optimize latent features, DragLoRA employs dynamically optimized Low-Rank Adaptation (LoRA) adapters integrated into the attention layers of a pre-trained U-Net model.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "To maintain semantic fidelity and prevent deviations from the original image, the authors incorporate a delta denoising score (DDS) loss, which regularizes the online training by comparing noise predictions between the original and LoRA-enhanced U-Nets on perturbed features.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Additionally, an input latent feature adaptation (ILFA) mechanism is introduced to improve the stability of motion supervision by denoising and re-noising the input feature, effectively propagating handle point adjustments into the latent feature space.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The framework also includes an adaptive optimization strategy (ASS) that dynamically switches between two modes: one that updates LoRA parameters and another that only adapts the input feature, based on the quality of point tracking.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Finally, an efficient point tracking (EPT) method is employed to reduce the search space for handle points.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The authors demonstrate the effectiveness of DragLoRA through extensive experiments, showing that it achieves state-of-the-art performance in both qualitative and quantitative evaluations compared to existing drag-based image editing methods.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The core innovation lies in the use of LoRA for dynamic adaptation, which allows for fine-grained deformations while preserving the pre-trained diffusion priors, and the combination of DDS loss and ILFA, which ensures both semantic fidelity and stable motion supervision.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "I find several aspects of this paper to be particularly strong.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The core idea of using LoRA adapters for dynamic adaptation in drag-based image editing is a significant contribution.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "This approach allows for fine-grained deformations while preserving the pre-trained diffusion priors, which is a notable improvement over methods that directly optimize latent features.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The introduction of the delta denoising score (DDS) loss is another strength, as it effectively regularizes the online training and prevents deviations from the original image, ensuring semantic fidelity.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The input latent feature adaptation (ILFA) mechanism is also well-designed, enhancing the stability of motion supervision by denoising and re-noising the input feature, which propagates handle point adjustments into the latent feature space.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The adaptive optimization strategy (ASS) and efficient point tracking (EPT) further contribute to the method's efficiency and robustness.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The experimental results are compelling, demonstrating that DragLoRA achieves state-of-the-art performance in both qualitative and quantitative evaluations.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors have also provided a clear and detailed explanation of their method, making it easy to understand and reproduce.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The inclusion of a drag-back evaluation is a good way to demonstrate the consistency of the edits.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper is well-written and the figures are clear and informative.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors have also provided a detailed ablation study that demonstrates the contribution of each component of the proposed method.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Overall, the combination of these novel techniques and the strong experimental results make this a significant contribution to the field of image editing.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "While the paper presents a compelling approach, I have identified several weaknesses that warrant further consideration.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Firstly, the paper acknowledges that the quantitative metrics used, such as 1-LPIPS and MD, are not always accurate.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "This is a significant limitation, as it means that the reported improvements in these metrics may not directly translate to perceived improvements in image quality or editing accuracy.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The reliance on these metrics without a user study leaves a gap in the evaluation of the method's practical effectiveness.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Secondly, the paper acknowledges that there are challenging cases where DragLoRA does not perform optimally.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "This limitation, while acknowledged, is not explored in detail, and the paper does not provide a thorough analysis of the types of edits that cause the method to fail or the underlying reasons for these failures.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This lack of analysis makes it difficult to understand the limitations of the method and how it might be improved in the future.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Furthermore, while the paper claims efficiency, the reported times in Table 1 are not significantly faster than other methods, such as FreeDrag.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The paper does not provide a detailed breakdown of the computational cost of each component of the method, making it difficult to understand the trade-offs between efficiency and performance.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper also does not discuss the potential for parallelization or other optimization techniques that could further improve the efficiency of the method.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Additionally, the paper does not fully explore the limitations of the LoRA-based approach.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "While the paper mentions that the LoRA-based approach has a larger capacity for representing deformations, it does not discuss the potential for overfitting or the impact of the rank of the LoRA matrices on the quality of the results.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper also does not discuss the potential for using other parameter-efficient fine-tuning methods, such as adapter layers or prompt tuning, and how they compare to LoRA in the context of drag-based image editing.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Finally, the paper does not provide a detailed analysis of the DDS loss, including its sensitivity to different hyperparameters and its impact on the quality of the generated images.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper also does not discuss the potential for using other regularization techniques, such as total variation loss or perceptual loss, to further improve the quality of the results.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper also does not provide a detailed analysis of the ASS, including the criteria used to switch between the two modes and the impact of this switching on the quality of the generated images.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "While the paper mentions that the ILFA scheme is only carried out within the foreground mask, and the background region remains untouched, it does not provide a detailed explanation of how this scheme is implemented and how it contributes to the overall performance of the method.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper also does not provide a detailed analysis of the EPT, including the specific algorithms used for point tracking and the impact of different point tracking methods on the quality of the generated images.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "While the paper claims that the EPT is more efficient, it does not provide a detailed analysis of the computational cost of the different point tracking methods.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper also does not discuss the potential for using other point tracking methods, such as optical flow or feature matching, and how they compare to the proposed EPT.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "These limitations, while not invalidating the contributions of the paper, highlight areas where further research and analysis are needed to fully understand the potential and limitations of the proposed method.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Based on the identified weaknesses, I recommend several concrete improvements for future work.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "First, it is crucial to conduct a user study to evaluate the perceived quality of the edited images.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This would provide a more direct measure of the method's practical effectiveness and address the limitations of relying solely on quantitative metrics.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The user study should involve a diverse set of participants and a variety of editing scenarios to ensure that the results are generalizable.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Second, the paper should include a more detailed analysis of the failure cases of DragLoRA.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This analysis should explore the types of edits that cause the method to fail and the underlying reasons for these failures.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "This could involve a qualitative analysis of the edited images, focusing on the specific types of distortions or artifacts that occur.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The paper should also investigate the impact of different parameters on the quality of the results, such as the learning rate, the number of optimization steps, and the strength of the regularization terms.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "A sensitivity analysis of these parameters would provide valuable insights into the robustness of the method and how to tune it for different editing tasks.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Third, the paper should provide a more detailed breakdown of the computational cost of each component of the method, including the reconstruction LoRA fine-tuning, the online optimization, and the point tracking.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This would allow for a more accurate comparison with other methods and a better understanding of the trade-offs between efficiency and performance.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "The paper should also explore the potential for parallelization or other optimization techniques that could further improve the efficiency of the method.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Fourth, the paper should explore the limitations of the LoRA-based approach in more detail.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "A more detailed analysis of the DDS loss is also needed, including its sensitivity to different hyperparameters and its impact on the quality of the generated images.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper should also explore the potential for using other regularization techniques, such as total variation loss or perceptual loss, to further improve the quality of the results.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Fifth, the paper should provide a more detailed analysis of the ASS, including the criteria used to switch between the two modes and the impact of this switching on the quality of the generated images.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Sixth, the paper should provide a more detailed explanation of how the ILFA scheme is implemented and how it contributes to the overall performance of the method.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "Finally, the paper should provide a more detailed analysis of the EPT, including the specific algorithms used for point tracking and the impact of different point tracking methods on the quality of the generated images.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "By addressing these points, the authors can significantly strengthen their work and provide a more comprehensive understanding of the proposed method.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Given that the quantitative metrics are acknowledged to be imperfect, what specific aspects of the user experience should a user study focus on to provide a more comprehensive evaluation of the method's performance?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "What are the specific characteristics of the challenging cases where DragLoRA fails to produce high-fidelity edits, and what are the underlying mechanisms that cause these failures?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "What is the computational cost of each component of the method, and how can the efficiency of the method be further improved through parallelization or other optimization techniques?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "What is the impact of the rank of the LoRA matrices on the quality of the results, and how can the potential for overfitting be mitigated?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "What are the specific criteria used to switch between the two modes of the adaptive optimization strategy, and how does this switching impact the quality of the generated images?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "How does the ILFA scheme interact with the LoRA-based deformation, and what is the impact of applying the ILFA scheme only within the foreground mask?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "What are the specific algorithms used for point tracking in the EPT method, and how do these algorithms compare to other point tracking methods in terms of accuracy and efficiency?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      }
+    ]
+  },
+  "usage_stats": {
+    "prompt_tokens": 19208,
+    "completion_tokens": 8218,
+    "total_tokens": 27426
+  }
+}

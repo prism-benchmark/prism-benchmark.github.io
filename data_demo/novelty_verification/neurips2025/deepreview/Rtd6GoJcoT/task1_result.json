@@ -1,0 +1,93 @@
+{
+  "paper": {
+    "core_task": "Universal self-supervised pre-trained model for low-level biomedical image processing: restoration, super-resolution, registration, and fusion.",
+    "contributions": [
+      {
+        "name": "A task-related joint-embedding pre-training strategy for self-supervised biomedical imaging",
+        "author_claim_text": "We propose Task-related Joint-embedding Pre-training (TJP), which directly learns the interrelations among various task-specific degradations rather than relying on common Masked Image Modelling (MIM).",
+        "description": "A pre-training objective inspired by JEPA that applies multiple task-specific degradations (dual-masking fusion, Perlin-noise deformation, multi-stage noise, spatially-varying downsampling) and jointly reconstructs them, so the model learns cross-degradation relations instead of standard masked image modelling.",
+        "source_hint": "Introduction §1 (Contributions)"
+      },
+      {
+        "name": "A random multi-scale sampling strategy over raw multi-modal biomedical data",
+        "author_claim_text": "We curated raw-level datasets from over 100 studies, covering a wide range of imaging modalities from 2-5D -with a total data size over 100 terabytes.",
+        "description": "Curation of raw-level data from over 100 public studies across 2-5D modalities (over 100 TB), plus Random Multi-scale Sampling that resizes images to multiple scales and draws random windows, converting raw data into patches usable for local and streaming training.",
+        "source_hint": "Introduction §1 (Contributions)"
+      },
+      {
+        "name": "A three-tier parameter-efficient fine-tuning framework for pre-trained image models",
+        "author_claim_text": "we introduce a three-tier fine-tuning framework and demonstrate that even the most lightweight depth-separable convolution tuning can achieve performance comparable to existing state-of-the-art specialist models.",
+        "description": "A post-training ladder of Full, Normal (regular convolution head), and Light (depthwise separable convolution head) fine-tuning built on a Mamba-based multi-head hierarchical encoder, where the lightest tier tunes under 5% of parameters yet matches specialist state of the art.",
+        "source_hint": "Introduction §1 (Contributions)"
+      }
+    ],
+    "key_terms": [
+      "biomedical image processing",
+      "self-supervised pre-training",
+      "task-related joint-embedding pre-training",
+      "random multi-scale sampling",
+      "Mamba linear-complexity architecture",
+      "hierarchical patch merging",
+      "parameter-efficient fine-tuning",
+      "dual-masking reconstructive fusion",
+      "Perlin noise deformation",
+      "image registration",
+      "image fusion",
+      "super-resolution"
+    ],
+    "must_have_entities": [
+      "Mamba",
+      "Swin-Transformer",
+      "Learn2Reg",
+      "BioSR",
+      "Dice"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The novelty is limited.",
+        "stance": "not_novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "The proposed network architecture is similar to the Swin-Transformer, and the random multi-scale sampling is similar to the random cropping.",
+        "stance": "not_novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "Swin-Transformer",
+          "random cropping"
+        ],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "The multi-scale smooth Perlin noise deformation is interesting, but it is not clear whether this strategy is effective.",
+        "stance": "unclear",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "results_similarity"
+      },
+      {
+        "claim_id": "C4",
+        "text": "The paper proposes a novel approach to address the limitations of specialist models in biomedical image processing by introducing a generalist model that can handle multiple low-level tasks within a unified framework.",
+        "stance": "novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "task_similarity"
+      }
+    ],
+    "all_citations_raw": [
+      "Swin-Transformer",
+      "BSAFusion"
+    ]
+  }
+}

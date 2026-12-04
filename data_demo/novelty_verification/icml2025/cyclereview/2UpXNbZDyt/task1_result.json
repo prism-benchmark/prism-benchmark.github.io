@@ -1,0 +1,113 @@
+{
+  "paper": {
+    "core_task": "Computing eigenvalues and eigenfunctions of differential operators via iterative neural network approximation",
+    "contributions": [
+      {
+        "name": "A spectral-transformation learning method for operator eigenvalue problems",
+        "author_claim_text": "we propose the Spectral Transformation Network (STNet). By exploiting approximate eigenvalues and eigenvectors learned during the iterative process, STNet applies spectral transformations to the original operator",
+        "description": "The authors introduce STNet, an iterative framework that approximates eigenfunctions of differential operators with neural networks. Each power-method-like update is applied to a spectrally transformed operator built from approximate eigenvalues and eigenfunctions obtained during training, improving convergence to the desired spectrum.",
+        "source_hint": "Introduction"
+      },
+      {
+        "name": "A deflation projection module for multi-eigenvalue neural computation",
+        "author_claim_text": "we employ deflation projection to remove the subspace corresponding to already computed eigenfunctions. This not only narrows the search space but also prevents subsequent eigenfunctions from collapsing into the same subspace.",
+        "description": "Constructs a projection operator from previously computed approximate eigenfunctions and eigenvalues to remove their invariant subspace from the original operator, constraining subsequent neural network updates to the residual subspace and improving orthogonality among learned eigenfunctions.",
+        "source_hint": "Introduction"
+      },
+      {
+        "name": "A rational filter transform for target spectral regions",
+        "author_claim_text": "our filter transform amplifies eigenvalues within the target region and suppresses those outside it, promoting rapid convergence to the desired eigenvalues.",
+        "description": "Builds a rational-function filter around intervals of the current approximate eigenvalues, amplifying components inside the target spectral region and suppressing those outside it, so iterative updates converge faster to the desired eigenvalues while preserving the eigenfunctions.",
+        "source_hint": "Introduction"
+      }
+    ],
+    "key_terms": [
+      "operator eigenvalue problem",
+      "differential operator",
+      "eigenfunction",
+      "neural network approximation",
+      "power method",
+      "deflation projection",
+      "filter transform",
+      "spectral transformation",
+      "Rayleigh quotient",
+      "uniform random sampling"
+    ],
+    "must_have_entities": [
+      "STNet",
+      "NeuralEF",
+      "NeuralSVD",
+      "Harmonic operator eigenvalue problem",
+      "Schrodinger oscillator equation",
+      "Fokker-Planck equation",
+      "absolute error",
+      "residual"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The paper lacks novelty. The method is based on the power method, which is a well-known method for solving eigenvalue problems.",
+        "stance": "not_novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "power method"
+        ],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "The method is also based on the use of neural networks to approximate the eigenfunction, which has been done in previous work.",
+        "stance": "not_novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "previous work"
+        ],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "The main contribution of the paper is the use of spectral transformations to improve the convergence of the power method. However, this is also a well-known technique that has been used in previous work.",
+        "stance": "not_novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "previous work"
+        ],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C4",
+        "text": "The novelty is limited. The paper is based on the power method and the power method neural network (PMNN), and the proposed method is a combination of deflation projection and filter transform.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "power method",
+          "power method neural network (PMNN)",
+          "deflation projection",
+          "filter transform"
+        ],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C5",
+        "text": "The deflation projection is a well-known technique in the literature, and the filter transform is also a common technique in numerical linear algebra. The novelty is limited.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "deflation projection",
+          "filter transform"
+        ],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": [
+      "power method neural network (PMNN)"
+    ]
+  }
+}

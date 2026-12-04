@@ -1,0 +1,134 @@
+{
+  "paper_id": "uqT7TAhwrm",
+  "source": "deepreview_iclr2026",
+  "source_format": "deepreview_json",
+  "reviews_analysis": {
+    "DEEPREVIEW_ICLR2026": [
+      {
+        "argument": "This paper introduces a novel token pruning method for Mamba-based multimodal large language models (MLLMs).",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The proposed approach, Delta-guided Two-stage Pruning (DTP), leverages the input-dependent parameter ∆t to estimate token importance, enabling the selective removal of redundant visual tokens during inference without requiring retraining.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "By strategically applying pruning at two specific layers—determined through analysis of token importance distribution and Mamba's implicit attention matrices—the authors achieve significant computational cost reductions while maintaining stable performance.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Extensive experiments on representative Mamba-based MLLMs demonstrate that DTP reduces FLOPs by nearly half with less performance degradation compared to existing methods, offering insights into the role of visual tokens across layers in Mamba-based MLLMs.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "This paper is well-written and easy to follow.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The diagram is well-designed, making this paper easier to understand.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The idea of applying token reduction methods to Mamba-based MLLMs is reasonable.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The methods used for comparison in the paper are too old",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "it is recommended to compare with more recent works, such as AutoVTW (NeurIPS 2024) and MambaLLM (CVPR 2025)",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Specifically, the current comparisons lack methods that leverage more advanced token pruning techniques, such as those based on learned importance scores or reinforcement learning, which could provide a more rigorous benchmark for the proposed approach.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The absence of these comparisons makes it difficult to assess the true novelty and effectiveness of the proposed method against state-of-the-art techniques.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Does this method reduce the inference time?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "It is recommended to compare the inference time of the Cobra model with and without the use of this method.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The paper should provide a detailed analysis of the actual wall-clock time reduction achieved by the proposed method, not just FLOPs reduction.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This is crucial because FLOPs reduction does not always translate directly to real-world speedup, especially when considering factors like memory access and hardware-specific optimizations.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "A comparison of the actual inference time is necessary to validate the practical benefits of the method.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Does the reduction in the number of tokens also lead to a reduction in the length of the KV cache?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "It is recommended to compare the size of the KV cache with and without the use of this method.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The paper should explicitly state whether the proposed method reduces the memory footprint of the KV cache, which is a critical factor in the scalability of MLLMs.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "A detailed analysis of the KV cache size reduction is necessary to fully understand the memory efficiency of the proposed method.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      }
+    ]
+  },
+  "usage_stats": {
+    "prompt_tokens": 3948,
+    "completion_tokens": 2394,
+    "total_tokens": 6342
+  }
+}

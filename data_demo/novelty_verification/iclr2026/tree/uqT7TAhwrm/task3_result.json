@@ -1,0 +1,658 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The paper presents a novel approach to visual token pruning tailored for Mamba-based MLLMs, addressing a specific inefficiency in the prefill stage that has not been sufficiently explored in prior work."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The paper makes a novel contribution by introducing DTP, a visual token pruning framework tailored for Mamba-based MLLMs."
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "However, the justification for the novelty and the breadth of the comparative analysis with prior work are somewhat limited, which reduces the overall impact of the contribution."
+    },
+    {
+      "review_sentence_id": "C4",
+      "text": "The literature review does not clearly articulate the specific research gap that DTP aims to fill, and the comparative analysis with existing pruning methods is limited."
+    },
+    {
+      "review_sentence_id": "C5",
+      "text": "The paper presents a novel and potentially impactful approach to visual token pruning for Mamba-based MLLMs."
+    },
+    {
+      "review_sentence_id": "C6",
+      "text": "The central claims are supported by experimental results, but the justification for the novelty and the breadth of the comparison remain underdeveloped."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "d865ada60ad77df54e0ae9ce3662e73c7c144bd4",
+      "text": "Title: HAC: Hierarchical Attention Consensus for Visual Token Pruning in Large Vision-Language Models\n\nAbstract: Visual token pruning has emerged as an effective strategy for reducing the computational cost of large vision-language model (LVLM) inference by decreasing the number of tokens processed in deep layers. Existing methods typically estimate token importance based on attention patterns from a single layer of the language model backbone, often selecting shallow layers for computational efficiency. However, we empirically observe that token importance rankings diverge substantially across network depth: the Spearman correlation between Layer 2 and Layer 30 attention distributions is only ρ = 0.48, with a mean token selection overlap of just 38% across diverse images. This cross-layer disagreement suggests that single-layer pruning may discard tokens consistently attended to by deeper processing stages. We propose Hierarchical Attention Consensus (HAC), a simple framework that aggregates normalized attention scores from multiple layers: shallow, intermediate and deep to identify tokens that maintain importance across the processing hierarchy. By preserving tokens with consistent cross-layer attention, HAC better captures tokens relevant to downstream tasks while filtering those with only layer-specific salience. The method requires no additional training and introduces minimal computational overhead. Experiments on vision-language benchmarks show that HAC consistently improves performance over single-layer baselines under the same computational budget, with gains concentrated on tasks requiring fine-grained visual understanding.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+      "text": "Title: EntropyPrune: Matrix Entropy Guided Visual Token Pruning for Multimodal Large Language Models\n\nAbstract: Multimodal large language models (MLLMs) incur substantial inference cost due to the processing of hundreds of visual tokens per image. Although token pruning has proven effective for accelerating inference, determining when and where to prune remains largely heuristic. Existing approaches typically rely on static, empirically selected layers, which limit interpretability and transferability across models. In this work, we introduce a matrix-entropy perspective and identify an\"Entropy Collapse Layer\"(ECL), where the information content of visual representations exhibits a sharp and consistent drop, which provides a principled criterion for selecting the pruning stage. Building on this observation, we propose EntropyPrune, a novel matrix-entropy-guided token pruning framework that quantifies the information value of individual visual tokens and prunes redundant ones without relying on attention maps. Moreover, to enable efficient computation, we exploit the spectral equivalence of dual Gram matrices, reducing the complexity of entropy computation and yielding up to a 64x theoretical speedup. Extensive experiments on diverse multimodal benchmarks demonstrate that EntropyPrune consistently outperforms state-of-the-art pruning methods in both accuracy and efficiency. On LLaVA-1.5-7B, our method achieves a 68.2% reduction in FLOPs while preserving 96.0% of the original performance. Furthermore, EntropyPrune generalizes effectively to high-resolution and video-based models, highlighting the strong robustness and scalability in practical MLLM acceleration. The code will be publicly available at https://github.com/YahongWang1/EntropyPrune.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "b1bce63eb2ea1fea0b5decb2194a489f8c370ac5",
+      "text": "Title: EvoPrune: Early-Stage Visual Token Pruning for Efficient MLLMs\n\nAbstract: Multimodal Large Language Models (MLLMs) have shown strong performance in vision-language tasks, but their inference efficiency is severely limited by the exponential growth of visual tokens in complex scenarios such as high-resolution images and videos. Existing visual token pruning methods mainly operate after visual encoding, overlooking the substantial computational cost incurred during the encoding stage. To address this issue, we propose EvoPrune, an early-stage visual token pruning method for MLLMs that performs pruning directly during visual encoding. Specifically, EvoPrune employs a layer-wise pruning strategy guided by token similarity, diversity, and attention-based importance to retain the most informative visual tokens at selected encoding layers. Extensive experiments on image and video benchmarks validate the effectiveness of EvoPrune. In particular, on the VideoMME dataset, EvoPrune achieves 2$\\times$ inference speedup with less than 1% performance degradation, demonstrating its potential for latency-sensitive MLLM deployment.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "d865ada60ad77df54e0ae9ce3662e73c7c144bd4",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The review sentence claims the paper addresses Mamba-specific prefill-stage visual token pruning that has not been sufficiently explored in prior work. The provided related work (HAC) is a Transformer-based visual token pruning method that does not mention Mamba architectures or prefill-stage inefficiency, so it cannot support or contradict the specific Mamba/prefill claims, leaving the evidence missing for verification.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a reviewer claim about the reviewed paper: it proposes DTP, a Mamba-based visual token pruning method targeting prefill-stage inefficiency, and asserts that this gap has not been sufficiently explored in prior work (mirroring the paper's own related-work statement). The related work EntropyPrune addresses visual token pruning only for Transformer-based MLLMs (e.g., LLaVA-1.5-7B), so it is tangentially related — it confirms active pruning research in the MLLM domain and the absence of Mamba-specific pruning in the provided evidence, but it neither confirms nor refutes the Mamba-specific gap claim. The reviewer's hedged language ('novel', 'not sufficiently explored') matches what the evidence warrants, so calibration is accurate.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "b1bce63eb2ea1fea0b5decb2194a489f8c370ac5",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "accurate",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The sentence is a reviewer claim about the paper's novelty and its targeting of the prefill-stage inefficiency in Mamba-based MLLMs. EvoPrune is related but only partially: it does address the under-explored encoding-stage cost of visual tokens, which softens the 'not sufficiently explored' framing, but it targets Transformer-based MLLMs via similarity/diversity/attention-guided pruning, not Mamba. It therefore neither confirms nor contradicts the claim that pruning for Mamba-based MLLMs is unexplored, leaving the evidence inconclusive; the moderate strength of language ('not been sufficiently explored') matches that partial state.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "d865ada60ad77df54e0ae9ce3662e73c7c144bd4",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "N/A",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The sentence is a reviewer claim about the paper's contribution (DTP as a Mamba-specific visual token pruning framework). The related work (HAC) only addresses attention-based, single/ multi-layer token pruning for Transformer LVLMs, which is consistent with the paper's stated gap that attention-score-based pruning does not transfer to Mamba, but it neither confirms nor refutes the novelty of DTP itself. Evidence is therefore suggestive but not conclusive, so calibration cannot be judged.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim asserting DTP's novelty as a Mamba-tailored visual token pruning framework. The retrieved related work (EntropyPrune) is an attention-free matrix-entropy pruning method, but it targets Transformer-based MLLMs such as LLaVA-1.5-7B and never addresses Mamba/SSM-based models. It therefore neither establishes nor undermines the specific novelty claim about Mamba-based MLLMs, leaving the claim unverifiable from the provided evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "b1bce63eb2ea1fea0b5decb2194a489f8c370ac5",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a reviewer claim about the paper's contribution (claim=1, not evidence for another claim, so proof=0). It is a faithful, moderate restatement of the paper's own framing: the provided related-work section states that Mamba-MLLM token reduction is underexplored and that prior Mamba pruning/fusion work (Zhan et al. 2024, Shen et al. 2024) is limited to unimodal vision tasks and depends on attention scores, so a Mamba-tailored MLLM pruning framework is a genuine gap. The related-work evidence EvoPrune is an attention-guided, non-Mamba visual token pruning method for MLLMs, which reinforces (rather than contradicts) that a Mamba-specific approach is a distinct contribution. The reviewer's 'novel contribution' wording matches the paper's explicit novelty claim without exaggeration.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "d865ada60ad77df54e0ae9ce3662e73c7c144bd4",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "accurate",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The sentence is a reviewer criticism that the paper's novelty justification and breadth of comparison with prior work are limited, not evidence for another claim. The HAC paper shows cross-layer divergence of token importance (Spearman rho=0.48, 38% overlap) and multi-layer consensus as established themes in LVLM token-pruning literature that the DTP paper's provided text does not discuss, which supports the 'limited breadth' criticism to some extent. However, HAC targets Transformer-based LVLMs rather than Mamba architectures, so its absence from the paper's comparison does not conclusively establish the criticism, and the reviewer's soft 'somewhat limited' wording matches this partial support.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The reviewer claims the DTP paper's comparative analysis with prior work is somewhat limited. The EntropyPrune paper covers the same problem space (visual token pruning for MLLMs) but does not appear in the DTP paper's text, providing some evidence of limited breadth. However, the DTP paper does cite multiple prior works on token reduction, so one missing citation alone is not conclusive evidence that the comparative analysis is broadly limited. The reviewer's hedged language ('somewhat limited') is appropriately calibrated to this partial evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "b1bce63eb2ea1fea0b5decb2194a489f8c370ac5",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer judgment that the paper's novelty justification and breadth of comparison to prior work are limited. The provided related work (EvoPrune) is a Transformer-based MLLM early-stage visual token pruning method; its abstract gives no information about how DTP's novelty is argued or which prior methods the paper compares against, so it neither confirms nor contradicts the criticism. The claim is also stated vaguely ('somewhat limited', 'reduces overall impact'), making it unverifiable from the evidence given.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "d865ada60ad77df54e0ae9ce3662e73c7c144bd4",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The reviewer's sentence is a meta-claim about the paper's literature review quality and comparative analysis scope. The related work evidence (HAC) addresses hierarchical attention-consensus pruning in Transformer-based LVLMs and does not directly verify or refute whether the paper under review adequately articulates its research gap or provides sufficient comparative analysis with existing pruning methods. The connection between HAC's content and the reviewer's critique of the paper's writing is too indirect to support a definitive alignment or contradiction.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "accurate",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "C4 is a reviewer claim that DTP's literature review does not clearly state its research gap and that its comparison with existing pruning methods is limited. The EntropyPrune paper, a visual-token-pruning method for MLLMs, is not discussed in DTP's related work, which partially supports the 'limited comparative analysis' assertion. However, DTP does articulate a specific gap (attention-score-based pruning is Transformer-dependent and inapplicable to Mamba), and the absence of one related method is not conclusive evidence of a broad limitation. The reviewer's moderate language ('limited', 'does not clearly articulate') matches the moderate and partial nature of the available evidence, so calibration is accurate.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "b1bce63eb2ea1fea0b5decb2194a489f8c370ac5",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The reviewer claims the paper's literature review does not clearly articulate the research gap and that comparative analysis with existing pruning methods is limited. EvoPrune is an existing visual token pruning method that the paper does not discuss or compare against, which partially supports the 'limited comparative analysis' claim. However, EvoPrune targets Transformer-based MLLMs and operates at the visual encoding stage using attention-based importance, making it tangentially related to DTP's Mamba-based, inference-stage pruning; the paper explicitly excludes Transformer/attention-based methods as not directly applicable to Mamba. Thus the evidence is partial rather than conclusive. The reviewer's moderate language ('does not clearly articulate', 'limited') is well-calibrated to this partial evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C5",
+      "related_paper_id": "d865ada60ad77df54e0ae9ce3662e73c7c144bd4",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a vague laudatory claim about the paper's novelty and potential impact, with no specific technical assertion to verify. The related work (HAC) addresses attention-based cross-layer token pruning for Transformer LVLMs and says nothing about Mamba-based pruning or about this paper's novelty, so it neither supports nor contradicts the claim.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C5",
+      "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a generic praise claim ('novel and potentially impactful') about the paper's visual token pruning for Mamba-based MLLMs, offering no substantive evidence. The related work (EntropyPrune) addresses token pruning for Transformer-based MLLMs (LLaVA-1.5) via matrix entropy rather than Mamba, so it neither corroborates nor contradicts the novelty claim for Mamba-based models. The claim is too vague and the evidence does not speak to it, so no calibration judgment is possible.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C5",
+      "related_paper_id": "b1bce63eb2ea1fea0b5decb2194a489f8c370ac5",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim about the paper's novelty and potential impact, but the cited work (EvoPrune) is a similarity/diversity/attention-guided early-stage pruning method for Transformer-based MLLMs and does not evaluate Mamba-based MLLMs. It neither establishes nor contradicts the novelty or impact of DTP; the claim is also generic ('novel and potentially impactful'), so no calibration judgement is possible.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C6",
+      "related_paper_id": "d865ada60ad77df54e0ae9ce3662e73c7c144bd4",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The review sentence is a reviewer assessment that DTP's novelty justification and comparison breadth are underdeveloped. The provided related work (HAC) addresses visual token pruning in Transformer-based LVLMs, not Mamba-based MLLMs, and does not directly bear on whether DTP's novelty claims are adequately justified or whether its experimental comparisons are sufficiently broad. No supporting or contradicting evidence for this specific claim is present in the provided text.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C6",
+      "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim about the paper (that its empirical results support the central claims while novelty justification and comparison breadth are weak), but it offers no evidence itself, and the provided related work (EntropyPrune) is a separate Transformer-based pruning paper that says nothing about DTP's novelty justification or the breadth of its comparisons, so the claim cannot be verified against it.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C6",
+      "related_paper_id": "b1bce63eb2ea1fea0b5decb2194a489f8c370ac5",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer evaluation of the paper's novelty justification and comparison breadth, but the supplied related work (EvoPrune) is an unrelated third-party paper on early-stage visual token pruning that neither supports nor contradicts it; no evidence bearing on novelty or comparison scope is provided.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The paper presents a novel approach to visual token pruning tailored for Mamba-based MLLMs, addressing a specific inefficiency in the prefill stage that has not been sufficiently explored in prior work.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "d865ada60ad77df54e0ae9ce3662e73c7c144bd4",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The review sentence claims the paper addresses Mamba-specific prefill-stage visual token pruning that has not been sufficiently explored in prior work. The provided related work (HAC) is a Transformer-based visual token pruning method that does not mention Mamba architectures or prefill-stage inefficiency, so it cannot support or contradict the specific Mamba/prefill claims, leaving the evidence missing for verification.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a reviewer claim about the reviewed paper: it proposes DTP, a Mamba-based visual token pruning method targeting prefill-stage inefficiency, and asserts that this gap has not been sufficiently explored in prior work (mirroring the paper's own related-work statement). The related work EntropyPrune addresses visual token pruning only for Transformer-based MLLMs (e.g., LLaVA-1.5-7B), so it is tangentially related — it confirms active pruning research in the MLLM domain and the absence of Mamba-specific pruning in the provided evidence, but it neither confirms nor refutes the Mamba-specific gap claim. The reviewer's hedged language ('novel', 'not sufficiently explored') matches what the evidence warrants, so calibration is accurate.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "b1bce63eb2ea1fea0b5decb2194a489f8c370ac5",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The sentence is a reviewer claim about the paper's novelty and its targeting of the prefill-stage inefficiency in Mamba-based MLLMs. EvoPrune is related but only partially: it does address the under-explored encoding-stage cost of visual tokens, which softens the 'not sufficiently explored' framing, but it targets Transformer-based MLLMs via similarity/diversity/attention-guided pruning, not Mamba. It therefore neither confirms nor contradicts the claim that pruning for Mamba-based MLLMs is unexplored, leaving the evidence inconclusive; the moderate strength of language ('not been sufficiently explored') matches that partial state.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.0,
+      "best_evidence": [
+        "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+        "b1bce63eb2ea1fea0b5decb2194a489f8c370ac5",
+        "d865ada60ad77df54e0ae9ce3662e73c7c144bd4"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "b1bce63eb2ea1fea0b5decb2194a489f8c370ac5",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "d865ada60ad77df54e0ae9ce3662e73c7c144bd4",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The paper makes a novel contribution by introducing DTP, a visual token pruning framework tailored for Mamba-based MLLMs.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "d865ada60ad77df54e0ae9ce3662e73c7c144bd4",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The sentence is a reviewer claim about the paper's contribution (DTP as a Mamba-specific visual token pruning framework). The related work (HAC) only addresses attention-based, single/ multi-layer token pruning for Transformer LVLMs, which is consistent with the paper's stated gap that attention-score-based pruning does not transfer to Mamba, but it neither confirms nor refutes the novelty of DTP itself. Evidence is therefore suggestive but not conclusive, so calibration cannot be judged.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim asserting DTP's novelty as a Mamba-tailored visual token pruning framework. The retrieved related work (EntropyPrune) is an attention-free matrix-entropy pruning method, but it targets Transformer-based MLLMs such as LLaVA-1.5-7B and never addresses Mamba/SSM-based models. It therefore neither establishes nor undermines the specific novelty claim about Mamba-based MLLMs, leaving the claim unverifiable from the provided evidence.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "b1bce63eb2ea1fea0b5decb2194a489f8c370ac5",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a reviewer claim about the paper's contribution (claim=1, not evidence for another claim, so proof=0). It is a faithful, moderate restatement of the paper's own framing: the provided related-work section states that Mamba-MLLM token reduction is underexplored and that prior Mamba pruning/fusion work (Zhan et al. 2024, Shen et al. 2024) is limited to unimodal vision tasks and depends on attention scores, so a Mamba-tailored MLLM pruning framework is a genuine gap. The related-work evidence EvoPrune is an attention-guided, non-Mamba visual token pruning method for MLLMs, which reinforces (rather than contradicts) that a Mamba-specific approach is a distinct contribution. The reviewer's 'novel contribution' wording matches the paper's explicit novelty claim without exaggeration.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.0,
+      "best_evidence": [
+        "b1bce63eb2ea1fea0b5decb2194a489f8c370ac5",
+        "d865ada60ad77df54e0ae9ce3662e73c7c144bd4",
+        "0c6d7d9988fb241dd45d60a34581bd4c37d42c69"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "b1bce63eb2ea1fea0b5decb2194a489f8c370ac5",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "d865ada60ad77df54e0ae9ce3662e73c7c144bd4",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "However, the justification for the novelty and the breadth of the comparative analysis with prior work are somewhat limited, which reduces the overall impact of the contribution.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "d865ada60ad77df54e0ae9ce3662e73c7c144bd4",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The sentence is a reviewer criticism that the paper's novelty justification and breadth of comparison with prior work are limited, not evidence for another claim. The HAC paper shows cross-layer divergence of token importance (Spearman rho=0.48, 38% overlap) and multi-layer consensus as established themes in LVLM token-pruning literature that the DTP paper's provided text does not discuss, which supports the 'limited breadth' criticism to some extent. However, HAC targets Transformer-based LVLMs rather than Mamba architectures, so its absence from the paper's comparison does not conclusively establish the criticism, and the reviewer's soft 'somewhat limited' wording matches this partial support.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The reviewer claims the DTP paper's comparative analysis with prior work is somewhat limited. The EntropyPrune paper covers the same problem space (visual token pruning for MLLMs) but does not appear in the DTP paper's text, providing some evidence of limited breadth. However, the DTP paper does cite multiple prior works on token reduction, so one missing citation alone is not conclusive evidence that the comparative analysis is broadly limited. The reviewer's hedged language ('somewhat limited') is appropriately calibrated to this partial evidence.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "b1bce63eb2ea1fea0b5decb2194a489f8c370ac5",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer judgment that the paper's novelty justification and breadth of comparison to prior work are limited. The provided related work (EvoPrune) is a Transformer-based MLLM early-stage visual token pruning method; its abstract gives no information about how DTP's novelty is argued or which prior methods the paper compares against, so it neither confirms nor contradicts the criticism. The claim is also stated vaguely ('somewhat limited', 'reduces overall impact'), making it unverifiable from the evidence given.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.0,
+      "best_evidence": [
+        "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+        "d865ada60ad77df54e0ae9ce3662e73c7c144bd4",
+        "b1bce63eb2ea1fea0b5decb2194a489f8c370ac5"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "d865ada60ad77df54e0ae9ce3662e73c7c144bd4",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "b1bce63eb2ea1fea0b5decb2194a489f8c370ac5",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C4",
+      "text": "The literature review does not clearly articulate the specific research gap that DTP aims to fill, and the comparative analysis with existing pruning methods is limited.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "d865ada60ad77df54e0ae9ce3662e73c7c144bd4",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The reviewer's sentence is a meta-claim about the paper's literature review quality and comparative analysis scope. The related work evidence (HAC) addresses hierarchical attention-consensus pruning in Transformer-based LVLMs and does not directly verify or refute whether the paper under review adequately articulates its research gap or provides sufficient comparative analysis with existing pruning methods. The connection between HAC's content and the reviewer's critique of the paper's writing is too indirect to support a definitive alignment or contradiction.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "C4 is a reviewer claim that DTP's literature review does not clearly state its research gap and that its comparison with existing pruning methods is limited. The EntropyPrune paper, a visual-token-pruning method for MLLMs, is not discussed in DTP's related work, which partially supports the 'limited comparative analysis' assertion. However, DTP does articulate a specific gap (attention-score-based pruning is Transformer-dependent and inapplicable to Mamba), and the absence of one related method is not conclusive evidence of a broad limitation. The reviewer's moderate language ('limited', 'does not clearly articulate') matches the moderate and partial nature of the available evidence, so calibration is accurate.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "b1bce63eb2ea1fea0b5decb2194a489f8c370ac5",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The reviewer claims the paper's literature review does not clearly articulate the research gap and that comparative analysis with existing pruning methods is limited. EvoPrune is an existing visual token pruning method that the paper does not discuss or compare against, which partially supports the 'limited comparative analysis' claim. However, EvoPrune targets Transformer-based MLLMs and operates at the visual encoding stage using attention-based importance, making it tangentially related to DTP's Mamba-based, inference-stage pruning; the paper explicitly excludes Transformer/attention-based methods as not directly applicable to Mamba. Thus the evidence is partial rather than conclusive. The reviewer's moderate language ('does not clearly articulate', 'limited') is well-calibrated to this partial evidence.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.0,
+      "best_evidence": [
+        "b1bce63eb2ea1fea0b5decb2194a489f8c370ac5",
+        "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+        "d865ada60ad77df54e0ae9ce3662e73c7c144bd4"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "b1bce63eb2ea1fea0b5decb2194a489f8c370ac5",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "d865ada60ad77df54e0ae9ce3662e73c7c144bd4",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C5",
+      "text": "The paper presents a novel and potentially impactful approach to visual token pruning for Mamba-based MLLMs.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "d865ada60ad77df54e0ae9ce3662e73c7c144bd4",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a vague laudatory claim about the paper's novelty and potential impact, with no specific technical assertion to verify. The related work (HAC) addresses attention-based cross-layer token pruning for Transformer LVLMs and says nothing about Mamba-based pruning or about this paper's novelty, so it neither supports nor contradicts the claim.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a generic praise claim ('novel and potentially impactful') about the paper's visual token pruning for Mamba-based MLLMs, offering no substantive evidence. The related work (EntropyPrune) addresses token pruning for Transformer-based MLLMs (LLaVA-1.5) via matrix entropy rather than Mamba, so it neither corroborates nor contradicts the novelty claim for Mamba-based models. The claim is too vague and the evidence does not speak to it, so no calibration judgment is possible.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "b1bce63eb2ea1fea0b5decb2194a489f8c370ac5",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim about the paper's novelty and potential impact, but the cited work (EvoPrune) is a similarity/diversity/attention-guided early-stage pruning method for Transformer-based MLLMs and does not evaluate Mamba-based MLLMs. It neither establishes nor contradicts the novelty or impact of DTP; the claim is also generic ('novel and potentially impactful'), so no calibration judgement is possible.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.0,
+      "best_evidence": [
+        "d865ada60ad77df54e0ae9ce3662e73c7c144bd4",
+        "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+        "b1bce63eb2ea1fea0b5decb2194a489f8c370ac5"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "d865ada60ad77df54e0ae9ce3662e73c7c144bd4",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "b1bce63eb2ea1fea0b5decb2194a489f8c370ac5",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C6",
+      "text": "The central claims are supported by experimental results, but the justification for the novelty and the breadth of the comparison remain underdeveloped.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "d865ada60ad77df54e0ae9ce3662e73c7c144bd4",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The review sentence is a reviewer assessment that DTP's novelty justification and comparison breadth are underdeveloped. The provided related work (HAC) addresses visual token pruning in Transformer-based LVLMs, not Mamba-based MLLMs, and does not directly bear on whether DTP's novelty claims are adequately justified or whether its experimental comparisons are sufficiently broad. No supporting or contradicting evidence for this specific claim is present in the provided text.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim about the paper (that its empirical results support the central claims while novelty justification and comparison breadth are weak), but it offers no evidence itself, and the provided related work (EntropyPrune) is a separate Transformer-based pruning paper that says nothing about DTP's novelty justification or the breadth of its comparisons, so the claim cannot be verified against it.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "b1bce63eb2ea1fea0b5decb2194a489f8c370ac5",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer evaluation of the paper's novelty justification and comparison breadth, but the supplied related work (EvoPrune) is an unrelated third-party paper on early-stage visual token pruning that neither supports nor contradicts it; no evidence bearing on novelty or comparison scope is provided.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.0,
+      "best_evidence": [
+        "d865ada60ad77df54e0ae9ce3662e73c7c144bd4",
+        "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+        "b1bce63eb2ea1fea0b5decb2194a489f8c370ac5"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "d865ada60ad77df54e0ae9ce3662e73c7c144bd4",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "b1bce63eb2ea1fea0b5decb2194a489f8c370ac5",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 6,
+    "related_works": 3,
+    "pairs_attempted": 18,
+    "pairs_completed": 18,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 6,
+      "claims_with_any_attempt": 6,
+      "claims_with_any_success": 6,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 6,
+      "claims_with_scored_evidence": 6,
+      "claims_with_decisive_evidence": 4,
+      "claims_with_supporting_evidence": 4,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 0.6667,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 3.0
+    }
+  },
+  "errors": []
+}

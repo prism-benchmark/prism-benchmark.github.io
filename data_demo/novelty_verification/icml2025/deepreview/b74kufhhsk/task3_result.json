@@ -1,0 +1,230 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The core idea of using LoRA adapters for dynamic adaptation in drag-based image editing is a significant contribution. This approach allows for fine-grained deformations while preserving the pre-trained diffusion priors, which is a notable improvement over methods that directly optimize latent features."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The core innovation lies in the use of LoRA for dynamic adaptation, which allows for fine-grained deformations while preserving the pre-trained diffusion priors, and the combination of DDS loss and ILFA, which ensures both semantic fidelity and stable motion supervision."
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "This paper introduces DragLoRA, a novel framework for drag-based image editing that enhances both the precision and efficiency of user-guided deformations."
+    },
+    {
+      "review_sentence_id": "C4",
+      "text": "The paper should be accepted, as it presents a novel and effective approach to drag-based image editing, and the identified weaknesses do not detract from the overall significance of the work."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+      "text": "Title: DragLoRA: Online Optimization of LoRA Adapters for Drag-based Image Editing in Diffusion Model\n\nAbstract: Drag-based editing within pretrained diffusion model provides a precise and flexible way to manipulate foreground objects. Traditional methods optimize the input feature obtained from DDIM inversion directly, adjusting them iteratively to guide handle points towards target locations. However, these approaches often suffer from limited accuracy due to the low representation ability of the feature in motion supervision, as well as inefficiencies caused by the large search space required for point tracking. To address these limitations, we present DragLoRA, a novel framework that integrates LoRA (Low-Rank Adaptation) adapters into the drag-based editing pipeline. To enhance the training of LoRA adapters, we introduce an additional denoising score distillation loss which regularizes the online model by aligning its output with that of the original model. Additionally, we improve the consistency of motion supervision by adapting the input features using the updated LoRA, giving a more stable and accurate input feature for subsequent operations. Building on this, we design an adaptive optimization scheme that dynamically toggles between two modes, prioritizing efficiency without compromising precision. Extensive experiments demonstrate that DragLoRA significantly enhances the control precision and computational efficiency for drag-based image editing. The Codes of DragLoRA are available at: https://github.com/Sylvie-X/DragLoRA.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a reviewer claim about the paper's contribution. The related abstract confirms the core design: LoRA adapters integrated into the drag-based editing pipeline replace direct optimization of DDIM-inverted input features, which the paper identifies as suffering from low representation ability, and a denoising score distillation loss regularizes the online model toward the original UNet to preserve pre-trained priors. The claim of improvement over direct latent feature optimization therefore matches the stated motivation. The 'significant contribution' framing is evaluative but consistent with the described novelty, so calibration is accurate rather than overstated.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a reviewer claim summarizing the paper's contributions rather than supplying evidence itself. Its content (LoRA adapters for dynamic adaptation while preserving the pre-trained model's behavior, plus a denoising-score-distillation loss and input-feature adaptation for semantic fidelity and stable motion supervision) matches the abstract, which describes LoRA inserted into the drag editing pipeline, a denoising score distillation loss aligning the online model's output with the original model's, and adapting input features using the updated LoRA for more stable and accurate features. The strength of wording ('core innovation', 'ensures both semantic fidelity and stable motion supervision') is consistent with what the abstract asserts, so calibration is accurate; note only that the acronym 'ILFA' does not appear in the supplied text, though the described mechanism does.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a reviewer claim summarizing the paper's contribution. The related work (the paper's own abstract) explicitly frames DragLoRA as addressing limited accuracy and inefficiency in drag-based editing, and concludes that it 'significantly enhances the control precision and computational efficiency.' The reviewer's dual emphasis on precision and efficiency matches this framing, and the unqualified phrasing is if anything slightly weaker than the abstract's 'significantly,' so the strength of language is calibrated. Note the evidence is the authors' own abstract rather than independent verification, which supports alignment but limits conclusiveness.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "This is a reviewer recommendation (claim, not evidence). The 'novel and effective' characterization is consistent with the paper's own abstract, which calls DragLoRA a novel LoRA framework and reports extensive experiments showing improved control precision and computational efficiency; however, the effectiveness claim rests only on the paper's self-reported results, and the reference to 'identified weaknesses' points to content absent from the provided text, so the evidence is not conclusive. The unconditional accept recommendation is stronger than the available evidence supports.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The core idea of using LoRA adapters for dynamic adaptation in drag-based image editing is a significant contribution. This approach allows for fine-grained deformations while preserving the pre-trained diffusion priors, which is a notable improvement over methods that directly optimize latent features.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a reviewer claim about the paper's contribution. The related abstract confirms the core design: LoRA adapters integrated into the drag-based editing pipeline replace direct optimization of DDIM-inverted input features, which the paper identifies as suffering from low representation ability, and a denoising score distillation loss regularizes the online model toward the original UNet to preserve pre-trained priors. The claim of improvement over direct latent feature optimization therefore matches the stated motivation. The 'significant contribution' framing is evaluative but consistent with the described novelty, so calibration is accurate rather than overstated.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 2.0,
+      "best_evidence": [
+        "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+          "score": 2.0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The core innovation lies in the use of LoRA for dynamic adaptation, which allows for fine-grained deformations while preserving the pre-trained diffusion priors, and the combination of DDS loss and ILFA, which ensures both semantic fidelity and stable motion supervision.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a reviewer claim summarizing the paper's contributions rather than supplying evidence itself. Its content (LoRA adapters for dynamic adaptation while preserving the pre-trained model's behavior, plus a denoising-score-distillation loss and input-feature adaptation for semantic fidelity and stable motion supervision) matches the abstract, which describes LoRA inserted into the drag editing pipeline, a denoising score distillation loss aligning the online model's output with the original model's, and adapting input features using the updated LoRA for more stable and accurate features. The strength of wording ('core innovation', 'ensures both semantic fidelity and stable motion supervision') is consistent with what the abstract asserts, so calibration is accurate; note only that the acronym 'ILFA' does not appear in the supplied text, though the described mechanism does.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 2.0,
+      "best_evidence": [
+        "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+          "score": 2.0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "This paper introduces DragLoRA, a novel framework for drag-based image editing that enhances both the precision and efficiency of user-guided deformations.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a reviewer claim summarizing the paper's contribution. The related work (the paper's own abstract) explicitly frames DragLoRA as addressing limited accuracy and inefficiency in drag-based editing, and concludes that it 'significantly enhances the control precision and computational efficiency.' The reviewer's dual emphasis on precision and efficiency matches this framing, and the unqualified phrasing is if anything slightly weaker than the abstract's 'significantly,' so the strength of language is calibrated. Note the evidence is the authors' own abstract rather than independent verification, which supports alignment but limits conclusiveness.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 2.0,
+      "best_evidence": [
+        "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+          "score": 2.0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C4",
+      "text": "The paper should be accepted, as it presents a novel and effective approach to drag-based image editing, and the identified weaknesses do not detract from the overall significance of the work.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "This is a reviewer recommendation (claim, not evidence). The 'novel and effective' characterization is consistent with the paper's own abstract, which calls DragLoRA a novel LoRA framework and reports extensive experiments showing improved control precision and computational efficiency; however, the effectiveness claim rests only on the paper's self-reported results, and the reference to 'identified weaknesses' points to content absent from the provided text, so the evidence is not conclusive. The unconditional accept recommendation is stronger than the available evidence supports.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.0,
+      "best_evidence": [
+        "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+          "score": 1.0,
+          "weight": 1.0
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 4,
+    "related_works": 1,
+    "pairs_attempted": 4,
+    "pairs_completed": 4,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 4,
+      "claims_with_any_attempt": 4,
+      "claims_with_any_success": 4,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 4,
+      "claims_with_scored_evidence": 4,
+      "claims_with_decisive_evidence": 4,
+      "claims_with_supporting_evidence": 4,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 1.0,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 1.0
+    }
+  },
+  "errors": []
+}

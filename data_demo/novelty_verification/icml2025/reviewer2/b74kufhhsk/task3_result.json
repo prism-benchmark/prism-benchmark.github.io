@@ -1,0 +1,121 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "However, the novelty of the dual-objective framework (combining drag loss and DDS loss) is somewhat incremental and not clearly differentiated from prior score distillation approaches."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+      "text": "Title: DragLoRA: Online Optimization of LoRA Adapters for Drag-based Image Editing in Diffusion Model\n\nAbstract: Drag-based editing within pretrained diffusion model provides a precise and flexible way to manipulate foreground objects. Traditional methods optimize the input feature obtained from DDIM inversion directly, adjusting them iteratively to guide handle points towards target locations. However, these approaches often suffer from limited accuracy due to the low representation ability of the feature in motion supervision, as well as inefficiencies caused by the large search space required for point tracking. To address these limitations, we present DragLoRA, a novel framework that integrates LoRA (Low-Rank Adaptation) adapters into the drag-based editing pipeline. To enhance the training of LoRA adapters, we introduce an additional denoising score distillation loss which regularizes the online model by aligning its output with that of the original model. Additionally, we improve the consistency of motion supervision by adapting the input features using the updated LoRA, giving a more stable and accurate input feature for subsequent operations. Building on this, we design an adaptive optimization scheme that dynamically toggles between two modes, prioritizing efficiency without compromising precision. Extensive experiments demonstrate that DragLoRA significantly enhances the control precision and computational efficiency for drag-based image editing. The Codes of DragLoRA are available at: https://github.com/Sylvie-X/DragLoRA.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "802798213d77a55f93d68e36d25675578d0de459",
+      "text": "Title: DragFlow: Unleashing DiT Priors with Region Based Supervision for Drag Editing\n\nAbstract: Drag-based image editing has long suffered from distortions in the target region, largely because the priors of earlier base models, Stable Diffusion, are insufficient to project optimized latents back onto the natural image manifold. With the shift from UNet-based DDPMs to more scalable DiT with flow matching (e.g., SD3.5, FLUX), generative priors have become significantly stronger, enabling advances across diverse editing tasks. However, drag-based editing has yet to benefit from these stronger priors. This work proposes the first framework to effectively harness FLUX's rich prior for drag-based editing, dubbed DragFlow, achieving substantial gains over baselines. We first show that directly applying point-based drag editing to DiTs performs poorly: unlike the highly compressed features of UNets, DiT features are insufficiently structured to provide reliable guidance for point-wise motion supervision. To overcome this limitation, DragFlow introduces a region-based editing paradigm, where affine transformations enable richer and more consistent feature supervision. Additionally, we integrate pretrained open-domain personalization adapters (e.g., IP-Adapter) to enhance subject consistency, while preserving background fidelity through gradient mask-based hard constraints. Multimodal large language models (MLLMs) are further employed to resolve task ambiguities. For evaluation, we curate a novel Region-based Dragging benchmark (ReD Bench) featuring region-level dragging instructions. Extensive experiments on DragBench-DR and ReD Bench show that DragFlow surpasses both point-based and region-based baselines, setting a new state-of-the-art in drag-based image editing. Code and dataset are available at https://github.com/Edennnnnnnnnn/DragFlow.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "N/A",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The sentence is a reviewer critique of the paper's novelty, so it is a claim about the paper, but it offers no supporting evidence itself. The paper text does describe a denoising score distillation (DDS) loss that aligns the LoRA-augmented UNet's noise prediction with the original UNet's, which is structurally close to prior score-distillation regularization schemes, lending some plausibility to the reviewer's point. However, the provided text (abstract, introduction, related work) contains no discussion of score-distillation literature or explicit differentiation from it, so whether the contribution is 'incrementally novel' cannot be conclusively verified, and calibration cannot be judged.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "802798213d77a55f93d68e36d25675578d0de459",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer criticism of the paper's novelty regarding its dual-objective drag loss + DDS loss framework, but it cites no specific prior work or evidence. The supplied related work (DragFlow) concerns DiT/FLUX priors and region-based drag supervision; it does not address score distillation, DDS-style regularization, or differentiation from prior distillation approaches, so it neither supports nor contradicts the novelty claim.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "However, the novelty of the dual-objective framework (combining drag loss and DDS loss) is somewhat incremental and not clearly differentiated from prior score distillation approaches.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The sentence is a reviewer critique of the paper's novelty, so it is a claim about the paper, but it offers no supporting evidence itself. The paper text does describe a denoising score distillation (DDS) loss that aligns the LoRA-augmented UNet's noise prediction with the original UNet's, which is structurally close to prior score-distillation regularization schemes, lending some plausibility to the reviewer's point. However, the provided text (abstract, introduction, related work) contains no discussion of score-distillation literature or explicit differentiation from it, so whether the contribution is 'incrementally novel' cannot be conclusively verified, and calibration cannot be judged.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "802798213d77a55f93d68e36d25675578d0de459",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer criticism of the paper's novelty regarding its dual-objective drag loss + DDS loss framework, but it cites no specific prior work or evidence. The supplied related work (DragFlow) concerns DiT/FLUX priors and region-based drag supervision; it does not address score distillation, DDS-style regularization, or differentiation from prior distillation approaches, so it neither supports nor contradicts the novelty claim.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.5,
+      "best_evidence": [
+        "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+        "802798213d77a55f93d68e36d25675578d0de459"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "9bcc8c92b06bb40ffd2ed19ca4c58443d24558d3",
+          "score": 1.0,
+          "weight": 0.5
+        },
+        {
+          "related_paper_id": "802798213d77a55f93d68e36d25675578d0de459",
+          "score": 0.0,
+          "weight": 0.5
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 1,
+    "related_works": 2,
+    "pairs_attempted": 2,
+    "pairs_completed": 2,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 1,
+      "claims_with_any_attempt": 1,
+      "claims_with_any_success": 1,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 1,
+      "claims_with_scored_evidence": 1,
+      "claims_with_decisive_evidence": 0,
+      "claims_with_supporting_evidence": 0,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 0.0,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 2.0
+    }
+  },
+  "errors": []
+}

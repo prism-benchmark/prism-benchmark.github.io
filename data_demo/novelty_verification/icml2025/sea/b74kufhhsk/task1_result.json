@@ -1,0 +1,86 @@
+{
+  "paper": {
+    "core_task": "interactive drag-based image editing on pretrained Stable Diffusion via online LoRA adaptation",
+    "contributions": [
+      {
+        "name": "A LoRA adapter framework for online drag-based image editing",
+        "author_claim_text": "We propose DragLoRA, a parameterized adapter enables online optimization following user's interactions.",
+        "description": "Replaces direct optimization of the DDIM-inverted latent feature with a LoRA adapter integrated into the Stable Diffusion U-Net, whose parameters are fine-tuned online during the user's drag interaction, giving a larger deformation space while preserving the pretrained diffusion prior.",
+        "source_hint": "Introduction (contributions list)"
+      },
+      {
+        "name": "A dual-objective drag-and-DSR loss with cyclic denoise-renoise feature adaptation",
+        "author_claim_text": "We introduce a dual-objective framework that combines drag loss with a DDS loss, computed by comparing noise predictions of the original and LoRAaugmented Unets on perturbed features.",
+        "description": "Regularizes the online LoRA updates with a delta denoising score loss comparing noise predictions of the original and LoRA-augmented U-Net on a re-noised predicted clean feature, combined with a cyclic denoise-renoise input feature adaptation that propagates handle adjustments into the latent space.",
+        "source_hint": "Introduction (contributions list)"
+      },
+      {
+        "name": "An adaptive optimization scheme toggling between two editing modes",
+        "author_claim_text": "We design an adaptive optimization strategy that dynamically toggles between two modes.",
+        "description": "Uses point-tracking quality metrics such as minD to switch between full dual-objective LoRA optimization and an input-adaptation-only mode that drives handle points without backpropagation, skipping redundant LoRA updates when tracking is confident and activating supervision when it deviates.",
+        "source_hint": "Introduction (contributions list)"
+      }
+    ],
+    "key_terms": [
+      "drag-based image editing",
+      "LoRA adapter",
+      "online optimization",
+      "denoising score distillation loss",
+      "motion supervision",
+      "point tracking",
+      "input latent feature adaptation",
+      "adaptive optimization scheme",
+      "DDIM inversion",
+      "Stable Diffusion"
+    ],
+    "must_have_entities": [
+      "Stable Diffusion",
+      "LoRA",
+      "DragBench",
+      "Drag100",
+      "DragDiffusion",
+      "GoodDrag"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The paper introduces DragLoRA, a novel framework for drag-based image editing that utilizes Low-Rank Adaptation (LoRA) adapters to improve precision and efficiency.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "The paper presents a novel framework (DragLoRA) that leverages LoRA adapters for drag-based editing, offering a fresh perspective on the problem.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "The contribution is substantial, particularly in the integration of LoRA adapters and the dual-objective optimization, which could potentially be impactful in the field of drag-based image editing.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C4",
+        "text": "The paper presents a novel approach to drag-based image editing with clear contributions and a well-structured methodology.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "task_similarity"
+      }
+    ],
+    "all_citations_raw": []
+  }
+}

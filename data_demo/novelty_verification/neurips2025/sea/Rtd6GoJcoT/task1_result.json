@@ -1,0 +1,86 @@
+{
+  "paper": {
+    "core_task": "A universal foundational model for low-level biomedical image processing: restoration, super-resolution, registration, and fusion",
+    "contributions": [
+      {
+        "name": "The first versatile foundational model for low-level biomedical image tasks",
+        "author_claim_text": "To the best of our knowledge, Orochi is the first versatile foundational model addressing these issues.",
+        "description": "A single generalist model that handles multiple low-level biomedical image tasks (restoration, super-resolution, registration, fusion) within one unified framework, replacing separate specialist models.",
+        "source_hint": "Introduction §1, contributions list"
+      },
+      {
+        "name": "Random multi-scale sampling that converts raw multi-study data into training",
+        "author_claim_text": "During training, we introduce Random Multi-scale Sampling to achieve a unitedly raw data conversion into training patches/volumes.",
+        "description": "A scalable data pipeline that resizes raw images to several scales (1, 1/2, 1/4) and randomly samples fixed-size windows, unifying raw data from over 100 public studies into training patches and volumes.",
+        "source_hint": "Introduction §1, contributions list"
+      },
+      {
+        "name": "A task-related joint embedding pre-training with task-specific degradations",
+        "author_claim_text": "We propose Task-related Joint-embedding Pre-training (TJP), which directly learns the interrelations among various task-specific degradations rather than relying on common Masked Image Modelling (MIM).",
+        "description": "A JEPA-inspired self-supervised objective that applies several task-specific degradations (dual-masking, spatially-varying downsampling, Perlin-noise deformations, multi-stage noise) and jointly learns to reconstruct them, replacing standard masked image modelling.",
+        "source_hint": "Introduction §1, contributions list"
+      }
+    ],
+    "key_terms": [
+      "biomedical image processing",
+      "foundation model",
+      "low-level image tasks",
+      "image restoration",
+      "image super-resolution",
+      "image registration",
+      "image fusion",
+      "task-related joint embedding pre-training",
+      "random multi-scale sampling",
+      "Mamba blocks",
+      "three-tier fine-tuning",
+      "parameter-efficient fine-tuning"
+    ],
+    "must_have_entities": [
+      "Orochi",
+      "Mamba",
+      "SwinIR",
+      "MambaIR",
+      "UniFMIR",
+      "InverseSR",
+      "Transmorph",
+      "Mambamorph",
+      "BSAFusion",
+      "BioSR",
+      "Dice"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The paper introduces Orochi, a universal foundational model for biomedical image processing, addressing the limitations of existing specialist models in terms of task perspective, degradation perspective, and data perspective.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "existing specialist models"
+        ],
+        "evidence_expected": "task_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "The introduction of Task-related Joint-embedding Pre-training (TJP) for cross-task learning during pre-training.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "The paper introduces a novel approach to address limitations in biomedical image processing with Orochi, showing promising results.",
+        "stance": "novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "task_similarity"
+      }
+    ],
+    "all_citations_raw": []
+  }
+}

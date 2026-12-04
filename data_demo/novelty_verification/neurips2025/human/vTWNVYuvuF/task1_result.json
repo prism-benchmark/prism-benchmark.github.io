@@ -1,0 +1,85 @@
+{
+  "paper": {
+    "core_task": "Fine-grained analysis of how RL training shapes LLM reasoning behaviors on mathematical problems",
+    "contributions": [
+      {
+        "name": "A three-axis analysis framework for LLM reasoning behaviors",
+        "author_claim_text": "We introduce SPARKLE, a novel analysis framework to systematically evaluate plan following, knowledge utilization, and subproblem solving in LLM reasoning.",
+        "description": "A diagnostic framework that decomposes mathematical reasoning into three measurable axes: plan following and execution, knowledge utilization, and decomposition into chains of subproblems, letting researchers isolate which reasoning component RL training actually improves.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "An augmented mathematical reasoning benchmark with plan, knowledge and subproblem",
+        "author_claim_text": "We construct SPARKLE benchmark, augmented with planning skeletons, knowledge information and subproblem chains to support comprehensive reasoning analysis.",
+        "description": "A benchmark built by augmenting AIME24, AMC23, MATH500, GSM8K and OlympiadBench test problems with planning skeletons, requisite knowledge components and ordered subproblem chains, produced by an LLM annotation pipeline with verification and graduate-student expert validation; 2,564 questions across 10 difficulty levels and 9 domains.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "A multi-stage RL training procedure with partial step scaffolding",
+        "author_claim_text": "A simple yet effective multi-stage RL training approach with partial step scaffolding (SparkleRL-PSS) that reuses existing hard problems without additional data generation.",
+        "description": "A curriculum-style two-stage GRPO pipeline: first broad RL on diverse math problems, then further RL on the hardest unsolved problems whose inputs are augmented with partial solution chunks, so difficult examples are reused rather than filtered out and no new data is generated.",
+        "source_hint": "Introduction §1"
+      }
+    ],
+    "key_terms": [
+      "plan following and execution",
+      "knowledge utilization",
+      "chain of subproblems",
+      "multi-stage RL training",
+      "partial step scaffolding",
+      "curriculum learning",
+      "problem difficulty levels",
+      "mathematical reasoning benchmarks",
+      "fine-grained reasoning analysis"
+    ],
+    "must_have_entities": [
+      "SparkleRL-PSS",
+      "Qwen-2.5-Math-7B",
+      "OlympiadBench",
+      "Avg@8",
+      "pass@k"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "Though not necessarily a weakness, the findings of the paper are not particularly surprising and so their impact may be minimal.",
+        "stance": "not_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "results_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "Originality: The various findings with Qwen 7B are very interesting and I believe will be of interest to the RLVF community: (1) RL performance can be boosted on hard problems if partial solutions are available; (2) performance of RL-trained models seems to be limited more by knowledge retrieval ability rather than planning ability; and (3) all models struggle with solving decomposed problems.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "results_similarity"
+      }
+    ],
+    "all_citations_raw": [
+      "https://arxiv.org/pdf/2402.05808",
+      "https://arxiv.org/pdf/2410.01748v1",
+      "Qwen-2.5-7B-Math-Instruct",
+      "Qwen-2.5-Math-7B-Instruct",
+      "Qwen-2.5-Math-7B",
+      "Qwen 7B",
+      "Qwen",
+      "GPT-4.1",
+      "GSM8K",
+      "MATH",
+      "AIME",
+      "GRPO",
+      "DPO",
+      "SFT",
+      "RLVF",
+      "2402.05808",
+      "[https://arxiv.org/pdf/2402.05808]",
+      "[https://arxiv.org/pdf/2410.01748v1]"
+    ]
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "paper_id": "Rtd6GoJcoT",
+  "source": "reviewer2_neurips2025",
+  "source_format": "reviewer2_txt",
+  "reviews_analysis": {
+    "REVIEWER2_NEURIPS2025": [
+      {
+        "argument": "The paper introduces Orochi, a versatile foundational model for biomedical image processing, aimed at unifying multiple low-level tasks—restoration, super-resolution, registration, and fusion—through a novel pre-training strategy called Task-related Joint-embedding Pre-training (TJP), multi-scale data sampling, and a three-tier fine-tuning framework.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The model is built upon Mamba's linear complexity and incorporates hierarchical structures inspired by Swin-Transformers.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The authors emphasize that Orochi addresses limitations of specialist models by enabling cross-task learning, reducing redundancy, and improving efficiency through parameter-efficient fine-tuning.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "They curate a large-scale dataset from over 100 studies and conduct extensive experiments showing competitive performance across multiple tasks, including state-of-the-art results in image fusion and registration.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The paper thoroughly identifies key challenges in biomedical image processing, including task interdependence, degradation correlation, and data inefficiencies.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "This contextual framing justifies the need for a unified model and positions Orochi as a response to real-world bottlenecks.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The TJP approach, involving dual-masking and joint degradation reconstruction, is theoretically grounded and distinguishes Orochi from prior self-supervised methods like MIM and JEPA.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The formulation in Equations 5–6 enables the model to learn complementary information across masked views, leading to stronger fusion performance.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The model demonstrates strong performance across multiple tasks (restoration, super-resolution, registration, fusion), with significant improvements over existing baselines (e.g., +2.11 PSNR in restoration, +2.42 Dice in registration).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "These results are supported by detailed comparisons in Tables 1–4.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The three-tier fine-tuning framework allows for parameter-efficient adaptation, with the Light tier using <5% of parameters and still achieving near-state-of-the-art results.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "This is especially valuable in resource-constrained biomedical settings.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The use of over 100 publicly available studies, totaling over 100 TB of data, ensures broad applicability and supports the model's generalization capacity across diverse imaging modalities and degradation types.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The paper claims that Orochi is the \"first versatile foundational model,\" but it lacks a detailed discussion on how TJP fundamentally differs from prior self-supervised methods like JEPA [40] or MIM [37].",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The novelty of the joint degradation modeling is not sufficiently established, leaving room for ambiguity regarding whether the improvements are due to novel design choices or merely empirical optimization.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The decision to combine Mamba with Swin-Transformer-style hierarchies is not rigorously justified.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper references Mamba's linear complexity but does not address the known quadratic memory overhead of Mamba for long sequences.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "This raises concerns about scalability and practical feasibility, especially in high-dimensional biomedical imaging.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Despite reporting PSNR and SSIM metrics in Tables 1–4, the paper omits error bars, confidence intervals, or statistical significance tests.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "With small training samples (e.g., \"fewer than 100 training patches\" in Appendix C.3), the validity of the results' generalizability remains questionable.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "This undermines the reliability of the empirical findings.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper dismisses broader impacts as \"NA,\" despite the potentially serious consequences of errors in biomedical image processing (e.g., misregistration in clinical diagnostics).",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 1
+      },
+      {
+        "argument": "This omission is problematic, especially considering the model's application in healthcare contexts where accuracy is paramount.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper mentions a codebase in Appendix A.4 but does not provide links or repositories.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Without access to the actual implementation, it is difficult to verify claims such as the effectiveness of multi-scale sampling or the superiority of TJP over alternative pre-training strategies.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "It is unclear how the dual-masking strategy in TJP (Section 3.1, Equations 5–6) fundamentally differs from the dual-masked approach in I-JEPA [40], and whether there is theoretical grounding for assuming that joint degradation modeling improves cross-task generalization, or whether this is purely empirical.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "In Equation 7 (spatially-varying Gaussian down-sample), the σ(i,j) term is drawn from a uniform distribution, and it is unclear how this choice is validated and whether it could lead to unrealistic noise patterns in simulated low-resolution data.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "It is unclear whether the self-supervised objective in Equation 1 (minimizing ℓ(x, fθ(D(x)))) is compatible with non-differentiable transformations, such as discrete deformations in registration.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Given Mamba's known quadratic memory footprint for long sequences, it is unclear how the claim of linear complexity is reconciled in Orochi's design and what optimizations or trade-offs were made to mitigate this issue.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Certain recent methods (e.g., diffusion-based super-resolution [11]) are excluded from comparisons, and it is unclear whether the selected baselines (e.g., BSAFusion [25]) are the most representative of current state-of-the-art in fusion.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The rationale for choosing a three-tier fine-tuning framework instead of simpler PEFT methods like LoRA [46] is unclear, as is how the \"Light\" tier compares to these methods in terms of wall-clock time and hardware requirements.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Without access to the codebase, researchers cannot validate the effectiveness of multi-scale sampling (Section 3.1) or the superiority of TJP over alternative pre-training strategies.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper acknowledges computational constraints prevented a deeper investigation into scaling laws during pre-training.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 1
+      },
+      {
+        "argument": "This limits the interpretability of the model's performance across different dataset sizes and complexities.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "While the paper reports in-domain generalization, it does not evaluate how well Orochi generalizes to completely new tasks or modalities outside the tested scope.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "This weakens the claim of being a truly \"versatile\" foundational model.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The dismissal of broader impacts as \"NA\" is inappropriate given the model's potential use in clinical settings.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper fails to address how errors in image processing could affect patient care or diagnostic accuracy.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 0
+      },
+      {
+        "argument": "The lack of a public code repository or detailed reproduction instructions hinders verification of the model's performance and limits the usefulness of the paper for follow-up research.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "While the paper makes substantial empirical contributions and proposes a compelling pre-training strategy, the lack of rigorous theoretical grounding, statistical robustness, and ethical considerations reduces the soundness of the claims.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper contributes a novel pre-training strategy (TJP) and a parameter-efficient fine-tuning framework for biomedical image processing.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "However, the novelty relative to prior work is not clearly established, and the ethical implications of the model's deployment are overlooked.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper presents a coherent and technically sound approach, but the lack of reproducibility details, statistical validation, and ethical reflection leaves uncertainty about the model's broader applicability and reliability.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper presents a promising model for biomedical image processing and offers a useful pre-training strategy.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "However, it requires significant revisions to clarify the novelty relative to prior work, justify architectural choices, incorporate statistical analyses, and address ethical concerns.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Despite strong empirical results and a novel pre-training strategy, the paper suffers from unclear differentiation from prior work, insufficient theoretical and statistical justification, and a lack of ethical reflection.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "These issues prevent a stronger acceptance and require substantial revision before the work can be confidently endorsed.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      }
+    ]
+  },
+  "usage_stats": {
+    "prompt_tokens": 15022,
+    "completion_tokens": 5981,
+    "total_tokens": 21003
+  }
+}

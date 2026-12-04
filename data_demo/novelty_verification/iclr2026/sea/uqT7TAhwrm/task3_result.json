@@ -1,0 +1,355 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "DTP introduces a new pruning framework specifically designed for Mamba-based MLLMs, which are known for their efficiency advantages over Transformer-based models."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The use of the input-dependent parameter ∆ t to estimate token importance and the two-stage pruning strategy are novel contributions to the field of MLLM pruning."
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The paper contributes to the field by introducing a novel pruning framework for Mamba-based MLLMs, which addresses the limitations of previous pruning methods."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "a0048e1855574dcf5b131b6c49feaee5b256330c",
+      "text": "Title: TokenCarve: Information-Preserving Visual Token Compression in Multimodal Large Language Models\n\nAbstract: Multimodal Large Language Models (MLLMs) are becoming increasingly popular, while the high computational cost associated with multimodal data input, particularly from visual tokens, poses a significant challenge. Existing training-based token compression methods improve inference efficiency but require costly retraining, while training-free methods struggle to maintain performance when aggressively reducing token counts. In this study, we reveal that the performance degradation of MLLM closely correlates with the accelerated loss of information in the attention output matrix. This insight introduces a novel information-preserving perspective, making it possible to maintain performance even under extreme token compression. Based on this finding, we propose TokenCarve, a training-free, plug-and-play, two-stage token compression framework. The first stage employs an Information-Preservation-Guided Selection (IPGS) strategy to prune low-information tokens, while the second stage further leverages IPGS to guide token merging, minimizing information loss. Extensive experiments on 11 datasets and 2 model variants demonstrate the effectiveness of TokenCarve. It can even reduce the number of visual tokens to 22.2% of the original count, achieving a 1.23x speedup in inference, a 64% reduction in KV cache storage, and only a 1.54% drop in accuracy. Our code is available at https://github.com/ShawnTan86/TokenCarve.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+      "text": "Title: EntropyPrune: Matrix Entropy Guided Visual Token Pruning for Multimodal Large Language Models\n\nAbstract: Multimodal large language models (MLLMs) incur substantial inference cost due to the processing of hundreds of visual tokens per image. Although token pruning has proven effective for accelerating inference, determining when and where to prune remains largely heuristic. Existing approaches typically rely on static, empirically selected layers, which limit interpretability and transferability across models. In this work, we introduce a matrix-entropy perspective and identify an\"Entropy Collapse Layer\"(ECL), where the information content of visual representations exhibits a sharp and consistent drop, which provides a principled criterion for selecting the pruning stage. Building on this observation, we propose EntropyPrune, a novel matrix-entropy-guided token pruning framework that quantifies the information value of individual visual tokens and prunes redundant ones without relying on attention maps. Moreover, to enable efficient computation, we exploit the spectral equivalence of dual Gram matrices, reducing the complexity of entropy computation and yielding up to a 64x theoretical speedup. Extensive experiments on diverse multimodal benchmarks demonstrate that EntropyPrune consistently outperforms state-of-the-art pruning methods in both accuracy and efficiency. On LLaVA-1.5-7B, our method achieves a 68.2% reduction in FLOPs while preserving 96.0% of the original performance. Furthermore, EntropyPrune generalizes effectively to high-resolution and video-based models, highlighting the strong robustness and scalability in practical MLLM acceleration. The code will be publicly available at https://github.com/YahongWang1/EntropyPrune.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "b7fc18d526902c03d87479339f7dd40dae8a9d8a",
+      "text": "Title: ST3: Accelerating Multimodal Large Language Model by Spatial-Temporal Visual Token Trimming\n\nAbstract: Multimodal large language models (MLLMs) enhance their perceptual capabilities by integrating visual and textual information. However, processing the massive number of visual tokens incurs a significant computational cost. Existing analysis of the MLLM attention mechanisms remains shallow, leading to coarse-grain token pruning strategies that fail to effectively balance speed and accuracy. In this paper, we conduct a comprehensive investigation of MLLM attention mechanisms with LLaVA. We find that numerous visual tokens and partial attention computations are redundant during the decoding process. Based on this insight, we propose Spatial-Temporal Visual Token Trimming (ST3), a framework designed to accelerate MLLM inference without retraining. ST3 consists of two primary components: 1) Progressive Visual Token Pruning (PVTP), which eliminates inattentive visual tokens across layers, and 2) Visual Token Annealing (VTA), which dynamically reduces the number of visual tokens in each layer as the generated tokens grow. Together, these techniques deliver around 2x faster inference with only about 30% KV cache memory compared to the original LLaVA, while maintaining consistent performance across various datasets. Crucially, ST3 can be seamlessly integrated into existing pre-trained MLLMs, providing a plug-and-play solution for efficient inference.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "a0048e1855574dcf5b131b6c49feaee5b256330c",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "C1 is a reviewer claim about the paper's contribution (DTP as a pruning framework for Mamba-based MLLMs, which are described as more efficient than Transformer-based models). The supplied related work, TokenCarve, concerns training-free two-stage token compression for Transformer-based MLLMs; it says nothing about Mamba, Mamba-based MLLMs, or their efficiency relative to Transformers. Because the evidence neither supports nor contradicts the Mamba-specific portion of the claim, alignment cannot be established and the claim's strength cannot be calibrated against this source.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a descriptive claim about the paper under review (that DTP is a novel pruning framework for Mamba-based MLLMs and that Mamba-based MLLMs have efficiency advantages over Transformer-based models). The provided related work (EntropyPrune) concerns matrix-entropy-guided visual token pruning in Transformer-based MLLMs such as LLaVA-1.5-7B and does not mention Mamba or its efficiency relative to Transformers, so the claim cannot be verified from this evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "b7fc18d526902c03d87479339f7dd40dae8a9d8a",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a factual claim about the paper, and the paper's introduction directly supports it: DTP is described as a novel pruning framework tailored for Mamba-based MLLMs, and Mamba-based models are stated to have lower memory usage and faster decoding than Transformers. The ST3 related work (Transformer-based trimming) does not address Mamba but confirms the broader token-reduction context; the claim's strength of language matches the evidence without overclaiming.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "a0048e1855574dcf5b131b6c49feaee5b256330c",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The reviewer claims that using the input-dependent parameter ∆_t and the two-stage pruning strategy are novel contributions to MLLM pruning. The TokenCarve evidence shows a two-stage training-free token compression framework already exists for MLLMs, which weakens the novelty of the two-stage strategy as stated. However, TokenCarve is attention-based and does not use Mamba's ∆_t, so the ∆_t-based novelty for Mamba MLLMs is not contradicted by this evidence. The reviewer's strong claim of novelty for the two-stage strategy in MLLM pruning is overstated.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The reviewer asserts that ∆ t–guided importance estimation and two-stage pruning are 'novel contributions' to MLLM pruning. The provided related work (EntropyPrune) is a distinct, Transformer-based, matrix-entropy-guided MLLM pruning method that prunes without attention maps and does not use ∆ t or a Mamba backbone, so it neither confirms nor refutes the specific novelty claim. It only shows that MLLM visual token pruning is an active area with multiple independent approaches, which somewhat tempers the strong 'novel contributions to the field' wording; the relation is partial and the evidence is not conclusive.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "b7fc18d526902c03d87479339f7dd40dae8a9d8a",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The sentence is a reviewer claim about the paper's novelty, not evidence. The ST3 related work shows a two-component staged visual-token-pruning strategy (PVTP + VTA) already exists for MLLMs, but it is Transformer/LLaVA-based and attention-driven, not Mamba/∆ t-based. So it only weakly relates to the specific ∆ t two-stage claim, leaving evidence inconclusive; calling the contribution broadly 'novel' is therefore slightly overstated given analogous staged pruning work.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "a0048e1855574dcf5b131b6c49feaee5b256330c",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "N/A",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "C3 is a reviewer claim about the paper's contribution (a novel pruning framework for Mamba-based MLLMs that addresses limitations of prior pruning methods), not a supporting proof sentence. The related work (TokenCarve) only shows that training-free, two-stage token compression exists for Transformer-based MLLMs and is attention-dependent; it corroborates the general premise that prior pruning methods exist and are Transformer-bound, but says nothing about Mamba-based MLLMs, so it cannot confirm the novelty or the claimed limitation-addressing. Evidence is therefore partial and non-conclusive, leaving calibration unjudgeable.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "accurate",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The sentence is a reviewer claim about the paper's contribution (a pruning framework for Mamba-based MLLMs that overcomes prior pruning methods' limits), but it is generic and supplies no evidence itself. The cited related work (EntropyPrune) is a Transformer/LLaVA-based token pruning method whose stated shortcoming is heuristic, static layer selection, which is loosely consistent with the claim that prior pruning methods have limitations, yet it operates on a different architecture and cannot confirm the specific novelty of a Mamba-tailored framework. Relation exists but is not conclusive, so alignment is partial and the moderate strength of language is roughly appropriate.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "b7fc18d526902c03d87479339f7dd40dae8a9d8a",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "C3 is a reviewer claim about the paper's contribution, not itself evidence, so proof=0. The cited work (ST3) partially supports the premise: it is an attention-based, training-free visual token trimming method built on LLaVA, confirming that prior pruning methods for MLLMs are Transformer-specific and not applicable to Mamba. However, a single Transformer-based example does not establish that the proposed framework is genuinely 'novel' nor that it resolves those limitations, since no Mamba-based MLLM pruning baseline is presented. The unqualified 'novel' and the broad framing of 'previous pruning methods' therefore overstate what this evidence can bear.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "DTP introduces a new pruning framework specifically designed for Mamba-based MLLMs, which are known for their efficiency advantages over Transformer-based models.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "a0048e1855574dcf5b131b6c49feaee5b256330c",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "C1 is a reviewer claim about the paper's contribution (DTP as a pruning framework for Mamba-based MLLMs, which are described as more efficient than Transformer-based models). The supplied related work, TokenCarve, concerns training-free two-stage token compression for Transformer-based MLLMs; it says nothing about Mamba, Mamba-based MLLMs, or their efficiency relative to Transformers. Because the evidence neither supports nor contradicts the Mamba-specific portion of the claim, alignment cannot be established and the claim's strength cannot be calibrated against this source.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a descriptive claim about the paper under review (that DTP is a novel pruning framework for Mamba-based MLLMs and that Mamba-based MLLMs have efficiency advantages over Transformer-based models). The provided related work (EntropyPrune) concerns matrix-entropy-guided visual token pruning in Transformer-based MLLMs such as LLaVA-1.5-7B and does not mention Mamba or its efficiency relative to Transformers, so the claim cannot be verified from this evidence.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "b7fc18d526902c03d87479339f7dd40dae8a9d8a",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a factual claim about the paper, and the paper's introduction directly supports it: DTP is described as a novel pruning framework tailored for Mamba-based MLLMs, and Mamba-based models are stated to have lower memory usage and faster decoding than Transformers. The ST3 related work (Transformer-based trimming) does not address Mamba but confirms the broader token-reduction context; the claim's strength of language matches the evidence without overclaiming.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.6666666666666666,
+      "best_evidence": [
+        "b7fc18d526902c03d87479339f7dd40dae8a9d8a",
+        "a0048e1855574dcf5b131b6c49feaee5b256330c",
+        "0c6d7d9988fb241dd45d60a34581bd4c37d42c69"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "b7fc18d526902c03d87479339f7dd40dae8a9d8a",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "a0048e1855574dcf5b131b6c49feaee5b256330c",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The use of the input-dependent parameter ∆ t to estimate token importance and the two-stage pruning strategy are novel contributions to the field of MLLM pruning.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "a0048e1855574dcf5b131b6c49feaee5b256330c",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The reviewer claims that using the input-dependent parameter ∆_t and the two-stage pruning strategy are novel contributions to MLLM pruning. The TokenCarve evidence shows a two-stage training-free token compression framework already exists for MLLMs, which weakens the novelty of the two-stage strategy as stated. However, TokenCarve is attention-based and does not use Mamba's ∆_t, so the ∆_t-based novelty for Mamba MLLMs is not contradicted by this evidence. The reviewer's strong claim of novelty for the two-stage strategy in MLLM pruning is overstated.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The reviewer asserts that ∆ t–guided importance estimation and two-stage pruning are 'novel contributions' to MLLM pruning. The provided related work (EntropyPrune) is a distinct, Transformer-based, matrix-entropy-guided MLLM pruning method that prunes without attention maps and does not use ∆ t or a Mamba backbone, so it neither confirms nor refutes the specific novelty claim. It only shows that MLLM visual token pruning is an active area with multiple independent approaches, which somewhat tempers the strong 'novel contributions to the field' wording; the relation is partial and the evidence is not conclusive.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "b7fc18d526902c03d87479339f7dd40dae8a9d8a",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The sentence is a reviewer claim about the paper's novelty, not evidence. The ST3 related work shows a two-component staged visual-token-pruning strategy (PVTP + VTA) already exists for MLLMs, but it is Transformer/LLaVA-based and attention-driven, not Mamba/∆ t-based. So it only weakly relates to the specific ∆ t two-stage claim, leaving evidence inconclusive; calling the contribution broadly 'novel' is therefore slightly overstated given analogous staged pruning work.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.0,
+      "best_evidence": [
+        "a0048e1855574dcf5b131b6c49feaee5b256330c",
+        "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+        "b7fc18d526902c03d87479339f7dd40dae8a9d8a"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "a0048e1855574dcf5b131b6c49feaee5b256330c",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "b7fc18d526902c03d87479339f7dd40dae8a9d8a",
+          "score": 1.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The paper contributes to the field by introducing a novel pruning framework for Mamba-based MLLMs, which addresses the limitations of previous pruning methods.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "a0048e1855574dcf5b131b6c49feaee5b256330c",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "C3 is a reviewer claim about the paper's contribution (a novel pruning framework for Mamba-based MLLMs that addresses limitations of prior pruning methods), not a supporting proof sentence. The related work (TokenCarve) only shows that training-free, two-stage token compression exists for Transformer-based MLLMs and is attention-dependent; it corroborates the general premise that prior pruning methods exist and are Transformer-bound, but says nothing about Mamba-based MLLMs, so it cannot confirm the novelty or the claimed limitation-addressing. Evidence is therefore partial and non-conclusive, leaving calibration unjudgeable.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The sentence is a reviewer claim about the paper's contribution (a pruning framework for Mamba-based MLLMs that overcomes prior pruning methods' limits), but it is generic and supplies no evidence itself. The cited related work (EntropyPrune) is a Transformer/LLaVA-based token pruning method whose stated shortcoming is heuristic, static layer selection, which is loosely consistent with the claim that prior pruning methods have limitations, yet it operates on a different architecture and cannot confirm the specific novelty of a Mamba-tailored framework. Relation exists but is not conclusive, so alignment is partial and the moderate strength of language is roughly appropriate.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "b7fc18d526902c03d87479339f7dd40dae8a9d8a",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "C3 is a reviewer claim about the paper's contribution, not itself evidence, so proof=0. The cited work (ST3) partially supports the premise: it is an attention-based, training-free visual token trimming method built on LLaVA, confirming that prior pruning methods for MLLMs are Transformer-specific and not applicable to Mamba. However, a single Transformer-based example does not establish that the proposed framework is genuinely 'novel' nor that it resolves those limitations, since no Mamba-based MLLM pruning baseline is presented. The unqualified 'novel' and the broad framing of 'previous pruning methods' therefore overstate what this evidence can bear.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 1.0,
+      "best_evidence": [
+        "a0048e1855574dcf5b131b6c49feaee5b256330c",
+        "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+        "b7fc18d526902c03d87479339f7dd40dae8a9d8a"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "a0048e1855574dcf5b131b6c49feaee5b256330c",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "0c6d7d9988fb241dd45d60a34581bd4c37d42c69",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "b7fc18d526902c03d87479339f7dd40dae8a9d8a",
+          "score": 1.0,
+          "weight": 0.3333
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 3,
+    "related_works": 3,
+    "pairs_attempted": 9,
+    "pairs_completed": 9,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 3,
+      "claims_with_any_attempt": 3,
+      "claims_with_any_success": 3,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 3,
+      "claims_with_scored_evidence": 3,
+      "claims_with_decisive_evidence": 2,
+      "claims_with_supporting_evidence": 2,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 0.6667,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 3.0
+    }
+  },
+  "errors": []
+}

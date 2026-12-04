@@ -1,0 +1,158 @@
+{
+  "paper_id": "uqT7TAhwrm",
+  "source": "sea_iclr2026",
+  "source_format": "txt",
+  "reviews_analysis": {
+    "SEA_ICLR2026": [
+      {
+        "argument": "The paper introduces DTP (Delta-guided Two stage Pruning), a novel pruning framework tailored for Mamba-based Multimodal Large Language Models (MLLMs) to reduce computational cost and improve efficiency.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "DTP leverages the input-dependent parameter ∆ t from the Mamba architecture to estimate token importance and performs pruning during inference without requiring additional training.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The pruning is applied at two specific layers, with their positions determined based on the distribution of token importance and the analysis of Mamba's implicit attention matrices.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "This method effectively removes redundant visual tokens while maintaining stable performance, as demonstrated through extensive experiments on representative Mamba-based MLLMs, Cobra and RoboMamba.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "DTP introduces a new pruning framework specifically designed for Mamba-based MLLMs, which are known for their efficiency advantages over Transformer-based models.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The use of the input-dependent parameter ∆ t to estimate token importance and the two-stage pruning strategy are novel contributions to the field of MLLM pruning.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper provides a thorough experimental evaluation, demonstrating the effectiveness of DTP in reducing computational cost while maintaining or improving performance compared to existing pruning methods.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "The paper could benefit from providing more context on the structural limitations of Transformer-based models that necessitate the introduction of Mamba and the subsequent pruning methods for Mamba-based models.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "While the paper demonstrates the effectiveness of DTP, it might be beneficial to include a broader range of benchmarks and a more detailed discussion of how DTP compares to other pruning methods in terms of both computational efficiency and performance.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "How does the pruning strategy in DTP compare to other methods in terms of computational efficiency and impact on performance?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "What are the implications of pruning visual tokens in Mamba-based MLLMs for tasks where visual information plays a crucial role?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Soundness: 4 - The paper presents a clear and detailed methodology, provides extensive experimental validation, and discusses the implications of the proposed pruning framework.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "It is well-structured and demonstrates a sound approach to addressing the limitations of existing pruning methods for Mamba-based MLLMs.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Presentation: 4 - The paper is well-organized, clearly structured, and uses appropriate terminology.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 0
+      },
+      {
+        "argument": "It provides a comprehensive overview of the problem, the proposed solution, and the experimental results.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 0
+      },
+      {
+        "argument": "The inclusion of supplementary figures and tables aids in understanding the methodology and results.",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Contribution: 4 - The paper contributes to the field by introducing a novel pruning framework for Mamba-based MLLMs, which addresses the limitations of previous pruning methods.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "It provides a clear methodology, empirical evidence of effectiveness, and insights into the role of visual tokens in Mamba-based MLLMs.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 0
+      },
+      {
+        "argument": "Rating: 7 - The paper presents a well-designed and executed contribution to the field of pruning for Mamba-based MLLMs.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "While it is of high quality and provides valuable insights, there is room for improvement in terms of context and a more comprehensive evaluation.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "It is a strong paper that could be further refined with additional benchmarks and a more comparative analysis.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Decision: Accept - The paper presents a clear, innovative pruning framework that addresses a specific need in the field of Mamba-based MLLMs.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The contributions are substantial, and the experimental validation is thorough.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 0
+      },
+      {
+        "argument": "While there are areas for improvement, the paper provides a solid foundation for further research and practical applications in MLLM optimization.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      }
+    ]
+  },
+  "usage_stats": {
+    "prompt_tokens": 5184,
+    "completion_tokens": 3095,
+    "total_tokens": 8279
+  }
+}

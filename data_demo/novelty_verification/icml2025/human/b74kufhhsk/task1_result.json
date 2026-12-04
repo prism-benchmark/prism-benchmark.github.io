@@ -1,0 +1,85 @@
+{
+  "paper": {
+    "core_task": "Drag-based image editing in Stable Diffusion that improves precision and efficiency via online LoRA optimization",
+    "contributions": [
+      {
+        "name": "An online-optimized LoRA adapter for drag-based editing",
+        "author_claim_text": "We propose DragLoRA, a parameterized adapter enables online optimization following user's interactions. By replacing direct latent feature optimization with dynamic model adaptation, DragLoRA enhances finegrained deformation capacity while preserving the pretrained diffusion priors.",
+        "description": "The authors introduce DragLoRA, a LoRA adapter inserted into the Stable Diffusion UNet and optimized online during user interactions, replacing direct latent-feature optimization. This enlarges the deformation capacity while retaining pretrained diffusion priors.",
+        "source_hint": "Introduction (contributions list)"
+      },
+      {
+        "name": "A dual-objective loss with denoising score distillation",
+        "author_claim_text": "We introduce a dual-objective framework that combines drag loss with a DDS loss, computed by comparing noise predictions of the original and LoRAaugmented Unets on perturbed features.",
+        "description": "A dual-objective scheme that augments the drag loss with a delta denoising score (DDS) loss, which compares the noise predictions of the original UNet and the LoRA-augmented UNet on a re-noised clean prediction. This regularizes online LoRA updates to stay close to the pretrained model and preserve fidelity.",
+        "source_hint": "Introduction (contributions list)"
+      },
+      {
+        "name": "An adaptive two-mode optimization scheme",
+        "author_claim_text": "We design an adaptive optimization strategy that dynamically toggles between two modes. By evaluating tracking quality, DragLoRA prioritizes efficient input feature updates when tracking succeeds and activates motion supervision for LoRA refinement when deviations occur, minimizing redundant optimization steps.",
+        "description": "An adaptive switching scheme that toggles between two modes based on point-tracking quality: efficient input-feature adaptation without gradient updates when tracking is reliable, and motion-supervision LoRA refinement when tracking deviates, minimizing redundant optimization steps.",
+        "source_hint": "Introduction (contributions list)"
+      }
+    ],
+    "key_terms": [
+      "drag-based image editing",
+      "LoRA adapter",
+      "online optimization",
+      "denoising score distillation loss",
+      "dual-objective optimization",
+      "input latent feature adaptation",
+      "adaptive switching scheme",
+      "efficient point tracking",
+      "point tracking",
+      "motion supervision",
+      "DDIM inversion",
+      "cyclic denoise-renoise process"
+    ],
+    "must_have_entities": [
+      "Stable Diffusion",
+      "LoRA",
+      "DragBench",
+      "DragDiffusion",
+      "GoodDrag",
+      "DragNoise"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "Specifically, the paper proposes two novel steps: DragLoRA online optimization (DOO) and Input Latent Feature Adaptation (ILFA).",
+        "stance": "novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "In DOO, instead of optimizing the latent representation like the classic DragDiffusion, it optimizes the LoRA with feature drag loss and the DDS loss.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "DragDiffusion"
+        ],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "Instead of optimizing the input feature obtained from DDIM inversion, the paper claims to improve accuracy and efficiency by utilizing lora adaptation.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": [
+      "DragDiffusion",
+      "DragBench",
+      "Stable Diffusion"
+    ]
+  }
+}

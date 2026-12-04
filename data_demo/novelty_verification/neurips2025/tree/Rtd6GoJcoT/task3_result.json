@@ -1,0 +1,183 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The paper lacks sufficient empirical evidence to substantiate the claims of novelty and effectiveness."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The introduction of Orochi, along with the Random Multi-scale Sampling technique and TJP method, represents a novel approach to cross-task learning and pre-training."
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The paper introduces a novel model and framework for biomedical image processing, which has the potential to contribute to the field. However, the lack of detailed experimental validation and comparison with existing methods limits the perceived impact of the work."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+      "text": "Title: Orochi: Versatile Biomedical Image Processor\n\nAbstract: Deep learning has emerged as a pivotal tool for accelerating research in the life sciences, with the low-level processing of biomedical images (e.g., registration, fusion, restoration, super-resolution) being one of its most critical applications. Platforms such as ImageJ (Fiji) and napari have enabled the development of customized plugins for various models. However, these plugins are typically based on models that are limited to specific tasks and datasets, making them less practical for biologists. To address this challenge, we introduce Orochi, the first application-oriented, efficient, and versatile image processor designed to overcome these limitations. Orochi is pre-trained on patches/volumes extracted from the raw data of over 100 publicly available studies using our Random Multi-scale Sampling strategy. We further propose Task-related Joint-embedding Pre-Training (TJP), which employs biomedical task-related degradation for self-supervision rather than relying on Masked Image Modelling (MIM), which performs poorly in downstream tasks such as registration. To ensure computational efficiency, we leverage Mamba's linear computational complexity and construct Multi-head Hierarchy Mamba. Additionally, we provide a three-tier fine-tuning framework (Full, Normal, and Light) and demonstrate that Orochi achieves comparable or superior performance to current state-of-the-art specialist models, even with lightweight parameter-efficient options. We hope that our study contributes to the development of an all-in-one workflow, thereby relieving biologists from the overwhelming task of selecting among numerous models.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The reviewer's claim that the paper 'lacks sufficient empirical evidence' is vague (sufficient by what standard?) and unverifiable from the provided text. The abstract states the paper 'demonstrate[s] that Orochi achieves comparable or superior performance to current state-of-the-art specialist models,' and Figure 1 references reported scores, indicating some empirical results exist. However, the actual experiments/results section is not included in the provided text, so the sufficiency of the evidence cannot be assessed.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The review sentence asserts that Orochi's Random Multi-scale Sampling and TJP constitute a novel approach to cross-task learning and pre-training. The paper's abstract confirms both techniques as its proposed contributions: Random Multi-scale Sampling is described as their strategy for extracting training data, and TJP is explicitly presented as a new pre-training method that uses task-related degradation rather than MIM. The abstract further states Orochi is 'the first application-oriented, efficient, and versatile image processor,' which substantiates the reviewer's use of 'novel.' The strength of 'novel' matches the paper's own first-of-its-kind claim, so the language is well-calibrated to the evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "contradicted",
+      "calibration": "overstated",
+      "score": -2,
+      "label": "UNSUPPORTED",
+      "explanation": "The reviewer asserts that experimental validation and comparison with existing methods are lacking. The paper's abstract explicitly states that Orochi is benchmarked against current state-of-the-art specialist models (achieving comparable or superior performance), and the Introduction/Ablation sections describe empirical results across tasks and tuning modes, so the evidence directly contradicts the claim of missing comparison. No supporting evidence is offered for the criticism, making the assertion stronger than the available material warrants.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The paper lacks sufficient empirical evidence to substantiate the claims of novelty and effectiveness.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The reviewer's claim that the paper 'lacks sufficient empirical evidence' is vague (sufficient by what standard?) and unverifiable from the provided text. The abstract states the paper 'demonstrate[s] that Orochi achieves comparable or superior performance to current state-of-the-art specialist models,' and Figure 1 references reported scores, indicating some empirical results exist. However, the actual experiments/results section is not included in the provided text, so the sufficiency of the evidence cannot be assessed.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.0,
+      "best_evidence": [
+        "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 0.0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The introduction of Orochi, along with the Random Multi-scale Sampling technique and TJP method, represents a novel approach to cross-task learning and pre-training.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The review sentence asserts that Orochi's Random Multi-scale Sampling and TJP constitute a novel approach to cross-task learning and pre-training. The paper's abstract confirms both techniques as its proposed contributions: Random Multi-scale Sampling is described as their strategy for extracting training data, and TJP is explicitly presented as a new pre-training method that uses task-related degradation rather than MIM. The abstract further states Orochi is 'the first application-oriented, efficient, and versatile image processor,' which substantiates the reviewer's use of 'novel.' The strength of 'novel' matches the paper's own first-of-its-kind claim, so the language is well-calibrated to the evidence.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 2.0,
+      "best_evidence": [
+        "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": 2.0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "The paper introduces a novel model and framework for biomedical image processing, which has the potential to contribute to the field. However, the lack of detailed experimental validation and comparison with existing methods limits the perceived impact of the work.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": -2,
+          "label": "UNSUPPORTED",
+          "explanation": "The reviewer asserts that experimental validation and comparison with existing methods are lacking. The paper's abstract explicitly states that Orochi is benchmarked against current state-of-the-art specialist models (achieving comparable or superior performance), and the Introduction/Ablation sections describe empirical results across tasks and tuning modes, so the evidence directly contradicts the claim of missing comparison. No supporting evidence is offered for the criticism, making the assertion stronger than the available material warrants.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": -2.0,
+      "best_evidence": [
+        "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "e6bbcc9450a651c9f77cdddfc6b2cfc43a3a449d",
+          "score": -2.0,
+          "weight": 1.0
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 3,
+    "related_works": 1,
+    "pairs_attempted": 3,
+    "pairs_completed": 3,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 3,
+      "claims_with_any_attempt": 3,
+      "claims_with_any_success": 3,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 3,
+      "claims_with_scored_evidence": 3,
+      "claims_with_decisive_evidence": 2,
+      "claims_with_supporting_evidence": 1,
+      "claims_with_contradicting_evidence": 1,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 0.6667,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 1.0
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,71 @@
+{
+  "paper": {
+    "core_task": "RLHF for large language models using token-wise dense rewards instead of sentence-level rewards",
+    "contributions": [
+      {
+        "name": "A token-wise MDP formulation of RLHF with KL regularization",
+        "author_claim_text": "We propose a framework that models RLHF as a (KLregularized) MDP, offering a more precise token-wise characterization of the LLM's generation process.",
+        "description": "Reframes RLHF from a contextual dueling bandit with sentence-level rewards into a KL-regularized Markov decision process where each token is an action and the reward decomposes per token, and argues theoretically why this formulation beats the bandit one.",
+        "source_hint": "Introduction §1 (Our Contributions)"
+      },
+      {
+        "name": "Reinforced Token Optimization algorithm with sample-efficiency guarantees",
+        "author_claim_text": "Under the MDP formulation of RLHF, we introduce Reinforced Token Optimization (RTO), which extracts tokenwise reward signals from offline preference data and subsequently performs RL training with respect to the learned token-wise rewards.",
+        "description": "An algorithm that learns token-level rewards from offline preference data via maximum likelihood with a pessimistic penalty, then plans an optimal policy; proved to recover a near-optimal policy sample-efficiently.",
+        "source_hint": "Introduction §1 (Our Contributions)"
+      },
+      {
+        "name": "A practical DPO-based token-wise reward extraction with PPO optimization",
+        "author_claim_text": "Moving toward the practical implementation of RTO, we adopt a novel token-wise reward extraction approach from direct preference optimization (DPO; Rafailov et al., 2023).",
+        "description": "Practical variant that uses the DPO implicit per-token reward as a dense reward-shaping signal, optionally plus a small sentence-level MLE reward at the final token, optimized with PPO.",
+        "source_hint": "Introduction §1 (Our Contributions)"
+      }
+    ],
+    "key_terms": [
+      "reinforcement learning from human feedback",
+      "token-wise reward",
+      "Markov decision process formulation",
+      "contextual dueling bandit",
+      "KL-regularized value function",
+      "Reinforced Token Optimization",
+      "direct preference optimization",
+      "proximal policy optimization",
+      "reward shaping",
+      "sample complexity",
+      "pessimistic reward estimation"
+    ],
+    "must_have_entities": [
+      "SimPO",
+      "Llama-3-8B",
+      "Llama-3.2-1B-Instruct",
+      "Pythia-2.8B",
+      "UltraFeedback",
+      "AlpacaEval 2",
+      "Arena-Hard",
+      "OpenRLHF"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The paper proposes a novel algorithm called Reinforced Token Optimization (RTO) that leverages token-wise rewards to improve the policy.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "The authors provide theoretical insights demonstrating the superiority of the token-wise MDP formulation over the sentence-wise bandit formulation.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "theory_overlap"
+      }
+    ],
+    "all_citations_raw": []
+  }
+}

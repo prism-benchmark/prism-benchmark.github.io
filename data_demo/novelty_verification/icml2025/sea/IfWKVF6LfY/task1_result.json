@@ -1,0 +1,83 @@
+{
+  "paper": {
+    "core_task": "Aligning large language models via RLHF with token-wise rewards instead of sentence-level bandit rewards",
+    "contributions": [
+      {
+        "name": "A token-wise MDP formulation for RLHF",
+        "author_claim_text": "We propose a framework that models RLHF as a (KL-regularized) MDP, offering a more precise token-wise characterization of the LLM generation process.",
+        "description": "Reformulates RLHF from a contextual dueling bandit with a single sentence-level reward into a KL-regularized Markov decision process where each token is an action and the reward decomposes over tokens. Includes a Bradley-Terry preference model over summed token rewards and a theoretical sample-complexity argument for why dense token rewards beat sparse sentence rewards.",
+        "source_hint": "Introduction §1, Section 3"
+      },
+      {
+        "name": "Reinforced Token Optimization algorithm with sample-complexity guarantee",
+        "author_claim_text": "we introduce Reinforced Token Optimization (RTO), which extracts tokenwise reward signals from offline preference data and subsequently performs RL training with respect to the learned token-wise rewards.",
+        "description": "Two-stage algorithm: learn a token-wise reward from offline preference pairs via maximum likelihood with a pessimistic penalty under a linear reward assumption, then compute or optimize the KL-regularized optimal policy against that reward. Provable near-optimality and sample efficiency are established for the theoretical version.",
+        "source_hint": "Introduction §1, Section 4.1, Theorem 4.2"
+      },
+      {
+        "name": "A practical DPO-based token-wise reward for PPO training",
+        "author_claim_text": "we adopt a novel token-wise reward extraction approach from direct preference optimization (DPO; Rafailov et al., 2023).",
+        "description": "Derives a per-token reward as a scaled log-ratio of a DPO policy to the reference policy, minus a KL term, plus an optional sentence-level reward on the final token to control length. This dense reward is then optimized with standard PPO, giving a practical implementation of the token-wise MDP framework.",
+        "source_hint": "Introduction §1, Section 4.2, Recent Advances"
+      }
+    ],
+    "key_terms": [
+      "token-wise reward",
+      "MDP formulation",
+      "contextual dueling bandit",
+      "direct preference optimization",
+      "reward shaping",
+      "Bradley-Terry model",
+      "KL regularization",
+      "pessimistic reward estimation",
+      "sample efficiency",
+      "data scaling"
+    ],
+    "must_have_entities": [
+      "Llama-3-8B",
+      "Llama-3.2-1B-Instruct",
+      "Pythia-2.8B",
+      "UltraFeedback",
+      "AlpacaEval 2",
+      "Arena-Hard",
+      "SimPO",
+      "OpenRLHF"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The paper presents a clear and well-structured introduction to the problem of RLHF and provides a novel MDP formulation for characterizing the language model's generation process.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "task_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "The paper contributes significantly to the field of RLHF by proposing a novel MDP formulation for token-wise reward characterization and an algorithm (RTO) that leverages this for improved RL training.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "The paper introduces a novel MDP formulation for RLHF and proposes an algorithm (RTO) with strong theoretical foundations.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "classical RLHF pipeline using PPO"
+        ],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": [
+      "PPO"
+    ]
+  }
+}

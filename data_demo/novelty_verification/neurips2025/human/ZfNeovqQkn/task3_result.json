@@ -1,0 +1,557 @@
+{
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "- While the paper shows consistent improvements over NoPoSplat, these are relatively marginal e."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "a paper showing a fundamentally new approach that is comparable to or marginally improves SoTA is ok, combined with the limited technical contribution, the marginal empirical gains make the impact of this work rather limited."
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "Basically, the approach here is not very novel and the results are not very significant — and this combination limits the impact of the work."
+    },
+    {
+      "review_sentence_id": "C4",
+      "text": "This paper is somehow lacking novelty and contributions."
+    },
+    {
+      "review_sentence_id": "C5",
+      "text": "However, the method itself is a relatively minor modification of NoPoSplat, with limited novelty."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+      "text": "Title: G3Splat: Geometrically Consistent Generalizable Gaussian Splatting\n\nAbstract: 3D Gaussians have become a powerful scene representation for real-time splatting and high-quality novel-view synthesis. This has motivated generalizable splatting -- methods that adapt feed-forward geometry prediction networks to produce per-pixel Gaussians from a set of images. However, most generalizable splatting pipelines are supervised primarily through a view-synthesis loss to predict Gaussian orientation, anisotropic scale, opacity, and appearance in addition to their locations. We show that this learning objective is under-constrained. Models trained with view synthesis alone produce splats whose orientations and scales have no geometric connotation. The result is that, while producing decent view-synthesis performance, nearly all generalizable splatting methods produce geometrically inaccurate and misaligned Gaussians. We introduce G3Splat, a geometry-consistent generalizable splatting framework that addresses these degeneracies through differentiable geometric priors on the predicted 3D Gaussians, making the learning problem well-posed. These priors encourage the per-pixel splats to remain on their viewing rays and to orient themselves in accordance with local surfaces. Our priors are architecture-agnostic and can be incorporated into any previously studied geometric backbone for generalizable splatting, as well as different scene representations. We test G3Splat with both DUSt3R-style and VGGT-style backbones to predict pixel-aligned full-rank 3DGS as well as surfel-like 2DGS. Trained on RE10K, G3Splat produces Gaussian splats with significantly higher geometric fidelity than baselines, providing state-of-the-art novel-view depth, mesh reconstruction, and relative pose estimation performance while preserving novel-view synthesis quality, as evaluated on datasets such as ACID and ScanNet. Code and pretrained models are released on our project page.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "0c95221f2967ca7ea707dc80790b52d8879261de",
+      "text": "Title: F3D-Gaus: Feed-forward 3D-aware Generation on ImageNet with Cycle-Consistent Gaussian Splatting",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+      "text": "Title: MeshSplat: Generalizable Sparse-View Surface Reconstruction via Gaussian Splatting\n\nAbstract: Surface reconstruction has been widely studied in computer vision and graphics. However, existing surface reconstruction works struggle to recover accurate scene geometry when the input views are extremely sparse. To address this issue, we propose MeshSplat, a generalizable sparse-view surface reconstruction framework via Gaussian Splatting. Our key idea is to leverage 2DGS as a bridge, which connects novel view synthesis to learned geometric priors and then transfers these priors to achieve surface reconstruction. Specifically, we incorporate a feed-forward network to predict per-view pixel-aligned 2DGS, which enables the network to synthesize novel view images and thus eliminates the need for direct 3D ground-truth supervision. To improve the accuracy of 2DGS position and orientation prediction, we propose a Weighted Chamfer Distance Loss to regularize the depth maps, especially in overlapping areas of input views, and also a normal prediction network to align the orientation of 2DGS with normal vectors predicted by a monocular normal estimator. Extensive experiments validate the effectiveness of our proposed improvement, demonstrating that our method achieves state-of-the-art performance in generalizable sparse-view mesh reconstruction tasks.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "N/A",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The sentence is a reviewer claim about the magnitude of the paper's gains over NoPoSplat, but no quantitative numbers are given. The related work abstract asserts 'significantly higher geometric fidelity' and state-of-the-art depth/mesh/pose results while only 'preserving novel-view synthesis quality', which could coexist with marginal view-synthesis gains but does not directly address the size of improvements over NoPoSplat. Evidence is not conclusive either way.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "0c95221f2967ca7ea707dc80790b52d8879261de",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The review sentence is a reviewer claim that the paper's improvements over NoPoSplat are 'relatively marginal,' which requires quantitative results to verify. The provided related work entry is only the title of an unrelated paper (F3D-Gaus on ImageNet) with no numbers or comparisons to NoPoSplat, and the paper's abstract qualitatively claims SOTA improvements without magnitudes. With no supporting evidence available, the claim is unverifiable.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer judgment that improvements over NoPoSplat are 'relatively marginal,' but it is truncated ('marginal e.') and makes no supporting quantitative point. The provided related work (MeshSplat abstract) only asserts 'state-of-the-art performance' and 'validated effectiveness' with no numbers comparing to NoPoSplat, so the 'marginal' characterization is unverifiable from the given text.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a reviewer judgment on the paper's impact: it accepts that the approach is fundamentally new (which matches the paper's claim of systematic geometric-consistency priors and first-of-kind analysis), but asserts 'marginal empirical gains' and 'limited technical contribution.' The provided abstract/introduction only supports the 'new approach' half: the paper claims state-of-the-art novel-view depth, mesh reconstruction, and relative pose estimation, surpassing RoMa, DUSt3R, and prior pose-free splatting methods. No quantitative magnitudes are given in the text, so 'marginal gains' and 'limited impact' are neither confirmed nor refuted by the evidence — a partial, non-conclusive relation. The reviewer's 'rather limited impact' conclusion is stronger than the provided evidence supports, since the paper's own claims span multiple SOTA results, making the strength of language somewhat overstated.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "0c95221f2967ca7ea707dc80790b52d8879261de",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer judgment about the reviewed paper (limited technical contribution, marginal empirical gains). The only related-work evidence provided is the title of an unrelated paper (F3D-Gaus), which contains no empirical results or comparison data to verify or relate to the claimed 'marginal gains' or 'limited technical contribution'. No supporting evidence is available in the provided text, so the claim is unverifiable.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "C2 is a general evaluative claim by the reviewer about the reviewed paper's novelty, limited technical contribution, and marginal empirical gains. The related work evidence (MeshSplat) only describes a separate sparse-view surface reconstruction method using 2DGS, feed-forward prediction, weighted Chamfer loss, and monocular normal alignment; it provides no benchmark comparison or comparison to the reviewed paper's gains, so it neither supports nor contradicts the claim about marginality of improvement or limited contribution.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "contradicted",
+      "calibration": "overstated",
+      "score": -2,
+      "label": "UNSUPPORTED",
+      "explanation": "The sentence is a reviewer judgment about the paper's novelty and significance, but it offers no supporting evidence (no citation, comparison, or specific technical gap). The provided related-work abstract points the other way: it presents differentiated geometric priors, architecture-agnostic plug-in priors across DUSt3R- and VGGT-style backbones, and state-of-the-art depth, mesh, and pose results, which directly contradicts the blanket 'not novel / not significant' framing. Because the assertion is asserted flatly without any substantiation, the strength of language is unwarranted relative to the evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "0c95221f2967ca7ea707dc80790b52d8879261de",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a bare reviewer opinion about the paper's novelty and significance with no cited specifics, and the provided related work (only the title 'F3D-Gaus') supplies no evidence from which novelty or result significance can be verified, so the claim is unverifiable and calibration cannot be judged.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C3",
+      "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "N/A",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "C3 is a reviewer's subjective verdict that the method is not very novel and the results are not very significant, which is a claim about the paper (claim=1) rather than evidence for another claim (proof=0). The related work MeshSplat pursues a closely similar generalizable 2DGS sparse-view surface-reconstruction approach (pixel-aligned 2DGS, feed-forward network, normal-aligned orientations, novel-view synthesis without 3D ground-truth supervision), which provides topical context that mildly supports the 'not very novel' framing. However, it is a single related paper and says nothing about the significance of the reviewed paper's results, and the paper itself claims SOTA and a first-of-its-kind analysis of Gaussian orientations/elongations. The claim is vague and the available evidence is not conclusive, so the alignment is partial and the reviewer's strength of language cannot be calibrated from this evidence alone.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The claim that the paper is 'somehow lacking novelty and contributions' is a vague, unsupported subjective judgment. The paper text itself states multiple concrete contributions (differentiable geometric priors, architecture-agnostic framework, SOTA depth/mesh/pose results, released code), which partially contradicts the 'lacking contributions' part, but judging whether these are sufficiently novel relative to prior work requires external comparison not available in the provided text. The claim is too vague to verify conclusively against the evidence.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "0c95221f2967ca7ea707dc80790b52d8879261de",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a vague reviewer claim about lack of novelty, with no specific comparison to the cited work; only the related paper's title is provided, so no evidence supports or contradicts the claim.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C4",
+      "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence asserts a lack of novelty and contributions but gives no specifics (no comparison to prior work, no named component judged derivative), so it is too vague to verify. The related work (MeshSplat) is a different paper and neither supports nor contradicts this judgment about the reviewed paper, leaving no evidence base for assessing the claim or its strength.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C5",
+      "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "partial",
+      "calibration": "overstated",
+      "score": 1,
+      "label": "OVERSTATED",
+      "explanation": "The sentence is a reviewer claim about the paper's novelty. The evidence partly supports the framing: the paper positions itself as building on a NoPoSplat/DUSt3R-style backbone, so it is an extension rather than a wholly new architecture. But the provided text also describes an architecture-agnostic set of differentiable geometric priors, validated on both DUSt3R- and VGGT-style backbones and on both pixel-aligned 3DGS and 2DGS, which is more than a 'minor modification'. The evidence is not conclusive either way, so alignment is partial and the dismissive framing is somewhat overstated relative to the described contribution.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C5",
+      "related_paper_id": "0c95221f2967ca7ea707dc80790b52d8879261de",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": -2,
+      "label": "UNSUPPORTED",
+      "explanation": "The review sentence is a reviewer claim about the paper under review: it asserts that the method is a relatively minor modification of NoPoSplat with limited novelty. This is a claim, not evidence supporting another claim, so claim=1 and proof=0. The only related-work evidence supplied is the title of an unrelated paper (F3D-Gaus: Feed-forward 3D-aware Generation on ImageNet with Cycle-Consistent Gaussian Splatting), which contains no information about how much the reviewed method modifies NoPoSplat or about its novelty. Nothing in the provided text verifies or refutes the 'minor modification / limited novelty' assertion, so the claim is not verifiable from the given evidence and the reviewer's strength of language cannot be calibrated.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C5",
+      "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The review sentence claims the method is a 'relatively minor modification of NoPoSplat, with limited novelty.' The provided related work (MeshSplat) is a different paper that also uses 2DGS and normal alignment, but it does not directly address the degree to which the reviewed paper modifies NoPoSplat or whether those modifications are 'minor.' The claim is too vague ('minor,' 'limited novelty') and the evidence from MeshSplat does not speak to the specific extent of modification relative to NoPoSplat's architecture and loss functions. The related work shows shared concepts (2DGS, pixel-aligned prediction, normal-based orientation) exist in the broader field, but this does not conclusively support or contradict the 'minor modification' characterization.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "- While the paper shows consistent improvements over NoPoSplat, these are relatively marginal e.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The sentence is a reviewer claim about the magnitude of the paper's gains over NoPoSplat, but no quantitative numbers are given. The related work abstract asserts 'significantly higher geometric fidelity' and state-of-the-art depth/mesh/pose results while only 'preserving novel-view synthesis quality', which could coexist with marginal view-synthesis gains but does not directly address the size of improvements over NoPoSplat. Evidence is not conclusive either way.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "0c95221f2967ca7ea707dc80790b52d8879261de",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The review sentence is a reviewer claim that the paper's improvements over NoPoSplat are 'relatively marginal,' which requires quantitative results to verify. The provided related work entry is only the title of an unrelated paper (F3D-Gaus on ImageNet) with no numbers or comparisons to NoPoSplat, and the paper's abstract qualitatively claims SOTA improvements without magnitudes. With no supporting evidence available, the claim is unverifiable.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer judgment that improvements over NoPoSplat are 'relatively marginal,' but it is truncated ('marginal e.') and makes no supporting quantitative point. The provided related work (MeshSplat abstract) only asserts 'state-of-the-art performance' and 'validated effectiveness' with no numbers comparing to NoPoSplat, so the 'marginal' characterization is unverifiable from the given text.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.3333333333333333,
+      "best_evidence": [
+        "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+        "0c95221f2967ca7ea707dc80790b52d8879261de",
+        "439fd64f97ed3c33f0de95c80aa775fffe5b4fad"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "0c95221f2967ca7ea707dc80790b52d8879261de",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "a paper showing a fundamentally new approach that is comparable to or marginally improves SoTA is ok, combined with the limited technical contribution, the marginal empirical gains make the impact of this work rather limited.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a reviewer judgment on the paper's impact: it accepts that the approach is fundamentally new (which matches the paper's claim of systematic geometric-consistency priors and first-of-kind analysis), but asserts 'marginal empirical gains' and 'limited technical contribution.' The provided abstract/introduction only supports the 'new approach' half: the paper claims state-of-the-art novel-view depth, mesh reconstruction, and relative pose estimation, surpassing RoMa, DUSt3R, and prior pose-free splatting methods. No quantitative magnitudes are given in the text, so 'marginal gains' and 'limited impact' are neither confirmed nor refuted by the evidence — a partial, non-conclusive relation. The reviewer's 'rather limited impact' conclusion is stronger than the provided evidence supports, since the paper's own claims span multiple SOTA results, making the strength of language somewhat overstated.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "0c95221f2967ca7ea707dc80790b52d8879261de",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer judgment about the reviewed paper (limited technical contribution, marginal empirical gains). The only related-work evidence provided is the title of an unrelated paper (F3D-Gaus), which contains no empirical results or comparison data to verify or relate to the claimed 'marginal gains' or 'limited technical contribution'. No supporting evidence is available in the provided text, so the claim is unverifiable.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "C2 is a general evaluative claim by the reviewer about the reviewed paper's novelty, limited technical contribution, and marginal empirical gains. The related work evidence (MeshSplat) only describes a separate sparse-view surface reconstruction method using 2DGS, feed-forward prediction, weighted Chamfer loss, and monocular normal alignment; it provides no benchmark comparison or comparison to the reviewed paper's gains, so it neither supports nor contradicts the claim about marginality of improvement or limited contribution.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.6666666666666666,
+      "best_evidence": [
+        "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+        "0c95221f2967ca7ea707dc80790b52d8879261de",
+        "439fd64f97ed3c33f0de95c80aa775fffe5b4fad"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "0c95221f2967ca7ea707dc80790b52d8879261de",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C3",
+      "text": "Basically, the approach here is not very novel and the results are not very significant — and this combination limits the impact of the work.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": -2,
+          "label": "UNSUPPORTED",
+          "explanation": "The sentence is a reviewer judgment about the paper's novelty and significance, but it offers no supporting evidence (no citation, comparison, or specific technical gap). The provided related-work abstract points the other way: it presents differentiated geometric priors, architecture-agnostic plug-in priors across DUSt3R- and VGGT-style backbones, and state-of-the-art depth, mesh, and pose results, which directly contradicts the blanket 'not novel / not significant' framing. Because the assertion is asserted flatly without any substantiation, the strength of language is unwarranted relative to the evidence.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "0c95221f2967ca7ea707dc80790b52d8879261de",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a bare reviewer opinion about the paper's novelty and significance with no cited specifics, and the provided related work (only the title 'F3D-Gaus') supplies no evidence from which novelty or result significance can be verified, so the claim is unverifiable and calibration cannot be judged.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "C3 is a reviewer's subjective verdict that the method is not very novel and the results are not very significant, which is a claim about the paper (claim=1) rather than evidence for another claim (proof=0). The related work MeshSplat pursues a closely similar generalizable 2DGS sparse-view surface-reconstruction approach (pixel-aligned 2DGS, feed-forward network, normal-aligned orientations, novel-view synthesis without 3D ground-truth supervision), which provides topical context that mildly supports the 'not very novel' framing. However, it is a single related paper and says nothing about the significance of the reviewed paper's results, and the paper itself claims SOTA and a first-of-its-kind analysis of Gaussian orientations/elongations. The claim is vague and the available evidence is not conclusive, so the alignment is partial and the reviewer's strength of language cannot be calibrated from this evidence alone.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": -0.3333333333333333,
+      "best_evidence": [
+        "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+        "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+        "0c95221f2967ca7ea707dc80790b52d8879261de"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": -2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "0c95221f2967ca7ea707dc80790b52d8879261de",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C4",
+      "text": "This paper is somehow lacking novelty and contributions.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The claim that the paper is 'somehow lacking novelty and contributions' is a vague, unsupported subjective judgment. The paper text itself states multiple concrete contributions (differentiable geometric priors, architecture-agnostic framework, SOTA depth/mesh/pose results, released code), which partially contradicts the 'lacking contributions' part, but judging whether these are sufficiently novel relative to prior work requires external comparison not available in the provided text. The claim is too vague to verify conclusively against the evidence.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "0c95221f2967ca7ea707dc80790b52d8879261de",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a vague reviewer claim about lack of novelty, with no specific comparison to the cited work; only the related paper's title is provided, so no evidence supports or contradicts the claim.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence asserts a lack of novelty and contributions but gives no specifics (no comparison to prior work, no named component judged derivative), so it is too vague to verify. The related work (MeshSplat) is a different paper and neither supports nor contradicts this judgment about the reviewed paper, leaving no evidence base for assessing the claim or its strength.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.0,
+      "best_evidence": [
+        "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+        "0c95221f2967ca7ea707dc80790b52d8879261de",
+        "439fd64f97ed3c33f0de95c80aa775fffe5b4fad"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "0c95221f2967ca7ea707dc80790b52d8879261de",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C5",
+      "text": "However, the method itself is a relatively minor modification of NoPoSplat, with limited novelty.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 1,
+          "label": "OVERSTATED",
+          "explanation": "The sentence is a reviewer claim about the paper's novelty. The evidence partly supports the framing: the paper positions itself as building on a NoPoSplat/DUSt3R-style backbone, so it is an extension rather than a wholly new architecture. But the provided text also describes an architecture-agnostic set of differentiable geometric priors, validated on both DUSt3R- and VGGT-style backbones and on both pixel-aligned 3DGS and 2DGS, which is more than a 'minor modification'. The evidence is not conclusive either way, so alignment is partial and the dismissive framing is somewhat overstated relative to the described contribution.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "0c95221f2967ca7ea707dc80790b52d8879261de",
+          "score": -2,
+          "label": "UNSUPPORTED",
+          "explanation": "The review sentence is a reviewer claim about the paper under review: it asserts that the method is a relatively minor modification of NoPoSplat with limited novelty. This is a claim, not evidence supporting another claim, so claim=1 and proof=0. The only related-work evidence supplied is the title of an unrelated paper (F3D-Gaus: Feed-forward 3D-aware Generation on ImageNet with Cycle-Consistent Gaussian Splatting), which contains no information about how much the reviewed method modifies NoPoSplat or about its novelty. Nothing in the provided text verifies or refutes the 'minor modification / limited novelty' assertion, so the claim is not verifiable from the given evidence and the reviewer's strength of language cannot be calibrated.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The review sentence claims the method is a 'relatively minor modification of NoPoSplat, with limited novelty.' The provided related work (MeshSplat) is a different paper that also uses 2DGS and normal alignment, but it does not directly address the degree to which the reviewed paper modifies NoPoSplat or whether those modifications are 'minor.' The claim is too vague ('minor,' 'limited novelty') and the evidence from MeshSplat does not speak to the specific extent of modification relative to NoPoSplat's architecture and loss functions. The related work shows shared concepts (2DGS, pixel-aligned prediction, normal-based orientation) exist in the broader field, but this does not conclusively support or contradict the 'minor modification' characterization.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": -0.3333333333333333,
+      "best_evidence": [
+        "0c95221f2967ca7ea707dc80790b52d8879261de",
+        "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+        "439fd64f97ed3c33f0de95c80aa775fffe5b4fad"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "0c95221f2967ca7ea707dc80790b52d8879261de",
+          "score": -2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "d9eccf114cbb863a0eb71525193057a6dfd84c4f",
+          "score": 1.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "439fd64f97ed3c33f0de95c80aa775fffe5b4fad",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 5,
+    "related_works": 3,
+    "pairs_attempted": 15,
+    "pairs_completed": 15,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 5,
+      "claims_with_any_attempt": 5,
+      "claims_with_any_success": 5,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 5,
+      "claims_with_scored_evidence": 5,
+      "claims_with_decisive_evidence": 0,
+      "claims_with_supporting_evidence": 0,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 0.0,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 3.0
+    }
+  },
+  "errors": []
+}

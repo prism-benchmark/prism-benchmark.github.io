@@ -1,0 +1,78 @@
+{
+  "paper": {
+    "core_task": "Visual token pruning to accelerate inference in Mamba-based multimodal large language models",
+    "contributions": [
+      {
+        "name": "A delta-guided two-stage visual token pruning framework for Mamba-based MLLMs",
+        "author_claim_text": "We propose DTP (Delta-guided Two stage Pruning), the novel visual token pruning framework designed for Mamba-based MLLMs. DTP leverages the input-dependent parameter ∆ t to estimate token importance and performs visual token pruning during inference without requiring additional training.",
+        "description": "Introduces a training-free pruning framework that scores visual tokens by Mamba's input-dependent selectivity parameter and removes redundant tokens in two distinct stages during inference.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "A layer-selection criterion based on token importance statistics and implicit",
+        "author_claim_text": "Pruning is applied at two specific layers, with their positions determined based on token importance distribution and the analysis of Mamba's implicit attention matrices.",
+        "description": "Derives early and late pruning depths from layer-wise standard deviation of token importance, choosing selective pruning at a local-peak layer and complete pruning at a cliff-like transition layer, justified by implicit attention structure.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "An empirical analysis identifying delta parameter as best token importance",
+        "author_claim_text": "we identify the optimal internal parameters for token importance estimation, providing further insights into the role of visual tokens across layers in Mamba-based MLLMs.",
+        "description": "Compares candidate internal selective SSM quantities for scoring token salience and reports that the temporal delta term is the most reliable, alongside insights on how visual token relevance changes across depth.",
+        "source_hint": "Introduction §1"
+      }
+    ],
+    "key_terms": [
+      "Mamba",
+      "state space model",
+      "multimodal large language model",
+      "visual token pruning",
+      "input-dependent delta parameter",
+      "implicit attention matrix",
+      "two-stage pruning",
+      "training-free inference acceleration",
+      "FLOPs reduction",
+      "layer-wise standard deviation",
+      "prefill latency"
+    ],
+    "must_have_entities": [
+      "Cobra",
+      "RoboMamba",
+      "VQAv2",
+      "TextVQA",
+      "VizWiz",
+      "FastV"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "DTP introduces a new pruning framework specifically designed for Mamba-based MLLMs, which are known for their efficiency advantages over Transformer-based models.",
+        "stance": "novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "task_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "The use of the input-dependent parameter ∆ t to estimate token importance and the two-stage pruning strategy are novel contributions to the field of MLLM pruning.",
+        "stance": "novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "The paper contributes to the field by introducing a novel pruning framework for Mamba-based MLLMs, which addresses the limitations of previous pruning methods.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": []
+  }
+}

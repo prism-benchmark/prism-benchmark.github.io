@@ -1,0 +1,77 @@
+{
+  "paper": {
+    "core_task": "A unified self-supervised foundational model for low-level biomedical image restoration, super-resolution, registration, and fusion",
+    "contributions": [
+      {
+        "name": "Random multi-scale sampling over raw multi-modality biomedical data",
+        "author_claim_text": "We curated raw-level datasets from over 100 studies [49,50,51], covering a wide range of imaging modalities from 2-5D -with a total data size over 100 terabytes.",
+        "description": "A data curation and sampling procedure that converts raw images from hundreds of public studies into multi-scale training patches or volumes, supporting both local and streaming training of a single large model without per-task dataset preparation.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "Task-related joint-embedding pre-training with task-specific degradations",
+        "author_claim_text": "We propose Task-related Joint-embedding Pre-training (TJP), which directly learns the interrelations among various task-specific degradations rather than relying on common Masked Image Modelling (MIM).",
+        "description": "A JEPA-inspired self-supervised objective in which several task-related degradations (dual-masking, spatially varying down-sampling, Perlin-noise deformation, multi-stage noise) are learned jointly in embedding space so that one model covers restoration, super-resolution, registration, and fusion.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "Three-tier fine-tuning framework on a hierarchical Mamba backbone",
+        "author_claim_text": "we introduce a three-tier fine-tuning framework and demonstrate that even the most lightweight depth-separable convolution tuning can achieve performance comparable to existing state-of-the-art specialist models.",
+        "description": "A Multi-head Hierarchy Mamba architecture with a replaceable decoder plus a three-tier post-training recipe (Full, Normal, Light depth-wise separable convolution) enabling parameter-efficient fine-tuning with under 5 percent of parameters.",
+        "source_hint": "Introduction §1"
+      }
+    ],
+    "key_terms": [
+      "low-level biomedical image processing",
+      "self-supervised pre-training",
+      "joint-embedding predictive architecture",
+      "random multi-scale sampling",
+      "Mamba",
+      "patch merging",
+      "parameter-efficient fine-tuning",
+      "image restoration",
+      "image super-resolution",
+      "image registration",
+      "image fusion",
+      "Perlin noise deformation"
+    ],
+    "must_have_entities": [
+      "Orochi",
+      "Mamba",
+      "BioSR",
+      "Dice"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The paper lacks sufficient empirical evidence to substantiate the claims of novelty and effectiveness.",
+        "stance": "unclear",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "The introduction of Orochi, along with the Random Multi-scale Sampling technique and TJP method, represents a novel approach to cross-task learning and pre-training.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "The paper introduces a novel model and framework for biomedical image processing, which has the potential to contribute to the field. However, the lack of detailed experimental validation and comparison with existing methods limits the perceived impact of the work.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": []
+  }
+}

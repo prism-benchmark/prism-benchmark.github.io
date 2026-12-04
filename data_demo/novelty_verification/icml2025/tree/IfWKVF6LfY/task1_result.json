@@ -1,0 +1,69 @@
+{
+  "paper": {
+    "core_task": "Token-wise reward modeling and PPO training for RLHF of large language models from offline preference data",
+    "contributions": [
+      {
+        "name": "A KL-regularized MDP formulation for RLHF with token-wise rewards",
+        "author_claim_text": "We propose a framework that models RLHF as a (KLregularized) MDP, offering a more precise token-wise characterization of the LLM's generation process.",
+        "description": "Reframes RLHF from a sentence-level contextual bandit into a token-level Markov decision process with KL regularization, so that rewards and value functions are defined per token while preserving the autoregressive nature of LLM generation.",
+        "source_hint": "Introduction §1 (Our Contributions)"
+      },
+      {
+        "name": "A token-wise reward optimization algorithm with sample-efficiency guarantees",
+        "author_claim_text": "we introduce Reinforced Token Optimization (RTO), which extracts tokenwise reward signals from offline preference data and subsequently performs RL training with respect to the learned token-wise rewards.",
+        "description": "Introduces RTO, which learns a token-wise reward from offline preference pairs via maximum likelihood with pessimistic estimation, then plans against it; the authors prove near-optimal policy learning with a suboptimality bound and better sample complexity than sentence-level bandit learning.",
+        "source_hint": "Introduction §1 (Our Contributions)"
+      },
+      {
+        "name": "A practical DPO-based token-wise reward for PPO training",
+        "author_claim_text": "we adopt a novel token-wise reward extraction approach from direct preference optimization (DPO; Rafailov et al., 2023). By assigning this DPO-based token-wise reward function to each token and then optimizing with PPO.",
+        "description": "Implements the framework practically by using the DPO implicit reward as a dense per-token reward, combined with a KL-style penalty and an optional sentence-level reward at the final token, then optimizing it with PPO.",
+        "source_hint": "Introduction §1 / Section 4.2"
+      }
+    ],
+    "key_terms": [
+      "reinforcement learning from human feedback",
+      "KL-regularized Markov decision process",
+      "token-wise reward",
+      "sentence-level bandit formulation",
+      "direct preference optimization",
+      "proximal policy optimization",
+      "reward shaping",
+      "sample complexity",
+      "Bradley-Terry preference model",
+      "maximum likelihood reward estimation",
+      "dense versus sparse rewards"
+    ],
+    "must_have_entities": [
+      "SimPO",
+      "Llama-3-8B",
+      "UltraFeedback",
+      "AlpacaEval 2",
+      "Arena-Hard",
+      "Pythia-2.8B"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The paper presents a clear and novel approach to RLHF by addressing a previously under-explored mismatch between the bandit-based formulation of RLHF and the MDP-based design of PPO.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "The introduction of RTO, which leverages token-wise reward signals derived from DPO, is a significant contribution to the field.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": []
+  }
+}

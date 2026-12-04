@@ -1,0 +1,106 @@
+{
+  "paper": {
+    "core_task": "Visual token pruning for Mamba-based multimodal large language models to reduce prefill-stage computational cost",
+    "contributions": [
+      {
+        "name": "A delta-guided two-stage visual token pruning framework for Mamba-based MLLMs",
+        "author_claim_text": "We propose DTP (Delta-guided Two stage Pruning), the novel visual token pruning framework designed for Mamba-based MLLMs. DTP leverages the input-dependent parameter ∆ t to estimate token importance and performs visual token pruning during inference without requiring additional training.",
+        "description": "An inference-time framework that estimates the importance of visual tokens using Mamba's input-dependent delta parameter instead of attention scores, then applies top-k pruning without any retraining or modification of the model.",
+        "source_hint": "Introduction §1 (contributions bullet 1)"
+      },
+      {
+        "name": "A two-stage pruning layer placement strategy based on token importance",
+        "author_claim_text": "Pruning is applied at two specific layers, with their positions determined based on token importance distribution and the analysis of Mamba's implicit attention matrices. This design enables the effective removal of redundant visual tokens while maintaining stable performance.",
+        "description": "Determine where to prune: selective top-k pruning at an early layer chosen by minimum layer-wise standard deviation of token importance within the first 25 percent of depth, and complete pruning at a late layer chosen by maximum inter-layer change in that standard deviation, guided by implicit attention pattern analysis.",
+        "source_hint": "Introduction §1 (contributions bullet 2)"
+      }
+    ],
+    "key_terms": [
+      "visual token pruning",
+      "Mamba",
+      "state space models",
+      "token importance",
+      "input-dependent delta parameter",
+      "implicit attention matrix",
+      "prefill-stage efficiency",
+      "FLOPs reduction",
+      "multimodal large language models",
+      "top-k selection",
+      "layer-wise standard deviation",
+      "inference-time pruning without retraining"
+    ],
+    "must_have_entities": [
+      "Cobra",
+      "RoboMamba",
+      "Mamba",
+      "SigLIP",
+      "DINOv2",
+      "VQAv2",
+      "TextVQA",
+      "VizWiz",
+      "FLOPs"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The paper presents a novel approach to visual token pruning tailored for Mamba-based MLLMs, addressing a specific inefficiency in the prefill stage that has not been sufficiently explored in prior work.",
+        "stance": "novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": true,
+        "prior_work_strings": [],
+        "evidence_expected": "task_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "The paper makes a novel contribution by introducing DTP, a visual token pruning framework tailored for Mamba-based MLLMs.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "However, the justification for the novelty and the breadth of the comparative analysis with prior work are somewhat limited, which reduces the overall impact of the contribution.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C4",
+        "text": "The literature review does not clearly articulate the specific research gap that DTP aims to fill, and the comparative analysis with existing pruning methods is limited.",
+        "stance": "unclear",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C5",
+        "text": "The paper presents a novel and potentially impactful approach to visual token pruning for Mamba-based MLLMs.",
+        "stance": "novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C6",
+        "text": "The central claims are supported by experimental results, but the justification for the novelty and the breadth of the comparison remain underdeveloped.",
+        "stance": "unclear",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": [
+      "Cobra",
+      "RoboMamba"
+    ]
+  }
+}

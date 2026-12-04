@@ -1,0 +1,88 @@
+{
+  "paper": {
+    "core_task": "Drag-based image editing with online LoRA optimization for precise, efficient point-driven deformations in Stable Diffusion",
+    "contributions": [
+      {
+        "name": "A LoRA-based online adapter for drag-based image editing",
+        "author_claim_text": "We propose DragLoRA, a parameterized adapter enables online optimization following user's interactions. By replacing direct latent feature optimization with dynamic model adaptation, DragLoRA enhances finegrained deformation capacity while preserving the pretrained diffusion priors.",
+        "description": "Integrates LoRA adapters into all attention layers of a pre-trained Stable Diffusion U-Net, optimizing the adapter parameters online during drag editing instead of directly optimizing latent features, enabling fine-grained deformations while preserving pretrained priors.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "A dual-objective loss combining drag loss with delta denoising score",
+        "author_claim_text": "We introduce a dual-objective framework that combines drag loss with a DDS loss, computed by comparing noise predictions of the original and LoRAaugmented Unets on perturbed features. Coupled with a cyclic denoise-renoise process, which iteratively propagates handle point adjustments into",
+        "description": "Proposes a delta denoising score loss that regularizes LoRA training by comparing noise predictions between original and LoRA-enhanced U-Nets, combined with a cyclic denoise-renoise input adaptation process that accumulates deformation effects across iterations.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "An adaptive two-mode optimization strategy based on tracking quality",
+        "author_claim_text": "We design an adaptive optimization strategy that dynamically toggles between two modes. By evaluating tracking quality, DragLoRA prioritizes efficient input feature updates when tracking succeeds and activates motion supervision for LoRA refinement when deviations occur, minimizing redundant optimization steps.",
+        "description": "Designs an adaptive switching scheme that evaluates point tracking quality at each step; when tracking is confident, only input feature adaptation runs (no gradient updates), and when tracking degrades, full LoRA optimization with motion supervision is triggered.",
+        "source_hint": "Introduction §1"
+      }
+    ],
+    "key_terms": [
+      "LoRA adapter",
+      "drag-based image editing",
+      "Stable Diffusion",
+      "delta denoising score loss",
+      "input latent feature adaptation",
+      "adaptive optimization strategy",
+      "motion supervision",
+      "point tracking",
+      "DDIM inversion",
+      "dual-objective optimization",
+      "denoise-renoise cycle",
+      "efficient point tracking"
+    ],
+    "must_have_entities": [
+      "Stable Diffusion 1.5",
+      "LoRA",
+      "DragBench",
+      "Drag100"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "The core idea of using LoRA adapters for dynamic adaptation in drag-based image editing is a significant contribution. This approach allows for fine-grained deformations while preserving the pre-trained diffusion priors, which is a notable improvement over methods that directly optimize latent features.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "The core innovation lies in the use of LoRA for dynamic adaptation, which allows for fine-grained deformations while preserving the pre-trained diffusion priors, and the combination of DDS loss and ILFA, which ensures both semantic fidelity and stable motion supervision.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "This paper introduces DragLoRA, a novel framework for drag-based image editing that enhances both the precision and efficiency of user-guided deformations.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C4",
+        "text": "The paper should be accepted, as it presents a novel and effective approach to drag-based image editing, and the identified weaknesses do not detract from the overall significance of the work.",
+        "stance": "novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": [
+      "FreeDrag"
+    ]
+  }
+}

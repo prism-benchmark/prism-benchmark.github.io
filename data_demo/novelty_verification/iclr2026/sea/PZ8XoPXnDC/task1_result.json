@@ -1,0 +1,88 @@
+{
+  "paper": {
+    "core_task": "studying hierarchical example difficulty and adaptive evaluation for image classification models",
+    "contributions": [
+      {
+        "name": "A method to study learning dynamics via example difficulty",
+        "author_claim_text": "We present a new method to study the learning dynamics of modern visual recognition systems using the concept of example difficulty.",
+        "description": "Introduces a framework that probes whether classifiers follow a human-like ordering across easy, medium, and hard images, computing a hierarchical learning score from the distribution of correct/incorrect patterns over easy-medium-hard triplets.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "A synthetic dataset labeled with class, attribute, and difficulty",
+        "author_claim_text": "To do this, we create a new test set of synthetic images labeled with class, attribute, and difficulty level.",
+        "description": "Builds a generative pipeline using GPT-4 prompting plus DALL-E 3 to produce 36,000 images across 100 ImageNet classes, 10 attributes, and 3 difficulty levels, with fine-grained labels enabling attribute-level error analysis.",
+        "source_hint": "Introduction §1"
+      },
+      {
+        "name": "A multi-round adaptive testing framework for model evaluation",
+        "author_claim_text": "we develop a multi-round adaptive test, inspired by GRE, which steers the future test images according to a model's ongoing performance.",
+        "description": "Proposes a GRE-style adaptive evaluation where a first round of medium-difficulty images determines the difficulty mix of later rounds, letting model performance be estimated from roughly a quarter of the full test set.",
+        "source_hint": "Introduction §1"
+      }
+    ],
+    "key_terms": [
+      "example difficulty",
+      "hierarchical learning principle",
+      "hierarchical learning score",
+      "easy-medium-hard triplets",
+      "attribute-based difficulty labels",
+      "synthetic image generation",
+      "adaptive testing",
+      "GRE-style evaluation",
+      "GPT-4 prompting pipeline",
+      "DALL-E 3 image generation",
+      "attribute-level error analysis",
+      "image classification benchmark"
+    ],
+    "must_have_entities": [
+      "ImageNet-1k",
+      "ViT-B16",
+      "ConvNeXt",
+      "ResNet-101",
+      "Bradley-Terry model",
+      "Pearson correlation"
+    ]
+  },
+  "review": {
+    "novelty_claims": [
+      {
+        "claim_id": "C1",
+        "text": "**Summary:**\nThis paper introduces a novel approach to study the learning dynamics of modern visual recognition systems through the concept of example difficulty.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "- **Methodological Innovation:** The generation of a synthetic dataset with fine-grained attribute and difficulty labels, along with the proposed adaptive testing framework, offer novel contributions to the field.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "dataset_overlap"
+      },
+      {
+        "claim_id": "C3",
+        "text": "The paper presents a well-defined methodology to study the learning dynamics of image classifiers, with a clear motivation and novel contributions.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C4",
+        "text": "While the paper presents a novel and insightful study, its contribution could be more impactful with stronger evidence of its findings' novelty and relevance.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      }
+    ],
+    "all_citations_raw": []
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "paper_id": "PZ8XoPXnDC",
+  "source": "deepreview_iclr2026",
+  "source_format": "deepreview_json",
+  "reviews_analysis": {
+    "DEEPREVIEW_ICLR2026": [
+      {
+        "argument": "This paper studies an interesting question about whether vision models have human-like behavior in terms of easy and hard to classify images.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "To study this question, the authors propose to use GPT-4 and DALL-E 3 to generate synthetic images with different difficulty levels.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Afterward, the authors use the generated dataset to test several vision models and find that they follow a human-like hierarchical learning principle.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Finally, the authors also use the generated dataset to propose an adaptive testing framework.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper is well-written and easy to follow.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The idea of using synthetic images to study the learning dynamics of vision models is interesting.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The proposed adaptive testing framework is reasonable.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The most concerning weakness is the quality of the generated dataset.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "As the entire analysis depends on the generated dataset, the dataset needs to be carefully checked and analyzed.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "There could be some dataset biases that the GPT generates the prompts in a biased way.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "For example, for the \"color\" attribute, the easy, medium, and hard are generated as \"A golden retriever that is entirely colored red\", \"A golden retriever that is colored red and has a blue ball next to it\", and \"A golden retriever that is colored red and a blue ball is placed next to it\", where the difficulty is based on whether the ball should be counted in the class label.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "In this case, the difficulty is not based on the color but on the counting of the ball.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "A human may not have such a behavior.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The issue here is that the difficulty is not inherent to the attribute being tested (color) but rather introduced by the presence of an additional object, which is a form of adversarial setup rather than a natural progression of difficulty.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This raises concerns about whether the generated dataset truly reflects the intended attribute-based difficulty.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Some of the generated images may not be realistic.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "For example, in the lighting attribute, the easy, medium, and hard are generated as \"A golden retriever standing on a street under sunlight\", \"A golden retriever sitting in a living room with dim lighting\", and \"A golden retriever sitting in a living room with a single candle as the only light source\".",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "In this case, the hard case is not easy to find, and it is not natural to have a single candle as the only light source for a dog in a living room.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The lack of realism in the hard cases, particularly the candlelit scenario, makes it difficult to interpret the model's behavior on these images as it might be responding to an unrealistic lighting condition rather than a genuine increase in difficulty.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This undermines the validity of the difficulty progression.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "There could be some collisions in the generated images.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "For example, when testing the occlusion attribute, some of the easy images are generated as \"A carousel in an amusement park, almost entirely hidden behind a festival tent\", which is also related to the lighting attribute.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The hard case is \"A carousel in an amusement park, mostly hidden behind a festival tent, with only the top of the ride visible\".",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "In this case, there is some collision between the lighting and occlusion attributes.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The presence of such collisions, where the same image could be interpreted as belonging to different attribute categories, introduces ambiguity and makes it difficult to isolate the effect of individual attributes on model performance.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This lack of orthogonality in the dataset design is a significant concern.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The generated dataset only contains 100 categories, which may not be enough to have a comprehensive understanding of the models' behavior.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The generated dataset only contains synthetic images.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The authors may consider using real images as the test dataset.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "For example, the ImageNet-C dataset [1] introduces corruptions to the images in ImageNet and can be used to simulate the easy, medium, and hard cases.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The authors may also consider using the physical world adversarial examples [2] to construct the hard cases.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The exclusive use of synthetic data limits the generalizability of the findings to real-world scenarios.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The absence of real-world image testing makes it difficult to assess how well the observed hierarchical learning principles translate to practical applications.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors may consider testing the vision models that are trained on the generated dataset.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "If the generated dataset is good, the trained vision models may also have the hierarchical learning behavior.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The lack of training and evaluation on the generated dataset limits the scope of the analysis.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "It remains unclear whether the observed behavior is an inherent property of the models or a result of the specific training data they were exposed to.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "In terms of the adaptive testing framework, the authors only test the two rounds.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The authors may consider testing more rounds and see how the difficulty of the generated images affects the testing rounds.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The limited number of rounds in the adaptive testing framework makes it difficult to assess the long-term behavior of the models.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "It is unclear whether the observed patterns would persist over multiple rounds or if the models would adapt to the changing difficulty levels in unexpected ways.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      }
+    ]
+  },
+  "usage_stats": {
+    "prompt_tokens": 6640,
+    "completion_tokens": 3739,
+    "total_tokens": 10379
+  }
+}
