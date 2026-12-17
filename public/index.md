@@ -12,6 +12,8 @@ image: "/screenshot-light.png"
 
 **Contact (co-corresponding):** khoa.dd@vinuni.edu.vn, binh.nt2@vinuni.edu.vn
 
+**Accepted at ICLR 2027**
+
 **arXiv:** https://arxiv.org/abs/2605.26730
 
 **Resources:** [Agent card](https://prism-benchmark.github.io/prism-page/.well-known/agent-card.json) · [API catalog](https://prism-benchmark.github.io/prism-page/.well-known/api-catalog) · [Skills index](https://prism-benchmark.github.io/prism-page/.well-known/agent-skills/index.json) · [Interactive demo](https://prism-benchmark.github.io/prism-page/demo)
