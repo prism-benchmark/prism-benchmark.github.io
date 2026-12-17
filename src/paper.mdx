@@ -92,6 +92,7 @@ import Figure from "./components/Figure.astro";
 import Picture from "./components/Picture.astro";
 import SpiderChart from "./components/SpiderChart.astro";
 import TwoColumns from "./components/TwoColumns.astro";
+import Video from "./components/Video.astro";
 
 
 <HighlightedSection>
@@ -103,6 +104,13 @@ The rapid growth in submissions to machine learning venues has strained peer rev
 We introduce the **PRISM Benchmark** (**P**eer **R**eview **I**ntelligence via **S**tructured **M**ulti-dimensional assessment), a benchmark that evaluates human and LLM reviews on equal terms across four capabilities: **Depth of Analysis**, **Novelty Assessment**, **Flaw Identification & Major Issues Prioritization**, and **Multi-dimensional Constructiveness**. PRISM scores individual review statements, verifies flaws against the manuscript and novelty claims against independently retrieved literature, and measures flaw coverage against a verified pool of flaws from all reviewers rather than against human reviews alone. Applying PRISM to five automated reviewer systems and human reviews on 600 papers from ICLR, ICML and NeurIPS, we find that LLMs can match or exceed humans on individual dimensions, with higher critical-flaw recall and more actionable feedback, but no system dominates all dimensions, and only human review scores differ between accepted and rejected papers. *LLM reviewers are best understood as targeted supplements to human review, not standalone replacements.*
 
 </HighlightedSection>
+
+<Figure>
+  <div slot="figure" style="width:100%;max-width:1080px;margin:0 auto;">
+    <Video src="/video/prism-overview.mp4" poster="/video/prism-overview-poster.webp" preload="none" autoplay={false} muted={false} loop={false} width="1280" height="720" aria-label="PRISM video overview: the problem, key findings, how each metric works, and the main result tables" />
+  </div>
+  <Fragment slot="caption"><strong>PRISM in three minutes.</strong> Why LLM reviewers need testing, what PRISM found on 600 papers, how each metric is computed, and the paper's main tables.</Fragment>
+</Figure>
 
 <Figure>
   <object slot="figure" type="image/svg+xml" data="/prism-animation.svg" style="width:100%;max-width:1080px;margin:0 auto;display:block;" aria-label="PRISM animation showing the data source, evaluation pipelines, and output profile">Your browser does not support SVG</object>
