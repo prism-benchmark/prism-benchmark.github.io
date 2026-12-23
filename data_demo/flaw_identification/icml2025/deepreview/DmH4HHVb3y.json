@@ -1,134 +1,213 @@
 {
+  "evaluator_model": "or-deepseek-v4.1-flash-1214",
   "paper_id": "DmH4HHVb3y",
   "micro_flaws": {
     "micro_flaws": [
       {
         "flaw_id": "F01",
-        "macro_topic": "5. Related work & Citations - Missing Recent/Concurrent Works",
-        "core_summary": "The paper fails to cite and compare against recent and highly relevant prior work on multi-turn reinforcement learning with language models.",
-        "raw_arguments": {
-          "Human_1": "Some related work not included in the paper: 1. Abdulhai, Marwa, et al. \"Lmrl gym: Benchmarks for multi-turn reinforcement learning with language models.\" arXiv preprint arXiv:2311.18232 (2023). 2. Shani, Lior, et al. \"Multi-turn reinforcement learning from preference human feedback.\" arXiv preprint arXiv:2405.14655 (2024).",
-          "Human_5": "Would be nice to have a comparison with other works that make use of user-simulators to improve LLMs, such as Zero-Shot Goal-Directed Dialogue via RL on Imagined Conversations (https://arxiv.org/abs/2311.05584)."
-        }
-      },
-      {
-        "flaw_id": "F02",
-        "macro_topic": "5. Related work & Citations - Missing Comparisons with Prior Work",
-        "core_summary": "The paper lacks quantitative comparisons with prior methods that use post-hoc trajectory-level data or user simulators for multi-turn training, making it difficult to assess its relative advantage.",
-        "raw_arguments": {
-          "Human_5": "I find a detailed discussion of the paper's contribution with the broader literature missing from the main text... the relative advantage of learning from real-user conversations and explicitly modeling the causal effect of individual responses seem to be missing from the paper... it would be valuable if the authors can provide some quantitative comparisons with the methods used in the prior literature.",
-          "Human_2": "Is this because the existing methods do not have a user simulator, and thus they lack the ability to probe the long-term impact of LLMs responses? Then, how do existing methods create post-hoc trajectory-level data? How are these different from the data created by ColabLLM? These distinctions would make the related works section more comprehensive and improve the paper's quality as a standalone academic paper."
-        }
-      },
-      {
-        "flaw_id": "F03",
-        "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation",
-        "core_summary": "Generalization claims are weakened by testing on only a single external dataset; a more diverse set of benchmarks is needed.",
-        "raw_arguments": {
-          "Human_1": "Generalization tests were limited to a single additional dataset. Including multiple diverse external benchmarks could strengthen claims about generalizability."
-        }
-      },
-      {
-        "flaw_id": "F04",
         "macro_topic": "3. Applicability, Scalability & Limitations - Scalability & Complexity Concerns",
-        "core_summary": "The paper provides insufficient details on the computational overhead and scalability of the proposed forward-sampling and multi-turn reward calculation.",
+        "core_summary": "The computational overhead and scalability of forward sampling/Multiturn-aware Reward, especially for larger windows and long conversations, are not sufficiently analyzed.",
         "raw_arguments": {
-          "Human_1": "The paper could benefit from a more detailed discussion of the computational overhead associated with the proposed methods, particularly regarding the scalability of Multiturn-aware Rewards.",
+          "Human_1": "However, the authors mention briefly the computational costs associated with larger window sizes, but explicit details about these computational trade-offs are sparse. Including more detail on computational overhead might enhance the practical interpretability of the findings.",
           "Human_3": "Any idea on the computational expensive aspect of the forward sampling strategy? This seems nontrivial especially for long conversations.",
           "LLM_Reviewer": "The paper does not provide a thorough analysis of the computational cost and scalability of the proposed method. It would be helpful to include a discussion of the resources required for training and deploying the model, as well as its potential limitations in terms of scalability."
         }
       },
       {
-        "flaw_id": "F05",
-        "macro_topic": "2. Clarity & Presentation - General writing & Clarity issues",
-        "core_summary": "The causal-effect estimation claim and the mechanism by which the reward encourages collaboration are unclear and need better explanation.",
+        "flaw_id": "F02",
+        "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation",
+        "core_summary": "Generalization is tested on only one additional external dataset, limiting support for broad transfer claims.",
         "raw_arguments": {
-          "Human_2": "How the proposed method encourages collaborative behavior could be better discussed. The cause-effect estimation with the user simulator could use some clarification."
+          "Human_1": "Generalization tests were limited to a single additional dataset. Including multiple diverse external benchmarks could strengthen claims about generalizability."
+        }
+      },
+      {
+        "flaw_id": "F03",
+        "macro_topic": "5. Related work & Citations - Missing Relevant Citations",
+        "core_summary": "The paper omits relevant multi-turn RL benchmarks and preference-feedback work.",
+        "raw_arguments": {
+          "Human_1": "Some related work not included in the paper:\n1. Abdulhai, Marwa, et al. \"Lmrl gym: Benchmarks for multi-turn reinforcement learning with language models.\" arXiv preprint arXiv:2311.18232 (2023). \n2. Shani, Lior, et al. \"Multi-turn reinforcement learning from preference human feedback.\" arXiv preprint arXiv:2405.14655 (2024)."
+        }
+      },
+      {
+        "flaw_id": "F04",
+        "macro_topic": "7. Reproducibility & Open Science - Insufficient Implementation Details",
+        "core_summary": "The paper lacks details on how MR integrates into standard RL pipelines and what modifications are required.",
+        "raw_arguments": {
+          "Human_1": "How does CollabLLM integrate with existing reinforcement learning frameworks and algorithms? Are there specific modifications or considerations required to implement MR within standard RL pipelines? (Clarifying the integration process would help us understand the feasibility of adopting CollabLLM in other systems. Complex integration requirements could pose barriers to implementation.)"
+        }
+      },
+      {
+        "flaw_id": "F05",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Lack of Intuition/Justification",
+        "core_summary": "It is unclear how the multiturn reward computed from simulated data actually encourages collaborative behavior.",
+        "raw_arguments": {
+          "Human_2": "It is clear that multiturn data are collected with an LLM that is prompted as a user simulator. On the contrary, it is rather unclear how the multiturn reward obtained with multiturn data effectively encourages collaboration."
         }
       },
       {
         "flaw_id": "F06",
-        "macro_topic": "4. Experimental Design & Evaluation - Questionable Evaluation Metrics",
-        "core_summary": "The use of BLEU as a primary metric for a collaborative editing task is questionable; a qualitative or human-based metric might be more appropriate.",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Weak Theoretical Justification/Proofs",
+        "core_summary": "The claim that CollabLLM aligns with causal effect estimation is not clearly justified or distinguished from post-hoc trajectory methods.",
         "raw_arguments": {
-          "Human_4": "MediumDocEdit-Chat: task performance is evaluated using BLEU, which measures similarity between the extracted document and the original articles. Is BLEU the right metric for this task? Why not also use LLM judges for a more qualitative assessment?"
+          "Human_2": "Could the authors elaborate more on their claim in lines 685-687 of the Appendix \"existing methods primarily rely on post-hoc trajectory-level data, learning from observed conversations rather than explicitly modeling the causal effect of individual responses on long-term task success?\" Is this because the existing methods do not have a user simulator, and thus they lack the ability to probe the long-term impact of LLMs responses? Then, how do existing methods create post-hoc trajectory-level data? How are these different from the data created by ColabLLM? These distinctions would make the related works section more comprehensive and improve the paper's quality as a standalone academic paper."
         }
       },
       {
         "flaw_id": "F07",
-        "macro_topic": "4. Experimental Design & Evaluation - Questionable Evaluation Metrics",
-        "core_summary": "Reliance on LLM judges to evaluate 'interactivity' is subjective and potentially biased; objective metrics or human evaluation are needed for validation.",
+        "macro_topic": "7. Reproducibility & Open Science - Missing Code/Data Repository",
+        "core_summary": "The proposed datasets lack accessible supplementary or anonymized links, preventing full inspection.",
         "raw_arguments": {
-          "Human_4": "Interactivity (ITR): engagement is evaluated using an LLM judge (Claude-3.5-Sonnet) with scores rescaled to [0,1] But how exactly is this scoring performed? The methodology needs more clarity.",
-          "LLM_Reviewer": "It would be more convincing if the authors could provide human evaluation results to validate the LLM judges' assessments."
+          "Human_2": "Please correct me if I am wrong, but I could not find supplementary materials or anonymized links to these datasets. While the authors provide samples in the Appendix, I would have preferred to see the full datasets to get a clearer picture of the dataset quality and quantity."
         }
       },
       {
         "flaw_id": "F08",
-        "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation",
-        "core_summary": "The performance gains of CollabLLM over prompt-engineered baselines are small, raising doubts about the real-world impact of the method.",
+        "macro_topic": "1. Novelty & Contribution - Limited Novelty",
+        "core_summary": "The method may be an engineering adaptation of LLM-generated self-training rather than as novel as claimed.",
         "raw_arguments": {
-          "Human_4": "The improvements on simulated experiments of tab 1 (35% to 36-38% BLEU, 12.5 to 15) are small between prompt engineering and the proposed method (using PPO or DPO), raising doubts about real impact. With overall small performance improvement and a model size \u22648B parameters, the validation of the method is not 100% convincing to me."
+          "Human_2": "Therefore, the methodology, while described using fancy technical terms, such as \"forward-looking strategies\" or \"user simulator,\" may not necessarily be as novel as the authors claim them to be. For instance, when explained in plain terms, estimating forward-looking strategies with a user simulator is more or less the same as generating more realistic multi-turn data with an LLM that is prompted to behave like a human user."
         }
       },
       {
         "flaw_id": "F09",
-        "macro_topic": "1. Novelty & Contribution - Incremental Contribution Only",
-        "core_summary": "The core methodology may be an incremental application of self-training with an LLM-based user simulator, and its novelty beyond clever engineering needs to be better motivated.",
+        "macro_topic": "3. Applicability, Scalability & Limitations - General Applicability Issues",
+        "core_summary": "Reliance on an LLM user simulator may be biased/overly agreeable and may not reflect real-user diversity, limiting real-world generalizability.",
         "raw_arguments": {
-          "Human_2": "The methodology, while described using fancy technical terms, such as 'forward-looking strategies' or 'user simulator,' may not necessarily be as novel as the authors claim them to be. For instance, when explained in plain terms, estimating forward-looking strategies with a user simulator is more or less the same as generating more realistic multi-turn data with an LLM that is prompted to behave like a human user. Therefore, the motivation and design principle behind the methodology must be better conveyed to showcase that this work goes beyond simply engineering and re-designing the self-training framework for the purpose of multiturn conversations and does indeed reveal an unknown or discussion-worthy application of LLM-backed data generation."
+          "Human_3": "A comparison of the potential divergence of simulated user and human user during training would further strengthen this work, as prompt-defined simulated LLM users could be substantially biased.",
+          "Human_5": "It would be helpful if the authors can provide some insight in terms of the limitations of applying LLMs as user simulators. In my experience, I found instruction-tuned LLM as user simulators tend to be overly agreeable and always consent to the requests while real users can be harder to deal with. Curious if such issues are also observed in the experiments.",
+          "LLM_Reviewer": "The user simulator relies on an LLM to role-play as users, which may not fully capture the diversity and complexity of real-world user behaviors. This could limit the generalizability of the proposed approach to real-world scenarios where user interactions are more varied and unpredictable."
         }
       },
       {
         "flaw_id": "F10",
+        "macro_topic": "3. Applicability, Scalability & Limitations - General Applicability Issues",
+        "core_summary": "The reward/method is not well-defined or discussed for ambiguous or evolving user intent, limiting applicability.",
+        "raw_arguments": {
+          "Human_3": "Multiturn-aware reward function is intrinsically hard to define for ambiguous tasks, which limits its applicability.",
+          "LLM_Reviewer": "It is unclear how the proposed method handles situations where the user's intent is unclear or changes over the course of the interaction. The paper could benefit from a more detailed discussion of how the model adapts to evolving user needs and preferences."
+        }
+      },
+      {
+        "flaw_id": "F11",
         "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation",
-        "core_summary": "The ablation study does not clearly disentangle the contribution of the multi-turn-aware reward structure from the simpler change of reward components.",
+        "core_summary": "Small gains over prompt engineering and limited model size raise doubts about real-world impact.",
+        "raw_arguments": {
+          "Human_4": "The improvements on simulated experiments of tab 1 (35% to 36-38% BLEU, 12.5 to 15) are small between prompt engineering and the proposed method (using PPO or DPO), raising doubts about real impact. With overall small performance improvement and a model size ≤8B parameters, the validation of the method is not 100% convincing to me."
+        }
+      },
+      {
+        "flaw_id": "F12",
+        "macro_topic": "4. Experimental Design & Evaluation - Missing/Weak Baselines",
+        "core_summary": "No comparison is provided against a stronger model such as GPT-4o under the same prompt engineering.",
+        "raw_arguments": {
+          "Human_4": "What would be the topline obtained w/ gpt4-o and the same prompt engineering for instance ?"
+        }
+      },
+      {
+        "flaw_id": "F13",
+        "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation",
+        "core_summary": "Ablation does not isolate whether gains come from multi-turn reward, reward composition, or their interaction.",
         "raw_arguments": {
           "Human_4": "It's unclear whether the improvements stem specifically from the multi-turn-aware reward (with w>0, regardless of whether the reward is based on helpfulness, intrinsic, extrinsic, or a mix) or from the reward modification itself (replacing helpfulness with extrinsic + intrinsic rewards). or alternativelly is it the interaction between both factors that drives the gains?"
         }
       },
       {
-        "flaw_id": "F11",
-        "macro_topic": "3. Applicability, Scalability & Limitations - General Applicability Issues",
-        "core_summary": "The generalizability of the method is uncertain due to heavy reliance on a prompt-based LLM user simulator, which may not capture real user behavior diversity and could introduce bias.",
-        "raw_arguments": {
-          "Human_3": "A comparison of the potential divergence of simulated user and human user during training would further strengthen this work, as prompt-defined simulated LLM users could be substantially biased.",
-          "Human_5": "It would be helpful if the authors can provide some insight in terms of the limitations of applying LLMs as user simulators. In my experience, I found instruction-tuned LLM as user simulators tend to be overly agreeable and always consent to the requests while real users can be harder to deal with.",
-          "LLM_Reviewer": "The user simulator relies on an LLM to role-play as users, which may not fully capture the diversity and complexity of real-world user behaviors. This could limit the generalizability of the proposed approach to real-world scenarios where user interactions are more varied and unpredictable.",
-          "Human_2": "Please correct me if I am wrong, but I could not find supplementary materials or anonymized links to these datasets. While the authors provide samples in the Appendix, I would have preferred to see the full datasets to get a clearer picture of the dataset quality and quantity."
-        }
-      },
-      {
-        "flaw_id": "F12",
-        "macro_topic": "3. Applicability, Scalability & Limitations - Lack of Discussion on Limitations",
-        "core_summary": "The paper lacks a discussion of the method's limitations, potential failure cases, and scenarios where it might not perform well or could have negative outcomes.",
-        "raw_arguments": {
-          "LLM_Reviewer": "How does the proposed method ensure that the model does not become overly persistent or insistent in trying to achieve its goal, potentially leading to negative user experiences?",
-          "Human_3": "Multiturn-aware reward function is intrinsically hard to define for ambiguous tasks, which limits its applicability."
-        }
-      },
-      {
-        "flaw_id": "F13",
-        "macro_topic": "4. Experimental Design & Evaluation - Limited/Biased Datasets",
-        "core_summary": "The released datasets for fine-tuning and evaluation are not made fully available, hindering assessment of their quality and quantity.",
-        "raw_arguments": {
-          "Human_2": "Please correct me if I am wrong, but I could not find supplementary materials or anonymized links to these datasets. While the authors provide samples in the Appendix, I would have preferred to see the full datasets to get a clearer picture of the dataset quality and quantity."
-        }
-      },
-      {
         "flaw_id": "F14",
-        "macro_topic": "2. Clarity & Presentation - General writing & Clarity issues",
-        "core_summary": "The scoring methodology for the 'interactivity' (ITR) metric is unclear and lacks sufficient detail.",
+        "macro_topic": "2. Clarity & Presentation - Grammar & Typos",
+        "core_summary": "Figure 2 caption contains a typo ('fine-tuing').",
         "raw_arguments": {
-          "Human_4": "Interactivity (ITR): engagement is evaluated using an LLM judge (Claude-3.5-Sonnet) with scores rescaled to [0,1] But how exactly is this scoring performed? The methodology needs more clarity."
+          "Human_4": "Typo:\n-caption of fig 2: Figure 2: Real examples from COLLABLLM and non-collaborative LLM fine-tuing \n=> fine-tuNing"
         }
       },
       {
         "flaw_id": "F15",
-        "macro_topic": "2. Clarity & Presentation - Grammar & Typos",
-        "core_summary": "The paper contains a typo in a figure caption.",
+        "macro_topic": "4. Experimental Design & Evaluation - Questionable Evaluation Metrics",
+        "core_summary": "BLEU for MediumDocEdit-Chat is questionable and the document extraction/generation process is unclear.",
         "raw_arguments": {
-          "Human_4": "Typo: caption of fig 2: Figure 2: Real examples from COLLABLLM and non-collaborative LLM fine-tuing => fine-tuNing"
+          "Human_4": "MediumDocEdit-Chat: task performance is evaluated using BLEU, which measures similarity between the extracted document and the original articles.\nHow is the document extracted? It's unclear what exactly is being generated here.\nIs BLEU the right metric for this task? Why not also use LLM judges for a more qualitative assessment?"
+        }
+      },
+      {
+        "flaw_id": "F16",
+        "macro_topic": "4. Experimental Design & Evaluation - Questionable Evaluation Metrics",
+        "core_summary": "Interactivity evaluation via an LLM judge is subjective/biased and its scoring procedure is unclear.",
+        "raw_arguments": {
+          "Human_4": "Interactivity (ITR): engagement is evaluated using an LLM judge (Claude-3.5-Sonnet) with scores rescaled to [0,1]\nBut how exactly is this scoring performed? The methodology needs more clarity.",
+          "LLM_Reviewer": "The evaluation of the proposed method relies on LLM judges to evaluate interactivity, which can be subjective and potentially biased. It would be better to have more objective evaluation metrics or human evaluations to validate the results."
+        }
+      },
+      {
+        "flaw_id": "F17",
+        "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues",
+        "core_summary": "The counterintuitive drop in ITR when forward sampling window increases from w=2 to w=3 is unexplained.",
+        "raw_arguments": {
+          "Human_4": "Figure 4: why does ITR performance decrease when the forward sampling window size increases from w=2 to  w=3? This behaviour seems counterintuitive to me. What could explain it?"
+        }
+      },
+      {
+        "flaw_id": "F18",
+        "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation",
+        "core_summary": "The use of a stronger GPT-4o user simulator instead of the backbone model and the possibility of self-play are not analyzed.",
+        "raw_arguments": {
+          "Human_5": "However, it seems strange why a different model GPT4-o is used as the user simulator compared to the original model Llama-3.1-8B-Instruct. It would nice to have some additional discussions in terms of the effect of using a stronger model as the user simulator, and I would be curious to see if it is possible for the model to improve with \"self-play\" without relying on a stronger model as a user simulator."
+        }
+      },
+      {
+        "flaw_id": "F19",
+        "macro_topic": "5. Related work & Citations - Missing Comparisons with Prior Work",
+        "core_summary": "Detailed positioning relative to broader literature is relegated to the appendix rather than the main text.",
+        "raw_arguments": {
+          "Human_5": "I find a detailed discussion of the paper's contribution with the broader literature missing from the main text. Although Appendix B mentions related works, I believe that it is important to address the connection of the paper to the prior literature in the main text."
+        }
+      },
+      {
+        "flaw_id": "F20",
+        "macro_topic": "5. Related work & Citations - Missing Comparisons with Prior Work",
+        "core_summary": "The paper lacks quantitative comparisons with prior multiturn training methods.",
+        "raw_arguments": {
+          "Human_5": "While I understand that real-user conversations might be hard to obtain, it would be valuable if the authors can provide some quantitative comparisons with the methods used in the prior literature.",
+          "LLM_Reviewer": "How does the proposed method compare to existing approaches in terms of performance, efficiency, and interactivity?"
+        }
+      },
+      {
+        "flaw_id": "F21",
+        "macro_topic": "5. Related work & Citations - Missing Relevant Citations",
+        "core_summary": "The paper omits a relevant prior work using user simulators/imagined conversations for RL.",
+        "raw_arguments": {
+          "Human_5": "Would be nice to have a comparison with other works that make use of user-simulators to improve LLMs, such as Zero-Shot Goal-Directed Dialogue via RL on Imagined Conversations (https://arxiv.org/abs/2311.05584)."
+        }
+      },
+      {
+        "flaw_id": "F22",
+        "macro_topic": "3. Applicability, Scalability & Limitations - Lack of Discussion on Limitations",
+        "core_summary": "The paper does not adequately discuss limitations, failure cases, or potential negative outcomes.",
+        "raw_arguments": {
+          "LLM_Reviewer": "The paper does not extensively discuss the potential limitations or failure cases of the proposed approach. It would be helpful to include a discussion of scenarios where the method might not perform well or could potentially lead to negative outcomes."
+        }
+      },
+      {
+        "flaw_id": "F23",
+        "macro_topic": "3. Applicability, Scalability & Limitations - Missing Broader Impact/Ethical Concerns",
+        "core_summary": "The paper does not discuss ensuring responses are safe and aligned with human values.",
+        "raw_arguments": {
+          "LLM_Reviewer": "How does the proposed method ensure that the model's responses are not only effective but also safe and aligned with human values?"
+        }
+      },
+      {
+        "flaw_id": "F24",
+        "macro_topic": "7. Reproducibility & Open Science - Insufficient Implementation Details",
+        "core_summary": "Details of the real-world user study (recruitment and tasks) are insufficient.",
+        "raw_arguments": {
+          "LLM_Reviewer": "Can the authors provide more details on the real-world user study? How were the participants recruited, and what were the specific tasks they were asked to perform?"
+        }
+      },
+      {
+        "flaw_id": "F25",
+        "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation",
+        "core_summary": "The paper does not explore optimizing helpfulness with w>0, leaving an ablation question unanswered.",
+        "raw_arguments": {
+          "Human_4": "What about optimizing helpfulness (as assessed by the LLM evaluator) using w>0? Is it feasible? If so, why was this approach not explored?"
         }
       }
     ]
@@ -144,24 +223,24 @@
         "severity": "Critical"
       },
       "F03": {
-        "is_valid": true,
-        "severity": "Critical"
+        "is_valid": false,
+        "severity": "None"
       },
       "F04": {
         "is_valid": true,
         "severity": "Minor"
       },
       "F05": {
-        "is_valid": true,
-        "severity": "Minor"
+        "is_valid": false,
+        "severity": "None"
       },
       "F06": {
-        "is_valid": true,
-        "severity": "Minor"
+        "is_valid": false,
+        "severity": "None"
       },
       "F07": {
         "is_valid": true,
-        "severity": "Critical"
+        "severity": "Minor"
       },
       "F08": {
         "is_valid": false,
@@ -169,19 +248,19 @@
       },
       "F09": {
         "is_valid": true,
-        "severity": "Critical"
+        "severity": "Minor"
       },
       "F10": {
         "is_valid": true,
         "severity": "Minor"
       },
       "F11": {
-        "is_valid": true,
-        "severity": "Critical"
+        "is_valid": false,
+        "severity": "None"
       },
       "F12": {
-        "is_valid": true,
-        "severity": "Minor"
+        "is_valid": false,
+        "severity": "None"
       },
       "F13": {
         "is_valid": false,
@@ -193,7 +272,47 @@
       },
       "F15": {
         "is_valid": true,
+        "severity": "Critical"
+      },
+      "F16": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F17": {
+        "is_valid": true,
         "severity": "Minor"
+      },
+      "F18": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F19": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F20": {
+        "is_valid": true,
+        "severity": "Critical"
+      },
+      "F21": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F22": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F23": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F24": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F25": {
+        "is_valid": false,
+        "severity": "None"
       }
     }
   },
@@ -206,56 +325,31 @@
       },
       "Flaw_Weights_Summary": {
         "F01": {
-          "weight": 0.3333333333333333,
+          "weight": 0.5,
           "severity": "Minor",
-          "consensus_count": 2
+          "consensus_count": 3
         },
         "F02": {
-          "weight": 0.3333333333333333,
-          "severity": "Critical",
-          "consensus_count": 2
-        },
-        "F03": {
           "weight": 0.16666666666666666,
           "severity": "Critical",
           "consensus_count": 1
         },
         "F04": {
-          "weight": 0.5,
-          "severity": "Minor",
-          "consensus_count": 3
-        },
-        "F05": {
-          "weight": 0.16666666666666666,
-          "severity": "Minor",
-          "consensus_count": 1
-        },
-        "F06": {
           "weight": 0.16666666666666666,
           "severity": "Minor",
           "consensus_count": 1
         },
         "F07": {
-          "weight": 0.3333333333333333,
-          "severity": "Critical",
-          "consensus_count": 2
-        },
-        "F09": {
-          "weight": 0.16666666666666666,
-          "severity": "Critical",
-          "consensus_count": 1
-        },
-        "F10": {
           "weight": 0.16666666666666666,
           "severity": "Minor",
           "consensus_count": 1
         },
-        "F11": {
-          "weight": 0.6666666666666666,
-          "severity": "Critical",
-          "consensus_count": 4
+        "F09": {
+          "weight": 0.5,
+          "severity": "Minor",
+          "consensus_count": 3
         },
-        "F12": {
+        "F10": {
           "weight": 0.3333333333333333,
           "severity": "Minor",
           "consensus_count": 2
@@ -267,89 +361,119 @@
         },
         "F15": {
           "weight": 0.16666666666666666,
+          "severity": "Critical",
+          "consensus_count": 1
+        },
+        "F16": {
+          "weight": 0.3333333333333333,
+          "severity": "Critical",
+          "consensus_count": 2
+        },
+        "F17": {
+          "weight": 0.16666666666666666,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F18": {
+          "weight": 0.16666666666666666,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F20": {
+          "weight": 0.3333333333333333,
+          "severity": "Critical",
+          "consensus_count": 2
+        },
+        "F21": {
+          "weight": 0.16666666666666666,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F22": {
+          "weight": 0.16666666666666666,
           "severity": "Minor",
           "consensus_count": 1
         }
       },
       "Ground_Truth_Summary": {
-        "Total_Valid_Flaws": 13,
-        "Total_Critical_Flaws": 5,
-        "Total_Minor_Flaws": 8,
-        "Total_Critical_ConsensusWeight": 1.6667,
-        "Total_Minor_ConsensusWeight": 2.0
+        "Total_Valid_Flaws": 14,
+        "Total_Critical_Flaws": 4,
+        "Total_Minor_Flaws": 10,
+        "Total_Critical_ConsensusWeight": 1.0,
+        "Total_Minor_ConsensusWeight": 2.5
       },
       "Reviewer_Rankings": [
         {
-          "Reviewer_ID": "Human_2",
-          "Critical_Recall": 0.6,
-          "Minor_Recall": 0.125,
-          "Critical_Recall_ConsensusWeighted": 0.7,
-          "Minor_Recall_ConsensusWeighted": 0.0833,
-          "Detected_Critical_Flaws": 3,
-          "Detected_Minor_Flaws": 1,
-          "Detected_Critical_ConsensusWeight": 1.1667,
-          "Detected_Minor_ConsensusWeight": 0.1667,
-          "Total_Valid_Flaws_Found": 4
+          "Reviewer_ID": "LLM_Reviewer",
+          "Critical_Recall": 0.5,
+          "Minor_Recall": 0.4,
+          "Critical_Recall_ConsensusWeighted": 0.6667,
+          "Minor_Recall_ConsensusWeighted": 0.6,
+          "Detected_Critical_Flaws": 2,
+          "Detected_Minor_Flaws": 4,
+          "Detected_Critical_ConsensusWeight": 0.6667,
+          "Detected_Minor_ConsensusWeight": 1.5,
+          "Total_Valid_Flaws_Found": 6
         },
         {
-          "Reviewer_ID": "LLM_Reviewer",
-          "Critical_Recall": 0.4,
-          "Minor_Recall": 0.25,
-          "Critical_Recall_ConsensusWeighted": 0.6,
-          "Minor_Recall_ConsensusWeighted": 0.4167,
+          "Reviewer_ID": "Human_4",
+          "Critical_Recall": 0.5,
+          "Minor_Recall": 0.2,
+          "Critical_Recall_ConsensusWeighted": 0.5,
+          "Minor_Recall_ConsensusWeighted": 0.1333,
           "Detected_Critical_Flaws": 2,
           "Detected_Minor_Flaws": 2,
-          "Detected_Critical_ConsensusWeight": 1.0,
-          "Detected_Minor_ConsensusWeight": 0.8333,
+          "Detected_Critical_ConsensusWeight": 0.5,
+          "Detected_Minor_ConsensusWeight": 0.3333,
           "Total_Valid_Flaws_Found": 4
         },
         {
           "Reviewer_ID": "Human_5",
-          "Critical_Recall": 0.4,
-          "Minor_Recall": 0.125,
-          "Critical_Recall_ConsensusWeighted": 0.6,
-          "Minor_Recall_ConsensusWeighted": 0.1667,
-          "Detected_Critical_Flaws": 2,
-          "Detected_Minor_Flaws": 1,
-          "Detected_Critical_ConsensusWeight": 1.0,
-          "Detected_Minor_ConsensusWeight": 0.3333,
+          "Critical_Recall": 0.25,
+          "Minor_Recall": 0.3,
+          "Critical_Recall_ConsensusWeighted": 0.3333,
+          "Minor_Recall_ConsensusWeighted": 0.3333,
+          "Detected_Critical_Flaws": 1,
+          "Detected_Minor_Flaws": 3,
+          "Detected_Critical_ConsensusWeight": 0.3333,
+          "Detected_Minor_ConsensusWeight": 0.8333,
+          "Total_Valid_Flaws_Found": 4
+        },
+        {
+          "Reviewer_ID": "Human_1",
+          "Critical_Recall": 0.25,
+          "Minor_Recall": 0.2,
+          "Critical_Recall_ConsensusWeighted": 0.1667,
+          "Minor_Recall_ConsensusWeighted": 0.2667,
+          "Detected_Critical_Flaws": 1,
+          "Detected_Minor_Flaws": 2,
+          "Detected_Critical_ConsensusWeight": 0.1667,
+          "Detected_Minor_ConsensusWeight": 0.6667,
           "Total_Valid_Flaws_Found": 3
         },
         {
           "Reviewer_ID": "Human_3",
-          "Critical_Recall": 0.2,
-          "Minor_Recall": 0.25,
-          "Critical_Recall_ConsensusWeighted": 0.4,
-          "Minor_Recall_ConsensusWeighted": 0.4167,
-          "Detected_Critical_Flaws": 1,
-          "Detected_Minor_Flaws": 2,
-          "Detected_Critical_ConsensusWeight": 0.6667,
-          "Detected_Minor_ConsensusWeight": 0.8333,
+          "Critical_Recall": 0.0,
+          "Minor_Recall": 0.3,
+          "Critical_Recall_ConsensusWeighted": 0.0,
+          "Minor_Recall_ConsensusWeighted": 0.5333,
+          "Detected_Critical_Flaws": 0,
+          "Detected_Minor_Flaws": 3,
+          "Detected_Critical_ConsensusWeight": 0,
+          "Detected_Minor_ConsensusWeight": 1.3333,
           "Total_Valid_Flaws_Found": 3
         },
         {
-          "Reviewer_ID": "Human_4",
-          "Critical_Recall": 0.2,
-          "Minor_Recall": 0.5,
-          "Critical_Recall_ConsensusWeighted": 0.2,
-          "Minor_Recall_ConsensusWeighted": 0.3333,
-          "Detected_Critical_Flaws": 1,
-          "Detected_Minor_Flaws": 4,
-          "Detected_Critical_ConsensusWeight": 0.3333,
-          "Detected_Minor_ConsensusWeight": 0.6667,
-          "Total_Valid_Flaws_Found": 5
-        },
-        {
-          "Reviewer_ID": "Human_1",
-          "Critical_Recall": 0.2,
-          "Minor_Recall": 0.25,
-          "Critical_Recall_ConsensusWeighted": 0.1,
-          "Minor_Recall_ConsensusWeighted": 0.4167,
-          "Detected_Critical_Flaws": 1,
-          "Detected_Minor_Flaws": 2,
-          "Detected_Critical_ConsensusWeight": 0.1667,
-          "Detected_Minor_ConsensusWeight": 0.8333,
-          "Total_Valid_Flaws_Found": 3
+          "Reviewer_ID": "Human_2",
+          "Critical_Recall": 0.0,
+          "Minor_Recall": 0.1,
+          "Critical_Recall_ConsensusWeighted": 0.0,
+          "Minor_Recall_ConsensusWeighted": 0.0667,
+          "Detected_Critical_Flaws": 0,
+          "Detected_Minor_Flaws": 1,
+          "Detected_Critical_ConsensusWeight": 0,
+          "Detected_Minor_ConsensusWeight": 0.1667,
+          "Total_Valid_Flaws_Found": 1
         }
       ]
     },
@@ -364,177 +488,105 @@
           {
             "issue_id": "F01",
             "shared_severity": "Minor",
-            "canonical_summary": "The paper fails to cite and compare against recent and highly relevant prior work on multi-turn reinforcement learning with language models.",
-            "macro_topic": "5. Related work & Citations - Missing Recent/Concurrent Works"
+            "canonical_summary": "The computational overhead and scalability of forward sampling/Multiturn-aware Reward, especially for larger windows and long conversations, are not sufficiently analyzed.",
+            "macro_topic": "3. Applicability, Scalability & Limitations - Scalability & Complexity Concerns"
           },
           {
             "issue_id": "F02",
             "shared_severity": "Critical",
-            "canonical_summary": "The paper lacks quantitative comparisons with prior methods that use post-hoc trajectory-level data or user simulators for multi-turn training, making it difficult to assess its relative advantage.",
-            "macro_topic": "5. Related work & Citations - Missing Comparisons with Prior Work"
-          },
-          {
-            "issue_id": "F03",
-            "shared_severity": "Critical",
-            "canonical_summary": "Generalization claims are weakened by testing on only a single external dataset; a more diverse set of benchmarks is needed.",
+            "canonical_summary": "Generalization is tested on only one additional external dataset, limiting support for broad transfer claims.",
             "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation"
           },
           {
             "issue_id": "F04",
             "shared_severity": "Minor",
-            "canonical_summary": "The paper provides insufficient details on the computational overhead and scalability of the proposed forward-sampling and multi-turn reward calculation.",
-            "macro_topic": "3. Applicability, Scalability & Limitations - Scalability & Complexity Concerns"
-          },
-          {
-            "issue_id": "F05",
-            "shared_severity": "Minor",
-            "canonical_summary": "The causal-effect estimation claim and the mechanism by which the reward encourages collaboration are unclear and need better explanation.",
-            "macro_topic": "2. Clarity & Presentation - General writing & Clarity issues"
-          },
-          {
-            "issue_id": "F06",
-            "shared_severity": "Minor",
-            "canonical_summary": "The use of BLEU as a primary metric for a collaborative editing task is questionable; a qualitative or human-based metric might be more appropriate.",
-            "macro_topic": "4. Experimental Design & Evaluation - Questionable Evaluation Metrics"
+            "canonical_summary": "The paper lacks details on how MR integrates into standard RL pipelines and what modifications are required.",
+            "macro_topic": "7. Reproducibility & Open Science - Insufficient Implementation Details"
           },
           {
             "issue_id": "F07",
-            "shared_severity": "Critical",
-            "canonical_summary": "Reliance on LLM judges to evaluate 'interactivity' is subjective and potentially biased; objective metrics or human evaluation are needed for validation.",
-            "macro_topic": "4. Experimental Design & Evaluation - Questionable Evaluation Metrics"
+            "shared_severity": "Minor",
+            "canonical_summary": "The proposed datasets lack accessible supplementary or anonymized links, preventing full inspection.",
+            "macro_topic": "7. Reproducibility & Open Science - Missing Code/Data Repository"
           },
           {
             "issue_id": "F09",
-            "shared_severity": "Critical",
-            "canonical_summary": "The core methodology may be an incremental application of self-training with an LLM-based user simulator, and its novelty beyond clever engineering needs to be better motivated.",
-            "macro_topic": "1. Novelty & Contribution - Incremental Contribution Only"
+            "shared_severity": "Minor",
+            "canonical_summary": "Reliance on an LLM user simulator may be biased/overly agreeable and may not reflect real-user diversity, limiting real-world generalizability.",
+            "macro_topic": "3. Applicability, Scalability & Limitations - General Applicability Issues"
           },
           {
             "issue_id": "F10",
             "shared_severity": "Minor",
-            "canonical_summary": "The ablation study does not clearly disentangle the contribution of the multi-turn-aware reward structure from the simpler change of reward components.",
-            "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation"
-          },
-          {
-            "issue_id": "F11",
-            "shared_severity": "Critical",
-            "canonical_summary": "The generalizability of the method is uncertain due to heavy reliance on a prompt-based LLM user simulator, which may not capture real user behavior diversity and could introduce bias.",
+            "canonical_summary": "The reward/method is not well-defined or discussed for ambiguous or evolving user intent, limiting applicability.",
             "macro_topic": "3. Applicability, Scalability & Limitations - General Applicability Issues"
-          },
-          {
-            "issue_id": "F12",
-            "shared_severity": "Minor",
-            "canonical_summary": "The paper lacks a discussion of the method's limitations, potential failure cases, and scenarios where it might not perform well or could have negative outcomes.",
-            "macro_topic": "3. Applicability, Scalability & Limitations - Lack of Discussion on Limitations"
           },
           {
             "issue_id": "F14",
             "shared_severity": "Minor",
-            "canonical_summary": "The scoring methodology for the 'interactivity' (ITR) metric is unclear and lacks sufficient detail.",
-            "macro_topic": "2. Clarity & Presentation - General writing & Clarity issues"
+            "canonical_summary": "Figure 2 caption contains a typo ('fine-tuing').",
+            "macro_topic": "2. Clarity & Presentation - Grammar & Typos"
           },
           {
             "issue_id": "F15",
+            "shared_severity": "Critical",
+            "canonical_summary": "BLEU for MediumDocEdit-Chat is questionable and the document extraction/generation process is unclear.",
+            "macro_topic": "4. Experimental Design & Evaluation - Questionable Evaluation Metrics"
+          },
+          {
+            "issue_id": "F16",
+            "shared_severity": "Critical",
+            "canonical_summary": "Interactivity evaluation via an LLM judge is subjective/biased and its scoring procedure is unclear.",
+            "macro_topic": "4. Experimental Design & Evaluation - Questionable Evaluation Metrics"
+          },
+          {
+            "issue_id": "F17",
             "shared_severity": "Minor",
-            "canonical_summary": "The paper contains a typo in a figure caption.",
-            "macro_topic": "2. Clarity & Presentation - Grammar & Typos"
+            "canonical_summary": "The counterintuitive drop in ITR when forward sampling window increases from w=2 to w=3 is unexplained.",
+            "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues"
+          },
+          {
+            "issue_id": "F18",
+            "shared_severity": "Minor",
+            "canonical_summary": "The use of a stronger GPT-4o user simulator instead of the backbone model and the possibility of self-play are not analyzed.",
+            "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation"
+          },
+          {
+            "issue_id": "F20",
+            "shared_severity": "Critical",
+            "canonical_summary": "The paper lacks quantitative comparisons with prior multiturn training methods.",
+            "macro_topic": "5. Related work & Citations - Missing Comparisons with Prior Work"
+          },
+          {
+            "issue_id": "F21",
+            "shared_severity": "Minor",
+            "canonical_summary": "The paper omits a relevant prior work using user simulators/imagined conversations for RL.",
+            "macro_topic": "5. Related work & Citations - Missing Relevant Citations"
+          },
+          {
+            "issue_id": "F22",
+            "shared_severity": "Minor",
+            "canonical_summary": "The paper does not adequately discuss limitations, failure cases, or potential negative outcomes.",
+            "macro_topic": "3. Applicability, Scalability & Limitations - Lack of Discussion on Limitations"
           }
         ]
       },
       "Reviewer_Rankings": [
         {
-          "Reviewer_ID": "LLM_Reviewer",
-          "Raw_CPS": 4.1925,
-          "ICPS": 4.1925,
-          "nCPS": 1.0,
-          "Total_Arguments": 4,
-          "Critical_Count": 2,
-          "Minor_Count": 2,
-          "Section_Breakdown": [
-            {
-              "section": "Weaknesses",
-              "n_args": 4,
-              "CPS_s": 4.1925,
-              "ICPS_s": 4.1925,
-              "nCPS_s": 1.0
-            }
-          ],
-          "CPS_norm": 0.3515
-        },
-        {
-          "Reviewer_ID": "Human_3",
-          "Raw_CPS": 3.0,
-          "ICPS": 3.0,
-          "nCPS": 1.0,
-          "Total_Arguments": 2,
-          "Critical_Count": 1,
-          "Minor_Count": 1,
-          "Section_Breakdown": [
-            {
-              "section": "Other Strengths and Weaknesses",
-              "n_args": 1,
-              "CPS_s": 2.0,
-              "ICPS_s": 2.0,
-              "nCPS_s": 1.0
-            },
-            {
-              "section": "Questions for Authors",
-              "n_args": 1,
-              "CPS_s": 1.0,
-              "ICPS_s": 1.0,
-              "nCPS_s": 1.0
-            }
-          ],
-          "CPS_norm": 0.0
-        },
-        {
-          "Reviewer_ID": "Human_4",
-          "Raw_CPS": 6.3928,
-          "ICPS": 6.7619,
-          "nCPS": 0.9454,
-          "Total_Arguments": 6,
-          "Critical_Count": 2,
-          "Minor_Count": 4,
-          "Section_Breakdown": [
-            {
-              "section": "Questions for Authors",
-              "n_args": 3,
-              "CPS_s": 2.7619,
-              "ICPS_s": 3.1309,
-              "nCPS_s": 0.8821
-            },
-            {
-              "section": "Other Strengths and Weaknesses",
-              "n_args": 2,
-              "CPS_s": 2.6309,
-              "ICPS_s": 2.6309,
-              "nCPS_s": 1.0
-            },
-            {
-              "section": "Other Comments or Suggestions",
-              "n_args": 1,
-              "CPS_s": 1.0,
-              "ICPS_s": 1.0,
-              "nCPS_s": 1.0
-            }
-          ],
-          "CPS_norm": 1.0
-        },
-        {
           "Reviewer_ID": "Human_5",
-          "Raw_CPS": 5.2619,
-          "ICPS": 5.6309,
-          "nCPS": 0.9345,
+          "Raw_CPS": 5.0,
+          "ICPS": 5.0,
+          "nCPS": 1.0,
           "Total_Arguments": 4,
-          "Critical_Count": 2,
-          "Minor_Count": 2,
+          "Critical_Count": 1,
+          "Minor_Count": 3,
           "Section_Breakdown": [
             {
-              "section": "Questions for Authors",
-              "n_args": 2,
-              "CPS_s": 2.2619,
-              "ICPS_s": 2.6309,
-              "nCPS_s": 0.8597
+              "section": "Experimental Designs or Analyses",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
             },
             {
               "section": "Relation to Broader Literature",
@@ -549,51 +601,122 @@
               "CPS_s": 1.0,
               "ICPS_s": 1.0,
               "nCPS_s": 1.0
-            }
-          ],
-          "CPS_norm": 0.6667
-        },
-        {
-          "Reviewer_ID": "Human_2",
-          "Raw_CPS": 5.6309,
-          "ICPS": 6.1309,
-          "nCPS": 0.9184,
-          "Total_Arguments": 5,
-          "Critical_Count": 2,
-          "Minor_Count": 3,
-          "Section_Breakdown": [
-            {
-              "section": "Claims and Evidence",
-              "n_args": 3,
-              "CPS_s": 2.6309,
-              "ICPS_s": 3.1309,
-              "nCPS_s": 0.8403
             },
             {
-              "section": "Other Strengths and Weaknesses",
+              "section": "Questions for Authors",
               "n_args": 1,
               "CPS_s": 1.0,
               "ICPS_s": 1.0,
               "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.8735
+        },
+        {
+          "Reviewer_ID": "Human_4",
+          "Raw_CPS": 4.7619,
+          "ICPS": 4.7619,
+          "nCPS": 1.0,
+          "Total_Arguments": 4,
+          "Critical_Count": 2,
+          "Minor_Count": 2,
+          "Section_Breakdown": [
+            {
+              "section": "Questions for Authors",
+              "n_args": 3,
+              "CPS_s": 3.7619,
+              "ICPS_s": 3.7619,
+              "nCPS_s": 1.0
             },
             {
               "section": "Other Comments or Suggestions",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.8215
+        },
+        {
+          "Reviewer_ID": "Human_3",
+          "Raw_CPS": 2.6309,
+          "ICPS": 2.6309,
+          "nCPS": 1.0,
+          "Total_Arguments": 3,
+          "Critical_Count": 0,
+          "Minor_Count": 3,
+          "Section_Breakdown": [
+            {
+              "section": "Other Strengths and Weaknesses",
+              "n_args": 2,
+              "CPS_s": 1.6309,
+              "ICPS_s": 1.6309,
+              "nCPS_s": 1.0
+            },
+            {
+              "section": "Questions for Authors",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.3561
+        },
+        {
+          "Reviewer_ID": "Human_2",
+          "Raw_CPS": 1.0,
+          "ICPS": 1.0,
+          "nCPS": 1.0,
+          "Total_Arguments": 1,
+          "Critical_Count": 0,
+          "Minor_Count": 1,
+          "Section_Breakdown": [
+            {
+              "section": "Claims and Evidence",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.0
+        },
+        {
+          "Reviewer_ID": "LLM_Reviewer",
+          "Raw_CPS": 5.5794,
+          "ICPS": 5.9485,
+          "nCPS": 0.938,
+          "Total_Arguments": 6,
+          "Critical_Count": 2,
+          "Minor_Count": 4,
+          "Section_Breakdown": [
+            {
+              "section": "Weaknesses",
+              "n_args": 5,
+              "CPS_s": 3.5794,
+              "ICPS_s": 3.9485,
+              "nCPS_s": 0.9065
+            },
+            {
+              "section": "Questions",
               "n_args": 1,
               "CPS_s": 2.0,
               "ICPS_s": 2.0,
               "nCPS_s": 1.0
             }
           ],
-          "CPS_norm": 0.7754
+          "CPS_norm": 1.0
         },
         {
           "Reviewer_ID": "Human_1",
-          "Raw_CPS": 3.2619,
-          "ICPS": 3.6309,
-          "nCPS": 0.8984,
-          "Total_Arguments": 3,
+          "Raw_CPS": 4.2619,
+          "ICPS": 4.6309,
+          "nCPS": 0.9203,
+          "Total_Arguments": 4,
           "Critical_Count": 1,
-          "Minor_Count": 2,
+          "Minor_Count": 3,
           "Section_Breakdown": [
             {
               "section": "Experimental Designs or Analyses",
@@ -608,9 +731,16 @@
               "CPS_s": 1.0,
               "ICPS_s": 1.0,
               "nCPS_s": 1.0
+            },
+            {
+              "section": "Questions for Authors",
+              "n_args": 1,
+              "CPS_s": 1.0,
+              "ICPS_s": 1.0,
+              "nCPS_s": 1.0
             }
           ],
-          "CPS_norm": 0.0772
+          "CPS_norm": 0.7123
         }
       ]
     },

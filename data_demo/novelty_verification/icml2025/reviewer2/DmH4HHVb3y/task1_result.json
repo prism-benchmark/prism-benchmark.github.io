@@ -1,55 +1,64 @@
 {
   "paper": {
-    "core_task": "Enhancing multiturn human-LLM collaboration for long-term interaction",
+    "core_task": "Training LLMs for multiturn human collaboration using long-term simulated rewards",
     "contributions": [
       {
-        "name": "A multiturn-aware reward framework for LLM training",
-        "author_claim_text": "Its key innovation is a collaborative simulation that estimates the long-term contribution of responses using Multiturn-aware Rewards.",
-        "description": "A training framework that estimates the long-term impact of model responses via collaborative simulation, using both extrinsic and intrinsic metrics to form multiturn-aware rewards.",
+        "name": "A training framework for multiturn human-LLM collaboration",
+        "author_claim_text": "we introduce COLLABLLM, a novel and general training framework that enhances multiturn human-LLM collaboration.",
+        "description": "Proposes COLLABLLM, a general reinforcement fine-tuning framework that trains LLMs to act as active collaborators in multiturn conversations rather than passive single-turn responders.",
         "source_hint": "Abstract"
       },
       {
-        "name": "A collaborative simulation module for forward sampling",
-        "author_claim_text": "We introduce a collaborative simulation module that samples future conversations with users to estimate the long-term impact of model responses across multiple turns.",
-        "description": "A module that samples possible future conversations with a user simulator to compute the expected long-term reward of a response, enabling forward-looking behavior.",
-        "source_hint": "Introduction §1"
+        "name": "A collaborative simulation module with Multiturn-aware Rewards",
+        "author_claim_text": "Its key innovation is a collaborative simulation that estimates the long-term contribution of responses using Multiturn-aware Rewards.",
+        "description": "Introduces a forward-sampling simulation that estimates the long-term impact of each model response via Multiturn-aware Rewards combining extrinsic task success and intrinsic efficiency/engagement metrics.",
+        "source_hint": "Abstract"
       },
       {
         "name": "A multiturn interaction benchmark with three tasks",
         "author_claim_text": "We also devise a multiturn interaction benchmark with three challenging tasks such as document creation.",
-        "description": "A new benchmark comprising three multiturn tasks—document editing, code generation, and math problem solving—for evaluating collaborative LLM performance.",
+        "description": "Creates three simulated multiturn tasks for training and evaluation: MediumDocEdit-Chat for document editing, BigCodeBench-Chat for coding assistance, and MATH-Chat for math problem solving.",
         "source_hint": "Abstract"
       }
     ],
     "key_terms": [
-      "multiturn-aware reward",
+      "multiturn human-LLM collaboration",
+      "Multiturn-aware Reward",
       "collaborative simulation",
       "forward sampling",
-      "user simulator",
       "reinforcement fine-tuning",
-      "long-term collaboration",
+      "user simulator",
+      "multiturn interaction benchmark",
+      "document editing",
+      "code generation",
+      "math problem solving",
       "interactivity",
-      "intent discovery",
-      "multiturn interaction",
-      "extrinsic reward",
-      "intrinsic reward",
-      "causal effect estimation"
+      "user satisfaction"
     ],
     "must_have_entities": [
-      "Multiturn-aware Reward (MR)",
+      "Llama-3.1-8B",
       "MediumDocEdit-Chat",
       "BigCodeBench-Chat",
       "MATH-Chat",
-      "Llama-3.1-8B",
+      "Abg-CoQA",
       "GPT-4o-mini",
-      "Abg-CoQA"
+      "Pass Rate"
     ]
   },
   "review": {
     "novelty_claims": [
       {
         "claim_id": "C1",
-        "text": "The novelty is somewhat diluted by the absence of a thorough comparison to existing multiturn frameworks.",
+        "text": "It integrates both **extrinsic** (task-specific) and **intrinsic** (efficiency, engagement) metrics to evaluate responses in a multiturn context. This holistic approach distinguishes COLLABLLM from prior methods that focus exclusively on immediate response quality.",
+        "stance": "novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "While the paper briefly references **MTPO** and **STaR-GATE**, it does not provide a detailed comparison in terms of **scalability**, **generalizability**, or **computational efficiency**. This omission weakens the novelty argument and makes it hard to position COLLABLLM within the broader landscape of multiturn LLM training methods.",
         "stance": "somewhat_novel",
         "confidence_lang": "medium",
         "mentions_prior_work": true,
@@ -58,16 +67,36 @@
           "STaR-GATE"
         ],
         "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C3",
+        "text": "The introduction of the **multiturn-aware reward (MR)** is a meaningful contribution, although the novelty is somewhat diluted by the absence of a thorough comparison to existing multiturn frameworks.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C4",
+        "text": "However, the lack of statistical significance testing, insufficient justification for key design choices, and limited comparison to prior work reduce confidence in the novelty and robustness of the contributions.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
       }
     ],
     "all_citations_raw": [
       "MTPO",
       "STaR-GATE",
       "Abg-CoQA",
-      "GPT-4o-mini",
       "MediumDocEdit-Chat",
       "BigCodeBench-Chat",
-      "MATH-Chat"
+      "MATH-Chat",
+      "GPT-4o-mini",
+      "PPO",
+      "DPO"
     ]
   }
 }

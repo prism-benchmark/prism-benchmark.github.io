@@ -1,24 +1,24 @@
 {
   "mode": "per_contribution",
-  "paper_year": null,
+  "paper_year": 2025,
   "queries": [
     {
       "id": "C1",
-      "query": "Analyzing gating mechanisms softmax attention performance stability attention dynamics Systematic investigation gating positions softmax attention",
+      "query": "Investigating gating mechanisms softmax attention LLM performance training stability attention dynamics systematic investigation gating mechanisms softmax attention",
+      "status": "ok",
+      "count": 8
+    },
+    {
+      "id": "C2",
+      "query": "Investigating gating mechanisms softmax attention LLM performance training stability attention dynamics mechanistic analysis gating non-linearity sparsity",
       "status": "ok",
       "count": 1
     },
     {
-      "id": "C2",
-      "query": "Analyzing gating mechanisms softmax attention performance stability attention dynamics Analysis non-linearity sparsity gating effectiveness",
-      "status": "ok",
-      "count": 2
-    },
-    {
       "id": "C3",
-      "query": "Analyzing gating mechanisms softmax attention performance stability attention dynamics Dense MoE evaluation gating",
+      "query": "Investigating gating mechanisms softmax attention LLM performance training stability attention dynamics practical gated-attention recipe stable training scaling",
       "status": "ok",
-      "count": 3
+      "count": 1
     }
   ],
   "candidate_pool_top30": [
@@ -26,48 +26,68 @@
       "cand_id": "a295e71055248f4145257ed88f25503a75a78406",
       "title": "Gated Attention for Large Language Models: Non-linearity, Sparsity, and Attention-Sink-Free",
       "year": 2025,
-      "venue": "arXiv.org",
+      "venue": "Neural Information Processing Systems",
       "abstract": "Gating mechanisms have been widely utilized, from early models like LSTMs and Highway Networks to recent state space models, linear attention, and also softmax attention. Yet, existing literature rarely examines the specific effects of gating. In this work, we conduct comprehensive experiments to systematically investigate gating-augmented softmax attention variants. Specifically, we perform a comprehensive comparison over 30 variants of 15B Mixture-of-Experts (MoE) models and 1.7B dense models trained on a 3.5 trillion token dataset. Our central finding is that a simple modification-applying a head-specific sigmoid gate after the Scaled Dot-Product Attention (SDPA)-consistently improves performance. This modification also enhances training stability, tolerates larger learning rates, and improves scaling properties. By comparing various gating positions and computational variants, we attribute this effectiveness to two key factors: (1) introducing non-linearity upon the low-rank mapping in the softmax attention, and (2) applying query-dependent sparse gating scores to modulate the SDPA output. Notably, we find this sparse gating mechanism mitigates 'attention sink' and enhances long-context extrapolation performance, and we also release related $\\href{https://github.com/qiuzh20/gated_attention}{codes}$ and $\\href{https://huggingface.co/QwQZh/gated_attention}{models}$ to facilitate future research.",
       "url": "https://www.semanticscholar.org/paper/a295e71055248f4145257ed88f25503a75a78406",
-      "embedding": null,
-      "relevance_score": 1.0
+      "open_access_pdf_url": "",
+      "embedding": null
     },
     {
-      "cand_id": "de51d98f728bada429d83b088ed74ca3ae39dd9d",
-      "title": "Groundwater depth prediction based on CNN-GRU-attention model",
-      "year": 2026,
-      "venue": "Environmental Monitoring & Assessment",
+      "cand_id": "8912935ba514f01bbe3686b073e2a37d38305868",
+      "title": "On the Convergence of Gradient Descent on Learning Transformers With Residual Connections",
+      "year": 2025,
+      "venue": "IEEE Signal Processing Letters",
+      "abstract": "Transformer models have emerged as fundamental tools across various scientific and engineering disciplines, owing to their outstanding performance in diverse applications. Despite this empirical success, the theoretical foundations of Transformers remain relatively underdeveloped, particularly in understanding their training dynamics. Existing research predominantly examines isolated components–such as self-attention mechanisms and feedforward networks–without thoroughly investigating the interdependencies between these components, especially when residual connections are present. In this paper, we aim to bridge this gap by analyzing the convergence behavior of a structurally complete yet single-layer Transformer, comprising self-attention, a feedforward network, and residual connections. We demonstrate that, under appropriate initialization, gradient descent exhibits a linear convergence rate, where the convergence speed is determined by the minimum and maximum singular values of the output matrix from the attention layer. Moreover, our convergence analysis establishes a theoretical characterization of residual connections by showing that they alleviate the ill-conditioning of the attention output matrix, which arises from the low-rank structure induced by the softmax operation, thereby improving optimization stability. Empirical results corroborate our theoretical insights, illustrating the beneficial role of residual connections in promoting convergence stability.",
+      "url": "https://www.semanticscholar.org/paper/8912935ba514f01bbe3686b073e2a37d38305868",
+      "open_access_pdf_url": "https://arxiv.org/pdf/2506.05249",
+      "embedding": null
+    },
+    {
+      "cand_id": "2a38daf98d506477f8180806f503409d5036eaf4",
+      "title": "TransNormerLLM: A Faster and Better Large Language Model with Improved TransNormer",
+      "year": 2023,
+      "venue": "",
+      "abstract": "We present TransNormerLLM, the first linear attention-based Large Language Model (LLM) that outperforms conventional softmax attention-based models in terms of both accuracy and efficiency. TransNormerLLM evolves from the previous linear attention architecture TransNormer by making advanced modifications that include positional embedding, linear attention acceleration, gating mechanisms, tensor normalization, and inference acceleration and stabilization. Specifically, we use LRPE together with an exponential decay to avoid attention dilution issues while allowing the model to retain global interactions between tokens. Additionally, we propose Lightning Attention, a cutting-edge technique that accelerates linear attention by more than twice in runtime and reduces memory usage by a remarkable four times. To further enhance the performance of TransNormer, we leverage a gating mechanism for smooth training and a new tensor normalization scheme to accelerate the model, resulting in an impressive acceleration of over $20\\%$. Furthermore, we develop a robust inference algorithm that ensures numerical stability and consistent inference speed, regardless of the sequence length, showcasing superior efficiency during both training and inference stages. We also implement an efficient model parallel schema for TransNormerLLM, enabling seamless deployment on large-scale clusters and facilitating expansion to even more extensive models, i.e., LLMs with 175B parameters. We validate our model design through a series of ablations and train models with sizes of 385M, 1B, and 7B on our self-collected corpus. Benchmark results demonstrate that our models not only match the performance of state-of-the-art LLMs with Transformer but are also significantly faster. Code is released at: https://github.com/OpenNLPLab/TransnormerLLM.",
+      "url": "https://www.semanticscholar.org/paper/2a38daf98d506477f8180806f503409d5036eaf4",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "88695b5bb6462872ce1dd946cff00dd6ebabf2d9",
+      "title": "Scaling TransNormer to 175 Billion Parameters",
+      "year": 2023,
+      "venue": "arXiv.org",
       "abstract": "",
-      "url": "https://www.semanticscholar.org/paper/de51d98f728bada429d83b088ed74ca3ae39dd9d",
-      "embedding": null,
-      "relevance_score": 0.6666666666666666
+      "url": "https://www.semanticscholar.org/paper/88695b5bb6462872ce1dd946cff00dd6ebabf2d9",
+      "open_access_pdf_url": "https://arxiv.org/pdf/2307.14995",
+      "embedding": null
     },
     {
-      "cand_id": "7ecf9e37aeefa82cb0ba4ef3ed4c96f08815c028",
-      "title": "Multi-Scale Convolution-Transformer for Long-Term Correlation Prediction of High-Dimensional Time Series",
-      "year": 2025,
-      "venue": "2025 5th International Conference on Computer Science, Electronic Information Engineering and Intelligent Control Technology (CEI)",
-      "abstract": "This study investigates the long-term forecasting of high-dimensional time series in finance, energy, and the Industrial Internet of Things. We construct a unified forecasting framework based on the Multiscale Convolutional Transformer (MSCT) core. Using a multiscale convolutional front-end, we successfully extract local and cross-scale patterns. We employ sparse attention and low-rank approximation (Nyström/linear projection) techniques to effectively model long-range dependencies. We combine time- and variable-aware positional encoding with gating techniques to optimize both representational power and computational scalability. Based on the 321-dimensional UCI Electric Load (ECL) dataset, collected every 15 minutes over approximately 3.5 years, we develop a unified preprocessing and evaluation standard. Comparative analysis reveals that the MSCT achieves lower RMSE, MAE, and MAPE than other models, including ARIMA, VAR, 1D-CNN/TCN, LSTM, and pure Transformer. The model also achieves best-in-class performance on the intra-week seasonality retention metric. With a p95 latency of nearly 20.5 milliseconds, nearly 10.4 million parameters, and nearly 8.9 gigabytes of peak video memory, this study successfully achieved an optimal balance between efficiency and accuracy. Multi-scale convolution demonstrated significant effectiveness in suppressing redundancy and non-stationary noise in high-dimensional data. The application of sparse/low-rank attention mechanisms significantly reduced the computational cost of long sequences. Deeply coupling these two mechanisms effectively mitigated the degradation of multi-step predictions while enhancing interperiod stability.",
-      "url": "https://www.semanticscholar.org/paper/7ecf9e37aeefa82cb0ba4ef3ed4c96f08815c028",
-      "embedding": null,
-      "relevance_score": 0.5
+      "cand_id": "aa632c74fa2973b03b8645669c9a3cca22678698",
+      "title": "Activator: GLU Activation Function as the Core Component of a Vision Transformer",
+      "year": 2024,
+      "venue": "",
+      "abstract": "The transformer architecture has driven many successes in a variety of tasks within the field of deep learning, in particular the recent advances in natural language processing (NLP) culminating with large language models (LLM). Adding to that success, transformer architecture has found widespread interest from computer vision (CV) researchers and practitioners, allowing for many advancements in vision-related tasks and opening the door for multitask and multi-modal deep learning architectures that share the same principle of operation. One drawback to these architectures is their reliance on the scaled dot product attention mechanism with the softmax activation function, which is computationally expensive and requires large compute capabilities for both training and inference. This paper investigates substituting the MLP and attention mechanism usually adopted for transformer architecture with an architecture based on incorporating a gated linear unit (GLU) activation function structure with the aim of reducing the computational cost. The equalized experimental assessments conducted in this work show that the proposed modification with the targeted reductions in computational complexity offers competitive performance compared to the selected baseline architectures. The results are significantly in support of the aims of this work, in which the focus was to extensively utilize GLU-based MLPs, establishing a more efficient but capable alternative to the traditional MLP and the attention mechanism as the core component in the design of transformer architectures.",
+      "url": "https://www.semanticscholar.org/paper/aa632c74fa2973b03b8645669c9a3cca22678698",
+      "open_access_pdf_url": "",
+      "embedding": null
     },
     {
-      "cand_id": "95b0592503564ff1b44fdb04d9862faa6ab17202",
-      "title": "Deep Learning Approaches for Water Quality Prediction in Aquaponics Systems: A Comparative Study of Recurrent and Feedforward Architectures",
-      "year": 2025,
-      "venue": "Buletin Ilmiah Sarjana Teknik Elektro",
-      "abstract": "Accurate prediction of water quality parameters is critical for the effective management and sustainability of aquaponics systems. This study evaluates the performance of four deep learning architectures: Long Short-Term Memory (LSTM), Gated Recurrent Unit (GRU), Simple Recurrent Neural Network (SimpleRNN), and Dense Neural Network (DenseNN) for forecasting key water quality parameters, including temperature, turbidity, dissolved oxygen, pH, ammonia, and nitrate. A significant research gap is addressed by analyzing how these models perform on noisy and minimally preprocessed datasets, advancing prior studies that lack robust preprocessing techniques tailored for aquaponics systems. A ten-fold cross-validation framework was employed to rigorously assess the models, with Mean Squared Error (MSE) and Mean Absolute Error (MAE) as evaluation metrics. The results demonstrate that LSTM and GRU models outperform other architectures, achieving average validation losses of 0.0028 and 0.0028, respectively, and mean absolute errors of 0.0473 and 0.0478. These models effectively capture the temporal dependencies inherent in time-series data, making them highly suitable for the complex dynamics of aquaponics systems. Unlike previous studies, this research highlights the trade-offs between computational efficiency and predictive accuracy in these models. In contrast, the SimpleRNN model exhibited higher error rates due to its inability to model long-term dependencies, while the DenseNN model, lacking temporal processing mechanisms, showed the lowest performance with an average validation loss of 0.0075 and MAE of 0.0797. This study underscores the importance of selecting appropriate model architectures for time-series forecasting tasks and provides a foundation for deploying predictive systems to optimize aquaponics operations. Future work includes exploring hybrid models with attention mechanisms and real-time data integration for enhanced operational efficiency.",
-      "url": "https://www.semanticscholar.org/paper/95b0592503564ff1b44fdb04d9862faa6ab17202",
-      "embedding": null,
-      "relevance_score": 0.3333333333333333
+      "cand_id": "484418e1cbc75897b7d668fbe46d1f6b20a20803",
+      "title": "Activator: GLU Activations as The Core Functions of a Vision Transformer",
+      "year": 2024,
+      "venue": "arXiv.org",
+      "abstract": "",
+      "url": "https://www.semanticscholar.org/paper/484418e1cbc75897b7d668fbe46d1f6b20a20803",
+      "open_access_pdf_url": "",
+      "embedding": null
     }
   ],
   "stats": {
-    "total_candidates": 6,
-    "after_dedup": 4,
-    "after_nontechnical_filter": 4,
-    "after_year_filter": 4,
-    "final": 4
+    "total_candidates": 10,
+    "after_dedup": 9,
+    "after_nontechnical_filter": 9,
+    "after_year_filter": 6,
+    "final": 6
   }
 }

@@ -1,55 +1,54 @@
 {
   "paper": {
-    "core_task": "Enhancing multiturn human-LLM collaboration for long-term interaction goals",
+    "core_task": "Training LLMs for multi-turn human collaboration by estimating long-term reward of responses",
     "contributions": [
       {
-        "name": "A collaborative simulation framework for multiturn LLM training",
-        "author_claim_text": "We introduce COLLABLLM, a novel and general training framework that enhances multiturn human-LLM collaboration.",
-        "description": "A training framework that uses collaborative simulation with forward sampling to estimate long-term response impacts via Multiturn-aware Rewards, then applies reinforcement fine-tuning to promote proactive, goal-aligned behavior in LLMs.",
+        "name": "A collaborative simulation training framework for multiturn human-LLM collaboration",
+        "author_claim_text": "we introduce COLLABLLM, a novel and general training framework that enhances multiturn human-LLM collaboration. Its key innovation is a collaborative simulation that estimates the long-term contribution of responses using Multiturn-aware Rewards.",
+        "description": "A general reinforcement fine-tuning framework in which a collaborative simulation module forward-samples future user turns to estimate how each model response affects the whole conversation, then optimizes the policy with RL so the model proactively uncovers user intent and offers suggestions.",
         "source_hint": "Abstract"
       },
       {
-        "name": "Multiturn-aware reward function for long-term impact estimation",
-        "author_claim_text": "The key innovation of COLLABLLM is to promote LLMs' forward-looking behavior that leads to longterm collaboration gains.",
-        "description": "A reward formulation that evaluates model responses by simulating future conversation trajectories, combining extrinsic task-specific metrics with intrinsic efficiency and interactivity measures to estimate long-term collaboration quality.",
-        "source_hint": "Introduction"
+        "name": "A multiturn-aware reward function combining extrinsic and intrinsic metrics",
+        "author_claim_text": "we define the Multiturn-aware Reward: The multiturn-aware reward for model response m j at the j-th turn is given by: MR(m j | t h j , g) = E t f j ∼P (t j+1:K |t h j ∪{mj",
+        "description": "A reward formulation that scores a response by its expected conversation-level outcome over sampled future trajectories, combining goal-specific extrinsic success metrics with goal-agnostic intrinsic metrics such as token efficiency and LLM-judged interactivity.",
+        "source_hint": "Introduction §1 and Section 3.1"
       },
       {
-        "name": "Three multiturn benchmark tasks for training and evaluation",
-        "author_claim_text": "We also devise a multiturn interaction benchmark with three challenging tasks such as document creation.",
-        "description": "Three challenging multiturn tasks—MediumDocEdit-Chat for document creation, BigCodeBench-Chat for code generation, and MATH-Chat for math problem solving—designed for training and evaluating collaborative LLMs in simulated environments.",
-        "source_hint": "Abstract"
+        "name": "A multiturn interaction benchmark with three simulated tasks",
+        "author_claim_text": "We also introduce three challenging multiturn tasks for training and evaluation in simulated environments: MediumDocEdit-Chat, BigCodeBench-Chat, and MATH-Chat, which respectively encompass document creation, code generation, and multiturn question answering.",
+        "description": "Three simulated multiturn datasets built with a user-simulator LLM covering collaborative document editing, coding assistance, and math problem solving, evaluated with task metrics plus token count and LLM-judged interactivity.",
+        "source_hint": "Introduction §1"
       }
     ],
     "key_terms": [
       "multiturn human-LLM collaboration",
+      "Multiturn-aware Reward",
       "collaborative simulation",
-      "Multiturn-aware Rewards",
       "forward sampling",
-      "reinforcement fine-tuning",
-      "user intent discovery",
-      "long-term impact estimation",
       "user simulator",
-      "conversation-level reward",
+      "reinforcement fine-tuning",
       "interactivity",
-      "task performance"
+      "conversational efficiency",
+      "clarification questions",
+      "document editing"
     ],
     "must_have_entities": [
       "Llama-3.1-8B",
-      "GPT-4o-mini",
       "MediumDocEdit-Chat",
       "BigCodeBench-Chat",
       "MATH-Chat",
       "Abg-CoQA",
-      "Pass Rate",
-      "MTurk"
+      "GPT-4o-mini",
+      "Claude-3.5-Sonnet",
+      "Pass Rate"
     ]
   },
   "review": {
     "novelty_claims": [
       {
         "claim_id": "C1",
-        "text": "This paper introduces COLLABLLM, a novel training framework for Large Language Models (LLMs) that enhances their ability to collaborate with humans in multi-turn conversations.",
+        "text": "The framework's key innovation is a collaborative simulation module that estimates the long-term contribution of responses using Multiturn-aware Rewards.",
         "stance": "novel",
         "confidence_lang": "medium",
         "mentions_prior_work": false,
@@ -58,34 +57,7 @@
       },
       {
         "claim_id": "C2",
-        "text": "The paper's contributions include a novel training framework, multiturn tasks, and a user study, advancing the field of human-LLM collaboration.",
-        "stance": "novel",
-        "confidence_lang": "medium",
-        "mentions_prior_work": false,
-        "prior_work_strings": [],
-        "evidence_expected": "task_similarity"
-      },
-      {
-        "claim_id": "C3",
-        "text": "The paper introduces a novel training framework, COLLABLLM, which enhances the ability of LLMs to collaborate with humans in multi-turn conversations.",
-        "stance": "novel",
-        "confidence_lang": "medium",
-        "mentions_prior_work": false,
-        "prior_work_strings": [],
-        "evidence_expected": "method_similarity"
-      },
-      {
-        "claim_id": "C4",
-        "text": "This paper proposes a novel training framework, COLLABLLM, that enhances the ability of LLMs to collaborate with humans in multi-turn conversations.",
-        "stance": "novel",
-        "confidence_lang": "medium",
-        "mentions_prior_work": false,
-        "prior_work_strings": [],
-        "evidence_expected": "method_similarity"
-      },
-      {
-        "claim_id": "C5",
-        "text": "This paper introduces a novel training framework, COLLABLLM, that enhances the ability of LLMs to collaborate with humans in multi-turn conversations.",
+        "text": "The paper introduces a novel training framework, COLLABLLM, that enhances the ability of LLMs to collaborate with humans in multi-turn conversations.",
         "stance": "novel",
         "confidence_lang": "medium",
         "mentions_prior_work": false,

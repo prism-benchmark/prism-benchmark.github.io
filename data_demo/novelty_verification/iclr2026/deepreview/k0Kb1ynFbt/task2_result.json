@@ -1,27 +1,37 @@
 {
   "mode": "per_contribution",
-  "paper_year": null,
+  "paper_year": 2026,
   "queries": [
     {
       "id": "C1",
-      "query": "Unsupervised reinforcement learning diffusion-based exploration state coverage downstream adaptation diffusion-based intrinsic reward unsupervised exploration",
+      "query": "Unsupervised reinforcement learning diffusion-based exploration downstream policy fine-tuning diffusion-based score intrinsic reward unsupervised exploration",
       "status": "ok",
-      "count": 17
+      "count": 8
     },
     {
       "id": "C2",
-      "query": "Unsupervised reinforcement learning diffusion-based exploration state coverage downstream adaptation decoupled training scheme diffusion policies",
+      "query": "Unsupervised reinforcement learning diffusion-based exploration downstream policy fine-tuning decoupled training scheme Gaussian behavior policy",
       "status": "ok",
-      "count": 0
+      "count": 5
     },
     {
       "id": "C3",
-      "query": "Unsupervised reinforcement learning diffusion-based exploration state coverage downstream adaptation alternating optimization procedure diffusion policy fine-tuning",
+      "query": "Unsupervised reinforcement learning diffusion-based exploration downstream policy fine-tuning alternating optimization algorithm fine-tuning diffusion policies",
       "status": "ok",
-      "count": 0
+      "count": 10
     }
   ],
   "candidate_pool_top30": [
+    {
+      "cand_id": "642256474909c5eb1aba86508a632f06b1cb22dc",
+      "title": "O2O: Fine-Tuning Diffusion Models with Reinforcement Learning Using A Hybrid of Generated and Real Images",
+      "year": 2025,
+      "venue": "Conference on Research, Innovation and Vision for the Future in Computing & Communication Technologies",
+      "abstract": "Generative text-to-image latent diffusion models (LDMs) have recently achieved significant advances, producing state-of-the-art image generation quality. Fine-tuning LDMs to align image outputs with human preferences is a major concern for downstream applications. Traditionally, this fine-tuning relies on supervised learning with large datasets, which is impractical for scenarios with limited data. As an alternative, some onpolicy policy gradient reinforcement learning (RL) algorithms have shown promise, but their applicability is restricted due to the need for explicit reward functions to guide image scoring during fine-tuning. To overcome the limitations of existing fine-tuning methods for LDMs, we propose Off-policy On-policy Optimization (O2O), a novel policy gradient RL algorithm. Unlike conventional RL methods that depend on explicit reward functions, O2O introduces a hybrid training strategy that combines generated images in on-policy learning and real images from datasets in off-policy learning. This approach enables effective alignment of LDMs to human preferences under limited supervision. To our knowledge, O2O is the first method to fine-tune LDMs using RL with a text-to-image dataset. Experimental results show that O2O consistently outperforms both supervised and RL-based fine-tuning in low-data scenarios, achieving superior image quality. Our code is available at https://github.com/nguyenhoa-uit/o2o",
+      "url": "https://www.semanticscholar.org/paper/642256474909c5eb1aba86508a632f06b1cb22dc",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
     {
       "cand_id": "9474f53a802d9d2c9b7fcab4a7619a0261e4d315",
       "title": "Exploratory Diffusion Model for Unsupervised Reinforcement Learning",
@@ -29,165 +39,175 @@
       "venue": "",
       "abstract": "Unsupervised reinforcement learning (URL) aims to pre-train agents by exploring diverse states or skills in reward-free environments, facilitating efficient adaptation to downstream tasks. As the agent cannot access extrinsic rewards during unsupervised exploration, existing methods design intrinsic rewards to model the explored data and encourage further exploration. However, the explored data are always heterogeneous, posing the requirements of powerful representation abilities for both intrinsic reward models and pre-trained policies. In this work, we propose the Exploratory Diffusion Model (ExDM), which leverages the strong expressive ability of diffusion models to fit the explored data, simultaneously boosting exploration and providing an efficient initialization for downstream tasks. Specifically, ExDM can accurately estimate the distribution of collected data in the replay buffer with the diffusion model and introduces the score-based intrinsic reward, encouraging the agent to explore less-visited states. After obtaining the pre-trained policies, ExDM enables rapid adaptation to downstream tasks. In detail, we provide theoretical analyses and practical algorithms for fine-tuning diffusion policies, addressing key challenges such as training instability and computational complexity caused by multi-step sampling. Extensive experiments demonstrate that ExDM outperforms existing SOTA baselines in efficient unsupervised exploration and fast fine-tuning downstream tasks, especially in structurally complicated environments.",
       "url": "https://www.semanticscholar.org/paper/9474f53a802d9d2c9b7fcab4a7619a0261e4d315",
-      "embedding": null,
-      "relevance_score": 1.0
+      "open_access_pdf_url": "",
+      "embedding": null
     },
     {
-      "cand_id": "6437d992c30d7902a517c22f2eef511ba6b65f1a",
-      "title": "Learning Representations for Efficient Exploration and Goal-Conditioned Reinforcement Learning",
-      "year": 2024,
-      "venue": "",
-      "abstract": "",
-      "url": "https://www.semanticscholar.org/paper/6437d992c30d7902a517c22f2eef511ba6b65f1a",
-      "embedding": null,
-      "relevance_score": 0.8235294117647058
-    },
-    {
-      "cand_id": "0292a7e356152a842aa47ff4336703cac540a86d",
-      "title": "Contrastive Intrinsic Control for Unsupervised Reinforcement Learning",
-      "year": 2022,
-      "venue": "Advances in Neural Information Processing Systems 35",
-      "abstract": "We introduce Contrastive Intrinsic Control (CIC), an unsupervised reinforcement learning (RL) algorithm that maximizes the mutual information between state-transitions and latent skill vectors. CIC utilizes contrastive learning between state-transitions and skills vectors to learn behaviour embeddings and maximizes the entropy of these embeddings as an intrinsic reward to encourage behavioural diversity. We evaluate our algorithm on the Unsupervised RL Benchmark (URLB) in the asymptotic state-based setting, which consists of a long reward-free pre-training phase followed by a short adaptation phase to downstream tasks with extrinsic rewards. We find that CIC improves over prior exploration algorithms in terms of adaptation efficiency to downstream tasks on state-based URLB. 1 Deep RL is a powerful approach toward solving complex control tasks in the presence of extrinsic rewards. Successful applications include playing video games from pixels [1], mastering the game of Go [2, 3], robotic locomotion [4, 5, 6] and dexterous manipulation [7, 8, 9] policies. While effective, the above advances produced agents that are unable to generalize to new downstream tasks beyond the one they were trained to solve. Humans and animals on the other hand are able to acquire skills with minimal supervision and apply them to solve a variety of downstream tasks. In this work, we seek to train agents that acquire skills without supervision with generalization capabilities by efficiently adapting these skills to downstream tasks.",
-      "url": "https://www.semanticscholar.org/paper/0292a7e356152a842aa47ff4336703cac540a86d",
-      "embedding": null,
-      "relevance_score": 0.9411764705882353
-    },
-    {
-      "cand_id": "81a5ef40de4cb64267a3a408675d078efe4d4b63",
-      "title": "Balancing State Exploration and Skill Diversity in Unsupervised Skill Discovery",
-      "year": 2025,
-      "venue": "IEEE Transactions on Cybernetics",
-      "abstract": "Unsupervised skill discovery seeks to acquire different useful skills without extrinsic reward via unsupervised reinforcement learning (RL), with the discovered skills efficiently adapting to multiple downstream tasks in various ways. However, recent advanced skill discovery methods struggle to well balance state exploration and skill diversity, particularly when the potential skills are rich and hard to discern. In this article, we propose contrastive dynamic skill discovery (ComSD) which generates diverse and exploratory unsupervised skills through a novel intrinsic incentive, named contrastive dynamic reward. It contains a particle-based exploration reward to make agents access far-reaching states for exploratory skill acquisition, and a novel contrastive diversity reward to promote the discriminability between different skills. Moreover, a novel dynamic weighting mechanism between the above two rewards is proposed to balance state exploration and skill diversity, which further enhances the quality of the discovered skills. Extensive experiments and analysis demonstrate that ComSD can generate diverse behaviors at different exploratory levels for multijoint robots, enabling state-of-the-art adaptation performance on challenging downstream tasks. It can also discover distinguishable and far-reaching exploration skills in the challenging tree-like 2-D maze.",
-      "url": "https://www.semanticscholar.org/paper/81a5ef40de4cb64267a3a408675d078efe4d4b63",
-      "embedding": null,
-      "relevance_score": 0.8823529411764706
-    },
-    {
-      "cand_id": "d39b12a480a7c01e1515b6358eb5cab882338a35",
-      "title": "Constrained Ensemble Exploration for Unsupervised Skill Discovery",
-      "year": 2024,
-      "venue": "International Conference on Machine Learning",
-      "abstract": "Unsupervised Reinforcement Learning (RL) provides a promising paradigm for learning useful behaviors via reward-free per-training. Existing methods for unsupervised RL mainly conduct empowerment-driven skill discovery or entropy-based exploration. However, empowerment often leads to static skills, and pure exploration only maximizes the state coverage rather than learning useful behaviors. In this paper, we propose a novel unsupervised RL framework via an ensemble of skills, where each skill performs partition exploration based on the state prototypes. Thus, each skill can explore the clustered area locally, and the ensemble skills maximize the overall state coverage. We adopt state-distribution constraints for the skill occupancy and the desired cluster for learning distinguishable skills. Theoretical analysis is provided for the state entropy and the resulting skill distributions. Based on extensive experiments on several challenging tasks, we find our method learns well-explored ensemble skills and achieves superior performance in various downstream tasks compared to previous methods.",
-      "url": "https://www.semanticscholar.org/paper/d39b12a480a7c01e1515b6358eb5cab882338a35",
-      "embedding": null,
-      "relevance_score": 0.7647058823529411
-    },
-    {
-      "cand_id": "857db7cdf087f36ec54b7ed1487666f3f14de80d",
-      "title": "SCOPED: Score-Curvature Out-of-distribution Proximity Evaluator for Diffusion",
-      "year": 2025,
-      "venue": "arXiv.org",
-      "abstract": "Out-of-distribution (OOD) detection is essential for reliable deployment of machine learning systems in vision, robotics, reinforcement learning, and beyond. We introduce Score-Curvature Out-of-distribution Proximity Evaluator for Diffusion (SCOPED), a fast and general-purpose OOD detection method for diffusion models that reduces the number of forward passes on the trained model by an order of magnitude compared to prior methods, outperforming most diffusion-based baselines and closely approaching the accuracy of the strongest ones. SCOPED is computed from a single diffusion model trained once on a diverse dataset, and combines the Jacobian trace and squared norm of the model's score function into a single test statistic. Rather than thresholding on a fixed value, we estimate the in-distribution density of SCOPED scores using kernel density estimation, enabling a flexible, unsupervised test that, in the simplest case, only requires a single forward pass and one Jacobian-vector product (JVP), made efficient by Hutchinson's trace estimator. On four vision benchmarks, SCOPED achieves competitive or state-of-the-art precision-recall scores despite its low computational cost. The same method generalizes to robotic control tasks with shared state and action spaces, identifying distribution shifts across reward functions and training regimes. These results position SCOPED as a practical foundation for fast and reliable OOD detection in real-world domains, including perceptual artifacts in vision, outlier detection in autoregressive models, exploration in reinforcement learning, and dataset curation for unsupervised training.",
-      "url": "https://www.semanticscholar.org/paper/857db7cdf087f36ec54b7ed1487666f3f14de80d",
-      "embedding": null,
-      "relevance_score": 0.5882352941176471
-    },
-    {
-      "cand_id": "bce4196361580230ccf21fe6eb0ea77d1ffce4d0",
-      "title": "Unsupervised Skill Discovery Through Skill Regions Differentiation",
-      "year": 2025,
-      "venue": "IEEE Transactions on Neural Networks and Learning Systems",
-      "abstract": "Unsupervised reinforcement learning (RL) aims to discover diverse behaviors that can accelerate the learning of downstream tasks. Previous methods typically focus on entropy-based exploration or empowerment-driven skill learning. However, entropy-based exploration struggles in large-scale state spaces (e.g., images), and empowerment-based methods with mutual information (MI) estimations have limitations in state exploration. To address these challenges, we propose a novel skill discovery objective that maximizes the deviation of the state density of one skill from the explored regions of other skills, encouraging inter-skill state diversity similar to the initial MI objective. For state-density estimation, we construct a novel conditional autoencoder with soft modularization for different skill policies in high-dimensional space. Meanwhile, to incentivize intra-skill exploration, we formulate an intrinsic reward based on the learned autoencoder that resembles count-based exploration in a compact latent space. Through extensive experiments in challenging state and image-based tasks, we find our method learns meaningful skills and achieves superior performance in various downstream tasks.",
-      "url": "https://www.semanticscholar.org/paper/bce4196361580230ccf21fe6eb0ea77d1ffce4d0",
-      "embedding": null,
-      "relevance_score": 0.7058823529411765
-    },
-    {
-      "cand_id": "60da2965da20122fb30921c2547806200427d1ea",
-      "title": "Unsupervised Skill Discovery via Recurrent Skill Training",
-      "year": 2022,
-      "venue": "Neural Information Processing Systems",
-      "abstract": "Being able to discover diverse useful skills without external reward functions is beneﬁcial in reinforcement learning research. Previous unsupervised skill discovery approaches mainly train different skills in parallel. Although impressive results have been provided, we found that parallel training procedure can sometimes block exploration when the state visited by different skills overlap, which leads to poor state coverage and restricts the diversity of learned skills. In this paper, we take a deeper look into this phenomenon and propose a novel framework to address this issue, which we call Recurrent Skill Training (ReST). Instead of training all the skills in parallel, ReST trains different skills one after another recurrently, along with a state coverage based intrinsic reward. We conduct experiments on a number of challenging 2D navigation environments and robotic locomotion environments. Evaluation results show that our proposed approach outperforms previous parallel training approaches in terms of state coverage and skill diversity. Videos of the discovered skills are available at https://sites.google.com/ view/neurips22-rest .",
-      "url": "https://www.semanticscholar.org/paper/60da2965da20122fb30921c2547806200427d1ea",
-      "embedding": null,
-      "relevance_score": 0.47058823529411764
-    },
-    {
-      "cand_id": "0933669ea312ad4e9fba16443ef7d925a6e400d6",
-      "title": "Group-Invariant Unsupervised Skill Discovery: Symmetry-aware Skill Representations for Generalizable Behavior",
+      "cand_id": "1eb0a4185cca0bc76339640acc4a718ad13361b5",
+      "title": "A Continuous-Time Reinforcement Learning Framework for Fine-Tuning Discrete Diffusion Models",
       "year": 2026,
       "venue": "arXiv.org",
-      "abstract": "Unsupervised skill discovery aims to acquire behavior primitives that improve exploration and accelerate downstream task learning. However, existing approaches often ignore the geometric symmetries of physical environments, leading to redundant behaviors and sample inefficiency. To address this, we introduce Group-Invariant Skill Discovery (GISD), a framework that explicitly embeds group structure into the skill discovery objective. Our approach is grounded in a theoretical guarantee: we prove that in group-symmetric environments, the standard Wasserstein dependency measure admits a globally optimal solution comprised of an equivariant policy and a group-invariant scoring function. Motivated by this, we formulate the Group-Invariant Wasserstein dependency measure, which restricts the optimization to this symmetry-aware subspace without loss of optimality. Practically, we parameterize the scoring function using a group Fourier representation and define the intrinsic reward via the alignment of equivariant latent features, ensuring that the discovered skills generalize systematically under group transformations. Experiments on state-based and pixel-based locomotion benchmarks demonstrate that GISD achieves broader state-space coverage and improved efficiency in downstream task learning compared to a strong baseline.",
-      "url": "https://www.semanticscholar.org/paper/0933669ea312ad4e9fba16443ef7d925a6e400d6",
-      "embedding": null,
-      "relevance_score": 0.4117647058823529
+      "abstract": "We formulate reinforcement learning (RL) in continuous time with discrete state spaces and possibly arbitrary action spaces via a stochastic control approach, where the state dynamics are modeled as a controlled continuous-time Markov chain (CTMC). We consider policy optimization problems and derive corresponding policy gradient methods, leading to continuous-time variants of proximal policy optimization (PPO) and group relative policy optimization (GRPO). As a primary application, we develop a continuous-time RL framework for fine-tuning score-based discrete diffusion models, which enables reward-driven optimization without requiring differentiability on the reward signals. In contrast to the existing GRPO-based approaches that only rely on terminal rewards, our formulation allows intermediate reward or advantage signals to be incorporated throughout the denoising trajectory. Importantly, when specialized to masked diffusion models (MDMs), our framework encompasses a rich class of policy parameterizations over the vocabulary simplex with analytically tractable probability ratios, providing a unified perspective on exploration and policy optimization in MDMs. For diffusion large language models (dLLMs), we further propose trajectory subsampling techniques to efficiently estimate computationally prohibitive trajectory likelihoods, reducing the computational cost of computing per-position probability ratios. We showcase the effectiveness of our methods on both low-dimensional entropy-regularized optimization problems and RL post-training of dLLMs on reasoning and coding tasks.",
+      "url": "https://www.semanticscholar.org/paper/1eb0a4185cca0bc76339640acc4a718ad13361b5",
+      "open_access_pdf_url": "",
+      "embedding": null
     },
     {
-      "cand_id": "12b58f56b763da96d044439e742a2d2878ea2ff5",
-      "title": "Disentangling Disentangled Representations: Towards Improved Latent Units via Diffusion Models",
+      "cand_id": "d943befc47df3af6ac1b0bfbbbb967e42fe01bce",
+      "title": "DiffPPO: Reinforcement Learning Fine-Tuning of Diffusion Models for Text-to-Image Generation",
       "year": 2024,
-      "venue": "IEEE Workshop/Winter Conference on Applications of Computer Vision",
-      "abstract": "Disentangled representation learning (DRL) aims to break down observed data into core intrinsic factors for a profound understanding of the data. In real-world scenarios, manually defining and labeling these factors are non-trivial, making unsupervised methods attractive. Recently, there have been limited explorations of utilizing diffusion models (DMs), which are already mainstream in generative modeling, for unsupervised DRL. They implement their own inductive bias to ensure that each latent unit input to the DM expresses only one distinct factor. In this context, we design Dynamic Gaussian Anchoring to enforce attribute-separated latent units for more interpretable DRL. This unconventional inductive bias explicitly delineates the decision boundaries between attributes while also promoting the independence among latent units. Additionally, we also propose Skip Dropout technique, which easily modifies the denoising U-Net to be more DRL-friendly, addressing its uncooperative nature with the disentangling feature extractor. Our methods, which carefully consider the latent unit semantics and the distinct DM structure, enhance the practicality of DM-based disentangled representations, demonstrating state-of-the-art disentanglement performance on both synthetic and real data, as well as advantages in downstream tasks.",
-      "url": "https://www.semanticscholar.org/paper/12b58f56b763da96d044439e742a2d2878ea2ff5",
-      "embedding": null,
-      "relevance_score": 0.35294117647058826
+      "venue": "International Conference on Computing, Networking and Communications",
+      "abstract": "In recent years, significant progress has been made in the field of text-to-image generation, particularly with the application of diffusion models. However, existing diffusion models still face challenges in accurately understanding complex textual inputs, precisely controlling object attributes and quantities in the generated images, and maintaining consistency within the scene. To address the limitations of existing diffusion models in generating high-quality images that align with textual prompts, we propose a method called DiffPPO. This approach fine-tunes the diffusion model using the Proximal Policy Optimization (PPO) algorithm and models the denoising process as a Markov Decision Process (MDP). We introduce an Actor-Critic architecture with a value network to reduce the variance of the policy gradient. Additionally, we employ dynamically adjusted KL divergence regularization and entropy regularization to balance the exploration of the image generation policy with the consistency of the pretrained model. Experimental results show that DiffPPO outperforms traditional supervised fine-tuning and reinforcement learning methods in generating images with complex attributes such as shape, emotion, quantity, and artistic style, demonstrating its effectiveness.",
+      "url": "https://www.semanticscholar.org/paper/d943befc47df3af6ac1b0bfbbbb967e42fe01bce",
+      "open_access_pdf_url": "",
+      "embedding": null
     },
     {
-      "cand_id": "ba3719cb73046896dc3af3f709436e417b100571",
-      "title": "Balancing Both Diversity and Exploration in Unsupervised Discovery of Complex Behaviors",
+      "cand_id": "9c40e5a3c617ace5a6fc0f2a46bd9d146c1b8dd6",
+      "title": "TMRL: Diffusion Timestep-Modulated Pretraining Enables Exploration for Efficient Policy Finetuning",
+      "year": 2026,
+      "venue": "Robotics",
+      "abstract": "Fine-tuning pre-trained robot policies with reinforcement learning (RL) often inherits the bottlenecks introduced by pre-training with behavioral cloning (BC), which produces narrow action distributions that lack the coverage necessary for downstream exploration. We present a unified framework that enables the exploration necessary to enable efficient robot policy finetuning by bridging BC pre-training and RL fine-tuning. Our pre-training method, Context-Smoothed Pre-training (CSP), injects forward-diffusion noise into policy inputs, creating a continuum between precise imitation and broad action coverage. We then fine-tune pre-trained policies via Timestep-Modulated Reinforcement Learning (TMRL), which trains the agent to dynamically adjust this conditioning during fine-tuning by modulating the diffusion timestep, granting explicit control over exploration. Integrating seamlessly with arbitrary policy inputs, e.g., states, 3D point clouds, or image-based VLA policies, we show that TMRL improves RL fine-tuning sample efficiency. Notably, TMRL enables successful real-world fine-tuning on complex manipulation tasks in under one hour. Videos and code available at https://weirdlabuw.github.io/tmrl/.",
+      "url": "https://www.semanticscholar.org/paper/9c40e5a3c617ace5a6fc0f2a46bd9d146c1b8dd6",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "8afe69a050d999c642170295c478ebdfa686eff1",
+      "title": "Robotic Locomotion Skill Learning Using Unsupervised Reinforcement Learning With Controllable Latent Space Partition",
+      "year": 2025,
+      "venue": "IEEE Transactions on Industrial Informatics",
+      "abstract": "Effective skill learning in an unsupervised manner is one of the capabilities an intelligent agent or robot should have. The discovered task-agnostic skills can be fine-tuned to downstream long-horizon tasks to improve execution efficiency. Unfortunately, the self-learning of locomotion skills, which occurs naturally in infancy, has been slow to develop in robotics. The instability exhibited by existing skill-learning methods makes it difficult to directly apply to complex control tasks, such as humanoid robots. To acquire reliable robotic locomotion skills, this article proposes a controllable latent space partition framework to assist reinforcement learning in accomplishing practicability-oriented unsupervised skill discovery (PoSD). Specifically, we use the distance similarity measure of the trajectory feature space to introduce the indicative information of the expert demonstrations into the partitioning and mapping process of the latent space. In addition, the intrinsic subrewards based on contrastive learning and particle entropy are designed to promote skill diversity and encourage exploration. Finally, reinforcement learning completes the generation of skill-conditioned policy driven by composite intrinsic rewards. The performance investigation of our method is conducted on five robots with more than 15 skills. The results indicate that PoSD achieves noticeable improvements in adaptation efficiency and practicability compared with other SOTA unsupervised skill discovery methods.",
+      "url": "https://www.semanticscholar.org/paper/8afe69a050d999c642170295c478ebdfa686eff1",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "74ac7a357a5bddc38e783a4d4f248c376564d935",
+      "title": "Keyframe-Guided Structured Rewards for Reinforcement Learning in Long-Horizon Laboratory Robotics",
+      "year": 2026,
+      "venue": "IEEE/RJS International Conference on Intelligent RObots and Systems",
+      "abstract": "Long-horizon precision manipulation in laboratory automation, such as pipette tip attachment and liquid transfer, requires policies that respect strict procedural logic while operating in continuous, high-dimensional state spaces. However, existing approaches struggle with reward sparsity, multi-stage structural constraints, and noisy or imperfect demonstrations, leading to inefficient exploration and unstable convergence. We propose a Keyframe-Guided Reward Generation Framework that automatically extracts kinematics-aware keyframes from demonstrations, generates stage-wise targets via a diffusion-based predictor in latent space, and constructs a geometric progress-based reward to guide online reinforcement learning. The framework integrates multi-view visual encoding, latent similarity-based progress tracking, and human-in-the-loop reinforcement fine-tuning on a Vision-Language-Action backbone to align policy optimization with the intrinsic stepwise logic of biological protocols. Across four real-world laboratory tasks, including high-precision pipette attachment and dynamic liquid transfer, our method achieves an average success rate of 82% after 40–60 minutes of online fine-tuning. Compared with HG-DAgger (42%) and Hil-ConRFT (47%), our approach demonstrates the effectiveness of structured keyframe-guided rewards in overcoming exploration bottlenecks and providing a scalable solution for high-precision, long-horizon robotic laboratory automation.",
+      "url": "https://www.semanticscholar.org/paper/74ac7a357a5bddc38e783a4d4f248c376564d935",
+      "open_access_pdf_url": "https://arxiv.org/pdf/2603.00719",
+      "embedding": null
+    },
+    {
+      "cand_id": "8cb359a03b499319c05eb7d36726341579dbe56f",
+      "title": "EUCLID: Towards Efficient Unsupervised Reinforcement Learning with Multi-choice Dynamics Model",
+      "year": 2022,
+      "venue": "International Conference on Learning Representations",
+      "abstract": "Unsupervised reinforcement learning (URL) poses a promising paradigm to learn useful behaviors in a task-agnostic environment without the guidance of extrinsic rewards to facilitate the fast adaptation of various downstream tasks. Previous works focused on the pre-training in a model-free manner while lacking the study of transition dynamics modeling that leaves a large space for the improvement of sample efficiency in downstream tasks. To this end, we propose an Efficient Unsupervised Reinforcement Learning Framework with Multi-choice Dynamics model (EUCLID), which introduces a novel model-fused paradigm to jointly pre-train the dynamics model and unsupervised exploration policy in the pre-training phase, thus better leveraging the environmental samples and improving the downstream task sampling efficiency. However, constructing a generalizable model which captures the local dynamics under different behaviors remains a challenging problem. We introduce the multi-choice dynamics model that covers different local dynamics under different behaviors concurrently, which uses different heads to learn the state transition under different behaviors during unsupervised pre-training and selects the most appropriate head for prediction in the downstream task. Experimental results in the manipulation and locomotion domains demonstrate that EUCLID achieves state-of-the-art performance with high sample efficiency, basically solving the state-based URLB benchmark and reaching a mean normalized score of 104.0$\\pm$1.2$\\%$ in downstream tasks with 100k fine-tuning steps, which is equivalent to DDPG's performance at 2M interactive steps with 20x more data.",
+      "url": "https://www.semanticscholar.org/paper/8cb359a03b499319c05eb7d36726341579dbe56f",
+      "open_access_pdf_url": "http://arxiv.org/pdf/2210.00498",
+      "embedding": null
+    },
+    {
+      "cand_id": "1898b422c5b24e0476fc06cb8193b9659e4c0b46",
+      "title": "Reward Fine-Tuning Two-Step Diffusion Models via Learning Differentiable Latent-Space Surrogate Reward",
+      "year": 2024,
+      "venue": "Computer Vision and Pattern Recognition",
+      "abstract": "Recent research has shown that fine-tuning diffusion models (DMs) with arbitrary rewards, including non-differentiable ones, is feasible with reinforcement learning (RL) techniques, enabling flexible model alignment. However, applying existing RL methods to step-distilled DMs is challenging for ultra-fast (≤ 2-step) image generation. Our analysis suggests several limitations of policy-based RL methods such as PPO or DPO toward this goal. Based on the insights, we propose fine-tuning DMs with learned differentiable surrogate rewards. Our method, named LaSRO, learns surrogate reward models in the latent space of SDXL to convert arbitrary rewards into differentiable ones for effective reward gradient guidance. LaSRO leverages pre-trained latent DMs for reward modeling and tailors reward optimization for ≤ 2-step image generation with efficient off-policy exploration. LaSRO is effective and stable for improving ultra-fast image generation with different reward objectives, outperforming popular RL methods including DDPO [2] and Diffusion-DPO [71]. We further show LaSRO’s connection to value-based RL, providing theoretical insights. See our webpage here.",
+      "url": "https://www.semanticscholar.org/paper/1898b422c5b24e0476fc06cb8193b9659e4c0b46",
+      "open_access_pdf_url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Jia_Reward_Fine-Tuning_Two-Step_Diffusion_Models_via_Learning_Differentiable_Latent-Space_Surrogate_CVPR_2025_paper.pdf",
+      "embedding": null
+    },
+    {
+      "cand_id": "d85ff3bfb4a74eee9a0c96a84795dd7f1f6a27e4",
+      "title": "Inpainting-Guided Policy Optimization for Diffusion Large Language Models",
+      "year": 2025,
+      "venue": "International Conference on Learning Representations",
+      "abstract": "Masked diffusion large language models (dLLMs) are emerging as promising alternatives to autoregressive LLMs, offering competitive performance while supporting unique generation capabilities such as inpainting. We explore how inpainting can inform RL algorithm design for dLLMs. Aligning LLMs with reinforcement learning faces an exploration challenge: sparse reward signals and sample waste when models fail to discover correct solutions. While this inefficiency affects LLMs broadly, dLLMs offer a distinctive opportunity--their inpainting ability can guide exploration. We introduce IGPO (Inpainting Guided Policy Optimization), an RL framework that strategically inserts partial ground-truth reasoning traces during online sampling. Unlike providing full solutions, inpainting steers exploration toward promising trajectory spaces while preserving self-generated reasoning, bridging supervised fine-tuning and reinforcement learning. We apply IGPO to group-based optimization methods such as GRPO, where exploration failures cause zero advantages and gradients. IGPO restores meaningful gradients while improving sample efficiency. We also propose supervised fine-tuning on synthetically rewritten concise traces that better align with dLLM generation patterns. With additional techniques including entropy-based filtering, our training recipe yields substantial gains across three mathematical benchmarks--GSM8K, Math500, and AMC--achieving new state-of-the-art results for full-attention masked dLLMs.",
+      "url": "https://www.semanticscholar.org/paper/d85ff3bfb4a74eee9a0c96a84795dd7f1f6a27e4",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "5a6ce84e85f3044c64d683472814f5ffdcb986f2",
+      "title": "Reinforcement Fine-Tuning of Flow-Matching Policies for Vision-Language-Action Models",
+      "year": 2025,
+      "venue": "IEEE International Conference on Robotics and Automation",
+      "abstract": "Vision-Language-Action (VLA) models such as OpenVLA, Octo, and π0 have shown strong generalization by leveraging large-scale demonstrations, yet their performance is still fundamentally constrained by the quality and coverage of supervised data. Reinforcement learning (RL) provides a promising path for improving and fine-tuning VLAs through online interaction. However, conventional policy gradient methods are computationally infeasible in the context of flow-matching based models due to the intractability of the importance sampling process, which requires explicit computation of policy ratios. To overcome this limitation, we propose Flow Policy Optimization (FPO) algorithm, which reformulates importance sampling by leveraging per-sample changes in the conditional flow-matching objective. Furthermore, FPO achieves stable and scalable online reinforcement fine-tuning of the π0 model by integrating structure-aware credit assignment to enhance gradient efficiency, clipped surrogate objectives to stabilize optimization, multi-step latent exploration to encourage diverse policy updates, and a Q-ensemble mechanism to provide robust value estimation. We evaluate FPO on the LIBERO benchmark and the ALOHA simulation task against supervised, preference-aligned, diffusion-based, autoregressive online RL, and π0-FAST baselines, observing consistent improvements over the imitation prior and strong alternatives with stable learning under sparse rewards. In addition, ablation studies and analyses of the latent space dynamics further highlight the contributions of individual components within FPO, validating the effectiveness of the proposed computational modules and the stable convergence of the conditional flow-matching objective during online RL.",
+      "url": "https://www.semanticscholar.org/paper/5a6ce84e85f3044c64d683472814f5ffdcb986f2",
+      "open_access_pdf_url": "https://arxiv.org/pdf/2510.09976",
+      "embedding": null
+    },
+    {
+      "cand_id": "3877158d5c7774ac37f29d18bd603656bba41849",
+      "title": "APD: Learning Diverse Behaviors for Reinforcement Learning Through Unsupervised Active Pre-Training",
+      "year": 2022,
+      "venue": "IEEE Robotics and Automation Letters",
+      "abstract": "Unsupervised pre-training in reinforcement learning enables the agent to gain prior environmental knowledge, which is then fine-tuned in the supervised stage to quickly adapt to various downstream tasks. In the absence of task-related rewards, pre-training aims to acquire policies (i.e., behaviors) that generate different trajectories to explore and master the environment. Previous research categorizes states into their associated behaviors by learning a supervised discriminator. However, an underlying problem persists: such discriminator is trained in lack of relevant data, leading to an underestimation of reward for new states and inadequate exploration. To this end, we introduce an unsupervised active pre-training algorithm for diverse behavior induction (APD). We explicitly characterize the behavior variables with a state-dependent sampling method, and the agent can decompose the entire state space into parts for fine-grained and diverse behavior learning. Specifically, a particle-based entropy estimator is applied to optimize a combination of behavioral entropy and mutual information objective. Moreover, we develop behavior-based representation learning to compress states into the latent space. Experiments show that our method can improve exploration efficiency and outperforms most state-of-the-art unsupervised algorithms on a number of continuous control tasks in the DeepMind Control Suite.",
+      "url": "https://www.semanticscholar.org/paper/3877158d5c7774ac37f29d18bd603656bba41849",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "3a926643acc3da094889c55748c585452f9a272f",
+      "title": "Entropy-Adaptive Diffusion Policy Optimization with Dynamic Step Alignment",
+      "year": 2025,
+      "venue": "IEEE International Conference on Computer Vision",
+      "abstract": "",
+      "url": "https://www.semanticscholar.org/paper/3a926643acc3da094889c55748c585452f9a272f",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "3de0eb62a426687a06a0d08156b0e8419fe23ef2",
+      "title": "PAST: Prompt-Adaptive Sampling Termination for Efficient Diffusion Model",
+      "year": 2026,
+      "venue": "Proceedings of the 34th ACM International Conference on Multimedia",
+      "abstract": "While diffusion models have made significant progress in text-to-image tasks, they still exhibit limitations when directly optimizing downstream objectives. Although Reinforcement Learning (RL) enables targeted optimization, existing methods are generally constrained by low-efficiency fine-tuning and sparse rewards. To address these challenges, we propose PAST, which provides differentiated rewards while adaptively regulating training episode length by jointly perceiving denoising progress and prompt difficulty. Specifically, we design an intrinsic reward paradigm to compensate for sparse extrinsic rewards and guide the model to explore paths that diverge more efficiently from noise patterns. We further provide theoretical justification for intrinsic rewards. Then, PAST dynamically monitors denoising completion and semantic alignment between image structures and prompt semantics. When both metrics satisfy generation requirements, the system adaptively terminates training. This enables appropriate allocation of episode lengths based on prompt difficulty and the current generation process. Finally, based on the predicted residual noise level, we establish a dual adaptive coordination mechanism. Specifically, it not only balances the extrinsic and intrinsic rewards but also balances the exploration and convergence. Experimental results demonstrate that PAST enhances computational efficiency of existing RL fine-tuning methods by up to 66.7%, while improving preference optimization quality by up to 29.5% through its dual adaptive regulation mechanism.",
+      "url": "https://www.semanticscholar.org/paper/3de0eb62a426687a06a0d08156b0e8419fe23ef2",
+      "open_access_pdf_url": "https://doi.org/10.1145/3767308.3834946",
+      "embedding": null
+    },
+    {
+      "cand_id": "9608944a26c65f1e72ef33722e2c684d8d7b19f2",
+      "title": "Human Visual Attention Modeling and Content Understanding for 360◦ Environment",
       "year": null,
       "venue": "",
-      "abstract": "",
-      "url": "https://www.semanticscholar.org/paper/ba3719cb73046896dc3af3f709436e417b100571",
-      "embedding": null,
-      "relevance_score": 0.29411764705882354
+      "abstract": "360° images and videos are increasingly used in virtual reality (VR). Because viewers perceive only a limited viewport at any moment, spatiotemporal viewing behavior critically shapes experienced content and perceived quality. Despite rapid progress in human visual attention modeling, four limitations hinder practical deployment: (1) Lack of accurate modeling of human eye-movement trajectories (scanpaths) in 360° images. (2) Absence of datasets and frameworks capable of individualized scanpath prediction in 360° environments. (3) Limited exploration into the downstream applications of 360° scanpaths. (4) Insufficient research on real-time saliency prediction for 360° videos. To address these limitations, this thesis proposes multiple novel frameworks designed to tackle specific modeling challenges. It establishes a new identity-linked dataset to facilitate future research and explores two downstream applications driven by human eye movements. Extensive experiments, including both qualitative and quantitative results, validate the superior performance of the proposed frameworks, the utility of the datasets, and the efficacy of the applications. First, for 360° image scanpath modeling, this thesis proposes ScanTD, a time-series-diffusion framework that conditionally generates multiple plausible 360° scanpaths. ScanTD utilizes a Vision Transformer (ViT)- based method for image feature extraction, enabling better learning of scene semantic information. Notably, a transformer-based time-series (TTS) module with a novel attention mechanism is integrated into ScanTD to capture the temporal dependency of gaze points effectively. Second, for individualized 360° image scanpath modeling, this thesis introduces the first dataset dedicated to individualized scanpath prediction in 360° imagery, featuring explicit mappings between user identities and scanpaths. Through a comprehensive statistical analysis of this dataset, the thesis reveals the spatiotemporal regularities of human viewing patterns in panoramic scenes. Based on the proposed dataset, the thesis proposes IS360, an individualized 360° scanpath prediction framework that captures stable visual habits and produces personalized predictions. Third, for target-scanpath-guided 360° image enhancement, this thesis develops PSEM, a progressive scanpath-guided enhancement framework. In the first stage, PSEM conducts the source scanpath clustering. Then in the second stage, PSEM embeds the difference between target scanpath and source scanpath into the Segment Anything Model (SAM). Finally, in the third stage, PSEM fine-tunes a Stable Diffusion (SD) Model for 360° image enhancement. Fourth, for scanpath-based blind 360° image quality assessment (IQA), this thesis proposes RL-ScanIQA (reinforcement-learned scanpaths for image quality assessment). RL-ScanIQA jointly optimizes a proximal policy optimization (PPO)-trained scanpath policy and a quality assessor, where the policy receives quality-driven feedback to learn task-relevant viewing strategies. To improve training stability, RL-ScanIQA incorporates multilevel rewards. Moreover, RL-ScanIQA boosts cross dataset robustness using distortion-space augmentation together with rank-consistent losses. Last, extending to videos, this thesis proposes AROS (autoregressive online saliency) for 360° video saliency prediction. AROS maintains recurrent spherical-graph memory in a frame-by-frame pipeline. AROS disentangles saliency prediction into a static branch representing semantic features and a dynamic branch for motion-induced information. To mitigate error accumulation, AROS introduces dual cycle-consistency regularization.",
+      "url": "https://www.semanticscholar.org/paper/9608944a26c65f1e72ef33722e2c684d8d7b19f2",
+      "open_access_pdf_url": "",
+      "embedding": null
     },
     {
-      "cand_id": "bdde840366784131c4eccffea913620cda63cb57",
-      "title": "Advances in Artificial Life: 5th European Conference, ECAL'99, Lausanne, Switzerland, September 13-17, 1999 Proceedings",
-      "year": 1999,
-      "venue": "",
-      "abstract": "",
-      "url": "https://www.semanticscholar.org/paper/bdde840366784131c4eccffea913620cda63cb57",
-      "embedding": null,
-      "relevance_score": 0.058823529411764705
-    },
-    {
-      "cand_id": "916967189d9520cb5c0c2a0b52c5cfc0abb19a3f",
-      "title": "Impact Makes a Sound and Sound Makes an Impact: Sound Guides Representations and Explorations",
-      "year": 2022,
-      "venue": "IEEE/RJS International Conference on Intelligent RObots and Systems",
-      "abstract": "Sound is one of the most informative and abundant modalities in the real world while being robust to sense without contacts by small and cheap sensors that can be placed on mobile devices. Although deep learning is capable of extracting information from multiple sensory inputs, there has been little use of sound for the control and learning of robotic actions. For unsupervised reinforcement learning, an agent is expected to actively collect experiences and jointly learn representations and policies in a self-supervised way. We build realistic robotic manipulation scenarios with physics-based sound simulation and propose the Intrinsic Sound Curiosity Module (ISCM). The ISCM provides feedback to a reinforcement learner to learn robust representations and to reward a more efficient exploration behavior. We perform experiments with sound enabled during pre-training and disabled during adaptation, and show that representations learned by ISCM outperform the ones by vision-only baselines and pre-trained policies can accelerate the learning process when applied to downstream tasks.",
-      "url": "https://www.semanticscholar.org/paper/916967189d9520cb5c0c2a0b52c5cfc0abb19a3f",
-      "embedding": null,
-      "relevance_score": 0.17647058823529413
-    },
-    {
-      "cand_id": "cd6d59659fc4e64bbb8d111ace040288e5237bae",
-      "title": "A Vision for Reinforcement Learning and its Implications for Neural Compuation",
-      "year": 2010,
-      "venue": "",
-      "abstract": "",
-      "url": "https://www.semanticscholar.org/paper/cd6d59659fc4e64bbb8d111ace040288e5237bae",
-      "embedding": null,
-      "relevance_score": 0.23529411764705882
-    },
-    {
-      "cand_id": "92edf4d699a139b757e6cfb5407872af5472a758",
-      "title": "Explore and Control with Adversarial Surprise",
-      "year": 2021,
+      "cand_id": "93bca0544166ee7fa0d32e6b5bf914227425a9bd",
+      "title": "Fine-Tuning Next-Scale Visual Autoregressive Models with Group Relative Policy Optimization",
+      "year": 2025,
       "venue": "arXiv.org",
-      "abstract": "Unsupervised reinforcement learning (RL) studies how to leverage environment statistics to learn useful behaviors without the cost of reward engineering. However, a central challenge in unsupervised RL is to extract behaviors that meaningfully affect the world and cover the range of possible outcomes, without getting distracted by inherently unpredictable, uncontrollable, and stochastic elements in the environment. To this end, we propose an unsupervised RL method designed for high-dimensional, stochastic environments based on an adversarial game between two policies (which we call Explore and Control) controlling a single body and competing over the amount of observation entropy the agent experiences. The Explore agent seeks out states that maximally surprise the Control agent, which in turn aims to minimize surprise, and thereby manipulate the environment to return to familiar and predictable states. The competition between these two policies drives them to seek out increasingly surprising parts of the environment while learning to gain mastery over them. We show formally that the resulting algorithm maximizes coverage of the underlying state in block MDPs with stochastic observations, providing theoretical backing to our hypothesis that this procedure avoids uncontrollable and stochastic distractions. Our experiments further demonstrate that Adversarial Surprise leads to the emergence of complex and meaningful skills, and outperforms state-of-the-art unsupervised reinforcement learning methods in terms of both exploration and zero-shot transfer to downstream tasks.",
-      "url": "https://www.semanticscholar.org/paper/92edf4d699a139b757e6cfb5407872af5472a758",
-      "embedding": null,
-      "relevance_score": 0.11764705882352941
+      "abstract": "Fine-tuning pre-trained generative models with Reinforcement Learning (RL) has emerged as an effective approach for aligning outputs more closely with nuanced human preferences. In this paper, we investigate the application of Group Relative Policy Optimization (GRPO) to fine-tune next-scale visual autoregressive (VAR) models. Our empirical results demonstrate that this approach enables alignment to intricate reward signals derived from aesthetic predictors and CLIP embeddings, significantly enhancing image quality and enabling precise control over the generation style. Interestingly, by leveraging CLIP, our method can help VAR models generalize beyond their initial ImageNet distribution: through RL-driven exploration, these models can generate images aligned with prompts referencing image styles that were absent during pre-training. In summary, we show that RL-based fine-tuning is both efficient and effective for VAR models, benefiting particularly from their fast inference speeds, which are advantageous for online sampling, an aspect that poses significant challenges for diffusion-based alternatives.",
+      "url": "https://www.semanticscholar.org/paper/93bca0544166ee7fa0d32e6b5bf914227425a9bd",
+      "open_access_pdf_url": "",
+      "embedding": null
     },
     {
-      "cand_id": "ce37384218421d884f0aff8d3ca0242fbbda25fd",
-      "title": "ComSD: Balancing Behavioral Quality and Diversity in Unsupervised Skill Discovery",
-      "year": 2023,
-      "venue": "",
-      "abstract": "This work has been submitted to the IEEE for possible publication. Copyright may be transferred without notice, after which this version may no longer be accessible. Unsupervised skill discovery seeks to acquire different useful skills without extrinsic reward via unsupervised Reinforcement Learning (RL), with the discovered skills efficiently adapting to multiple downstream tasks in various ways. However, recent advanced skill discovery methods struggle to well balance state exploration and skill diversity, particularly when the potential skills are rich and hard to discern. In this paper, we propose \\textbf{Co}ntrastive dyna\\textbf{m}ic \\textbf{S}kill \\textbf{D}iscovery \\textbf{(ComSD)}\\footnote{Code and videos: https://github.com/liuxin0824/ComSD} which generates diverse and exploratory unsupervised skills through a novel intrinsic incentive, named contrastive dynamic reward. It contains a particle-based exploration reward to make agents access far-reaching states for exploratory skill acquisition, and a novel contrastive diversity reward to promote the discriminability between different skills. Moreover, a novel dynamic weighting mechanism between the above two rewards is proposed to balance state exploration and skill diversity, which further enhances the quality of the discovered skills. Extensive experiments and analysis demonstrate that ComSD can generate diverse behaviors at different exploratory levels for multi-joint robots, enabling state-of-the-art adaptation performance on challenging downstream tasks. It can also discover distinguishable and far-reaching exploration skills in the challenging tree-like 2D maze.",
-      "url": "https://www.semanticscholar.org/paper/ce37384218421d884f0aff8d3ca0242fbbda25fd",
-      "embedding": null,
-      "relevance_score": 0.5294117647058824
+      "cand_id": "0d3053501efd1b033c647ea41e9563290681a83d",
+      "title": "CAST: Causal Advantage-Structured Training with Spatially Grounded Compositional Rewards for Diffusion Models",
+      "year": 2026,
+      "venue": "arXiv.org",
+      "abstract": "Online reinforcement learning has been extended to flow matching for diffusion model (DM) image generation. However, this paradigm faces three limitations: (1) Window selection. Existing methods manually set the stochastic differential equation (SDE) sampling window, i.e., the denoising steps where exploration noise is injected. We instead determine it from each model's denoising trajectory. (2) Reward saturation. Current methods rely on scoring models trained on human annotations; we find that such scores are extremely high and nearly indistinguishable on the latest SOTA open-source DMs, making advantage estimation largely ineffective. (3) Sample inefficiency. A single scalar reward collapses different failure modes into almost identical scores, leaving minimal gradient guidance for targeted improvement. To address these issues, we propose CAST (Causal Advantage-Structured Training), an RL fine-tuning method for pretrained DMs, which (1) identifies the denoising step at which each model fixes the objects and their spatial arrangement in the image and uses that timing to set the SDE window, (2) decomposes each prompt via Causal Scene Graphs (CSG) into verifiable-atoms, i.e., minimal semantic units such as an object, count, attribute, or spatial relation that can each be checked independently, and rewards each atom separately, and (3) projects the signed atom-level advantages into pixel space through teacher-forced attention and uses them to spatially weight the SDE policy objective. We fine-tune two of the strongest open-source DMs, FLUX.2-dev and Qwen-Image-2512, with CAST, and evaluate them on GenEval 2, a compositional benchmark, and on Qwen-Image-Bench for overall quality. Within almost the same training budget, CAST's improvement over the base model on the most challenging GenEval 2 prompts is up to 3.07x that of Flow-GRPO, while overall generation quality also improves.",
+      "url": "https://www.semanticscholar.org/paper/0d3053501efd1b033c647ea41e9563290681a83d",
+      "open_access_pdf_url": "",
+      "embedding": null
+    },
+    {
+      "cand_id": "e596c98260ec4096eaeb491eb75f91a8339fcf48",
+      "title": "Diffusion Policy Policy Optimization",
+      "year": 2024,
+      "venue": "International Conference on Learning Representations",
+      "abstract": "We introduce Diffusion Policy Policy Optimization, DPPO, an algorithmic framework including best practices for fine-tuning diffusion-based policies (e.g. Diffusion Policy) in continuous control and robot learning tasks using the policy gradient (PG) method from reinforcement learning (RL). PG methods are ubiquitous in training RL policies with other policy parameterizations; nevertheless, they had been conjectured to be less efficient for diffusion-based policies. Surprisingly, we show that DPPO achieves the strongest overall performance and efficiency for fine-tuning in common benchmarks compared to other RL methods for diffusion-based policies and also compared to PG fine-tuning of other policy parameterizations. Through experimental investigation, we find that DPPO takes advantage of unique synergies between RL fine-tuning and the diffusion parameterization, leading to structured and on-manifold exploration, stable training, and strong policy robustness. We further demonstrate the strengths of DPPO in a range of realistic settings, including simulated robotic tasks with pixel observations, and via zero-shot deployment of simulation-trained policies on robot hardware in a long-horizon, multi-stage manipulation task. Website with code: diffusion-ppo.github.io",
+      "url": "https://www.semanticscholar.org/paper/e596c98260ec4096eaeb491eb75f91a8339fcf48",
+      "open_access_pdf_url": "",
+      "embedding": null
     }
   ],
   "stats": {
-    "total_candidates": 17,
-    "after_dedup": 16,
-    "after_nontechnical_filter": 16,
-    "after_year_filter": 16,
-    "final": 16
+    "total_candidates": 23,
+    "after_dedup": 18,
+    "after_nontechnical_filter": 18,
+    "after_year_filter": 18,
+    "final": 18
   }
 }

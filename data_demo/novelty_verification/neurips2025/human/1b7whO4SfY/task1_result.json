@@ -1,58 +1,56 @@
 {
   "paper": {
-    "core_task": "Analyzing gating mechanisms in softmax attention for language model training",
+    "core_task": "Systematic empirical study of gating mechanisms in softmax attention for LLMs",
     "contributions": [
       {
-        "name": "Systematic investigation of gating positions in self-attention",
-        "author_claim_text": "In this work, we investigate gating mechanisms in the standard softmax attention... we introduce gating at distinct positions",
-        "description": "A comprehensive empirical study of gating placement at five distinct positions within the multi-head attention layer, analyzing their impact on performance.",
-        "source_hint": "Introduction"
+        "name": "A systematic study of gating positions in softmax attention",
+        "author_claim_text": "we introduce gating at distinct positions (Fig. 1): after the query (G 4 ), key (G 3 ), and value projections (G 2 ); following the Scaled Dot Product Attention (SDPA) outputs (G 1 ); and after the final dense",
+        "description": "Investigates gating at multiple positions in the attention layer, including after query, key, and value projections, after scaled dot-product attention outputs, and after the final dense output, while varying granularity, head sharing, and multiplicative or additive forms.",
+        "source_hint": "Introduction §1"
       },
       {
-        "name": "Analysis of gating's effect on non-linearity and sparsity",
-        "author_claim_text": "We identify two factors contributing to the efficacy of gating: (i) Non-Linearity... (ii) Sparsity.",
-        "description": "An analysis revealing that gating effectiveness stems from introducing non-linearity between low-rank linear layers and creating input-dependent sparsity in SDPA outputs.",
-        "source_hint": "Introduction"
+        "name": "Head-specific SDPA output gating for performance and stability",
+        "author_claim_text": "the SDPA output gating also improves training stability, nearly eliminating loss spikes, enabling larger learning rates and enhancing model scalability.",
+        "description": "Identifies head-specific gating after the SDPA output as the most effective variant, improving perplexity and benchmark scores while reducing loss spikes and enabling larger learning rates and better scaling.",
+        "source_hint": "Introduction §1"
       },
       {
-        "name": "Elimination of attention sink phenomenon via gating",
-        "author_claim_text": "Sparse gating eliminates the massive activation and attention sink... these models demonstrate superior performance in length generalization.",
-        "description": "Demonstration that sparse, query-dependent gating at the SDPA output eliminates attention sinks and massive activations, improving training stability and long-context generalization.",
-        "source_hint": "Introduction"
+        "name": "Analysis of non-linearity, sparsity, and attention-sink elimination",
+        "author_claim_text": "This simple mechanism enhances non-linearity, introduces input-dependent sparsity, and eliminates 'attention sink'.",
+        "description": "Attributes gating gains to added non-linearity between value and output projections and to sparse, query-dependent, head-specific gating scores; shows this sparsity reduces massive activations and attention sinks and aids long-context extension.",
+        "source_hint": "Conclusion"
       }
     ],
     "key_terms": [
-      "gating mechanism",
+      "gating mechanisms",
       "softmax attention",
-      "attention sink",
-      "massive activation",
-      "non-linearity",
-      "sparsity",
-      "SDPA output gating",
+      "scaled dot-product attention",
       "head-specific gating",
-      "long-context generalization",
+      "elementwise gating",
+      "attention sink",
+      "massive activations",
+      "input-dependent sparsity",
       "training stability",
-      "MoE models",
+      "long-context extension",
+      "mixture-of-experts",
       "dense models"
     ],
     "must_have_entities": [
       "MoE-15A2B",
-      "1.7B dense model",
-      "RULER benchmark",
+      "1.7B dense models",
       "GSM8k",
-      "Hellaswag",
       "HumanEval",
-      "C-eval",
-      "YaRN"
+      "Hellaswag",
+      "C-eval"
     ]
   },
   "review": {
     "novelty_claims": [
       {
         "claim_id": "C1",
-        "text": "The specific study has the potential to separate itself from previous works in the area.",
-        "stance": "somewhat_novel",
-        "confidence_lang": "medium",
+        "text": "Proposed analysis is novel and makes a lot of sense.",
+        "stance": "novel",
+        "confidence_lang": "high",
         "mentions_prior_work": false,
         "prior_work_strings": [],
         "evidence_expected": "method_similarity"
@@ -63,31 +61,42 @@
         "stance": "not_novel",
         "confidence_lang": "high",
         "mentions_prior_work": true,
-        "prior_work_strings": [],
+        "prior_work_strings": [
+          "linear attention [1]",
+          "standard attention [2,3]",
+          "Stuffed Mamba: Oversized States Lead to the Inability to Forget.",
+          "Forgetting transformer: Softmax attention with a forget gate.",
+          "Not all attention is needed: Gated attention network for sequence data."
+        ],
         "evidence_expected": "method_similarity"
       },
       {
         "claim_id": "C3",
-        "text": "Proposed analysis is novel and makes a lot of sense.",
-        "stance": "novel",
-        "confidence_lang": "high",
-        "mentions_prior_work": false,
+        "text": "In terms of originality, the specific study has the potential to separate itself from previous works in the area.",
+        "stance": "somewhat_novel",
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
         "prior_work_strings": [],
         "evidence_expected": "method_similarity"
       }
     ],
     "all_citations_raw": [
+      "[R1]",
       "arXiv:2411.13676",
+      "[1]",
       "arXiv:2410.07145",
+      "[2]",
       "arXiv:2503.02130",
+      "[3]",
+      "linear attention [1]",
+      "standard attention [2,3]",
+      "Citations 34 and 36",
+      "Quiet Attention",
+      "Meta tokens",
       "2411.13676",
       "2410.07145",
       "2503.02130",
-      "[R1]",
-      "[1]",
       "[2,3]",
-      "[2]",
-      "[3]",
       "[33, 34, 35]",
       "[34, 36, 37]"
     ]

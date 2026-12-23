@@ -1,90 +1,67 @@
 {
   "paper": {
-    "core_task": "training LLMs for effective multiturn human-LLM collaboration",
+    "core_task": "Training LLMs for multiturn human collaboration via long-term reward estimation",
     "contributions": [
       {
-        "name": "A training framework for multiturn LLM collaboration",
-        "author_claim_text": "We introduce COLLABLLM, a novel and general training framework that enhances multiturn human-LLM collaboration.",
-        "description": "A general training framework that uses a collaborative simulation to estimate long-term response impact, enabling LLMs to actively uncover user intent and provide insightful suggestions beyond simple request fulfillment.",
+        "name": "A training framework for multiturn human-LLM collaboration",
+        "author_claim_text": "we introduce COLLABLLM, a novel and general training framework that enhances multiturn human-LLM collaboration.",
+        "description": "The authors propose COLLABLLM, a general reinforcement fine-tuning framework that trains LLMs to collaborate with users over multiple turns rather than only optimizing immediate single-turn responses.",
         "source_hint": "Abstract"
       },
       {
-        "name": "A multiturn reward estimation method",
+        "name": "A collaborative simulation and multiturn-aware reward estimation method",
         "author_claim_text": "Its key innovation is a collaborative simulation that estimates the long-term contribution of responses using Multiturn-aware Rewards.",
-        "description": "A method that estimates the long-term impact of a model response on future conversation turns via forward sampling and a reward combining task success, efficiency, and engagement.",
+        "description": "The method uses forward sampling with a simulated user to estimate how a model response affects future conversation turns, producing Multiturn-aware Rewards that combine task success, efficiency, and engagement.",
         "source_hint": "Abstract"
       },
       {
-        "name": "A multiturn interaction benchmark",
+        "name": "A multiturn interaction benchmark with three tasks",
         "author_claim_text": "We also devise a multiturn interaction benchmark with three challenging tasks such as document creation.",
-        "description": "A new benchmark consisting of three multiturn tasks—document editing, code generation, and math problem solving—for training and evaluating collaborative LLMs.",
+        "description": "The authors construct three multiturn evaluation tasks covering document editing, code generation, and math problem solving, with simulated users and task-specific plus interaction-level metrics.",
         "source_hint": "Abstract"
       }
     ],
     "key_terms": [
-      "multiturn collaboration",
+      "multiturn human-LLM collaboration",
       "Multiturn-aware Rewards",
-      "forward sampling",
       "collaborative simulation",
-      "reinforcement fine-tuning",
+      "forward sampling",
       "user simulator",
+      "reinforcement fine-tuning",
       "conversation-level reward",
-      "long-term impact",
       "interactivity",
-      "task performance",
-      "LLM training"
+      "task efficiency",
+      "document editing",
+      "code generation",
+      "math problem solving"
     ],
     "must_have_entities": [
       "Llama-3.1-8B",
       "MediumDocEdit-Chat",
       "BigCodeBench-Chat",
       "MATH-Chat",
-      "GPT-4o-mini"
+      "Abg-CoQA",
+      "GPT-4o-mini",
+      "Claude-3.5-Sonnet",
+      "Pass Rate"
     ]
   },
   "review": {
     "novelty_claims": [
       {
         "claim_id": "C1",
-        "text": "The authors propose a novel training framework, COLLABLLM, that incorporates a multi-turn reward estimation mechanism through collaborative simulation.",
+        "text": "The paper introduces a novel approach to training LLMs for multi-turn collaboration by estimating multi-turn rewards through collaborative simulation. This addresses the limitations of traditional single-turn training methods and enables the model to engage in more proactive and helpful interactions.",
         "stance": "novel",
-        "confidence_lang": "medium",
+        "confidence_lang": "high",
         "mentions_prior_work": false,
         "prior_work_strings": [],
         "evidence_expected": "method_similarity"
       },
       {
         "claim_id": "C2",
-        "text": "The paper introduces a novel approach to training LLMs for multi-turn collaboration by estimating multi-turn rewards through collaborative simulation.",
+        "text": "The paper introduces a novel approach to training LLMs for multiturn collaboration, addressing a critical gap in existing frameworks that primarily focus on single-turn interactions. The use of Multiturn-aware Rewards (MR) and collaborative simulation is innovative and effectively captures the long-term impact of model responses.",
         "stance": "novel",
-        "confidence_lang": "medium",
-        "mentions_prior_work": false,
-        "prior_work_strings": [],
-        "evidence_expected": "method_similarity"
-      },
-      {
-        "claim_id": "C3",
-        "text": "The paper proposes a novel approach to training LLMs for multi-turn collaboration using a simulated user environment.",
-        "stance": "novel",
-        "confidence_lang": "medium",
-        "mentions_prior_work": false,
-        "prior_work_strings": [],
-        "evidence_expected": "method_similarity"
-      },
-      {
-        "claim_id": "C4",
-        "text": "This paper introduces COLLABLLM, a novel training framework designed to enhance Large Language Models (LLMs) for effective multiturn human-LLM collaboration.",
-        "stance": "novel",
-        "confidence_lang": "medium",
-        "mentions_prior_work": false,
-        "prior_work_strings": [],
-        "evidence_expected": "method_similarity"
-      },
-      {
-        "claim_id": "C5",
-        "text": "The paper introduces a novel approach to training LLMs for multiturn collaboration, addressing a critical gap in existing frameworks that primarily focus on single-turn interactions.",
-        "stance": "novel",
-        "confidence_lang": "medium",
+        "confidence_lang": "high",
         "mentions_prior_work": false,
         "prior_work_strings": [],
         "evidence_expected": "method_similarity"

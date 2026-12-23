@@ -1,38 +1,35 @@
 {
   "paper": {
-    "core_task": "Unsupervised reinforcement learning exploration and downstream task adaptation using diffusion models",
+    "core_task": "Unsupervised reinforcement learning exploration and downstream adaptation using diffusion-based density estimation",
     "contributions": [
       {
-        "name": "A diffusion-based model for unsupervised RL exploration",
+        "name": "A diffusion-based score intrinsic reward for unsupervised RL exploration",
         "author_claim_text": "To the best of our knowledge, this is the first work to introduce diffusion models into unsupervised RL, enabling accurate modeling of heterogeneous state distributions and defining a score-based intrinsic reward that substantially improves exploration.",
-        "description": "The method uses diffusion models to estimate the state distribution from a replay buffer and defines a score-based intrinsic reward to guide exploration of under-visited states.",
-        "source_hint": "Introduction, Summary"
+        "description": "The authors train a diffusion model on heterogeneous replay-buffer states and use its score function to define an intrinsic reward that targets under-visited or poorly modeled states, encouraging broad state coverage during reward-free exploration.",
+        "source_hint": "Introduction contributions bullet"
       },
       {
-        "name": "An alternating optimization for diffusion policy fine-tuning",
+        "name": "A decoupled training and diffusion policy fine-tuning algorithm",
         "author_claim_text": "Beyond exploration, ExDM develops an efficient decoupled training scheme and a finetuning algorithm for adapting pre-trained diffusion components to downstream tasks under limited interaction, with theoretical guarantees of convergence and optimality.",
-        "description": "The method proposes an alternating optimization procedure to fine-tune diffusion policies for downstream tasks, supported by theoretical convergence guarantees.",
-        "source_hint": "Introduction, Summary"
+        "description": "The method separates diffusion modeling from action selection by using a lightweight Gaussian behavior policy, and it introduces an alternating optimization procedure for adapting the pre-trained diffusion policy to downstream tasks with limited online interaction and theoretical convergence guarantees.",
+        "source_hint": "Introduction contributions bullet"
       }
     ],
     "key_terms": [
       "unsupervised reinforcement learning",
       "diffusion models",
-      "intrinsic reward",
-      "score-based exploration",
-      "state coverage",
-      "downstream adaptation",
-      "fine-tuning",
-      "replay buffer",
-      "Gaussian policy",
-      "alternating optimization"
+      "score-based intrinsic reward",
+      "state entropy maximization",
+      "Gaussian behavior policy",
+      "diffusion policy fine-tuning",
+      "alternating optimization",
+      "Maze2d",
+      "cross-embodiment"
     ],
     "must_have_entities": [
       "ExDM",
       "Maze2d",
-      "R_score",
-      "Theorem 4.1",
-      "Theorem 4.2"
+      "DPM-Solver"
     ]
   },
   "review": {
@@ -40,8 +37,8 @@
       {
         "claim_id": "C1",
         "text": "The integration of diffusion models into URL is innovative, leveraging their strong density estimation capabilities to model complex, non-stationary state distributions—a critical challenge in URL.",
-        "stance": "somewhat_novel",
-        "confidence_lang": "medium",
+        "stance": "novel",
+        "confidence_lang": "high",
         "mentions_prior_work": false,
         "prior_work_strings": [],
         "evidence_expected": "method_similarity"
@@ -57,14 +54,13 @@
       }
     ],
     "all_citations_raw": [
-      "Eysenbach et al., 2018",
-      "Laskin et al., 2021",
-      "Pathak et al., 2017",
-      "Mazzaglia et al., 2022",
-      "Laskin et al., 2022",
       "Janner et al., 2022",
       "Wang et al., 2023",
-      "SKILL (Eysenbach et al., 2018)"
+      "Pathak et al., 2017",
+      "Eysenbach et al., 2018",
+      "SKILL (Eysenbach et al., 2018)",
+      "diffusion planners (Janner et al., 2022)",
+      "diffusion planners/policies (e.g., Janner et al., 2022; Wang et al., 2023)"
     ]
   }
 }

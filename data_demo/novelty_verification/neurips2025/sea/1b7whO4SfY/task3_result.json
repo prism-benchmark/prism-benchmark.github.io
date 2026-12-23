@@ -1,4 +1,254 @@
 {
-  "note": "no novelty claims",
-  "verdicts": []
+  "review_sentences": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The paper contributes significantly to the understanding of gating mechanisms in softmax attention, offering new insights into their effectiveness and the underlying mechanisms."
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The paper presents a significant contribution to the field of attention mechanisms in neural networks, offering valuable insights into the role of gating and its implications for model performance, training stability, and attention dynamics."
+    }
+  ],
+  "related_works": [
+    {
+      "related_paper_id": "a295e71055248f4145257ed88f25503a75a78406",
+      "text": "Title: Gated Attention for Large Language Models: Non-linearity, Sparsity, and Attention-Sink-Free\n\nAbstract: Gating mechanisms have been widely utilized, from early models like LSTMs and Highway Networks to recent state space models, linear attention, and also softmax attention. Yet, existing literature rarely examines the specific effects of gating. In this work, we conduct comprehensive experiments to systematically investigate gating-augmented softmax attention variants. Specifically, we perform a comprehensive comparison over 30 variants of 15B Mixture-of-Experts (MoE) models and 1.7B dense models trained on a 3.5 trillion token dataset. Our central finding is that a simple modification-applying a head-specific sigmoid gate after the Scaled Dot-Product Attention (SDPA)-consistently improves performance. This modification also enhances training stability, tolerates larger learning rates, and improves scaling properties. By comparing various gating positions and computational variants, we attribute this effectiveness to two key factors: (1) introducing non-linearity upon the low-rank mapping in the softmax attention, and (2) applying query-dependent sparse gating scores to modulate the SDPA output. Notably, we find this sparse gating mechanism mitigates 'attention sink' and enhances long-context extrapolation performance, and we also release related $\\href{https://github.com/qiuzh20/gated_attention}{codes}$ and $\\href{https://huggingface.co/QwQZh/gated_attention}{models}$ to facilitate future research.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "8912935ba514f01bbe3686b073e2a37d38305868",
+      "text": "Title: On the Convergence of Gradient Descent on Learning Transformers With Residual Connections\n\nAbstract: Transformer models have emerged as fundamental tools across various scientific and engineering disciplines, owing to their outstanding performance in diverse applications. Despite this empirical success, the theoretical foundations of Transformers remain relatively underdeveloped, particularly in understanding their training dynamics. Existing research predominantly examines isolated components–such as self-attention mechanisms and feedforward networks–without thoroughly investigating the interdependencies between these components, especially when residual connections are present. In this paper, we aim to bridge this gap by analyzing the convergence behavior of a structurally complete yet single-layer Transformer, comprising self-attention, a feedforward network, and residual connections. We demonstrate that, under appropriate initialization, gradient descent exhibits a linear convergence rate, where the convergence speed is determined by the minimum and maximum singular values of the output matrix from the attention layer. Moreover, our convergence analysis establishes a theoretical characterization of residual connections by showing that they alleviate the ill-conditioning of the attention output matrix, which arises from the low-rank structure induced by the softmax operation, thereby improving optimization stability. Empirical results corroborate our theoretical insights, illustrating the beneficial role of residual connections in promoting convergence stability.",
+      "relevance_score": null
+    },
+    {
+      "related_paper_id": "2a38daf98d506477f8180806f503409d5036eaf4",
+      "text": "Title: TransNormerLLM: A Faster and Better Large Language Model with Improved TransNormer\n\nAbstract: We present TransNormerLLM, the first linear attention-based Large Language Model (LLM) that outperforms conventional softmax attention-based models in terms of both accuracy and efficiency. TransNormerLLM evolves from the previous linear attention architecture TransNormer by making advanced modifications that include positional embedding, linear attention acceleration, gating mechanisms, tensor normalization, and inference acceleration and stabilization. Specifically, we use LRPE together with an exponential decay to avoid attention dilution issues while allowing the model to retain global interactions between tokens. Additionally, we propose Lightning Attention, a cutting-edge technique that accelerates linear attention by more than twice in runtime and reduces memory usage by a remarkable four times. To further enhance the performance of TransNormer, we leverage a gating mechanism for smooth training and a new tensor normalization scheme to accelerate the model, resulting in an impressive acceleration of over $20\\%$. Furthermore, we develop a robust inference algorithm that ensures numerical stability and consistent inference speed, regardless of the sequence length, showcasing superior efficiency during both training and inference stages. We also implement an efficient model parallel schema for TransNormerLLM, enabling seamless deployment on large-scale clusters and facilitating expansion to even more extensive models, i.e., LLMs with 175B parameters. We validate our model design through a series of ablations and train models with sizes of 385M, 1B, and 7B on our self-collected corpus. Benchmark results demonstrate that our models not only match the performance of state-of-the-art LLMs with Transformer but are also significantly faster. Code is released at: https://github.com/OpenNLPLab/TransnormerLLM.",
+      "relevance_score": null
+    }
+  ],
+  "pair_results": [
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "a295e71055248f4145257ed88f25503a75a78406",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a reviewer claim about the paper's contribution. The abstract supports it by describing a comprehensive systematic study of gating in softmax attention and identifying underlying factors such as non-linearity and sparsity.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "8912935ba514f01bbe3686b073e2a37d38305868",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a broad positive reviewer claim about the paper's contribution on gating, but the related work concerns convergence of gradient descent with residual connections and provides no evidence about gating mechanisms.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C1",
+      "related_paper_id": "2a38daf98d506477f8180806f503409d5036eaf4",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a reviewer claim about the paper's contribution, but the related work only describes TransNormerLLM's own gating in linear attention and does not provide evidence supporting the reviewed paper's claimed insights into softmax-attention gating.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "a295e71055248f4145257ed88f25503a75a78406",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "aligned",
+      "calibration": "accurate",
+      "score": 2,
+      "label": "SUPPORTED",
+      "explanation": "The sentence is a reviewer claim about the paper's contribution. The abstract supports it by describing a comprehensive study of gating in softmax attention, with findings on performance, training stability, and attention-sink behavior. The evaluative wording is broad but consistent with the stated scope and results.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "8912935ba514f01bbe3686b073e2a37d38305868",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a broad evaluative claim about the paper's contribution on gating, but it provides no specific evidence, and the related work concerns convergence of gradient descent with residual connections rather than gating mechanisms.",
+      "relevance_score": null
+    },
+    {
+      "review_sentence_id": "C2",
+      "related_paper_id": "2a38daf98d506477f8180806f503409d5036eaf4",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "stance_alignment": "insufficient",
+      "calibration": "N/A",
+      "score": 0,
+      "label": "AMBIGUOUS",
+      "explanation": "The sentence is a broad evaluative claim about the reviewed paper, but it provides no specific evidence and the related work only discusses gating in TransNormerLLM, not the reviewed paper's contribution.",
+      "relevance_score": null
+    }
+  ],
+  "aggregated": [
+    {
+      "review_sentence_id": "C1",
+      "text": "The paper contributes significantly to the understanding of gating mechanisms in softmax attention, offering new insights into their effectiveness and the underlying mechanisms.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "a295e71055248f4145257ed88f25503a75a78406",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a reviewer claim about the paper's contribution. The abstract supports it by describing a comprehensive systematic study of gating in softmax attention and identifying underlying factors such as non-linearity and sparsity.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "8912935ba514f01bbe3686b073e2a37d38305868",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a broad positive reviewer claim about the paper's contribution on gating, but the related work concerns convergence of gradient descent with residual connections and provides no evidence about gating mechanisms.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "2a38daf98d506477f8180806f503409d5036eaf4",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a reviewer claim about the paper's contribution, but the related work only describes TransNormerLLM's own gating in linear attention and does not provide evidence supporting the reviewed paper's claimed insights into softmax-attention gating.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.6666666666666666,
+      "best_evidence": [
+        "a295e71055248f4145257ed88f25503a75a78406",
+        "8912935ba514f01bbe3686b073e2a37d38305868",
+        "2a38daf98d506477f8180806f503409d5036eaf4"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "a295e71055248f4145257ed88f25503a75a78406",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "8912935ba514f01bbe3686b073e2a37d38305868",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "2a38daf98d506477f8180806f503409d5036eaf4",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    },
+    {
+      "review_sentence_id": "C2",
+      "text": "The paper presents a significant contribution to the field of attention mechanisms in neural networks, offering valuable insights into the role of gating and its implications for model performance, training stability, and attention dynamics.",
+      "classification": {
+        "claim": 1,
+        "proof": 0
+      },
+      "evidence_results": [
+        {
+          "related_paper_id": "a295e71055248f4145257ed88f25503a75a78406",
+          "score": 2,
+          "label": "SUPPORTED",
+          "explanation": "The sentence is a reviewer claim about the paper's contribution. The abstract supports it by describing a comprehensive study of gating in softmax attention, with findings on performance, training stability, and attention-sink behavior. The evaluative wording is broad but consistent with the stated scope and results.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "8912935ba514f01bbe3686b073e2a37d38305868",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a broad evaluative claim about the paper's contribution on gating, but it provides no specific evidence, and the related work concerns convergence of gradient descent with residual connections rather than gating mechanisms.",
+          "relevance_score": null
+        },
+        {
+          "related_paper_id": "2a38daf98d506477f8180806f503409d5036eaf4",
+          "score": 0,
+          "label": "AMBIGUOUS",
+          "explanation": "The sentence is a broad evaluative claim about the reviewed paper, but it provides no specific evidence and the related work only discusses gating in TransNormerLLM, not the reviewed paper's contribution.",
+          "relevance_score": null
+        }
+      ],
+      "final_score": 0.6666666666666666,
+      "best_evidence": [
+        "a295e71055248f4145257ed88f25503a75a78406",
+        "8912935ba514f01bbe3686b073e2a37d38305868",
+        "2a38daf98d506477f8180806f503409d5036eaf4"
+      ],
+      "best_evidence_policy": "top3_relevance",
+      "best_evidence_details": [
+        {
+          "related_paper_id": "a295e71055248f4145257ed88f25503a75a78406",
+          "score": 2.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "8912935ba514f01bbe3686b073e2a37d38305868",
+          "score": 0.0,
+          "weight": 0.3333
+        },
+        {
+          "related_paper_id": "2a38daf98d506477f8180806f503409d5036eaf4",
+          "score": 0.0,
+          "weight": 0.3333
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "review_sentences": 2,
+    "related_works": 3,
+    "pairs_attempted": 6,
+    "pairs_completed": 6,
+    "pairs_failed": 0,
+    "coverage": {
+      "claims_total": 2,
+      "claims_with_any_attempt": 2,
+      "claims_with_any_success": 2,
+      "claims_without_pair_attempt": 0,
+      "claims_with_all_pairs_failed": 0,
+      "claims_with_any_evidence": 2,
+      "claims_with_scored_evidence": 2,
+      "claims_with_decisive_evidence": 0,
+      "claims_with_supporting_evidence": 0,
+      "claims_with_contradicting_evidence": 0,
+      "claim_attempt_coverage_rate": 1.0,
+      "claim_success_coverage_rate": 1.0,
+      "evidence_coverage_rate": 1.0,
+      "decisive_coverage_rate": 0.0,
+      "pair_completion_rate": 1.0,
+      "pair_failure_rate": 0.0,
+      "avg_evidence_per_claim": 3.0
+    }
+  },
+  "errors": []
 }

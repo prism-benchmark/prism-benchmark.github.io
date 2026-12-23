@@ -1,17 +1,17 @@
 {
   "paper": {
-    "core_task": "Unsupervised exploration and downstream adaptation in reinforcement learning using diffusion models",
+    "core_task": "reward-free exploration and downstream adaptation in unsupervised reinforcement learning",
     "contributions": [
       {
-        "name": "Diffusion model for unsupervised RL exploration",
+        "name": "A diffusion-based intrinsic reward for unsupervised RL exploration",
         "author_claim_text": "To the best of our knowledge, this is the first work to introduce diffusion models into unsupervised RL, enabling accurate modeling of heterogeneous state distributions and defining a score-based intrinsic reward that substantially improves exploration.",
-        "description": "First to apply diffusion models to unsupervised RL for modeling heterogeneous state distributions and defining a score-based intrinsic reward to guide exploration toward under-visited regions.",
+        "description": "Introduces diffusion models to unsupervised RL by modeling heterogeneous replay-buffer state distributions and deriving a score-based intrinsic reward from diffusion loss to guide exploration toward under-visited states.",
         "source_hint": "Introduction §1"
       },
       {
-        "name": "Efficient decoupled training and fine-tuning algorithm",
+        "name": "A decoupled training and fine-tuning algorithm for diffusion policies",
         "author_claim_text": "Beyond exploration, ExDM develops an efficient decoupled training scheme and a finetuning algorithm for adapting pre-trained diffusion components to downstream tasks under limited interaction, with theoretical guarantees of convergence and optimality.",
-        "description": "Proposes a decoupled training scheme where a lightweight Gaussian policy handles data collection while a diffusion model provides rewards, plus an alternating optimization procedure for fine-tuning diffusion policies to downstream tasks with theoretical guarantees.",
+        "description": "Proposes a decoupled scheme that uses a lightweight Gaussian behavior policy for acting while a diffusion model models data, plus an alternating optimization fine-tuning procedure for pre-trained diffusion policies with convergence and optimality guarantees.",
         "source_hint": "Introduction §1"
       }
     ],
@@ -19,36 +19,26 @@
       "unsupervised reinforcement learning",
       "diffusion models",
       "score-based intrinsic reward",
-      "exploratory diffusion model",
-      "state coverage",
-      "heterogeneous state distribution",
-      "decoupled training",
+      "state entropy maximization",
+      "Gaussian behavior policy",
       "diffusion policy fine-tuning",
       "alternating optimization",
-      "Gaussian behavior policy",
-      "convergence guarantees",
+      "Maze2d",
+      "state coverage",
       "cross-embodiment transfer"
     ],
     "must_have_entities": [
       "ExDM",
       "Maze2d",
-      "R_score"
+      "DPM-Solver",
+      "state coverage"
     ]
   },
   "review": {
     "novelty_claims": [
       {
         "claim_id": "C1",
-        "text": "The author addressed that this is the first work to successfully integrate diffusion models into the unsupervised exploration phase of RL.",
-        "stance": "novel",
-        "confidence_lang": "high",
-        "mentions_prior_work": false,
-        "prior_work_strings": [],
-        "evidence_expected": "method_similarity"
-      },
-      {
-        "claim_id": "C2",
-        "text": "The concept of using the diffusion model's density estimation loss as the intrinsic reward is a significant contribution over prior reward mechanisms (like RND or ICM).",
+        "text": "The author addressed that this is the first work to successfully integrate diffusion models into the unsupervised exploration phase of RL. The concept of using the diffusion model's density estimation loss as the intrinsic reward is a significant contribution over prior reward mechanisms (like RND or ICM).",
         "stance": "novel",
         "confidence_lang": "high",
         "mentions_prior_work": true,
@@ -59,27 +49,25 @@
         "evidence_expected": "method_similarity"
       },
       {
-        "claim_id": "C3",
+        "claim_id": "C2",
         "text": "The approach proposed in this work appears original and novel. While diffusion policies are not new, and diffusion models have been used to express various data distributions, their application to URL is novel to the best of my knowledge.",
         "stance": "novel",
-        "confidence_lang": "high",
-        "mentions_prior_work": false,
-        "prior_work_strings": [],
-        "evidence_expected": "method_similarity"
+        "confidence_lang": "medium",
+        "mentions_prior_work": true,
+        "prior_work_strings": [
+          "diffusion policies",
+          "diffusion models"
+        ],
+        "evidence_expected": "task_similarity"
       }
     ],
     "all_citations_raw": [
       "RND",
       "ICM",
-      "MEPOL",
-      "RE3",
-      "CIC",
+      "DDPG",
       "APT",
       "APS",
-      "CEP",
-      "Theorem 4.1",
-      "Theorem 4.2",
-      "DDPG",
+      "Liu et al.",
       "[...]"
     ]
   }

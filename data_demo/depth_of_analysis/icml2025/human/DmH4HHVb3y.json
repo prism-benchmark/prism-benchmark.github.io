@@ -1,225 +1,886 @@
 {
   "paper_id": "DmH4HHVb3y",
-  "source": "human",
-  "evaluator_model": "mimo-v2.5-pro",
+  "dataset": "icml2025",
+  "evaluator_model": "or-deepseek-v4.1-flash-1214",
   "reviews_analysis": {
-    "Human_1": [
+    "Human_kp7mgzdXA9": [
       {
-        "arg_id": "A_01",
         "argument": "This paper introduces CollabLLM, a training framework designed to enhance the capability of large language models (LLMs) to collaborate with humans in multi-turn interactions.",
         "role": "Claim",
-        "aspect": "Methodology",
+        "aspect": "Contribution",
         "grounding_score": null
       },
       {
-        "arg_id": "A_02",
         "argument": "The basic idea is to introduce forward-looking behaviors in LLMs to maximize long-term collaborative outcomes.",
-        "role": "Claim",
-        "aspect": "Methodology",
-        "grounding_score": null
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
       },
       {
-        "arg_id": "A_03",
         "argument": "This is achieved through a collaborative simulation module, which samples potential future user interactions to assess the impact of current responses using a new metric called Multiturn-aware Reward (MR).",
         "role": "Premise",
-        "aspect": "Methodology",
-        "grounding_score": 3
+        "aspect": "Soundness",
+        "grounding_score": 2
       },
       {
-        "arg_id": "A_04",
         "argument": "The MR combines both extrinsic factors, such as successful task completion, and intrinsic factors, like interaction efficiency, to comprehensively evaluate response quality.",
         "role": "Premise",
-        "aspect": "Methodology",
-        "grounding_score": 3
+        "aspect": "Soundness",
+        "grounding_score": 2
       },
       {
-        "arg_id": "A_05",
         "argument": "By applying reinforcement learning methods to optimize responses according to MR, CollabLLM improves models' abilities to proactively engage users, leading to superior collaborative task performance.",
         "role": "Claim",
-        "aspect": "Methodology",
+        "aspect": "Soundness",
         "grounding_score": null
       },
       {
-        "arg_id": "A_06",
         "argument": "The experimental results show the fine-tuned model actively anticipates user needs, poses relevant follow-up questions, generates targeted content, and offers insightful recommendations.",
         "role": "Premise",
-        "aspect": "Experiments",
-        "grounding_score": 3
-      }
-    ],
-    "Human_2": [
-      {
-        "arg_id": "A_01",
-        "argument": "Existing fine-tuning techniques for LLMs, such as Reinforcement Learning from Human Feedback (RLHF), primarily maximize the reward for immediate and single-turn responses.",
-        "role": "Premise",
-        "aspect": "Methodology",
-        "grounding_score": 0
+        "aspect": "Soundness",
+        "grounding_score": 1
       },
       {
-        "arg_id": "A_02",
-        "argument": "Real-world users often reveal their intents or preferences until later interactions.",
-        "role": "Premise",
-        "aspect": "Methodology",
-        "grounding_score": 0
-      },
-      {
-        "arg_id": "A_03",
-        "argument": "To streamline their interaction with users and improve user satisfaction, LLMs must be able to actively guide users to clarify and refine their intents throughout the multi-turn conversation.",
+        "argument": "The paper introduces CollabLLM, a novel training framework designed to enhance multiturn human-LLM collaboration.",
         "role": "Claim",
-        "aspect": "Methodology",
+        "aspect": "Contribution",
         "grounding_score": null
       },
       {
-        "arg_id": "A_04",
+        "argument": "The development of Multiturn-aware Rewards (MR) represents a significant advancement over traditional single-turn reward mechanisms, addressing the limitations of models like RLHF in long-term interactions.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper is well-structured, with clear explanations of the methodology, experimental setups, and results.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "While the paper introduces innovative concepts, it does not discuss certain related works that have explored similar themes, such as multi-turn reinforcement learning benchmarks and proactive clarification in language models.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Incorporating these references could provide a more comprehensive context for the contributions.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper could benefit from a more detailed discussion of the computational overhead associated with the proposed methods, particularly regarding the scalability of Multiturn-aware Rewards.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This information would be valuable for practitioners considering the implementation of CollabLLM.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Yes, the claims made in the submission are supported by clear and convincing evidence specifically in Section 5.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Yes, the proposed methods and evaluation criteria in this paper make sense for addressing the multiturn collaboration problem.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors clearly identify the limitations of existing methods (like RLHF), which typically reward single-turn responses and do not effectively address long-term user interactions.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The introduction of Multiturn-aware Reward (MR) and a collaborative simulation module effectively addresses these limitations by explicitly modeling forward-looking behaviors, thereby ensuring LLMs actively engage in clarifying user intent, leading to better long-term outcomes.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The use of both extrinsic (task-specific success) and intrinsic (interaction efficiency and interactivity) evaluation metrics provides a comprehensive and meaningful assessment of collaboration quality.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper does not contain explicit theoretical proofs.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "Validity: The ablation study clearly compares immediate reward methods (Helpfulness, Extrinsic, Extrinsic + Intrinsic) and multiturn-aware reward variants (with window sizes w=1,2,3).",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The controlled experimental setup is sound because it isolates the effect of reward design clearly and directly evaluates their relative effectiveness.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "No major issues.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "However, the authors mention briefly the computational costs associated with larger window sizes, but explicit details about these computational trade-offs are sparse.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Including more detail on computational overhead might enhance the practical interpretability of the findings.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Validity: The authors clearly test model generalization by evaluating on Abg-CoQA, a dataset distinct from training domains, thereby assessing whether learned collaborative strategies transfer effectively.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Issues: Generalization tests were limited to a single additional dataset.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Including multiple diverse external benchmarks could strengthen claims about generalizability.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "As suggested in strengths and weaknesses.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 0
+      },
+      {
+        "argument": "In prior work, RLHF significantly advanced LLM fine-tuning using single-turn feedback, optimizing immediate next-turn responses.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "This method is now a standard baseline but is inherently limited for multi-turn interactions because it neglects the cumulative effects of model responses on long-term user goals.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "CollabLLM introduces Multiturn-aware Rewards (MR), explicitly modeling the long-term trajectory of human-model interactions.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Unlike traditional RLHF, MR leverages forward sampling to anticipate conversational impact, thus directly overcoming RLHF’s known limitations regarding long-term interaction quality.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Prior work explored using LLMs proactively, especially for clarification questions.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "However, these methods often rely heavily on predefined interaction patterns or specific domains, limiting adaptability.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Prompting-based methods attempt similar proactive strategies but struggle with generalizability across diverse user scenarios.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 1
+      },
+      {
+        "argument": "CollabLLM generalizes proactive collaboration through reinforcement learning, enabling more versatile interactions that dynamically adapt to user intent across different tasks and scenarios.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Some related work not included in the paper: Abdulhai et al. (2023) and Shani et al. (2024).",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      }
+    ],
+    "Human_XhhwXnOTKZ": [
+      {
+        "argument": "Existing fine-tuning techniques for LLMs, such as Reinforcement Learning from Human Feedback (RLHF), primarily maximize the reward for immediate and single-turn responses.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "However, real-world users often reveal their intents or preferences until later interactions.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Thus, to streamline their interaction with users and improve user satisfaction, LLMs must be able to actively guide users to clarify and refine their intents throughout the multi-turn conversation.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
         "argument": "This paper proposes ColabLLM, a novel training framework that encourages LLMs to collaborate with humans in multi-turn conversations.",
         "role": "Claim",
-        "aspect": "Methodology",
+        "aspect": "Contribution",
         "grounding_score": null
       },
       {
-        "arg_id": "A_05",
         "argument": "The collaborative simulation module of ColabLLM samples future conversations with users to estimate how the LLM response would impact future turns.",
         "role": "Premise",
-        "aspect": "Methodology",
-        "grounding_score": 3
+        "aspect": "Soundness",
+        "grounding_score": 2
       },
       {
-        "arg_id": "A_06",
         "argument": "This long-term impact, termed Multiturn-aware Reward (MR), evaluates responses based on both task-specific success and efficiency to assess the multi-turn collaboration quality.",
         "role": "Premise",
-        "aspect": "Methodology",
-        "grounding_score": 3
+        "aspect": "Soundness",
+        "grounding_score": 2
       },
       {
-        "arg_id": "A_07",
         "argument": "Once this MR is computed, ColabLLM employs established RL algorithms to fine-tune the backbone LLM.",
         "role": "Premise",
-        "aspect": "Methodology",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "In addition, the paper releases three multiturn datasets across diverse domains - collaborative document editing, coding problem assistance, and multiturn problem solving - to fine-tune and evaluate LLMs' multiturn conversational capabilities.",
+        "role": "Premise",
+        "aspect": "Contribution",
         "grounding_score": 2
       },
       {
-        "arg_id": "A_08",
-        "argument": "The paper releases three multiturn datasets across diverse domains - collaborative document editing, coding problem assistance, and multiturn problem solving - to fine-tune and evaluate LLMs' multiturn conversational capabilities.",
-        "role": "Premise",
-        "aspect": "Experiments",
-        "grounding_score": 3
-      }
-    ],
-    "Human_3": [
-      {
-        "arg_id": "A_01",
-        "argument": "This paper studies how to enhance human-AI collaboration by improving multi-turn conversations.",
+        "argument": "The problem is well-motivated.",
         "role": "Claim",
-        "aspect": "Novelty",
+        "aspect": "Contribution",
         "grounding_score": null
       },
       {
-        "arg_id": "A_02",
+        "argument": "Improving the LLMs' multiturn conversational capability is an important problem.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The proposed method, which relies on data generation with a user simulator and multi-turn reward design, is technically sound.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper additionally introduces three public benchmarks for multi-turn conversation research.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The results are strong.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The authors compare the proposed method against strong baselines.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 0
+      },
+      {
+        "argument": "How the proposed method encourages collaborative behavior could be better discussed.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The cause-effect estimation with the user simulator could use some clarification.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "ColabLLM encourages LLMs to collaborate with human users in multiturn conversations -> lacks evidence or clarity.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "It is clear that multiturn data are collected with an LLM that is prompted as a user simulator.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "On the contrary, it is rather unclear how the multiturn reward obtained with multiturn data effectively encourages collaboration.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "The reward design of ColabLLM aligns with causal effect estimation. -> somewhat convincing.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Could the authors elaborate more on their claim in lines 685-687 of the Appendix \"existing methods primarily rely on post-hoc trajectory-level data, learning from observed conversations rather than explicitly modeling the causal effect of individual responses on long-term task success?\"",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "Is this because the existing methods do not have a user simulator, and thus they lack the ability to probe the long-term impact of LLMs responses?",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "Then, how do existing methods create post-hoc trajectory-level data?",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "How are these different from the data created by ColabLLM?",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "These distinctions would make the related works section more comprehensive and improve the paper's quality as a standalone academic paper.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "Three datasets for fine-tuning and evaluating LLMs on multiturn conversations are proposed -> lacks evidence.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Please correct me if I am wrong, but I could not find supplementary materials or anonymized links to these datasets.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "While the authors provide samples in the Appendix, I would have preferred to see the full datasets to get a clearer picture of the dataset quality and quantity.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "The proposed method is technically sound.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The evaluation criteria are aligned with the convention in this field.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The claim on the cause-effect estimation wiht ColabLLM is unclear.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "This concern was raised above.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 0
+      },
+      {
+        "argument": "The experimental designs and analyses are valid.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "As collecting real data is expensive.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 0
+      },
+      {
+        "argument": "It is commonly believed that most of the data available at hand (ex) via internet crawling) have been exhausted during LLM pre-training.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 0
+      },
+      {
+        "argument": "Utilizing LLM-generated data to improve performance on downstream tasks or to encourage a certain behavior is gaining popularity.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 0
+      },
+      {
+        "argument": "It appears that this work shares this philosophy of self-training.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "This work has made clever modifications to tailor it specifically for multi-turn conversation capabilities.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Therefore, the methodology, while described using fancy technical terms, such as \"forward-looking strategies\" or \"user simulator,\" may not necessarily be as novel as the authors claim them to be.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "For instance, when explained in plain terms, estimating forward-looking strategies with a user simulator is more or less the same as generating more realistic multi-turn data with an LLM that is prompted to behave like a human user.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Therefore, the motivation and design principle behind the methodology must be better conveyed to showcase that this work goes beyond simply engineering and re-designing the self-training framework for the purpose of multiturn conversations and does indeed reveal an unknown or discussion-worthy application of LLM-backed data generation.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "If this concern, raised in the Claims and Weaknesses section, could be addressed, I am willing to raise my score to recommend acceptance of the paper.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "This was included in the summary.",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 0
+      }
+    ],
+    "Human_QUwPWoHHGK": [
+      {
+        "argument": "This paper studies how to enhance human-AI collaboration by improving multi-turn conversations.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 0
+      },
+      {
         "argument": "Concretely, authors propose a learning framework CollabLLM that uses a reward function aware of multi-turn setup in reinforcement finetuning.",
         "role": "Premise",
-        "aspect": "Methodology",
-        "grounding_score": 3
+        "aspect": "Soundness",
+        "grounding_score": 1
       },
       {
-        "arg_id": "A_03",
         "argument": "This multiturn-aware reward takes account of both task performance and user satisfaction.",
         "role": "Premise",
-        "aspect": "Methodology",
-        "grounding_score": 3
+        "aspect": "Soundness",
+        "grounding_score": 1
       },
       {
-        "arg_id": "A_04",
-        "argument": "This multiturn-aware reward is proved empirically effective in a few simulated environments including text editing, code generation and math reasoning.",
+        "argument": "It is proved empirically effective in a few simulated environments including text editing, code generation and math reasoning.",
         "role": "Premise",
-        "aspect": "Experiments",
-        "grounding_score": 3
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "A comparison of the potential divergence of simulated user and human user during training would further strengthen this work.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Prompt-defined simulated LLM users could be substantially biased.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Multiturn-aware reward function is intrinsically hard to define for ambiguous tasks.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This limits its applicability.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "This work addresses a key limitation of existing LLMs: the tendency to generate single-turn responses without actively engaging in clarifying or guiding user intents.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The proposed multiturn-aware reward function is an interesting contribution.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "It incorporates both extrinsic task success metrics and intrinsic user experience factors (e.g., excessive tokens to read and write).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "This work thoroughly evaluates CollabLLM across multiple tasks, showing substantial improvements in task success and user engagement with simulated users.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Additional human evaluation with 201 crowd worker participants provides empirical validation beyond automated benchmarks, showing increased user satisfaction and reduced time spent on tasks.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The ablation section provides useful insights into the importance of forward-looking strategies in reinforcement learning.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "This paper is very well written.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "Three multiturn interaction benchmarks are proposed, covering document editing, code generation, and math problem-solving.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The evaluation criteria is diverse, including measurements on task accuracy, interactivity, user satisfaction, user efforts etc.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "Experimental design and analysis sections look sound and thorough.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The discussion around the suboptimal performance in handling multi-turn interactions is well-motivated and supported by literature.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The insight of using multiturn-aware reward and forward sampling strategies is shown to be effective.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "It seems generalizable to other tasks.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
       }
     ],
-    "Human_4": [
+    "Human_1mvO52Gstw": [
       {
-        "arg_id": "A_01",
         "argument": "COLLABLLM is a new training framework designed to improve multi-turn human–LLM collaboration.",
         "role": "Claim",
-        "aspect": "Methodology",
+        "aspect": "Contribution",
         "grounding_score": null
       },
       {
-        "arg_id": "A_02",
         "argument": "Its core idea is to simulate a collaborative conversation setup where a Multiturn-aware Reward (MR) function estimates the long-term impact of model’s responses, rather than focusing solely on immediate single-turn outcome (as in standard RLHF).",
         "role": "Premise",
-        "aspect": "Methodology",
-        "grounding_score": 3
+        "aspect": "Soundness",
+        "grounding_score": 1
       },
       {
-        "arg_id": "A_03",
-        "argument": "Main Contributions: -Multiturn-aware Rewards (MR): A conversation-level reward function that encourages the LLM to seek and incorporate additional context or clarification from users if it improves overall task success.",
+        "argument": "Multiturn-aware Rewards (MR): A conversation-level reward function that encourages the LLM to seek and incorporate additional context or clarification from users if it improves overall task success.",
         "role": "Claim",
-        "aspect": "Methodology",
+        "aspect": "Contribution",
         "grounding_score": null
       },
       {
-        "arg_id": "A_04",
-        "argument": "-New Multi-turn Interaction Benchmark: which covers 3 challenging tasks related to document editing, coding, and mathematics.",
+        "argument": "New Multi-turn Interaction Benchmark: which covers 3 challenging tasks related to document editing, coding, and mathematics.",
         "role": "Claim",
-        "aspect": "Experiments",
+        "aspect": "Contribution",
         "grounding_score": null
       },
       {
-        "arg_id": "A_05",
-        "argument": "-COLLABLLM outperforms base (or prompt-engineered) baselines on 3 test sets by boosting task accuracy by 18.5% and interactivity by 46.3%, as judged by LLM evaluators.",
+        "argument": "COLLABLLM outperforms base (or prompt-engineered) baselines on 3 test sets by boosting task accuracy by 18.5% and interactivity by 46.3%, as judged by LLM evaluators.",
         "role": "Premise",
-        "aspect": "Experiments",
-        "grounding_score": 3
+        "aspect": "Soundness",
+        "grounding_score": 2
       },
       {
-        "arg_id": "A_06",
         "argument": "In a large-scale user study with 201 Amazon Mechanical Turkers, COLLABLLM also increases user satisfaction by 17.6% and saves 10.4% of user time compared to baselines.",
         "role": "Premise",
-        "aspect": "Experiments",
-        "grounding_score": 3
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "A well-designed framework aimed at improving multi-turn human–LLM collaboration, supported by experimental evaluation.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Introduction of a new benchmark specifically for evaluating multi-turn interactions.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "An in-depth case study that goes beyond accuracy metrics, providing deeper insights into model behavior and interaction quality.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Proposed approach implicitly addresses (and casually solves?) the question clarification problem by optimizing for long-term goal achievement, naturally encouraging the model to seek more clarifications when needed, as demonstrated in the paper.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The improvements on simulated experiments of tab 1 (35% to 36-38% BLEU, 12.5 to 15) are small between prompt engineering and the proposed method (using PPO or DPO), raising doubts about real impact.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "With overall small performance improvement and a model size ≤8B parameters, the validation of the method is not 100% convincing to me.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "What would be the topline obtained w/ gpt4-o and the same prompt engineering for instance ?",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "It's unclear whether the improvements stem specifically from the multi-turn-aware reward (with w>0, regardless of whether the reward is based on helpfulness, intrinsic, extrinsic, or a mix) or from the reward modification itself (replacing helpfulness with extrinsic + intrinsic rewards).",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "or alternativelly is it the interaction between both factors that drives the gains?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Yes they are (although i have concerns/reasons to reject expressed in the specific strength/weeknesses section)",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Yes they are  (although i have concerns/reasons to reject expressed in the specific strength/weeknesses section)",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "There are no strong theoretical claims in this paper",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "Yes i checked: simulated experiments",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "crowdsourcing study",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 0
+      },
+      {
+        "argument": "Typo: caption of fig 2: Figure 2: Real examples from COLLABLLM and non-collaborative LLM fine-tuing => fine-tuNing",
+        "role": "Premise",
+        "aspect": "Clarity",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Paper is well positioned related to the scientific litterature, although i'm not a specialist of multi-turn human–LLM collaboration.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "They are discussed but in the supp material",
+        "role": "Premise",
+        "aspect": "Other",
+        "grounding_score": 0
       }
     ],
-    "Human_5": [
+    "Human_gHjGpUtO2T": [
       {
-        "arg_id": "A_01",
         "argument": "While state-of-the-art Large Language Models (LLMs) trained with RLHF are good at following the instructions from users, this paper argues that they are often ``passive responders'' where they only passively respond to ambiguous or open-ended user requests.",
         "role": "Claim",
-        "aspect": "Novelty",
+        "aspect": "Contribution",
         "grounding_score": null
       },
       {
-        "arg_id": "A_02",
         "argument": "To address this limitation, this paper proposes to train LLMs with multi-turn aware utility through a conversation-level reward and a forward sampling process.",
         "role": "Claim",
-        "aspect": "Methodology",
+        "aspect": "Contribution",
         "grounding_score": null
       },
       {
-        "arg_id": "A_03",
         "argument": "The conversation-level reward is composed of an extrinsic reward of task completion and intrinsic reward that prioritizes user experiences.",
         "role": "Premise",
-        "aspect": "Methodology",
-        "grounding_score": 2
+        "aspect": "Soundness",
+        "grounding_score": 1
       },
       {
-        "arg_id": "A_04",
         "argument": "Experiments have shown that in three simulated tasks, CollabLLM (trained with either PPO or DPO) is able to achieve better performances compared to prompting baselines.",
         "role": "Premise",
-        "aspect": "Experiments",
-        "grounding_score": 2
+        "aspect": "Soundness",
+        "grounding_score": 1
       },
       {
-        "arg_id": "A_05",
         "argument": "A large-scale user study is also carried out and it is shown that CollabLLM can indeed enhance the user satisfaction over multiple turns.",
         "role": "Premise",
-        "aspect": "Experiments",
-        "grounding_score": 2
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "In general, claims in the paper are well supported through empirical evidence, both through simulated experiments of three tasks and a conducted user study with Mechanical Turks.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "I particularly appreciate the inclusion of the user study with more than 200 participants that show the positive generalization from model-simulated user to real users.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Yes, the proposed evaluations are well-suited for the problem.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "No theoretical claims made in the paper.",
+        "role": "Claim",
+        "aspect": "Other",
+        "grounding_score": null
+      },
+      {
+        "argument": "The experiment designs make sense in general",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "I appreciate the ablation of the effect of reward mechanisms in Figure 4 and Figure 6",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "I appreciate the zero-shot generalization experiment in Table 2.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "However, it seems strange why a different model GPT4-o is used as the user simulator compared to the original model Llama-3.1-8B-Instruct.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "It would nice to have some additional discussions in terms of the effect of using a stronger model as the user simulator",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "I would be curious to see if it is possible for the model to improve with \"self-play\" without relying on a stronger model as a user simulator.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "I find a detailed discussion of the paper's contribution with the broader literature missing from the main text.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Although Appendix B mentions related works, I believe that it is important to address the connection of the paper to the prior literature in the main text.",
+        "role": "Claim",
+        "aspect": "Clarity",
+        "grounding_score": null
+      },
+      {
+        "argument": "Additionally, in the related works section, the paper mentions that \"However, these methods primarily rely on post-hoc trajectory-level data, learning from observed conversations rather than explicitly modeling the causal effect of individual responses on long-term task success (see Appendix A for further details).\", but the relative advantage of learning from real-user conversations and explicitly modeling the causal effect of individual responses seem to be missing from the paper as far as I can tell.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "While I understand that real-user conversations might be hard to obtain, it would be valuable if the authors can provide some quantitative comparisons with the methods used in the prior literature.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Would be nice to have a comparison with other works that make use of user-simulators to improve LLMs, such as Zero-Shot Goal-Directed Dialogue via RL on Imagined Conversations (https://arxiv.org/abs/2311.05584).",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
       }
     ]
   },
   "usage_stats": {
-    "prompt_tokens": 5681,
-    "completion_tokens": 5681,
-    "total_tokens": 11362
+    "prompt_tokens": 26051,
+    "completion_tokens": 15949,
+    "total_tokens": 42000
   }
 }

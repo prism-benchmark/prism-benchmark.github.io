@@ -1,88 +1,136 @@
 {
+  "evaluator_model": "or-deepseek-v4.1-flash-1214",
   "paper_id": "k0Kb1ynFbt",
   "micro_flaws": {
     "micro_flaws": [
       {
         "flaw_id": "F01",
-        "macro_topic": "6. Methodology & Theoretical Soundness - Lack of Intuition/Justification",
-        "core_summary": "The diffusion policy's lack of benefit over the simpler Gaussian policy is not sufficiently justified or analyzed, undermining the core narrative of using more expressive policies.",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Methodological Flaws",
+        "core_summary": "The proposed diffusion-policy fine-tuning algorithm is outperformed by fine-tuning the simpler Gaussian policy, leaving its practical benefit unclear.",
         "raw_arguments": {
-          "Human_1": "The paper's own experiments (Fig. 3) show that fine-tuning the simple Gaussian policy ($\\pi_g$) actually achieves better final performance than the proposed new, complex diffusion policy fine-tuning algorithm (Algorithm 2). The reason should be explained and analyzed intensively.",
-          "Human_4": "Despite this motivation and more expressive diffusion policy, the environment interactions during pre-training are still done only using the Gaussian policy... Furthermore, fine-tuning of the Gaussian policy of ExDM still leads to higher performance than fine-tuning the diffusion policy... All this makes me question what the diffusion policy of ExDM truly adds to the method."
+          "Human_1": "The paper's own experiments (Fig. 3) show that fine-tuning the simple Gaussian policy ($\\pi_g$) actually achieves better final performance than the proposed new, complex diffusion policy fine-tuning algorithm (Algorithm 2). The reason should be explained and analyzed intensively. Compared with Fig. 3(a) and (b), the expert normalized scores of the proposed algorithm in Fig. 3(c) were small.",
+          "Human_4": "Furthermore, fine-tuning of the Gaussian policy of ExDM still leads to higher performance than fine-tuning the diffusion policy (see Figure 3 (a) vs (c)), a fact that is acknowledged by the authors in Section 5.4."
         }
       },
       {
         "flaw_id": "F02",
-        "macro_topic": "6. Methodology & Theoretical Soundness - Strong/Unrealistic Assumptions",
-        "core_summary": "The paper makes overly broad or technically imprecise claims about standard RL and the nature of URL that are not fully accurate.",
-        "raw_arguments": {
-          "Human_4": "'[...] the explored replay buffer is always diverse and heterogeneous, as the policy continuously changes to visit new states during pre-training. Consequently, URL requires capturing the heterogeneous distribution of collected data and obtaining policies with high diversity' -- I would argue that URL does not necessarily require to capture distribution of multiple policies to achieve its objective of learning a policy that maximizes state entropy (as stated in Section 4.1)."
-        }
-      },
-      {
-        "flaw_id": "F03",
-        "macro_topic": "4. Experimental Design & Evaluation - Missing/Weak Baselines",
-        "core_summary": "Key and competitive baselines (APT, APS, MEPOL, RE3, CIC) are missing from main results or visualizations, weakening the comparative evaluation.",
-        "raw_arguments": {
-          "Human_3": "The results on URLB seems to be promising, but why APT and APS by Liu et al. were not included in the baseline?",
-          "Human_4": "The baselines visualized in Figure 2 appear to be mostly poor performing or middle of the pack when looking at Table 1. None of the strongest baselines (MEPOL, RE3, CIC) are included in Figure 2, supposedly to make the result of ExDM appear more impressive."
-        }
-      },
-      {
-        "flaw_id": "F04",
         "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation",
-        "core_summary": "The performance gap or failure of the diffusion policy during fine-tuning is not thoroughly investigated, such as ensuring equal tuning effort or steps.",
+        "core_summary": "The paper attributes diffusion-policy underperformance to limited fine-tuning timesteps but does not analyze this explanation or clarify whether diffusion policies used the same 2M fine-tuning steps.",
         "raw_arguments": {
           "Human_1": "The authors stated that the performance degradation may be due to limited interaction timesteps during fine-tuning. The advanced works to overcome this problem should be discussed further.",
           "Human_4": "Did you fine-tune the diffusion policies with the same 2M steps as used for Gaussian policy fine-tuning? If not, how many steps were used to fine-tune diffusion policies and why was a different number of fine-tuning steps used for these policies?"
         }
       },
       {
-        "flaw_id": "F05",
-        "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues",
-        "core_summary": "Hyperparameter selection for baselines and ExDM is not transparent, raising concerns about fair comparison.",
+        "flaw_id": "F03",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Methodological Flaws",
+        "core_summary": "Despite motivating ExDM with the need for expressive diffusion policies, pre-training environment interactions are still collected only with the Gaussian policy.",
         "raw_arguments": {
-          "Human_4": "Appendix C.3 states that 'hyperparameters of baselines are taken from their implementations'. Were these hyperparameters explicitly tuned for the Maze2D tasks evaluated in this work? How about ExDM hyperparameters listed in Table 2? Were these tuned in any form for the Maze2D tasks? I would expect comparable effort to be spent on tuning hyperparameters across all approaches to have confidence in the empirical results presented in this work, and this should be clarified."
+          "Human_4": "However, despite this motivation and more expressive diffusion policy, the environment interactions during pre-training are still done only using the Gaussian policy (as per line 8 in Algorithm 1)."
+        }
+      },
+      {
+        "flaw_id": "F04",
+        "macro_topic": "1. Novelty & Contribution - Other Novelty Issues",
+        "core_summary": "The paper's motivation is considered weak.",
+        "raw_arguments": {
+          "Human_3": "The motivation is somewhat weak. I'll put my questions in the following section."
+        }
+      },
+      {
+        "flaw_id": "F05",
+        "macro_topic": "4. Experimental Design & Evaluation - Missing/Weak Baselines",
+        "core_summary": "APT and APS baselines are missing from the URLB evaluation.",
+        "raw_arguments": {
+          "Human_3": "The results on URLB seems to be promising, but why APT and APS by Liu et al. were not included in the baseline?"
         }
       },
       {
         "flaw_id": "F06",
-        "macro_topic": "3. Applicability, Scalability & Limitations - Scalability & Complexity Concerns",
-        "core_summary": "The computational cost and scalability of the diffusion model are not analyzed or compared to other methods.",
+        "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues",
+        "core_summary": "It is unclear whether baseline and ExDM hyperparameters were tuned comparably for the Maze2D tasks.",
         "raw_arguments": {
-          "LLM_Reviewer": "The paper lacks a thorough discussion of the limitations of the proposed method. For example, the paper mentions that the diffusion model is computationally expensive, but does not provide a detailed analysis of the computational cost and how it compares to other methods."
+          "Human_4": "Appendix C.3 states that \"hyperparameters of baselines are taken from their implementations\". Were these hyperparameters explicitly tuned for the Maze2D tasks evaluated in this work? How about ExDM hyperparameters listed in Table 2? Were these tuned in any form for the Maze2D tasks? I would expect comparable effort to be spent on tuning hyperparameters across all approaches to have confidence in the empirical results presented in this work, and this should be clarified."
         }
       },
       {
         "flaw_id": "F07",
-        "macro_topic": "3. Applicability, Scalability & Limitations - Lack of Discussion on Limitations",
-        "core_summary": "The paper does not provide detailed analysis of the exploration-exploitation trade-off or the generalization ability of the method to new tasks.",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Weak Theoretical Justification/Proofs",
+        "core_summary": "The claim that the optimal policy of standard RL is a simple deterministic policy is imprecise and only generally true in fully observable single-agent settings.",
         "raw_arguments": {
-          "LLM_Reviewer": "The paper does not provide a detailed analysis of the generalization ability of the proposed method. The paper mentions that the method can be applied to downstream tasks, but does not provide a detailed analysis of how well the method generalizes to new tasks."
+          "Human_4": "\"[...] the optimal policy of standard RL is a simple deterministic policy\" (Section 4.1). It is unclear to me what \"standard RL\" means; to the best of my knowledge, the statement is only generally true in fully observable (single-agent) RL; partially observable or multi-agent environments might have stochastic optimal policies."
         }
       },
       {
         "flaw_id": "F08",
-        "macro_topic": "2. Clarity & Presentation - General writing & Clarity issues",
-        "core_summary": "The paper contains imprecise or incorrect statements about the RL algorithms that can be used and has confusing figure labels.",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Other Methodology Issues",
+        "core_summary": "The claim that URL requires capturing heterogeneous distributions from multiple policies is imprecise; this is a practical off-policy replay-buffer issue rather than a requirement of the URL objective.",
+        "raw_arguments": {
+          "Human_4": "\"[...] the explored replay buffer is always diverse and heterogeneous, as the policy continuously changes to visit new states during pre-training. Consequently, URL requires capturing the heterogeneous distribution of collected data and obtaining policies with high diversity\" -- I would argue that URL does not necessarily require to capture distribution of multiple policies to achieve its objective of learning a policy that maximizes state entropy (as stated in Section 4.1). It is merely the practical approach of using off-policy algorithms and a replay buffer of experiences that requires to capture such distributions."
+        }
+      },
+      {
+        "flaw_id": "F09",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Methodological Flaws",
+        "core_summary": "The claim that the Gaussian behavior policy can be trained with any RL algorithm is incorrect because the replay-buffer samples require off-policy learning.",
+        "raw_arguments": {
+          "Human_4": "\"The Gaussian behavior policy $\\pi_g$ can then be trained using any RL algorithm\" -- I would argue that this is not true since off-policy RL algorithms would be needed. The experience samples that $\\pi_g$ is trained on, as per Algorithm 1, are from a replay buffer and, thus, off-policy with respect to the trained policy $\\pi_g$."
+        }
+      },
+      {
+        "flaw_id": "F10",
+        "macro_topic": "2. Clarity & Presentation - Poor Figures/Tables Quality",
+        "core_summary": "Figure 2 omits the strongest baselines and visualizes mostly poor/middle baselines, potentially making ExDM appear more impressive.",
+        "raw_arguments": {
+          "Human_4": "The baselines visualized in Figure 2 appear to be mostly poor performing or middle of the pack when looking at Table 1. None of the strongest baselines (MEPOL, RE3, CIC) are included in Figure 2, supposedly to make the result of ExDM appear more impressive. I would appreciate Figure 2 would show the strongest 1-2 baselines in each family which appear to be R3 and MEPOL for exploration and CiC for skill discovery baselines. (Visualizations of all baselines are shown in Appendix C.4 but I would prefer for the most relevant ones to be shown in the main corpus of the paper)"
+        }
+      },
+      {
+        "flaw_id": "F11",
+        "macro_topic": "2. Clarity & Presentation - Poor Figures/Tables Quality",
+        "core_summary": "Figure 1's fine-tuning box is confusing and appears to have the Gaussian and diffusion policy titles reversed.",
         "raw_arguments": {
           "Human_4": "The fine-tune box of Figure 1 appears confusing to me and I believe the policy titles should be flipped. The left half appears to show the fine-tuning of the Gaussian policy and the right half the fine-tuning of the diffusion policy (as per plot and legend) but the red titles above them are reversed."
         }
       },
       {
-        "flaw_id": "F09",
+        "flaw_id": "F12",
         "macro_topic": "2. Clarity & Presentation - Poor Figures/Tables Quality",
-        "core_summary": "Inconsistent colors in figures make cross-referencing results difficult.",
+        "core_summary": "Baseline colors are inconsistent between Figure 3(a) and (b), making cross-referencing harder.",
         "raw_arguments": {
           "Human_4": "(Minor) I noticed that baseline algorithms do not have identical colors in Figure 3 (a) and (b) which makes it slightly harder to cross-reference these results at a glance."
         }
       },
       {
-        "flaw_id": "F10",
-        "macro_topic": "6. Methodology & Theoretical Soundness - Methodological Flaws",
-        "core_summary": "The proposed fine-tuning algorithm for the diffusion policy is underdeveloped and outperformed by simpler standard approaches.",
+        "flaw_id": "F13",
+        "macro_topic": "3. Applicability, Scalability & Limitations - Lack of Discussion on Limitations",
+        "core_summary": "The paper lacks a thorough discussion of the proposed method's limitations.",
         "raw_arguments": {
-          "Human_1": "While their new fine-tuning method (Algorithm 2) is a novel contribution, it is not yet fully optimized and is outperformed by a simpler, standard approach such as DDPG."
+          "LLM_Reviewer": "The paper lacks a thorough discussion of the limitations of the proposed method."
+        }
+      },
+      {
+        "flaw_id": "F14",
+        "macro_topic": "3. Applicability, Scalability & Limitations - Scalability & Complexity Concerns",
+        "core_summary": "The computational cost of the diffusion model is not analyzed or compared with other methods.",
+        "raw_arguments": {
+          "LLM_Reviewer": "For example, the paper mentions that the diffusion model is computationally expensive, but does not provide a detailed analysis of the computational cost and how it compares to other methods."
+        }
+      },
+      {
+        "flaw_id": "F15",
+        "macro_topic": "6. Methodology & Theoretical Soundness - Lack of Intuition/Justification",
+        "core_summary": "The paper does not analyze how the intrinsic reward balances exploration and exploitation.",
+        "raw_arguments": {
+          "LLM_Reviewer": "The paper does not provide a detailed analysis of the trade-off between exploration and exploitation in the proposed method. The paper mentions that the intrinsic reward is designed to encourage exploration, but does not provide a detailed analysis of how the method balances exploration and exploitation."
+        }
+      },
+      {
+        "flaw_id": "F16",
+        "macro_topic": "3. Applicability, Scalability & Limitations - General Applicability Issues",
+        "core_summary": "The paper does not analyze how well the method generalizes to new downstream tasks.",
+        "raw_arguments": {
+          "LLM_Reviewer": "The paper does not provide a detailed analysis of the generalization ability of the proposed method. The paper mentions that the method can be applied to downstream tasks, but does not provide a detailed analysis of how well the method generalizes to new tasks."
         }
       }
     ]
@@ -99,35 +147,59 @@
       },
       "F03": {
         "is_valid": true,
-        "severity": "Critical"
+        "severity": "Minor"
       },
       "F04": {
-        "is_valid": true,
-        "severity": "Critical"
+        "is_valid": false,
+        "severity": "None"
       },
       "F05": {
         "is_valid": true,
-        "severity": "Minor"
+        "severity": "Critical"
       },
       "F06": {
         "is_valid": true,
-        "severity": "Critical"
+        "severity": "Minor"
       },
       "F07": {
-        "is_valid": true,
-        "severity": "Minor"
+        "is_valid": false,
+        "severity": "None"
       },
       "F08": {
         "is_valid": true,
         "severity": "Minor"
       },
       "F09": {
-        "is_valid": true,
-        "severity": "Minor"
+        "is_valid": false,
+        "severity": "None"
       },
       "F10": {
         "is_valid": true,
-        "severity": "Critical"
+        "severity": "Minor"
+      },
+      "F11": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F12": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F13": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F14": {
+        "is_valid": true,
+        "severity": "Minor"
+      },
+      "F15": {
+        "is_valid": false,
+        "severity": "None"
+      },
+      "F16": {
+        "is_valid": false,
+        "severity": "None"
       }
     }
   },
@@ -145,31 +217,21 @@
           "consensus_count": 2
         },
         "F02": {
+          "weight": 0.4,
+          "severity": "Minor",
+          "consensus_count": 2
+        },
+        "F03": {
           "weight": 0.2,
           "severity": "Minor",
           "consensus_count": 1
-        },
-        "F03": {
-          "weight": 0.4,
-          "severity": "Critical",
-          "consensus_count": 2
-        },
-        "F04": {
-          "weight": 0.4,
-          "severity": "Critical",
-          "consensus_count": 2
         },
         "F05": {
           "weight": 0.2,
-          "severity": "Minor",
-          "consensus_count": 1
-        },
-        "F06": {
-          "weight": 0.2,
           "severity": "Critical",
           "consensus_count": 1
         },
-        "F07": {
+        "F06": {
           "weight": 0.2,
           "severity": "Minor",
           "consensus_count": 1
@@ -179,71 +241,86 @@
           "severity": "Minor",
           "consensus_count": 1
         },
-        "F09": {
+        "F10": {
           "weight": 0.2,
           "severity": "Minor",
           "consensus_count": 1
         },
-        "F10": {
+        "F11": {
           "weight": 0.2,
-          "severity": "Critical",
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F12": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F13": {
+          "weight": 0.2,
+          "severity": "Minor",
+          "consensus_count": 1
+        },
+        "F14": {
+          "weight": 0.2,
+          "severity": "Minor",
           "consensus_count": 1
         }
       },
       "Ground_Truth_Summary": {
-        "Total_Valid_Flaws": 10,
-        "Total_Critical_Flaws": 5,
-        "Total_Minor_Flaws": 5,
-        "Total_Critical_ConsensusWeight": 1.6,
-        "Total_Minor_ConsensusWeight": 1.0
+        "Total_Valid_Flaws": 11,
+        "Total_Critical_Flaws": 2,
+        "Total_Minor_Flaws": 9,
+        "Total_Critical_ConsensusWeight": 0.6,
+        "Total_Minor_ConsensusWeight": 2.0
       },
       "Reviewer_Rankings": [
         {
           "Reviewer_ID": "Human_4",
-          "Critical_Recall": 0.6,
-          "Minor_Recall": 0.8,
-          "Critical_Recall_ConsensusWeighted": 0.75,
+          "Critical_Recall": 0.5,
+          "Minor_Recall": 0.7778,
+          "Critical_Recall_ConsensusWeighted": 0.6667,
           "Minor_Recall_ConsensusWeighted": 0.8,
-          "Detected_Critical_Flaws": 3,
-          "Detected_Minor_Flaws": 4,
-          "Detected_Critical_ConsensusWeight": 1.2,
-          "Detected_Minor_ConsensusWeight": 0.8,
-          "Total_Valid_Flaws_Found": 7
+          "Detected_Critical_Flaws": 1,
+          "Detected_Minor_Flaws": 7,
+          "Detected_Critical_ConsensusWeight": 0.4,
+          "Detected_Minor_ConsensusWeight": 1.6,
+          "Total_Valid_Flaws_Found": 8
         },
         {
           "Reviewer_ID": "Human_1",
-          "Critical_Recall": 0.6,
-          "Minor_Recall": 0.0,
-          "Critical_Recall_ConsensusWeighted": 0.625,
-          "Minor_Recall_ConsensusWeighted": 0.0,
-          "Detected_Critical_Flaws": 3,
-          "Detected_Minor_Flaws": 0,
-          "Detected_Critical_ConsensusWeight": 1.0,
-          "Detected_Minor_ConsensusWeight": 0,
-          "Total_Valid_Flaws_Found": 3
+          "Critical_Recall": 0.5,
+          "Minor_Recall": 0.1111,
+          "Critical_Recall_ConsensusWeighted": 0.6667,
+          "Minor_Recall_ConsensusWeighted": 0.2,
+          "Detected_Critical_Flaws": 1,
+          "Detected_Minor_Flaws": 1,
+          "Detected_Critical_ConsensusWeight": 0.4,
+          "Detected_Minor_ConsensusWeight": 0.4,
+          "Total_Valid_Flaws_Found": 2
         },
         {
           "Reviewer_ID": "Human_3",
-          "Critical_Recall": 0.2,
+          "Critical_Recall": 0.5,
           "Minor_Recall": 0.0,
-          "Critical_Recall_ConsensusWeighted": 0.25,
+          "Critical_Recall_ConsensusWeighted": 0.3333,
           "Minor_Recall_ConsensusWeighted": 0.0,
           "Detected_Critical_Flaws": 1,
           "Detected_Minor_Flaws": 0,
-          "Detected_Critical_ConsensusWeight": 0.4,
+          "Detected_Critical_ConsensusWeight": 0.2,
           "Detected_Minor_ConsensusWeight": 0,
           "Total_Valid_Flaws_Found": 1
         },
         {
           "Reviewer_ID": "LLM_Reviewer",
-          "Critical_Recall": 0.2,
-          "Minor_Recall": 0.2,
-          "Critical_Recall_ConsensusWeighted": 0.125,
+          "Critical_Recall": 0.0,
+          "Minor_Recall": 0.2222,
+          "Critical_Recall_ConsensusWeighted": 0.0,
           "Minor_Recall_ConsensusWeighted": 0.2,
-          "Detected_Critical_Flaws": 1,
-          "Detected_Minor_Flaws": 1,
-          "Detected_Critical_ConsensusWeight": 0.2,
-          "Detected_Minor_ConsensusWeight": 0.2,
+          "Detected_Critical_Flaws": 0,
+          "Detected_Minor_Flaws": 2,
+          "Detected_Critical_ConsensusWeight": 0,
+          "Detected_Minor_ConsensusWeight": 0.4,
           "Total_Valid_Flaws_Found": 2
         },
         {
@@ -260,6 +337,172 @@
         }
       ]
     },
-    "mode": "cfi_only"
+    "cps": {
+      "Severity_Map": {
+        "Critical": 2.0,
+        "Minor": 1.0,
+        "None": 0.0
+      },
+      "Canonical_Issue_Bank": {
+        "issues": [
+          {
+            "issue_id": "F01",
+            "shared_severity": "Critical",
+            "canonical_summary": "The proposed diffusion-policy fine-tuning algorithm is outperformed by fine-tuning the simpler Gaussian policy, leaving its practical benefit unclear.",
+            "macro_topic": "6. Methodology & Theoretical Soundness - Methodological Flaws"
+          },
+          {
+            "issue_id": "F02",
+            "shared_severity": "Minor",
+            "canonical_summary": "The paper attributes diffusion-policy underperformance to limited fine-tuning timesteps but does not analyze this explanation or clarify whether diffusion policies used the same 2M fine-tuning steps.",
+            "macro_topic": "4. Experimental Design & Evaluation - Insufficient Experimental Validation"
+          },
+          {
+            "issue_id": "F03",
+            "shared_severity": "Minor",
+            "canonical_summary": "Despite motivating ExDM with the need for expressive diffusion policies, pre-training environment interactions are still collected only with the Gaussian policy.",
+            "macro_topic": "6. Methodology & Theoretical Soundness - Methodological Flaws"
+          },
+          {
+            "issue_id": "F05",
+            "shared_severity": "Critical",
+            "canonical_summary": "APT and APS baselines are missing from the URLB evaluation.",
+            "macro_topic": "4. Experimental Design & Evaluation - Missing/Weak Baselines"
+          },
+          {
+            "issue_id": "F06",
+            "shared_severity": "Minor",
+            "canonical_summary": "It is unclear whether baseline and ExDM hyperparameters were tuned comparably for the Maze2D tasks.",
+            "macro_topic": "4. Experimental Design & Evaluation - Other Evaluation Issues"
+          },
+          {
+            "issue_id": "F08",
+            "shared_severity": "Minor",
+            "canonical_summary": "The claim that URL requires capturing heterogeneous distributions from multiple policies is imprecise; this is a practical off-policy replay-buffer issue rather than a requirement of the URL objective.",
+            "macro_topic": "6. Methodology & Theoretical Soundness - Other Methodology Issues"
+          },
+          {
+            "issue_id": "F10",
+            "shared_severity": "Minor",
+            "canonical_summary": "Figure 2 omits the strongest baselines and visualizes mostly poor/middle baselines, potentially making ExDM appear more impressive.",
+            "macro_topic": "2. Clarity & Presentation - Poor Figures/Tables Quality"
+          },
+          {
+            "issue_id": "F11",
+            "shared_severity": "Minor",
+            "canonical_summary": "Figure 1's fine-tuning box is confusing and appears to have the Gaussian and diffusion policy titles reversed.",
+            "macro_topic": "2. Clarity & Presentation - Poor Figures/Tables Quality"
+          },
+          {
+            "issue_id": "F12",
+            "shared_severity": "Minor",
+            "canonical_summary": "Baseline colors are inconsistent between Figure 3(a) and (b), making cross-referencing harder.",
+            "macro_topic": "2. Clarity & Presentation - Poor Figures/Tables Quality"
+          },
+          {
+            "issue_id": "F13",
+            "shared_severity": "Minor",
+            "canonical_summary": "The paper lacks a thorough discussion of the proposed method's limitations.",
+            "macro_topic": "3. Applicability, Scalability & Limitations - Lack of Discussion on Limitations"
+          },
+          {
+            "issue_id": "F14",
+            "shared_severity": "Minor",
+            "canonical_summary": "The computational cost of the diffusion model is not analyzed or compared with other methods.",
+            "macro_topic": "3. Applicability, Scalability & Limitations - Scalability & Complexity Concerns"
+          }
+        ]
+      },
+      "Reviewer_Rankings": [
+        {
+          "Reviewer_ID": "Human_1",
+          "Raw_CPS": 2.6309,
+          "ICPS": 2.6309,
+          "nCPS": 1.0,
+          "Total_Arguments": 2,
+          "Critical_Count": 1,
+          "Minor_Count": 1,
+          "Section_Breakdown": [
+            {
+              "section": "Weaknesses",
+              "n_args": 2,
+              "CPS_s": 2.6309,
+              "ICPS_s": 2.6309,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.5739
+        },
+        {
+          "Reviewer_ID": "Human_3",
+          "Raw_CPS": 2.0,
+          "ICPS": 2.0,
+          "nCPS": 1.0,
+          "Total_Arguments": 1,
+          "Critical_Count": 1,
+          "Minor_Count": 0,
+          "Section_Breakdown": [
+            {
+              "section": "Questions",
+              "n_args": 1,
+              "CPS_s": 2.0,
+              "ICPS_s": 2.0,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.4363
+        },
+        {
+          "Reviewer_ID": "LLM_Reviewer",
+          "Raw_CPS": 1.6309,
+          "ICPS": 1.6309,
+          "nCPS": 1.0,
+          "Total_Arguments": 2,
+          "Critical_Count": 0,
+          "Minor_Count": 2,
+          "Section_Breakdown": [
+            {
+              "section": "Weaknesses",
+              "n_args": 2,
+              "CPS_s": 1.6309,
+              "ICPS_s": 1.6309,
+              "nCPS_s": 1.0
+            }
+          ],
+          "CPS_norm": 0.3557
+        },
+        {
+          "Reviewer_ID": "Human_4",
+          "Raw_CPS": 4.5844,
+          "ICPS": 4.9535,
+          "nCPS": 0.9255,
+          "Total_Arguments": 8,
+          "Critical_Count": 1,
+          "Minor_Count": 7,
+          "Section_Breakdown": [
+            {
+              "section": "Weaknesses",
+              "n_args": 8,
+              "CPS_s": 4.5844,
+              "ICPS_s": 4.9535,
+              "nCPS_s": 0.9255
+            }
+          ],
+          "CPS_norm": 1.0
+        },
+        {
+          "Reviewer_ID": "Human_2",
+          "Raw_CPS": 0.0,
+          "ICPS": 0.0,
+          "nCPS": 0.0,
+          "Total_Arguments": 0,
+          "Critical_Count": 0,
+          "Minor_Count": 0,
+          "Section_Breakdown": [],
+          "CPS_norm": 0.0
+        }
+      ]
+    },
+    "mode": "all"
   }
 }

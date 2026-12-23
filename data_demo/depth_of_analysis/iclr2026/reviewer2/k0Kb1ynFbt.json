@@ -2,160 +2,290 @@
   "paper_id": "k0Kb1ynFbt",
   "source": "reviewer2_iclr2026",
   "source_format": "reviewer2_txt",
+  "evaluator_model": "or-deepseek-v4.1-flash-1214",
   "reviews_analysis": {
     "REVIEWER2_ICLR2026": [
       {
-        "arg_id": "A_01",
-        "argument": "Novel Application of Diffusion Models: The integration of diffusion models into URL is innovative, leveraging their strong density estimation capabilities to model complex, non-stationary state distributions—a critical challenge in URL.",
+        "argument": "The paper presents Exploratory Diffusion Model (ExDM), a novel framework for unsupervised reinforcement learning (URL) that combines diffusion-based density estimation with intrinsic motivation to improve exploration and downstream task adaptation.",
         "role": "Claim",
-        "aspect": "Novelty",
+        "aspect": "Contribution",
         "grounding_score": null
       },
       {
-        "arg_id": "A_02",
-        "argument": "Theoretical Contributions: The paper provides formal analysis of the fine-tuning procedure (Theorem 4.2) and discusses the properties of entropy-maximizing policies (Theorem 4.1), though details remain sparse.",
-        "role": "Claim",
-        "aspect": "Theory",
-        "grounding_score": null
-      },
-      {
-        "arg_id": "A_03",
-        "argument": "Empirical Performance: ExDM demonstrates substantial improvements in state coverage (e.g., 51% increase in Maze2d) and rapid adaptation in URLB, surpassing SOTA URL and diffusion fine-tuning baselines.",
+        "argument": "ExDM addresses the challenge of underexplored states in reward-free environments by training a diffusion model on the replay buffer’s heterogeneous state distribution and using its score function to define an intrinsic reward R_score.",
         "role": "Premise",
-        "aspect": "Experiments",
+        "aspect": "Soundness",
         "grounding_score": 2
       },
       {
-        "arg_id": "A_04",
-        "argument": "Practical Design Choices: Decoupling diffusion modeling from action selection reduces computational overhead, enabling scalable training while retaining modeling power—this balances expressiveness with efficiency.",
+        "argument": "This reward encourages exploration of low-density states, driving broad state coverage.",
         "role": "Claim",
-        "aspect": "Methodology",
+        "aspect": "Soundness",
         "grounding_score": null
       },
       {
-        "arg_id": "A_05",
-        "argument": "Missing Computational Cost Analysis (Major): The paper does not quantify the computational burden of training/exploring with ExDM versus baselines. Diffusion models are inherently expensive; omitting metrics like wall-clock time or GPU memory usage undermines practical applicability.",
+        "argument": "To maintain efficiency, ExDM decouples diffusion modeling from action selection, employing a lightweight Gaussian policy optimized to maximize R_score.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Additionally, the paper derives an alternating optimization procedure for fine-tuning the diffusion model under limited interaction, supported by theoretical guarantees (Theorem 4.2).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Empirical evaluations on Maze2d and URLB benchmarks show superior state coverage and transfer performance compared to prior methods.",
         "role": "Claim",
-        "aspect": "Methodology",
+        "aspect": "Soundness",
         "grounding_score": null
       },
       {
-        "arg_id": "A_06",
-        "argument": "Insufficient Theoretical Rigor (Major): Theorems 4.1 and 4.2 lack precise definitions of assumptions (e.g., “mild assumptions” in Theorem 4.1, convergence conditions in Theorem 4.2). Without formal problem formulations or mathematical derivations, the theoretical claims remain opaque.",
+        "argument": "The integration of diffusion models into URL is innovative, leveraging their strong density estimation capabilities to model complex, non-stationary state distributions—a critical challenge in URL.",
         "role": "Claim",
-        "aspect": "Theory",
+        "aspect": "Contribution",
         "grounding_score": null
       },
       {
-        "arg_id": "A_07",
-        "argument": "Incomplete Baseline Comparisons (Major): The paper excludes key competitors like diffusion planners/policies (e.g., Janner et al., 2022; Wang et al., 2023) and generative models (VAEs/GANs) in URL, weakening novelty claims.",
+        "argument": "The paper provides formal analysis of the fine-tuning procedure (Theorem 4.2) and discusses the properties of entropy-maximizing policies (Theorem 4.1), though details remain sparse.",
         "role": "Claim",
-        "aspect": "Experiments",
+        "aspect": "Soundness",
         "grounding_score": null
       },
       {
-        "arg_id": "A_08",
-        "argument": "No Statistical Validity in Experiments (Major): Results (e.g., 51% coverage gain) lack error bars, p-values, or replication counts. Without statistical rigor, it is unclear whether gains are robust or artifacts of random seeds.",
+        "argument": "ExDM demonstrates substantial improvements in state coverage (e.g., 51% increase in Maze2d) and rapid adaptation in URLB, surpassing SOTA URL and diffusion fine-tuning baselines.",
         "role": "Claim",
-        "aspect": "Experiments",
+        "aspect": "Soundness",
         "grounding_score": null
       },
       {
-        "arg_id": "A_09",
-        "argument": "Limited Ablation Studies (Minor): The role of the score-based intrinsic reward versus alternatives (e.g., count-based or entropy-based rewards) is untested. Similarly, the necessity of decoupling diffusion modeling from acting is not evaluated.",
+        "argument": "Decoupling diffusion modeling from action selection reduces computational overhead, enabling scalable training while retaining modeling power—this balances expressiveness with efficiency.",
         "role": "Claim",
-        "aspect": "Experiments",
+        "aspect": "Soundness",
         "grounding_score": null
       },
       {
-        "arg_id": "A_10",
-        "argument": "Score Function Interpretation: How is the score function $ \\nabla_{a_t} \\log p_t(a_t | s, t) $ mapped to $ R_{\\text{score}} $? Does this directly incentivize exploration of under-visited states, or is there a disconnect between the score’s probabilistic meaning and the exploration goal?",
-        "role": "Rebuttal",
-        "aspect": "Methodology",
-        "grounding_score": null
+        "argument": "The paper does not quantify the computational burden of training/exploring with ExDM versus baselines.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
       },
       {
-        "arg_id": "A_11",
-        "argument": "Gaussian Policy Training: Is the Gaussian policy trained online with the same replay buffer as the diffusion model? What prevents the Gaussian policy from diverging from the diffusion model’s learned distribution during training?",
-        "role": "Rebuttal",
-        "aspect": "Methodology",
-        "grounding_score": null
-      },
-      {
-        "arg_id": "A_12",
-        "argument": "Assumptions in Theorem 4.1: What are the exact “mild assumptions” required for Theorem 4.1 to hold? How does the theorem scale to continuous state/action spaces?",
-        "role": "Rebuttal",
-        "aspect": "Theory",
-        "grounding_score": null
-      },
-      {
-        "arg_id": "A_13",
-        "argument": "Convergence Conditions in Theorem 4.2: Under what conditions (e.g., convexity, smoothness) does the alternating optimization procedure guarantee convergence? Are these conditions satisfied in practice?",
-        "role": "Rebuttal",
-        "aspect": "Theory",
-        "grounding_score": null
-      },
-      {
-        "arg_id": "A_14",
-        "argument": "Baseline Selection: Why are prominent URL methods like SKILL (Eysenbach et al., 2018) or diffusion planners (Janner et al., 2022) excluded from comparisons?",
-        "role": "Rebuttal",
-        "aspect": "Experiments",
-        "grounding_score": null
-      },
-      {
-        "arg_id": "A_15",
-        "argument": "Statistical Robustness: How many independent runs were performed for Maze2d/URLB experiments? Are the reported gains (e.g., 51%) statistically significant?",
-        "role": "Rebuttal",
-        "aspect": "Experiments",
-        "grounding_score": null
-      },
-      {
-        "arg_id": "A_16",
-        "argument": "Ablation on Key Components: Was the score-based intrinsic reward compared to alternatives (e.g., entropy-based rewards)? What happens if the Gaussian policy is replaced with a skill-based policy?",
-        "role": "Rebuttal",
-        "aspect": "Experiments",
-        "grounding_score": null
-      },
-      {
-        "arg_id": "A_17",
-        "argument": "Downstream Task Definitions: In URLB’s “cross-embodiment” setting, how are agent morphologies (e.g., arm lengths, sensor ranges) varied? Is the limited-interaction constraint strictly enforced across all baselines?",
-        "role": "Rebuttal",
-        "aspect": "Experiments",
-        "grounding_score": null
-      },
-      {
-        "arg_id": "A_18",
-        "argument": "Scalability Concerns: Diffusion models’ high memory/compute demands are not discussed. How feasible is ExDM for real-world applications (e.g., robotics) with constrained resources?",
+        "argument": "Diffusion models are inherently expensive; omitting metrics like wall-clock time or GPU memory usage undermines practical applicability.",
         "role": "Claim",
-        "aspect": "Methodology",
+        "aspect": "Soundness",
         "grounding_score": null
       },
       {
-        "arg_id": "A_19",
-        "argument": "Generative Model Comparison: The paper does not compare ExDM to VAEs/GANs for URL, despite prior work (e.g., Pathak et al., 2017) using these for representation learning. What advantages does diffusion offer over these alternatives?",
+        "argument": "Theorems 4.1 and 4.2 lack precise definitions of assumptions (e.g., “mild assumptions” in Theorem 4.1, convergence conditions in Theorem 4.2).",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Without formal problem formulations or mathematical derivations, the theoretical claims remain opaque.",
         "role": "Claim",
-        "aspect": "Related Work",
+        "aspect": "Soundness",
         "grounding_score": null
       },
       {
-        "arg_id": "A_20",
-        "argument": "Reproducibility Gaps: Missing reproducibility section raises concerns about code availability, hyperparameter choices, and implementation details.",
+        "argument": "The paper excludes key competitors like diffusion planners/policies (e.g., Janner et al., 2022; Wang et al., 2023) and generative models (VAEs/GANs) in URL, weakening novelty claims.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Results (e.g., 51% coverage gain) lack error bars, p-values, or replication counts.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Without statistical rigor, it is unclear whether gains are robust or artifacts of random seeds.",
         "role": "Claim",
-        "aspect": "Presentation",
+        "aspect": "Soundness",
         "grounding_score": null
       },
       {
-        "arg_id": "A_21",
-        "argument": "Ethical Implications: The paper omits ethical considerations, such as safety risks in deploying agents with open-ended exploration or biases in diffusion model priors.",
+        "argument": "The role of the score-based intrinsic reward versus alternatives (e.g., count-based or entropy-based rewards) is untested.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "Similarly, the necessity of decoupling diffusion modeling from acting is not evaluated.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "How is the score function ∇_{a_t} log p_t(a_t | s, t) mapped to R_score?",
         "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Does this directly incentivize exploration of under-visited states, or is there a disconnect between the score’s probabilistic meaning and the exploration goal?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Is the Gaussian policy trained online with the same replay buffer as the diffusion model?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "What prevents the Gaussian policy from diverging from the diffusion model’s learned distribution during training?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "What are the exact “mild assumptions” required for Theorem 4.1 to hold?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "How does the theorem scale to continuous state/action spaces?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Under what conditions (e.g., convexity, smoothness) does the alternating optimization procedure guarantee convergence?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Are these conditions satisfied in practice?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Why are prominent URL methods like SKILL (Eysenbach et al., 2018) or diffusion planners (Janner et al., 2022) excluded from comparisons?",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "How many independent runs were performed for Maze2d/URLB experiments?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Are the reported gains (e.g., 51%) statistically significant?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Was the score-based intrinsic reward compared to alternatives (e.g., entropy-based rewards)?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "What happens if the Gaussian policy is replaced with a skill-based policy?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "In URLB’s “cross-embodiment” setting, how are agent morphologies (e.g., arm lengths, sensor ranges) varied?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Is the limited-interaction constraint strictly enforced across all baselines?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Diffusion models’ high memory/compute demands are not discussed.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 1
+      },
+      {
+        "argument": "How feasible is ExDM for real-world applications (e.g., robotics) with constrained resources?",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper does not compare ExDM to VAEs/GANs for URL, despite prior work (e.g., Pathak et al., 2017) using these for representation learning.",
+        "role": "Premise",
+        "aspect": "Contribution",
+        "grounding_score": 2
+      },
+      {
+        "argument": "What advantages does diffusion offer over these alternatives?",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "Missing reproducibility section raises concerns about code availability, hyperparameter choices, and implementation details.",
+        "role": "Premise",
+        "aspect": "Soundness",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The paper omits ethical considerations, such as safety risks in deploying agents with open-ended exploration or biases in diffusion model priors.",
+        "role": "Premise",
         "aspect": "Other",
+        "grounding_score": 2
+      },
+      {
+        "argument": "The paper makes plausible claims with partial theoretical support and promising empirical results, but critical gaps in theory, statistics, and baseline comparisons weaken confidence.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Introducing diffusion models to URL is impactful, but novelty is diluted by omissions in related work and incomplete comparisons.",
+        "role": "Claim",
+        "aspect": "Contribution",
+        "grounding_score": null
+      },
+      {
+        "argument": "The work shows promise but lacks sufficient detail to fully validate its claims.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "The paper advances URL research but requires substantial revisions to address theoretical rigor, experimental validation, and reproducibility.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "While ExDM offers a compelling direction for URL, the current submission suffers from incomplete theoretical grounding, inadequate experimental rigor, and missing comparisons to relevant baselines.",
+        "role": "Claim",
+        "aspect": "Soundness",
+        "grounding_score": null
+      },
+      {
+        "argument": "Addressing these issues would strengthen the contribution significantly.",
+        "role": "Claim",
+        "aspect": "Contribution",
         "grounding_score": null
       }
     ]
   },
   "usage_stats": {
-    "prompt_tokens": 3309,
-    "completion_tokens": 3309,
-    "total_tokens": 6618
+    "prompt_tokens": 11909,
+    "completion_tokens": 4853,
+    "total_tokens": 16762
   }
 }

@@ -1,72 +1,75 @@
 {
   "paper": {
-    "core_task": "Investigating gating mechanisms in softmax attention for transformers",
+    "core_task": "Systematic empirical study of gating mechanisms in softmax attention for transformer language models",
     "contributions": [
       {
-        "name": "A gating mechanism for softmax attention layers",
-        "author_claim_text": "We introduce gating at distinct positions (Fig. 1): after the query (G 4 ), key (G 3 ), and value projections (G 2 ); following the Scaled Dot Product Attention (SDPA) outputs (G 1 ); and after the final dense",
-        "description": "The authors systematically investigate placing multiplicative or additive gating at various positions within the attention layer, covering elementwise vs headwise and head-specific vs head-shared variants.",
-        "source_hint": "Introduction"
+        "name": "A systematic study of gating positions and variants in softmax",
+        "author_claim_text": "In this work, we investigate gating mechanisms in the standard softmax attention [22] (Sec.2.2). Specifically, we introduce gating at distinct positions",
+        "description": "The authors investigate gating at multiple positions in the attention layer, including query, key, value, SDPA output, and final output, and compare elementwise/headwise, head-specific/shared, and additive/multiplicative variants across dense and MoE models.",
+        "source_hint": "Introduction §1"
       },
       {
-        "name": "An analysis of non-linearity and sparsity in gating",
-        "author_claim_text": "We identify two factors contributing to the efficacy of gating: (i) Non-Linearity. ... (ii) Sparsity. ...",
-        "description": "The authors analyze why gating works, showing it introduces non-linearity to a low-rank linear mapping and induces input-dependent sparsity that reduces massive activations and attention sinks.",
-        "source_hint": "Introduction"
+        "name": "An analysis of non-linearity and input-dependent sparsity as gating benefits",
+        "author_claim_text": "We identify two factors contributing to the efficacy of gating: (i) Non-Linearity. The two consecutive linear layers -the value (W v ) and dense (W O ) projections -can be rewritten into one low-rank linear projection.",
+        "description": "The authors identify two mechanisms behind gating gains: adding non-linearity between the value and output projections to improve expressiveness, and inducing input-dependent sparsity in SDPA outputs; they analyze gating score distributions and sparsity effects.",
+        "source_hint": "Introduction §1"
       },
       {
-        "name": "An attention-sink-free model using SDPA output gating",
+        "name": "A demonstration that sparse SDPA output gating eliminates attention sink",
         "author_claim_text": "Empirically, we verify that when query-dependent sparse gating is applied at the SDPA output, both our dense and MoE models (trained on 3.5T tokens) exhibit no attention sink.",
-        "description": "The authors demonstrate that applying elementwise sigmoid gating after the SDPA output eliminates attention sink and massive activation phenomena, improving length generalization and training stability.",
-        "source_hint": "Introduction"
+        "description": "The authors empirically show that query-dependent sparse gating at the SDPA output removes attention sink and reduces massive activations in dense and MoE models, and they report improved long-context performance on RULER after context extension.",
+        "source_hint": "Introduction §1"
       }
     ],
     "key_terms": [
-      "gating mechanism",
+      "gating mechanisms",
       "softmax attention",
-      "SDPA output",
+      "scaled dot-product attention",
       "attention sink",
-      "massive activation",
+      "massive activations",
       "input-dependent sparsity",
       "non-linearity",
       "training stability",
       "context length extension",
-      "head-specific gating"
+      "mixture-of-experts",
+      "dense models"
     ],
     "must_have_entities": [
-      "HumanEval",
+      "MoE",
       "GSM8k",
+      "HumanEval",
       "Hellaswag",
       "C-eval",
       "YaRN",
       "RoPE",
-      "SwiGLU",
       "Switch Heads",
-      "Native Sparse Attention (NSA)",
-      "LSTMs",
-      "GRUs",
-      "Highway Networks"
+      "Native Sparse Attention"
     ]
   },
   "review": {
     "novelty_claims": [
       {
         "claim_id": "C1",
-        "text": "The novelty is partially diluted by the lack of direct comparisons to existing methods and the omission of a theoretical grounding for the sparsity-related benefits.",
+        "text": "However, the novelty is partially diluted by the lack of direct comparisons to existing methods and the omission of a theoretical grounding for the sparsity-related benefits.",
         "stance": "somewhat_novel",
         "confidence_lang": "medium",
-        "mentions_prior_work": true,
-        "prior_work_strings": [
-          "existing methods"
-        ],
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
+        "evidence_expected": "method_similarity"
+      },
+      {
+        "claim_id": "C2",
+        "text": "Despite these flaws, the work is sufficiently strong and novel to warrant acceptance.",
+        "stance": "novel",
+        "confidence_lang": "high",
+        "mentions_prior_work": false,
+        "prior_work_strings": [],
         "evidence_expected": "method_similarity"
       }
     ],
     "all_citations_raw": [
       "[51]",
-      "Switch Heads",
-      "Native Sparse Attention (NSA)",
-      "Massive Activation",
+      "explicit top-k sparse attention [51]",
       "[1]",
       "[2]",
       "[9]",
