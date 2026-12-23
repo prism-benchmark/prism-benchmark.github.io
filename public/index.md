@@ -233,7 +233,7 @@ PRISM belongs to public benchmarks and reviewer-assistance projects that emphasi
 ```bibtex
 @article{prism2026,
   title={PRISM: A Multi-Dimensional Benchmark for Evaluating LLM Peer Reviewers},
-  author={Ngoc Phan, Toan Huynh, Tran Khanh Thanh, Duy A. Nguyen, Nguyen Pham Tuan Anh, Thanh Nguyen, Nitesh V. Chawla, Wray Buntine, Kok-Seng Wong, Khoa D Doan, Binh Nguyen},
+  author={Loc, Ngoc Phan Phuoc and La Viet, Toan Huynh and Khanh, Thanh Tran and Nguyen, Duy A and Pham, Tuan Anh Nguyen and Nguyen, Thanh and Chawla, Nitesh V. and Buntine, Wray and Wong, Kok-Seng and Doan, Khoa D. and Nguyen, Binh T.},
   journal={arXiv preprint},
   year={2026}
 }
