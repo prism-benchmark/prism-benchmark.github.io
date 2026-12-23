@@ -2,10 +2,11 @@
 import { Font, Image } from "astro:assets";
 
 import DemoExplorer from "../components/DemoExplorer.astro";
-import prismLogo from "../assets/prism-logo.png";
+import prismLogo from "../assets/prism-logo.svg";
 import { loadDemoDataset } from "../lib/demo-data";
 
 import "../styles/global.css";
+import "../styles/demo.css";
 
 const dataset = loadDemoDataset();
 const baseUrl = import.meta.env.BASE_URL;
@@ -72,18 +73,11 @@ const prefix = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
     </header>
 
     <main class="demo-main">
-      <section class="demo-intro">
-        <p class="demo-kicker">Interactive benchmark explorer</p>
-        <h1>PRISM Benchmark: Interactive LLM Reviewer Explorer</h1>
-        <p>
-          Pick a conference, paper, reviewer, and dimension to inspect the
-          normalized outputs of the depth, novelty, flaw, and constructiveness
-          pipelines. Each conference has an Oral, Spotlight, Poster, and Reject
-          example; the Oral papers are scored by the primary judge (Gemini 2.5
-          Flash Lite), the others by Claude Haiku 5.5 from the judge-robustness
-          run.
-        </p>
-      </section>
+      <h1>Six reviewers, one paper, four skills</h1>
+      <p class="demo-lead">
+        Pick a real submission, compare how its human reviews and five LLM reviewers score, then
+        read the exact sentences behind any score.
+      </p>
 
       <DemoExplorer dataset={dataset} />
     </main>

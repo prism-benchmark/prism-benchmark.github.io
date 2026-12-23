@@ -38,9 +38,16 @@ export type DemoPaper = {
   key: string;
   conference: string;
   paperId: string;
+  title: string;
   judge: string;
+  // The depth files that name their evaluator_model were graded with the pipeline's current prompt,
+  // which rates how specific a premise is.
+  gradesSpecificity: boolean;
   metadata: JsonValue | null;
 };
+
+// One cell of the comparison board. value is on a 0-1 scale; null means there is no comparable score.
+export type DemoScore = { value: number | null; text: string; note?: string };
 
 // records and availability are keyed by DemoPaper.key.
 export type DemoDataset = {
@@ -50,6 +57,7 @@ export type DemoDataset = {
   dimensions: DemoDimension[];
   records: Record<string, Record<string, Partial<Record<DemoDimension, any>>>>;
   availability: Record<string, Record<DemoSource, DemoDimension[]>>;
+  scores: Record<string, Record<DemoSource, Partial<Record<DemoDimension, DemoScore>>>>;
 };
 
 function readJson(filePath: string): JsonValue | null {
@@ -68,6 +76,49 @@ function round(value: unknown, digits = 3): number | null {
   if (!Number.isFinite(number)) return null;
   const factor = 10 ** digits;
   return Math.round(number * factor) / factor;
+}
+
+function mean(values: number[]) {
+  return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
+}
+
+// DoA as in the paper: harmonic mean of the premise ratio and the grounding score, averaged over reviews.
+function depthOfAnalysis(argumentsList: JsonValue[]) {
+  const reviews = new Map<string, JsonValue[]>();
+  for (const item of argumentsList) {
+    reviews.set(item.reviewer, [...(reviews.get(item.reviewer) ?? []), item]);
+  }
+  return mean(
+    [...reviews.values()].map((items) => {
+      const premises = items.filter((item) => item.role.toLowerCase() === "premise");
+      const ratio = premises.length / items.length;
+      const levels = premises.map((item) => item.grounding).filter((level) => level !== null);
+      const grounding = (mean(levels) ?? 0) / 2;
+      return ratio + grounding > 0 ? (2 * ratio * grounding) / (ratio + grounding) : 0;
+    }),
+  );
+}
+
+function scoreRecord(dimension: DemoDimension, record: any): DemoScore {
+  const score = (value: number | null, note?: string): DemoScore => ({
+    value,
+    text: value === null ? "–" : value.toFixed(2),
+    note,
+  });
+  if (dimension === "depth") return score(depthOfAnalysis(record.arguments));
+  if (dimension === "novelty") {
+    const finals = record.claims.map((claim: JsonValue) => claim.finalScore).filter((x: unknown) => typeof x === "number");
+    const average = mean(finals);
+    if (average !== null) return score((average + 2) / 4);
+    return score(null, record.claims.length ? "No earlier paper to check against" : "No novelty claims");
+  }
+  if (dimension === "flaws") {
+    const critical = record.issues.filter((issue: JsonValue) => issue.severity === "Critical");
+    if (!critical.length) return score(null, "No critical flaws in the pool");
+    const found = critical.filter((issue: JsonValue) => issue.foundBySystem).length;
+    return { value: found / critical.length, text: `${found}/${critical.length}` };
+  }
+  return score(mean(record.reviewers.map((r: JsonValue) => r.metrics.MCS).filter((x: unknown) => typeof x === "number")));
 }
 
 function normalizeDepth(root: string, conference: string, source: DemoSource, paperId: string) {
@@ -104,6 +155,7 @@ function normalizeDepth(root: string, conference: string, source: DemoSource, pa
   }, {});
 
   return {
+    evaluatorModel: raw?.evaluator_model ?? null,
     premiseRatio: round(premises.length / argumentsList.length),
     argumentCount: argumentsList.length,
     premiseCount: premises.length,
@@ -138,7 +190,8 @@ function normalizeNovelty(root: string, conference: string, source: DemoSource, 
       text: trimText(claim.text, 520),
       stance: String(claim.stance ?? "unknown"),
       expectedEvidence: String(claim.evidence_expected ?? "unknown"),
-      finalScore: round(aggregate?.final_score),
+      // The pipeline writes 0 when it retrieved nothing to check a claim against; that is not a verdict.
+      finalScore: evidenceResults.length ? round(aggregate?.final_score) : null,
       labels,
       evidence: evidenceResults.slice(0, 4).map((item: JsonValue) => ({
         label: String(item.label ?? "UNKNOWN"),
@@ -170,8 +223,18 @@ function normalizeFlaws(root: string, conference: string, source: DemoSource, pa
   const filePath = path.join(root, "flaw_identification", conference, source, `${paperId}.json`);
   const raw = readJson(filePath);
   if (!raw) return null;
-  const issues = raw.metrics_report?.cps?.Canonical_Issue_Bank?.issues ?? [];
   const evaluations = raw.evaluations?.evaluations ?? {};
+  const quotes = new Map<string, JsonValue>(
+    (raw.micro_flaws?.micro_flaws ?? []).map((flaw: JsonValue) => [flaw.flaw_id, flaw.raw_arguments ?? {}]),
+  );
+  // Files without a prioritization report have no issue bank; the flaws it is built from carry the same facts.
+  const issues =
+    raw.metrics_report?.cps?.Canonical_Issue_Bank?.issues ??
+    (raw.micro_flaws?.micro_flaws ?? []).map((flaw: JsonValue) => ({
+      issue_id: flaw.flaw_id,
+      macro_topic: flaw.macro_topic,
+      canonical_summary: flaw.core_summary,
+    }));
   const validIssues = issues
     .filter((issue: JsonValue) => evaluations[issue.issue_id]?.is_valid !== false)
     .map((issue: JsonValue) => ({
@@ -179,7 +242,13 @@ function normalizeFlaws(root: string, conference: string, source: DemoSource, pa
       severity: String(issue.shared_severity ?? evaluations[issue.issue_id]?.severity ?? "None"),
       topic: trimText(issue.macro_topic, 130),
       summary: trimText(issue.canonical_summary, 420),
-    }));
+      foundBySystem: "LLM_Reviewer" in (quotes.get(issue.issue_id) ?? {}),
+      foundByHumans: Object.keys(quotes.get(issue.issue_id) ?? {}).filter((name) => name.startsWith("Human")),
+      quote: trimText(quotes.get(issue.issue_id)?.LLM_Reviewer, 320),
+    }))
+    // The pipeline's totals leave out flaws it rated neither Critical nor Minor.
+    .filter((issue: JsonValue) => issue.severity !== "None")
+    .sort((a: JsonValue, b: JsonValue) => a.severity.localeCompare(b.severity));
 
   return {
     summary: raw.metrics_report?.cfi?.Ground_Truth_Summary ?? null,
@@ -191,7 +260,8 @@ function normalizeFlaws(root: string, conference: string, source: DemoSource, pa
         criticalRecall: round(row.Critical_Recall),
         minorRecall: round(row.Minor_Recall),
         totalFound: round(row.Total_Valid_Flaws_Found, 0),
-      })),
+      }))
+      .sort((a: JsonValue, b: JsonValue) => (b.criticalRecall ?? 0) - (a.criticalRecall ?? 0)),
   };
 }
 
@@ -294,10 +364,12 @@ function decisionRank(decision: unknown) {
 
 export function loadDemoDataset(): DemoDataset {
   const conferences = discoverConferences();
+  const titles = (readJson(path.join(DATA_ROOT, "titles.json")) ?? {}) as Record<string, string>;
   const judges = (readJson(path.join(DATA_ROOT, "judges.json")) ?? {}) as Record<string, string>;
   const papers: DemoPaper[] = [];
   const records: DemoDataset["records"] = {};
   const availability: DemoDataset["availability"] = {};
+  const scores: DemoDataset["scores"] = {};
 
   for (const conference of conferences) {
     const conferencePapers: DemoPaper[] = [];
@@ -324,12 +396,27 @@ export function loadDemoDataset(): DemoDataset {
         });
       }
 
+      scores[key] = Object.fromEntries(
+        SOURCES.map((source) => [
+          source,
+          Object.fromEntries(
+            availability[key][source].map((dimension) => [
+              dimension,
+              scoreRecord(dimension, records[key][source][dimension]),
+            ]),
+          ),
+        ]),
+      ) as DemoDataset["scores"][string];
+
+      const metadata = records[key].human?.constructiveness?.metadata ?? null;
       conferencePapers.push({
         key,
         conference,
         paperId,
+        title: metadata?.title ?? titles[paperId] ?? paperId,
         judge: judges[paperId] ?? DEFAULT_JUDGE,
-        metadata: records[key].human?.constructiveness?.metadata ?? null,
+        gradesSpecificity: Boolean(records[key].human?.depth?.evaluatorModel),
+        metadata,
       });
     }
     conferencePapers.sort(
@@ -347,5 +434,6 @@ export function loadDemoDataset(): DemoDataset {
     dimensions: [...DIMENSIONS],
     records,
     availability,
+    scores,
   };
 }

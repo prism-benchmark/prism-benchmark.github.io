@@ -104,7 +104,7 @@ import Video from "./components/Video.astro";
 
 The rapid growth in submissions to machine learning venues has strained peer review and intensified interest in LLM-based automated reviewers. Yet how well these systems catch scientific problems, compared with human reviewers, remains poorly understood: existing evaluations either reward similarity to human reviews, which are themselves incomplete, or assign holistic LLM-judge scores that cannot be traced to specific statements.
 
-We introduce the **PRISM Benchmark** (**P**eer **R**eview **I**ntelligence via **S**tructured **M**ulti-dimensional assessment), a benchmark that evaluates human and LLM reviews on equal terms across four capabilities: **Depth of Analysis**, **Novelty Assessment**, **Flaw Identification & Major Issues Prioritization**, and **Multi-dimensional Constructiveness**. PRISM scores individual review statements, verifies flaws against the manuscript and novelty claims against independently retrieved literature, and measures flaw coverage against a verified pool of flaws from all reviewers rather than against human reviews alone. Applying PRISM to five automated reviewer systems and human reviews on 600 papers from ICLR, ICML and NeurIPS, we find that LLMs can match or exceed humans on individual dimensions, with higher critical-flaw recall and more actionable feedback, but no system dominates all dimensions, and only human review scores differ between accepted and rejected papers. *LLM reviewers are best understood as targeted supplements to human review, not standalone replacements.*
+We introduce the **PRISM Benchmark** (**P**eer **R**eview **I**ntelligence via **S**tructured **M**ulti-dimensional assessment), a benchmark that evaluates human and LLM reviews on equal terms across four capabilities: <strong class="skill-depth">Depth of Analysis</strong>, <strong class="skill-novelty">Novelty Assessment</strong>, <strong class="skill-flaws">Flaw Identification & Major Issues Prioritization</strong>, and <strong class="skill-constructiveness">Multi-dimensional Constructiveness</strong>. PRISM scores individual review statements, verifies flaws against the manuscript and novelty claims against independently retrieved literature, and measures flaw coverage against a verified pool of flaws from all reviewers rather than against human reviews alone. Applying PRISM to five automated reviewer systems and human reviews on 600 papers from ICLR, ICML and NeurIPS, we find that LLMs can match or exceed humans on individual dimensions, with higher critical-flaw recall and more actionable feedback, but no system dominates all dimensions, and only human review scores differ between accepted and rejected papers. *LLM reviewers are best understood as targeted supplements to human review, not standalone replacements.*
 
 </HighlightedSection>
 
@@ -134,10 +134,10 @@ PRISM is grounded in the official reviewer guidelines of established machine lea
 
 | | Question |
 |---|---|
-| **RQ1 · Depth of Analysis** | Do reviewers engage with a paper's methodological and empirical claims in depth, or default to surface-level assessment? |
-| **RQ2 · Novelty Assessment** | Are reviewers' novelty judgments grounded in prior literature, or do they rest on unverified or incorrect assertions? |
-| **RQ3 · Flaw Identification & Prioritization** | How comprehensively do reviewers detect critical scientific flaws, and do they rank fatal methodological concerns above minor textual anomalies? |
-| **RQ4 · Constructiveness** | How actionable, solution-oriented, and professionally calibrated is the reviewers' feedback? |
+| <strong class="skill-depth">RQ1 · Depth of Analysis</strong> | Do reviewers engage with a paper's methodological and empirical claims in depth, or default to surface-level assessment? |
+| <strong class="skill-novelty">RQ2 · Novelty Assessment</strong> | Are reviewers' novelty judgments grounded in prior literature, or do they rest on unverified or incorrect assertions? |
+| <strong class="skill-flaws">RQ3 · Flaw Identification & Prioritization</strong> | How comprehensively do reviewers detect critical scientific flaws, and do they rank fatal methodological concerns above minor textual anomalies? |
+| <strong class="skill-constructiveness">RQ4 · Constructiveness</strong> | How actionable, solution-oriented, and professionally calibrated is the reviewers' feedback? |
 
 PRISM rests on four design choices:
 
@@ -170,11 +170,11 @@ PRISM rests on four design choices:
 
 | Dimension | Unit scored | Checked against | Metric |
 |-----------|-------------|-----------------|--------|
-| **Depth** | Claim / premise (ADU) | Grounding: 0 vague, 1 manuscript, 2 literature | DoA |
-| **Novelty** | Novelty claim | Prior work up to the submission year | NS, SR, SSR |
-| **Flaws** | Flaw argument | Manuscript; Critical / Minor | Critical / Minor recall |
-| **Priority** | Order of valid flaws | Severity (Critical 2, Minor 1) | nCPS |
-| **Constructive** | Atomic comment (ARC) | Rubric D1–D5 (0–2 each) | MCS |
+| <strong class="skill-depth">Depth</strong> | Claim / premise (ADU) | Grounding: 0 vague, 1 manuscript, 2 literature | DoA |
+| <strong class="skill-novelty">Novelty</strong> | Novelty claim | Prior work up to the submission year | NS, SR, SSR |
+| <strong class="skill-flaws">Flaws</strong> | Flaw argument | Manuscript; Critical / Minor | Critical / Minor recall |
+| <strong class="skill-flaws">Priority</strong> | Order of valid flaws | Severity (Critical 2, Minor 1) | nCPS |
+| <strong class="skill-constructiveness">Constructive</strong> | Atomic comment (ARC) | Rubric D1–D5 (0–2 each) | MCS |
 
 All metrics lie in [0, 1]; higher is better. The LLM judge only extracts and labels units; all scores are computed analytically from these labels.
 
@@ -182,7 +182,7 @@ All metrics lie in [0, 1]; higher is better. The LLM judge only extracts and lab
 
 <Carousel autoplay intervalMs={4500}>
 <CarouselSlide>
-<div className="method-slide method-slide-depth">
+<div className="method-slide skill-depth">
 
 ### Method 1: Depth of Analysis (DoA)
 
@@ -200,7 +200,7 @@ A high-quality review backs its critical claims with substantive evidence. PRISM
 </CarouselSlide>
 
 <CarouselSlide>
-<div className="method-slide method-slide-novelty">
+<div className="method-slide skill-novelty">
 
 ### Method 2: Novelty Assessment
 
@@ -214,7 +214,7 @@ A genuine novelty judgment must situate the paper within the prior literature. P
 </CarouselSlide>
 
 <CarouselSlide>
-<div className="method-slide method-slide-flaws">
+<div className="method-slide skill-flaws">
 
 ### Method 3: Flaw Identification & Major-Issue Prioritization
 
@@ -228,7 +228,7 @@ Because the number of flaws in a manuscript is unobservable, PRISM builds a **po
 </CarouselSlide>
 
 <CarouselSlide>
-<div className="method-slide method-slide-constructiveness">
+<div className="method-slide skill-constructiveness">
 
 ### Method 4: Multi-dimensional Constructiveness
 
@@ -311,7 +311,7 @@ Across **600 papers** from ICLR 2026, ICML 2025, and NeurIPS 2025, LLM reviewers
 
 ### Macro-average PRISM scores
 
-| Reviewer | Depth of Analysis | Novelty | Critical Recall | Minor Recall | Prioritization | Constructiveness |
+| Reviewer | <span class="skill-depth">Depth of Analysis</span> | <span class="skill-novelty">Novelty</span> | <span class="skill-flaws">Critical Recall</span> | <span class="skill-flaws">Minor Recall</span> | <span class="skill-flaws">Prioritization</span> | <span class="skill-constructiveness">Constructiveness</span> |
 |----------|:---:|:---:|:---:|:---:|:---:|:---:|
 | **Human** | 0.493 ± 0.062 | 0.802 ± 0.195 | 0.311 ± 0.158 | 0.253 ± 0.080 | 0.975 ± 0.043 | 0.556 ± 0.072 |
 | CycleReviewer | **0.483** ± 0.135 | 0.789 ± 0.217 | 0.223 ± 0.294 | 0.179 ± 0.141 | 0.969 ± 0.114 | 0.530 ± 0.112 |

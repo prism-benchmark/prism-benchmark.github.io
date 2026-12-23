@@ -1,0 +1,19 @@
+---
+import DemoPaper from "../../../../components/DemoPaper.astro";
+import { loadDemoDataset } from "../../../../lib/demo-data";
+
+// An HTML fragment that the demo loads when a visitor picks another paper.
+export const partial = true;
+
+export function getStaticPaths() {
+  const dataset = loadDemoDataset();
+  return dataset.papers.map((paper) => ({
+    params: { conference: paper.conference, paperId: paper.paperId },
+    props: { dataset, paper },
+  }));
+}
+
+const { dataset, paper } = Astro.props;
+---
+
+<DemoPaper dataset={dataset} paper={paper} />

@@ -48,7 +48,8 @@ export default defineConfig({
     }),
     mdx(),
     react(),
-    sitemap(),
+    // demo/panels/* are HTML fragments the demo loads, not pages.
+    sitemap({ filter: (page) => !page.includes("/demo/panels/") }),
   ],
   fonts: [
     {

@@ -11,7 +11,8 @@ export const GET: APIRoute = () => {
       line
         .split("|")
         .slice(1, -1)
-        .map((cell) => cell.replaceAll("*", "").trim()),
+        // Drop bold marks and the <span>s that colour the header by skill.
+        .map((cell) => cell.replace(/\*|<[^>]+>/g, "").trim()),
     );
   const [header, , ...body] = rows;
   if (!header || !body.length) {

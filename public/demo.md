@@ -5,35 +5,32 @@ description: "Interactive PRISM demo for exploring peer-review benchmark outputs
 
 # PRISM Interactive Demo
 
-**Inspect PRISM judgments at paper level.**
-
-Select one representative paper, reviewer source, and dimension to inspect normalized outputs from the depth, novelty, flaw, and constructiveness pipelines.
+**Compare six reviewers on one paper, then read the evidence behind each score.**
 
 > This is the markdown companion to the HTML demo at
-> `/demo`. The HTML demo is an interactive single-page explorer over the
-> static demo dataset under `data_demo/`; it loads JSON fixtures in the
-> browser and does not call any backend. The markdown here is the static
-> description of what the demo exposes.
+> `/demo`. The demo is static: each paper's results are an HTML fragment
+> built from `data_demo/` and loaded when that paper is chosen.
 
 ## What you can do in the demo
 
-1. **Pick a conference and paper.** The demo bundles 11 papers from the
-   PRISM corpus (ICLR 2026, ICML 2025, NeurIPS 2025): for each conference an
-   Oral, a Spotlight (ICML and NeurIPS only), a Poster, and a Reject paper.
-   The Oral papers are scored by the primary judge (Gemini 2.5 Flash Lite);
-   the others come from the Claude Haiku 5.5 judge-robustness run.
-2. **Pick a reviewer source.** Human reviews, plus outputs from each
-   automated reviewer in the comparison set: Reviewer2, DeepReview, SEA,
-   CycleReviewer, TreeReview.
-3. **Pick a dimension.** The four PRISM dimensions are individually
-   explorable:
-   - **Depth of Analysis** — premise ratio, grounding score, DoA.
-   - **Novelty Assessment** — extracted novelty claims, retrieved
-     prior work, support / contradict labels.
-   - **Flaw Identification** — critical vs. minor recall, nCPS
-     prioritization.
-   - **Constructiveness** — per-ARC scores on actionability,
+1. **Pick a paper.** The demo has 11 submissions (ICLR 2026, ICML 2025,
+   NeurIPS 2025): for each conference an Oral, a Spotlight (ICML and
+   NeurIPS only), a Poster, and a Reject paper. DeepSeek V4.1 Flash judged
+   the three Oral papers and Claude Haiku 5.5 the others, so compare scores
+   within a paper, not across papers.
+2. **Compare the reviewers.** One table scores the human reviews,
+   Reviewer2, DeepReview, SEA, CycleReviewer and TreeReview on the four
+   PRISM dimensions:
+   - **Depth of Analysis**: DoA.
+   - **Novelty Assessment**: NS, from claims checked against prior work.
+   - **Flaw Identification**: critical flaws found, out of the verified
+     flaws raised by the human reviews or by that system.
+   - **Constructiveness**: MCS, from 0-2 ratings on actionability,
      specificity, justification, solution, tone.
+3. **Open a score.** Read the statements, claims, flaws or comments behind
+   it. Statements and flaws can be filtered, for example to missed flaws.
+4. **Share a view.** The address keeps the paper, reviewer and dimension,
+   as in `/demo#neurips2025/Rtd6GoJcoT/deepreview/flaws`.
 
 ## Data
 

@@ -1,7 +1,6 @@
 ---
-import type { DemoDataset, DemoDimension, DemoSource } from "../lib/demo-data";
-
-/* eslint-disable @typescript-eslint/no-explicit-any -- The component renders compact build-time JSON with dimension-specific shapes. */
+import type { DemoDataset } from "../lib/demo-data";
+import DemoPaper from "./DemoPaper.astro";
 
 interface Props {
   dataset: DemoDataset;
@@ -9,916 +8,157 @@ interface Props {
 
 const { dataset } = Astro.props;
 
-const dimensionLabels: Record<DemoDimension, string> = {
-  depth: "Depth",
-  novelty: "Novelty",
-  flaws: "Flaws",
-  constructiveness: "Constructiveness",
-};
-
-const dimensionHints: Record<DemoDimension, string> = {
-  depth: "Argument units & grounding",
-  novelty: "Claims vs. prior work",
-  flaws: "Verified flaws & recall",
-  constructiveness: "Comment-level D1–D5",
-};
-
-const sourceLabels: Record<DemoSource, string> = {
-  human: "Human",
-  sea: "SEA",
-  tree: "TreeReview",
-  reviewer2: "Reviewer2",
-  deepreview: "DeepReview",
-  cyclereview: "CycleReviewer",
-};
-
-// Same palette as the spider chart on the paper page.
-const sourceColors: Record<DemoSource, string> = {
-  human: "#2563eb",
-  sea: "#d97706",
-  tree: "#0f766e",
-  reviewer2: "#dc2626",
-  deepreview: "#059669",
-  cyclereview: "#7c3aed",
-};
+// A paper whose flaw view shows both hits and misses.
+const initialPaper =
+  dataset.papers.find((paper) => paper.paperId === "Rtd6GoJcoT") ?? dataset.papers[0];
+const baseUrl = import.meta.env.BASE_URL;
+const prefix = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
 
 function conferenceLabel(id: string) {
-  const match = id.match(/^([a-z]+)(\d{4})$/i);
-  if (!match) return id.toUpperCase();
-  const venue = match[1].toLowerCase() === "neurips" ? "NeurIPS" : match[1].toUpperCase();
-  return `${venue} ${match[2]}`;
-}
-
-function scoreLevel(value: unknown) {
-  return typeof value === "number" && Number.isFinite(value) ? String(value) : "na";
-}
-
-const constructivenessDims = [
-  "Action",
-  "Specific",
-  "Justified",
-  "Solution",
-  "Tone",
-];
-const constructivenessKeys = [
-  "D1_actionability_mean",
-  "D2_specificity_mean",
-  "D3_justification_mean",
-  "D4_solution_mean",
-  "D5_tone_mean",
-];
-
-function formatMetric(value: unknown) {
-  if (typeof value !== "number" || !Number.isFinite(value)) return "n/a";
-  return value % 1 === 0 ? String(value) : value.toFixed(2);
-}
-
-function barWidth(value: unknown, max = 1) {
-  const number = typeof value === "number" && Number.isFinite(value) ? value : 0;
-  return Math.max(0, Math.min(100, (number / max) * 100));
-}
-
-type DepthPanel = {
-  kind: "depth";
-  argumentCount: number;
-  premiseCount: number;
-  premiseRatio: unknown;
-  groundingCounts: [string, number][];
-  premiseMax: number;
-  aspects: { aspect: string; items: any[] }[];
-};
-
-type NoveltyPanel = {
-  kind: "novelty";
-  task: string;
-  contributions: any[];
-  claims: {
-    id: string;
-    text: string;
-    stance: string;
-    finalScore: unknown;
-    labels: [string, number][];
-    evidence: any[];
-  }[];
-  priorWorks: any[];
-};
-
-type FlawsPanel = {
-  kind: "flaws";
-  rankings: any[];
-  topics: { topic: string; items: any[] }[];
-};
-
-type ConstructivenessPanel = {
-  kind: "constructiveness";
-  reviewers: {
-    reviewerId: string;
-    metrics: any;
-    dimBars: { label: string; value: unknown }[];
-    comments: any[];
-  }[];
-};
-
-type EmptyPanel = { kind: "empty" };
-
-type PanelEntry = {
-  paper: string;
-  source: DemoSource;
-  dimension: DemoDimension;
-  hidden: boolean;
-  data:
-    | EmptyPanel
-    | DepthPanel
-    | NoveltyPanel
-    | FlawsPanel
-    | ConstructivenessPanel;
-};
-
-const initialPaper = dataset.papers[0];
-const initialConference = initialPaper.conference;
-const initialSource: DemoSource = "sea";
-const initialAvailable =
-  dataset.availability[initialPaper.key]?.[initialSource] ?? [];
-const initialDimension: DemoDimension = (initialAvailable.includes("depth")
-  ? "depth"
-  : (initialAvailable[0] ?? "depth")) as DemoDimension;
-
-const panels: PanelEntry[] = [];
-
-for (const paper of dataset.papers) {
-  for (const source of dataset.sources) {
-    for (const dimension of dataset.dimensions) {
-      const record = dataset.records[paper.key]?.[source]?.[dimension];
-      const hidden = !(
-        paper.key === initialPaper.key &&
-        source === initialSource &&
-        dimension === initialDimension
-      );
-
-      if (!record) {
-        panels.push({
-          paper: paper.key,
-          source,
-          dimension,
-          hidden,
-          data: { kind: "empty" },
-        });
-        continue;
-      }
-
-      if (dimension === "depth") {
-        const data: any = record;
-        const argumentsList: any[] = data.arguments ?? [];
-        const aspectMap: Record<string, any[]> = {};
-        for (const item of argumentsList) {
-          const key = item.aspect || "Other";
-          (aspectMap[key] = aspectMap[key] ?? []).push(item);
-        }
-        panels.push({
-          paper: paper.key,
-          source,
-          dimension,
-          hidden,
-          data: {
-            kind: "depth",
-            argumentCount: data.argumentCount,
-            premiseCount: data.premiseCount,
-            premiseRatio: data.premiseRatio,
-            groundingCounts: Object.entries(data.groundingCounts ?? {}) as [
-              string,
-              number,
-            ][],
-            premiseMax: data.premiseCount || 1,
-            aspects: Object.entries(aspectMap).map(([aspect, items]) => ({
-              aspect,
-              items,
-            })),
-          },
-        });
-      } else if (dimension === "novelty") {
-        const data: any = record;
-        panels.push({
-          paper: paper.key,
-          source,
-          dimension,
-          hidden,
-          data: {
-            kind: "novelty",
-            task: data.task,
-            contributions: data.contributions ?? [],
-            claims: (data.claims ?? []).map((claim: any) => ({
-              id: claim.id,
-              text: claim.text,
-              stance: claim.stance,
-              finalScore: claim.finalScore,
-              labels: Object.entries(claim.labels ?? {}) as [string, number][],
-              evidence: claim.evidence ?? [],
-            })),
-            priorWorks: data.priorWorks ?? [],
-          },
-        });
-      } else if (dimension === "flaws") {
-        const data: any = record;
-        const issues: any[] = data.issues ?? [];
-        const topicMap: Record<string, any[]> = {};
-        for (const item of issues) {
-          (topicMap[item.topic] = topicMap[item.topic] ?? []).push(item);
-        }
-        panels.push({
-          paper: paper.key,
-          source,
-          dimension,
-          hidden,
-          data: {
-            kind: "flaws",
-            rankings: data.rankings ?? [],
-            topics: Object.entries(topicMap).map(([topic, items]) => ({
-              topic,
-              items,
-            })),
-          },
-        });
-      } else {
-        const data: any = record;
-        panels.push({
-          paper: paper.key,
-          source,
-          dimension,
-          hidden,
-          data: {
-            kind: "constructiveness",
-            reviewers: (data.reviewers ?? []).map((reviewer: any) => ({
-              reviewerId: reviewer.reviewerId,
-              metrics: reviewer.metrics ?? {},
-              dimBars: constructivenessDims.map((label, index) => ({
-                label,
-                value: reviewer.metrics?.[constructivenessKeys[index]],
-              })),
-              comments: reviewer.comments ?? [],
-            })),
-          },
-        });
-      }
-    }
-  }
+  const [, venue, year] = id.match(/^([a-z]+)(\d{4})$/i) ?? [null, id, ""];
+  return `${venue === "neurips" ? "NeurIPS" : venue.toUpperCase()} ${year}`;
 }
 
 function decisionLabel(decision: unknown) {
   const text = String(decision ?? "").toLowerCase();
-  if (text.includes("reject")) return "Reject";
-  if (text.includes("oral")) return "Oral";
-  if (text.includes("spotlight")) return "Spotlight";
-  return text ? "Poster" : "Paper";
+  return (
+    ["Reject", "Oral", "Spotlight"].find((label) => text.includes(label.toLowerCase())) ?? "Poster"
+  );
 }
-
-const initialMeta = initialPaper.metadata;
-
-const availabilityJson = JSON.stringify(dataset.availability);
-const papersJson = JSON.stringify(
-  dataset.papers.map(({ key, conference, paperId, judge, metadata }) => ({
-    key,
-    conference,
-    paperId,
-    judge,
-    metadata,
-  })),
-);
 ---
 
-<div
-  class="demo-explorer"
-  data-initial-conference={initialConference}
-  data-initial-paper={initialPaper.key}
-  data-initial-source={initialSource}
-  data-initial-dimension={initialDimension}
->
-  <div class="demo-toolbar" aria-label="Demo controls">
-    <div class="demo-field">
-      <span class="demo-field-label" id="demo-conference-label">Conference</span>
-      <div class="demo-pills" role="radiogroup" aria-labelledby="demo-conference-label">
-        {
-          dataset.conferences.map((item) => (
-            <button
-              type="button"
-              role="radio"
-              class="demo-pill"
-              data-role="conference"
-              data-value={item}
-              aria-checked={item === initialConference ? "true" : "false"}
-            >
-              {conferenceLabel(item)}
-            </button>
-          ))
-        }
-      </div>
-    </div>
-    <div class="demo-field">
-      <span class="demo-field-label" id="demo-paper-label">Paper</span>
-      <div class="demo-pills" role="radiogroup" aria-labelledby="demo-paper-label">
-        {
-          dataset.papers.map((paper) => (
-            <button
-              type="button"
-              role="radio"
-              class="demo-pill demo-paper-pill"
-              data-role="paper"
-              data-value={paper.key}
-              data-conference={paper.conference}
-              data-decision={decisionLabel(paper.metadata?.decision).toLowerCase()}
-              aria-checked={paper.key === initialPaper.key ? "true" : "false"}
-              hidden={paper.conference !== initialConference}
-            >
-              <span class="demo-decision">{decisionLabel(paper.metadata?.decision)}</span>
-              <code>{paper.paperId}</code>
-            </button>
-          ))
-        }
-      </div>
-    </div>
-    <div class="demo-field">
-      <span class="demo-field-label" id="demo-source-label">Reviewer</span>
-      <div class="demo-pills" role="radiogroup" aria-labelledby="demo-source-label">
-        {
-          dataset.sources.map((item) => (
-            <button
-              type="button"
-              role="radio"
-              class="demo-pill"
-              data-role="source"
-              data-value={item}
-              aria-checked={item === initialSource ? "true" : "false"}
-              style={`--source-color: ${sourceColors[item]}`}
-            >
-              <span class="demo-dot" aria-hidden="true" />
-              {sourceLabels[item]}
-            </button>
-          ))
-        }
-      </div>
-    </div>
-  </div>
-
-  <div class="demo-tabs" role="tablist" aria-label="PRISM dimensions">
-    {
-      dataset.dimensions.map((item) => (
-        <button
-          role="tab"
-          aria-selected={item === initialDimension ? "true" : "false"}
-          class={item === initialDimension ? "active" : ""}
-          data-role="dimension"
-          data-dimension={item}
-          type="button"
-        >
-          <strong>{dimensionLabels[item]}</strong>
-          <span>{dimensionHints[item]}</span>
-        </button>
-      ))
-    }
-  </div>
-
-  <section class="demo-paper-strip" aria-label="Selected paper metadata">
-    <div class="demo-metric">
-      <span>Paper ID</span>
-      <a
-        class="demo-paper-link"
-        data-meta="paperId"
-        href={`https://openreview.net/forum?id=${encodeURIComponent(initialPaper.paperId)}`}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {initialPaper.paperId}
-      </a>
-    </div>
-    <div class="demo-metric">
-      <span>Decision</span>
-      <strong data-meta="decision"
-        >{initialMeta?.decision ?? "n/a"}</strong
-      >
-    </div>
-    <div class="demo-metric">
-      <span>Avg rating</span>
-      <strong data-meta="avgRating"
-        >{
-          formatMetric(initialMeta?.avg_rating)
-        }</strong
-      >
-    </div>
-    <div class="demo-metric">
-      <span>Confidence</span>
-      <strong data-meta="avgConfidence"
-        >{
-          formatMetric(initialMeta?.avg_confidence)
-        }</strong
-      >
-    </div>
-    <div class="demo-metric">
-      <span>Reviewers</span>
-      <strong data-meta="numReviewers"
-        >{
-          formatMetric(initialMeta?.num_reviewers)
-        }</strong
-      >
-    </div>
-    <div class="demo-metric">
-      <span>Judge</span>
-      <strong data-meta="judge">{initialPaper.judge}</strong>
-    </div>
-  </section>
-
-  <div data-role="panels">
-    {
-      panels.map((panel) => (
-        <div
-          data-paper={panel.paper}
-          data-source={panel.source}
-          data-dimension={panel.dimension}
-          hidden={panel.hidden}
-        >
-          {panel.data.kind === "empty" && (
-            <div class="demo-empty">
-              <strong>
-                {dimensionLabels[panel.dimension]} is unavailable for this
-                selection.
-              </strong>
-              <span>
-                Choose another source or dimension to inspect the available
-                PRISM output.
-              </span>
-            </div>
-          )}
-
-          {panel.data.kind === "depth" && (
-            <div class="demo-panel-grid">
-              <section class="demo-card demo-summary">
-                <h2>Argument Coverage</h2>
-                <div class="demo-metrics">
-                  <div class="demo-metric">
-                    <span>Arguments</span>
-                    <strong>{formatMetric(panel.data.argumentCount)}</strong>
-                  </div>
-                  <div class="demo-metric">
-                    <span>Premises</span>
-                    <strong>{formatMetric(panel.data.premiseCount)}</strong>
-                  </div>
-                  <div class="demo-metric">
-                    <span>Premise ratio</span>
-                    <strong>{formatMetric(panel.data.premiseRatio)}</strong>
-                  </div>
-                </div>
-                <h3>Grounding Distribution</h3>
-                {panel.data.groundingCounts.map(([label, count]) => (
-                  <div class="demo-row">
-                    <span>Grounding {label}</span>
-                    <span class="demo-bar" aria-hidden="true">
-                      <span
-                        style={`width: ${barWidth(Number(count), (panel.data as DepthPanel).premiseMax)}%`}
-                      />
-                    </span>
-                    <strong>{String(count)}</strong>
-                  </div>
-                ))}
-              </section>
-              <section class="demo-card demo-span">
-                <h2>Arguments By Aspect</h2>
-                <div class="demo-argument-list">
-                  {panel.data.aspects.map((group) => (
-                    <details
-                      class="demo-group"
-                      data-aspect={String(group.aspect).toLowerCase()}
-                      open
-                    >
-                      <summary>
-                        <h3>{group.aspect}</h3>
-                        <span class="demo-count">{group.items.length}</span>
-                      </summary>
-                      {group.items.map((item: any) => (
-                        <article
-                          class="demo-argument"
-                          data-role={String(item.role).toLowerCase()}
-                        >
-                          <div class="demo-argument-head">
-                            <span
-                              class="demo-chip"
-                              data-role={String(item.role).toLowerCase()}
-                            >
-                              {item.role}
-                            </span>
-                            {String(item.role).toLowerCase() === "premise" &&
-                              item.grounding !== null && (
-                                <span
-                                  class="demo-chip demo-grounding"
-                                  data-level={String(item.grounding)}
-                                  title="Grounding level of this premise"
-                                >
-                                  Grounding {item.grounding}
-                                </span>
-                              )}
-                          </div>
-                          <p>{item.text}</p>
-                        </article>
-                      ))}
-                    </details>
-                  ))}
-                </div>
-              </section>
-            </div>
-          )}
-
-          {panel.data.kind === "novelty" && (
-            <div class="demo-panel-grid">
-              <section class="demo-card">
-                <h2>Paper Task</h2>
-                <p>{panel.data.task || "No task summary available."}</p>
-                <h3>Contributions</h3>
-                {panel.data.contributions.map((item: any) => (
-                  <article class="demo-argument">
-                    <strong>{item.name}</strong>
-                    <p>{item.description}</p>
-                    <span class="demo-chip muted">{item.sourceHint}</span>
-                  </article>
-                ))}
-              </section>
-              <section class="demo-card demo-span">
-                <h2>Novelty Claims And Evidence</h2>
-                {panel.data.claims.map((claim) => (
-                  <article
-                    class="demo-claim"
-                    data-stance={String(claim.stance).toLowerCase()}
-                  >
-                    <div class="demo-claim-head">
-                      <strong>{claim.id}</strong>
-                      <span
-                        class="demo-chip demo-stance"
-                        data-stance={String(claim.stance).toLowerCase()}
-                      >
-                        {claim.stance}
-                      </span>
-                      <span class="demo-chip muted">
-                        score {formatMetric(claim.finalScore)}
-                      </span>
-                    </div>
-                    <p>{claim.text}</p>
-                    <div class="demo-evidence-grid">
-                      {claim.labels.map(([label, count]) => (
-                        <span
-                          class="demo-evidence"
-                          data-label={String(label).toLowerCase()}
-                        >
-                          {label}: {String(count)}
-                        </span>
-                      ))}
-                    </div>
-                    {claim.evidence.map((item: any) => (
-                      <p class="demo-evidence-note">
-                        <strong data-label={String(item.label).toLowerCase()}>
-                          {item.label}
-                        </strong>{" "}
-                        {item.explanation}
-                      </p>
-                    ))}
-                  </article>
-                ))}
-              </section>
-              <section class="demo-card demo-full">
-                <h2>Retrieved Prior Works</h2>
-                <div class="demo-prior-grid">
-                  {panel.data.priorWorks.map((work: any) => (
-                    <article class="demo-prior">
-                      <strong>{work.title}</strong>
-                      <span>
-                        {[work.venue, work.year].filter(Boolean).join(", ") ||
-                          "Unknown venue"}
-                      </span>
-                      <p>{work.abstract}</p>
-                    </article>
-                  ))}
-                </div>
-              </section>
-            </div>
-          )}
-
-          {panel.data.kind === "flaws" && (
-            <div class="demo-panel-grid">
-              <section class="demo-card demo-summary">
-                <h2>Reviewer Ranking</h2>
-                <p class="demo-note">
-                  Recall of this paper's pooled verified flaws, per review.
-                </p>
-                {panel.data.rankings.map((row: any) => (
-                  <div
-                    class="demo-ranking"
-                    data-self={row.reviewer === "LLM_Reviewer" ? "true" : undefined}
-                    style={row.reviewer === "LLM_Reviewer"
-                      ? `--source-color: ${sourceColors[panel.source]}`
-                      : undefined}
-                  >
-                    <strong>
-                      {row.reviewer === "LLM_Reviewer"
-                        ? sourceLabels[panel.source]
-                        : String(row.reviewer).replace(/_/g, " ")}
-                    </strong>
-                    <div class="demo-row">
-                      <span>Critical</span>
-                      <span class="demo-bar" aria-hidden="true">
-                        <span style={`width: ${barWidth(row.criticalRecall)}%`} />
-                      </span>
-                      <b>{formatMetric(row.criticalRecall)}</b>
-                    </div>
-                    <div class="demo-row">
-                      <span>Minor</span>
-                      <span class="demo-bar" aria-hidden="true">
-                        <span style={`width: ${barWidth(row.minorRecall)}%`} />
-                      </span>
-                      <b>{formatMetric(row.minorRecall)}</b>
-                    </div>
-                  </div>
-                ))}
-              </section>
-              <section class="demo-card demo-span">
-                <h2>Pooled Verified Flaws</h2>
-                {panel.data.topics.map((group) => (
-                  <div class="demo-group">
-                    <h3>{group.topic}</h3>
-                    {group.items.map((issue: any) => (
-                      <article
-                        class="demo-argument"
-                        data-severity={String(issue.severity).toLowerCase()}
-                      >
-                        <div class="demo-argument-head">
-                          <span class="demo-chip">{issue.id}</span>
-                          <span
-                            class={`demo-chip severity-${String(issue.severity).toLowerCase()}`}
-                          >
-                            {issue.severity}
-                          </span>
-                        </div>
-                        <p>{issue.summary}</p>
-                      </article>
-                    ))}
-                  </div>
-                ))}
-              </section>
-            </div>
-          )}
-
-          {panel.data.kind === "constructiveness" && (
-            <div class="demo-reviewer-list">
-              {panel.data.reviewers.map((reviewer) => (
-                <div class="demo-panel-grid">
-                <section class="demo-card demo-summary">
-                  <h2>{reviewer.reviewerId}</h2>
-                  <div class="demo-metrics compact">
-                    <div class="demo-metric">
-                      <span>MCS</span>
-                      <strong>{formatMetric(reviewer.metrics.MCS)}</strong>
-                    </div>
-                    <div class="demo-metric">
-                      <span>AR</span>
-                      <strong>{formatMetric(reviewer.metrics.AR)}</strong>
-                    </div>
-                    <div class="demo-metric">
-                      <span>SD</span>
-                      <strong>{formatMetric(reviewer.metrics.SD)}</strong>
-                    </div>
-                    <div class="demo-metric">
-                      <span>CD</span>
-                      <strong>{formatMetric(reviewer.metrics.CD)}</strong>
-                    </div>
-                  </div>
-                  <div class="demo-dim-bars">
-                    {reviewer.dimBars.map((bar) => (
-                      <div class="demo-row">
-                        <span>{bar.label}</span>
-                        <span class="demo-bar" aria-hidden="true">
-                          <span style={`width: ${barWidth(bar.value, 2)}%`} />
-                        </span>
-                        <b>{formatMetric(bar.value)}</b>
-                      </div>
-                    ))}
-                  </div>
-                  <p class="demo-note">
-                    Each comment is rated 0–2 on Actionability, Specificity,
-                    Justification, Solution and Tone; MCS is the mean
-                    comment score scaled to [0, 1].
-                  </p>
-                </section>
-                <section class="demo-card demo-span demo-comment-list">
-                  <h2>Atomic Review Comments ({reviewer.comments.length})</h2>
-                  {reviewer.comments.map((comment: any) => (
-                    <article
-                      class="demo-argument"
-                      data-comment-type={String(comment.type).toLowerCase()}
-                    >
-                      <div>
-                        <span
-                          class="demo-chip"
-                          data-section={String(comment.section)
-                            .toLowerCase()
-                            .replace(/\s+/g, "-")}
-                        >
-                          {comment.section}
-                        </span>
-                        {!String(comment.section)
-                          .toLowerCase()
-                          .includes(String(comment.type).toLowerCase()) && (
-                          <span
-                            class="demo-chip muted"
-                            data-comment-type={String(
-                              comment.type,
-                            ).toLowerCase()}
-                          >
-                            {comment.type}
-                          </span>
-                        )}
-                      </div>
-                      <p>{comment.content}</p>
-                      <div class="demo-score-cells">
-                        {comment.scores.map(
-                          (score: number | null, index: number) => (
-                            <span data-level={scoreLevel(score)}>
-                              {constructivenessDims[index]}{" "}
-                              <b>{formatMetric(score)}</b>
-                            </span>
-                          ),
-                        )}
-                      </div>
-                    </article>
-                  ))}
-                </section>
-                </div>
+<div class="demo-explorer" data-panels={`${prefix}demo/panels/`}>
+  <div class="demo-picker">
+    <label for="demo-paper">Paper</label>
+    <select id="demo-paper" data-role="paper" autocomplete="off">
+      {
+        dataset.conferences.map((conference) => (
+          <optgroup label={conferenceLabel(conference)}>
+            {dataset.papers
+              .filter((paper) => paper.conference === conference)
+              .map((paper) => (
+                <option value={paper.key} selected={paper.key === initialPaper.key}>
+                  {paper.title} ({decisionLabel(paper.metadata?.decision)})
+                </option>
               ))}
-            </div>
-          )}
-        </div>
-      ))
-    }
+          </optgroup>
+        ))
+      }
+    </select>
+  </div>
+  <p data-role="error" role="alert" hidden>
+    This paper could not be loaded. Check your connection, then choose it again.
+  </p>
+  <div data-role="view" data-paper={initialPaper.key}>
+    <DemoPaper dataset={dataset} paper={initialPaper} />
   </div>
 </div>
 
-<script
-  is:inline
-  type="application/json"
-  data-demo-availability
-  set:html={availabilityJson}
-/>
-<script
-  is:inline
-  type="application/json"
-  data-demo-papers
-  set:html={papersJson}
-/>
-
 <script>
-  type DemoPaperInfo = {
-    key: string;
-    conference: string;
-    paperId: string;
-    judge: string;
-    metadata: {
-      decision?: string;
-      avg_rating?: number;
-      avg_confidence?: number;
-      num_reviewers?: number;
-    } | null;
-  };
+  const root = document.querySelector<HTMLElement>(".demo-explorer")!;
+  const picker = root.querySelector<HTMLSelectElement>('[data-role="paper"]')!;
+  const view = root.querySelector<HTMLElement>('[data-role="view"]')!;
+  const error = root.querySelector<HTMLElement>('[data-role="error"]')!;
+  const cache = new Map([[view.dataset.paper!, view.innerHTML]]);
+  let source = "deepreview";
+  let dimension = "flaws";
 
-  const root = document.querySelector<HTMLElement>(".demo-explorer");
-  if (root) {
-    const availability = JSON.parse(
-      document.querySelector("[data-demo-availability]")?.textContent || "{}",
-    ) as Record<string, Record<string, string[]>>;
-    const papers = JSON.parse(
-      document.querySelector("[data-demo-papers]")?.textContent || "[]",
-    ) as DemoPaperInfo[];
+  const panelFor = (s: string, d: string) =>
+    view.querySelector<HTMLElement>(`[data-panel="${s}/${d}"]`);
 
-    const conferencePills = Array.from(
-      root.querySelectorAll<HTMLButtonElement>('button[data-role="conference"]'),
-    );
-    const paperPills = Array.from(
-      root.querySelectorAll<HTMLButtonElement>('button[data-role="paper"]'),
-    );
-    const sourcePills = Array.from(
-      root.querySelectorAll<HTMLButtonElement>('button[data-role="source"]'),
-    );
-    const tabs = Array.from(
-      root.querySelectorAll<HTMLButtonElement>('button[data-role="dimension"]'),
-    );
-    const panels = Array.from(
-      root.querySelectorAll<HTMLElement>('[data-role="panels"] > div'),
-    );
-    const meta = (name: string) =>
-      root.querySelector<HTMLElement>(`[data-meta="${name}"]`);
-    const paperLink = meta("paperId") as HTMLAnchorElement | null;
-
-    let paper = root.dataset.initialPaper || papers[0]?.key || "";
-    let source = root.dataset.initialSource || sourcePills[0]?.dataset.value || "";
-    let dimension = root.dataset.initialDimension || "depth";
-
-    function formatMetric(value: unknown) {
-      if (typeof value !== "number" || !Number.isFinite(value)) return "n/a";
-      return value % 1 === 0 ? String(value) : value.toFixed(2);
+  // Shows the chosen score's evidence and keeps the address shareable.
+  function show(updateUrl = true) {
+    if (!panelFor(source, dimension)) dimension = "depth";
+    for (const panel of view.querySelectorAll<HTMLElement>("[data-panel]")) {
+      panel.hidden = panel.dataset.panel !== `${source}/${dimension}`;
     }
-
-    function getAvailable(paperKey: string, src: string): string[] {
-      return availability[paperKey]?.[src] ?? [];
+    for (const button of view.querySelectorAll<HTMLButtonElement>("button[data-dimension]")) {
+      const isSkill = button.dataset.role === "skill";
+      const active =
+        button.dataset.dimension === dimension && (isSkill || button.dataset.source === source);
+      button.setAttribute("aria-pressed", String(active));
+      if (isSkill) button.disabled = !panelFor(source, button.dataset.dimension!);
     }
-
-    function update() {
-      const info = papers.find((p) => p.key === paper);
-      const available = getAvailable(paper, source);
-      if (!available.includes(dimension)) {
-        dimension = available[0] || dimension;
-      }
-
-      for (const tab of tabs) {
-        const tabDim = tab.dataset.dimension || "";
-        tab.disabled = !available.includes(tabDim);
-        const isActive = tabDim === dimension;
-        tab.classList.toggle("active", isActive);
-        tab.setAttribute("aria-selected", isActive ? "true" : "false");
-      }
-
-      for (const panel of panels) {
-        panel.hidden = !(
-          panel.dataset.paper === paper &&
-          panel.dataset.source === source &&
-          panel.dataset.dimension === dimension
-        );
-      }
-
-      if (paperLink) {
-        paperLink.textContent = info?.paperId || "n/a";
-        if (info) {
-          paperLink.href = `https://openreview.net/forum?id=${encodeURIComponent(info.paperId)}`;
-        } else {
-          paperLink.removeAttribute("href");
-        }
-      }
-      const m = info?.metadata;
-      const set = (name: string, text: string) => {
-        const el = meta(name);
-        if (el) el.textContent = text;
-      };
-      set("decision", m?.decision ?? "n/a");
-      set("avgRating", formatMetric(m?.avg_rating));
-      set("avgConfidence", formatMetric(m?.avg_confidence));
-      set("numReviewers", formatMetric(m?.num_reviewers));
-      set("judge", info?.judge ?? "n/a");
-
-      for (const pill of conferencePills) {
-        pill.setAttribute(
-          "aria-checked",
-          pill.dataset.value === info?.conference ? "true" : "false",
-        );
-      }
-      for (const pill of paperPills) {
-        pill.hidden = pill.dataset.conference !== info?.conference;
-        pill.setAttribute("aria-checked", pill.dataset.value === paper ? "true" : "false");
-      }
-      for (const pill of sourcePills) {
-        pill.disabled = getAvailable(paper, pill.dataset.value || "").length === 0;
-        pill.setAttribute(
-          "aria-checked",
-          pill.dataset.value === source ? "true" : "false",
-        );
-      }
+    view.querySelector<HTMLSelectElement>('[data-role="source"]')!.value = source;
+    if (updateUrl) {
+      history.replaceState(null, "", `#${view.dataset.paper}/${source}/${dimension}`);
     }
-
-    function selectPaper(key: string) {
-      paper = key;
-      if (getAvailable(paper, source).length === 0) {
-        source = "sea";
-      }
-      update();
-    }
-
-    for (const pill of conferencePills) {
-      pill.addEventListener("click", () => {
-        const first = papers.find((p) => p.conference === pill.dataset.value);
-        if (first) selectPaper(first.key);
-      });
-    }
-
-    for (const pill of paperPills) {
-      pill.addEventListener("click", () => selectPaper(pill.dataset.value || paper));
-    }
-
-    for (const pill of sourcePills) {
-      pill.addEventListener("click", () => {
-        if (pill.disabled) return;
-        source = pill.dataset.value || source;
-        update();
-      });
-    }
-
-    for (const tab of tabs) {
-      tab.addEventListener("click", () => {
-        if (tab.disabled) return;
-        dimension = tab.dataset.dimension || dimension;
-        update();
-      });
-    }
-
-    update();
   }
+
+  async function openPaper(key: string, updateUrl = true) {
+    picker.value = key;
+    error.hidden = true;
+    if (!cache.has(key)) {
+      view.setAttribute("aria-busy", "true");
+      try {
+        const response = await fetch(`${root.dataset.panels}${key}/`);
+        if (!response.ok) throw new Error(String(response.status));
+        cache.set(key, await response.text());
+      } catch {
+        if (picker.value === key) {
+          picker.value = view.dataset.paper!;
+          error.hidden = false;
+          view.removeAttribute("aria-busy");
+        }
+        return;
+      }
+    }
+    // The visitor may have picked another paper while this one was loading.
+    if (picker.value !== key) return;
+    view.removeAttribute("aria-busy");
+    if (view.dataset.paper !== key) {
+      view.innerHTML = cache.get(key)!;
+      view.dataset.paper = key;
+    }
+    show(updateUrl);
+  }
+
+  function readUrl() {
+    const [conference, id, s, d] = decodeURIComponent(location.hash.slice(1)).split("/");
+    const key = `${conference}/${id}`;
+    if (![...picker.options].some((option) => option.value === key)) return show(false);
+    if (s && [...view.querySelectorAll("option")].some((option) => option.value === s)) source = s;
+    if (d) dimension = d;
+    return openPaper(key, false);
+  }
+
+  picker.addEventListener("change", () => openPaper(picker.value));
+
+  view.addEventListener("change", (event) => {
+    const target = event.target as HTMLSelectElement;
+    if (target.dataset.role !== "source") return;
+    source = target.value;
+    show();
+  });
+
+  view.addEventListener("click", (event) => {
+    const button = (event.target as HTMLElement).closest("button");
+    if (!button) return;
+
+    if (button.dataset.filter) {
+      const filter = button.dataset.filter;
+      for (const other of button.parentElement!.children) {
+        other.setAttribute("aria-pressed", String(other === button));
+      }
+      for (const item of button.closest(".demo-list")!.querySelectorAll<HTMLElement>("[data-tags]")) {
+        item.hidden = filter !== "all" && !item.dataset.tags!.split(" ").includes(filter);
+      }
+      return;
+    }
+
+    if (!button.dataset.dimension) return;
+    dimension = button.dataset.dimension;
+    source = button.dataset.source ?? source;
+    show();
+    const evidence = view.querySelector<HTMLElement>("#evidence")!;
+    // From the board, bring the evidence up. From the sticky bar, return to the top of the new list.
+    if (button.dataset.source || evidence.getBoundingClientRect().top < 0) {
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      evidence.scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+      if (button.dataset.source) evidence.focus({ preventScroll: true });
+    }
+  });
+
+  addEventListener("hashchange", readUrl);
+  readUrl();
 </script>

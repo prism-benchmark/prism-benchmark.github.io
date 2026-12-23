@@ -6,7 +6,7 @@ import Authors from "../components/Authors.astro";
 import type { Author, Institution, Note, Link } from "../types/types";
 
 import Table from "../components/Table.astro";
-import prismLogo from "../assets/prism-logo.png";
+import prismLogo from "../assets/prism-logo.svg";
 
 import "../styles/global.css";
 import "katex/dist/katex-swap.css";
@@ -216,8 +216,8 @@ const jsonLd = {
     <style is:global>
       /* ---- Floating left-side Table of Contents (ported from index.html) ---- */
       :root {
-        --toc-accent: #2563eb;
-        --toc-accent-soft: rgba(37, 99, 235, 0.15);
+        --toc-accent: var(--clay-ink);
+        --toc-accent-soft: var(--clay-tint);
         --toc-muted: #888;
         --toc-line: #e8e8e8;
         --toc-divider: #ececec;
@@ -362,7 +362,7 @@ const jsonLd = {
     </style>
   </head>
   <body
-    class="prose prose-zinc dark:prose-invert prose-a:text-blue-500 prose-a:dark:text-blue-300 prose-a:no-underline prose-a:hover:underline prose-a:font-normal prose-code:bg-zinc-200 prose-code:dark:bg-zinc-800 prose-code:text-zinc-800 prose-code:dark:text-zinc-200 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:font-medium prose-code:before:content-none prose-code:after:content-none max-w-none pt-3 pb-4 font-(family-name:--font-noto-sans)"
+    class="prose prose-zinc dark:prose-invert prose-a:text-(--sky-ink) prose-a:dark:text-blue-300 prose-a:no-underline prose-a:hover:underline prose-a:font-normal prose-code:bg-zinc-200 prose-code:dark:bg-zinc-800 prose-code:text-zinc-800 prose-code:dark:text-zinc-200 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:font-medium prose-code:before:content-none prose-code:after:content-none max-w-none pt-3 pb-4 font-(family-name:--font-noto-sans)"
   >
     <header
       class="prism-hero mx-auto mb-8 w-[75%] max-w-none px-6 text-center"

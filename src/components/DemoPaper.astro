@@ -1,0 +1,485 @@
+---
+import type { DemoDataset, DemoDimension, DemoPaper, DemoSource } from "../lib/demo-data";
+
+/* eslint-disable @typescript-eslint/no-explicit-any -- The component renders compact build-time JSON with dimension-specific shapes. */
+
+// Everything the demo shows about one paper: its facts, the comparison board, and the evidence behind each score.
+interface Props {
+  dataset: DemoDataset;
+  paper: DemoPaper;
+}
+
+const { dataset, paper } = Astro.props;
+const { records, scores, availability } = dataset;
+const meta = paper.metadata;
+
+const skills: Record<DemoDimension, { label: string; short: string; metric: string }> = {
+  depth: { label: "Depth", short: "Depth", metric: "DoA" },
+  novelty: { label: "Novelty", short: "Novelty", metric: "NS" },
+  flaws: { label: "Flaws", short: "Flaws", metric: "Critical found" },
+  constructiveness: { label: "Constructiveness", short: "Constr.", metric: "MCS" },
+};
+
+const sourceLabels: Record<DemoSource, string> = {
+  human: "Human",
+  sea: "SEA",
+  tree: "TreeReview",
+  reviewer2: "Reviewer2",
+  deepreview: "DeepReview",
+  cyclereview: "CycleReviewer",
+};
+
+// Same palette as the spider chart on the paper page.
+const sourceColors: Record<DemoSource, string> = {
+  human: "#2563eb",
+  sea: "#d97706",
+  tree: "#0f766e",
+  reviewer2: "#dc2626",
+  deepreview: "#059669",
+  cyclereview: "#7c3aed",
+};
+
+const groundingLabels = paper.gradesSpecificity
+  ? ["Vague", "Partly specific", "Specific"]
+  : ["Vague", "Manuscript", "Literature"];
+
+const traits = ["Actionable", "Specific", "Justified", "Solution", "Tone"];
+const traitKeys = [
+  "D1_actionability_mean",
+  "D2_specificity_mean",
+  "D3_justification_mean",
+  "D4_solution_mean",
+  "D5_tone_mean",
+];
+
+const number = (value: unknown) =>
+  typeof value !== "number" || !Number.isFinite(value)
+    ? "n/a"
+    : value % 1 === 0
+      ? String(value)
+      : value.toFixed(2);
+const words = (value: unknown) => {
+  const text = String(value ?? "").replace(/_/g, " ").toLowerCase();
+  return text.charAt(0).toUpperCase() + text.slice(1);
+};
+const possessive = (source: DemoSource) =>
+  source === "human" ? "The human reviewers'" : `${sourceLabels[source]}'s`;
+const plural = (count: number, noun: string) => `${count} ${noun}${count === 1 ? "" : "s"}`;
+
+const panels = dataset.sources.flatMap((source) =>
+  availability[paper.key][source].map((dimension) => ({
+    source,
+    dimension,
+    data: records[paper.key][source][dimension] as any,
+    score: scores[paper.key][source][dimension]!,
+  })),
+);
+---
+
+<div class="demo-facts">
+  <a
+    href={`https://openreview.net/forum?id=${encodeURIComponent(paper.paperId)}`}
+    target="_blank"
+    rel="noopener noreferrer">Read on OpenReview</a
+  >
+  <dl>
+    <div><dt>Decision</dt><dd>{words(meta?.decision)}</dd></div>
+    <div><dt>Average rating</dt><dd>{number(meta?.avg_rating)}</dd></div>
+    <div><dt>Human reviews</dt><dd>{number(meta?.num_reviewers)}</dd></div>
+    <div><dt>Judge</dt><dd>{paper.judge}</dd></div>
+  </dl>
+</div>
+
+<section class="demo-board" aria-labelledby="demo-board-title">
+  <h2 id="demo-board-title">Who does what well?</h2>
+  <p>Select a score to read the evidence behind it.</p>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Reviewer</th>
+        {
+          dataset.dimensions.map((dimension) => (
+            <th scope="col" class={`skill-${dimension}`}>
+              <span class="demo-wide">{skills[dimension].label}</span>
+              <span class="demo-narrow" aria-hidden="true">{skills[dimension].short}</span>
+              <small>{skills[dimension].metric}</small>
+            </th>
+          ))
+        }
+      </tr>
+    </thead>
+    <tbody>
+      {
+        dataset.sources.map((source) => (
+          <tr>
+            <th scope="row">
+              <span class="demo-dot" style={`background:${sourceColors[source]}`} />
+              {sourceLabels[source]}
+            </th>
+            {dataset.dimensions.map((dimension) => {
+              const score = scores[paper.key][source][dimension];
+              return (
+                <td class={`skill-${dimension}`}>
+                  {score ? (
+                    <button
+                      type="button"
+                      data-source={source}
+                      data-dimension={dimension}
+                      aria-pressed="false"
+                      aria-label={`${sourceLabels[source]}, ${skills[dimension].label}: ${score.value === null ? score.note : score.text.replace("/", " of ")}`}
+                      title={score.note}
+                    >
+                      <span>{score.text}</span>
+                      {score.value !== null && (
+                        <span class="demo-meter">
+                          <i style={`width:${score.value * 100}%`} />
+                        </span>
+                      )}
+                    </button>
+                  ) : (
+                    <span class="demo-none">–</span>
+                  )}
+                </td>
+              );
+            })}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p class="demo-small">
+    Flaws counts critical flaws found out of those in the pool. Each system has its own pool: the
+    verified flaws raised by the human reviews or by that system, so totals differ by row.
+    Open a system's flaws to compare it with each human review.
+    {paper.judge} scored every review here; other papers may have another judge, so compare scores
+    within this table. One paper is an illustration, not a ranking.
+  </p>
+</section>
+
+<section class="demo-evidence" aria-label="Evidence" id="evidence" tabindex="-1">
+  <div class="demo-switch">
+    <label>
+      <span class="sr-only">Reviewer</span>
+      <select data-role="source">
+        {dataset.sources.map((source) => <option value={source}>{sourceLabels[source]}</option>)}
+      </select>
+    </label>
+    <div role="group" aria-label="Skill">
+      {
+        dataset.dimensions.map((dimension) => (
+          <button
+            type="button"
+            class={`skill-${dimension}`}
+            data-role="skill"
+            data-dimension={dimension}
+            aria-pressed="false"
+          >
+            <span class="demo-wide">{skills[dimension].label}</span>
+            <span class="demo-narrow" aria-hidden="true">{skills[dimension].short}</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  {
+    panels.map(({ source, dimension, data, score }) => (
+      <article
+        class={`demo-panel skill-${dimension}`}
+        data-panel={`${source}/${dimension}`}
+        hidden
+      >
+        <aside>
+          <p class="demo-score">
+            <strong>{score.text}</strong>
+            <span>{skills[dimension].metric}</span>
+          </p>
+
+          {dimension === "depth" && (
+            <>
+              <p>
+                {data.premiseCount} of {plural(data.argumentCount, "statement")}{" "}
+                {data.premiseCount === 1 ? "is a premise" : "are premises"}: evidence for a claim. DoA
+                combines that share with how well the premises are grounded.
+              </p>
+              <h3>{paper.gradesSpecificity ? "How specific the evidence is" : "Where the evidence comes from"}</h3>
+              {groundingLabels.map((label, level) => (
+                <div class="demo-row">
+                  <span>{label}</span>
+                  <span class="demo-meter">
+                    <i
+                      style={`width:${((data.groundingCounts[level] ?? 0) / (data.premiseCount || 1)) * 100}%`}
+                    />
+                  </span>
+                  <b>{data.groundingCounts[level] ?? 0}</b>
+                </div>
+              ))}
+            </>
+          )}
+
+          {dimension === "novelty" && (
+            <>
+              <p>
+                Each claim is checked against papers retrieved from Semantic Scholar, from −2
+                (unsupported) to +2 (supported). NS is the average checked claim, rescaled to 0–1.
+              </p>
+              <h3>What the paper is about</h3>
+              <p>{data.task || "No task summary available."}</p>
+              {data.contributions.length > 0 && (
+                <details>
+                  <summary>{plural(data.contributions.length, "contribution")}</summary>
+                  {data.contributions.map((item: any) => (
+                    <p>
+                      <b>{item.name}.</b> {item.description}
+                    </p>
+                  ))}
+                </details>
+              )}
+            </>
+          )}
+
+          {dimension === "flaws" && (
+            <>
+              <p>
+                {score.value === null ? "The pool has no critical flaws" : `Found ${score.text.replace("/", " of ")} critical flaws`}{" "}
+                and {data.issues.filter((x: any) => x.severity !== "Critical" && x.foundBySystem).length}{" "}
+                of {data.issues.filter((x: any) => x.severity !== "Critical").length} minor ones.
+              </p>
+              <h3>Critical flaws found, per review</h3>
+              {data.rankings.map((row: any) => (
+                <div class:list={["demo-row", { "demo-self": row.reviewer === "LLM_Reviewer" }]}>
+                  <span>
+                    {row.reviewer === "LLM_Reviewer"
+                      ? sourceLabels[source]
+                      : String(row.reviewer).replace(/_/g, " ")}
+                  </span>
+                  <span class="demo-meter">
+                    <i style={`width:${(row.criticalRecall ?? 0) * 100}%`} />
+                  </span>
+                  <b>{row.criticalRecall === null ? "–" : `${Math.round(row.criticalRecall * 100)}%`}</b>
+                </div>
+              ))}
+            </>
+          )}
+
+          {dimension === "constructiveness" && (
+            <>
+              <p>
+                Every comment is rated 0 to 2 on five traits. MCS is the average comment, rescaled
+                to 0–1{data.reviewers.length > 1 && `, here over ${data.reviewers.length} reviews`}.
+              </p>
+              <h3>Average per trait, 0 to 2</h3>
+              {traits.map((trait, index) => {
+                const values = data.reviewers
+                  .map((r: any) => r.metrics[traitKeys[index]])
+                  .filter((x: unknown) => typeof x === "number");
+                const average = values.reduce((sum: number, x: number) => sum + x, 0) / values.length;
+                return (
+                  <div class="demo-row">
+                    <span>{trait}</span>
+                    <span class="demo-meter">
+                      <i style={`width:${(average / 2) * 100}%`} />
+                    </span>
+                    <b>{number(average)}</b>
+                  </div>
+                );
+              })}
+            </>
+          )}
+        </aside>
+
+        <div class="demo-list">
+          {dimension === "depth" && (
+            <>
+              <h2>{possessive(source)} statements</h2>
+              <div class="demo-filters" role="group" aria-label="Filter statements">
+                <button type="button" data-filter="all" aria-pressed="true">All {data.argumentCount}</button>
+                <button type="button" data-filter="claim" aria-pressed="false">
+                  Claims {data.arguments.filter((x: any) => x.role === "Claim").length}
+                </button>
+                {groundingLabels.map((label, level) => (
+                  <button type="button" data-filter={`g${level}`} aria-pressed="false">
+                    {label} {data.groundingCounts[level] ?? 0}
+                  </button>
+                ))}
+              </div>
+              <ul>
+                {data.arguments.map((item: any) => (
+                  <li
+                    data-tags={item.role === "Premise" ? `premise g${item.grounding}` : item.role.toLowerCase()}
+                  >
+                    <div class="demo-tag">
+                      <b class:list={{ "demo-strong": item.role === "Premise" }}>{item.role}</b>
+                      {item.role === "Premise" && item.grounding !== null && (
+                        <span>{groundingLabels[item.grounding]}</span>
+                      )}
+                      <span>{item.aspect}</span>
+                      {source === "human" && <span>Review {[...new Set(data.arguments.map((x: any) => x.reviewer))].indexOf(item.reviewer) + 1}</span>}
+                    </div>
+                    <p>{item.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+
+          {dimension === "novelty" && (
+            <>
+              <h2>{possessive(source)} novelty claims</h2>
+              {data.claims.length === 0 && <p>PRISM found no claim about novelty here.</p>}
+              <ul>
+                {data.claims.map((claim: any) => {
+                  const explained = claim.evidence.filter((x: any) => x.explanation);
+                  return (
+                    <li>
+                      <div class="demo-tag">
+                        <b class="demo-strong">{words(claim.stance)}</b>
+                        {claim.finalScore === null && <span>Not checked: no earlier paper found</span>}
+                        {typeof claim.finalScore === "number" && (
+                          <>
+                            <span class="demo-scale" aria-hidden="true">
+                              <i style={`left:${((claim.finalScore + 2) / 4) * 100}%`} />
+                            </span>
+                            <span>{`Support ${claim.finalScore > 0 ? "+" : ""}${claim.finalScore.toFixed(1).replace("-", "−")}`}</span>
+                          </>
+                        )}
+                      </div>
+                      <div>
+                        <p>{claim.text}</p>
+                        {explained.length > 0 && (
+                          <details>
+                            <summary>What the judge found in earlier papers</summary>
+                            {explained.map((item: any) => (
+                              <p>
+                                <b class="demo-verdict" data-label={item.label.toLowerCase()}>
+                                  {words(item.label)}.
+                                </b>{" "}
+                                {item.explanation}
+                              </p>
+                            ))}
+                          </details>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+              {data.priorWorks.length > 0 && (
+                <details class="demo-prior">
+                  <summary>{plural(data.priorWorks.length, "retrieved paper")} used for checking</summary>
+                  <ul>
+                    {data.priorWorks.map((work: any) => (
+                      <li>
+                        <div class="demo-tag">
+                          <span>{[work.venue, work.year].filter(Boolean).join(", ") || "Unknown venue"}</span>
+                        </div>
+                        <div>
+                          <p>
+                            {work.url ? (
+                              <a href={work.url} target="_blank" rel="noopener noreferrer">
+                                {work.title}
+                              </a>
+                            ) : (
+                              <b>{work.title}</b>
+                            )}
+                          </p>
+                          {work.abstract && <p class="demo-small">{work.abstract}</p>}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </>
+          )}
+
+          {dimension === "flaws" && (
+            <>
+              <h2>Verified flaws in this paper</h2>
+              <div class="demo-filters" role="group" aria-label="Filter flaws">
+                <button type="button" data-filter="all" aria-pressed="true">All {data.issues.length}</button>
+                <button type="button" data-filter="critical" aria-pressed="false">
+                  Critical {data.issues.filter((x: any) => x.severity === "Critical").length}
+                </button>
+                <button type="button" data-filter="found" aria-pressed="false">
+                  Found by {sourceLabels[source]} {data.issues.filter((x: any) => x.foundBySystem).length}
+                </button>
+                <button type="button" data-filter="missed" aria-pressed="false">
+                  Missed {data.issues.filter((x: any) => !x.foundBySystem).length}
+                </button>
+              </div>
+              <ul>
+                {data.issues.map((issue: any) => (
+                  <li
+                    data-tags={`${issue.severity.toLowerCase()} ${issue.foundBySystem ? "found" : "missed"}`}
+                  >
+                    <div class="demo-tag">
+                      <b class="demo-severity" data-severity={issue.severity.toLowerCase()}>
+                        {issue.severity}
+                      </b>
+                      <span class:list={["demo-mark", { "demo-found": issue.foundBySystem }]}>
+                        {issue.foundBySystem ? "Found" : "Missed"}
+                      </span>
+                    </div>
+                    <div>
+                      <p>{issue.summary}</p>
+                      {issue.quote && <blockquote>{issue.quote}</blockquote>}
+                      <p class="demo-small">
+                        {issue.topic.replace(/^\d+\.\s*/, "")}.{" "}
+                        {issue.foundByHumans.length > 0
+                          ? `Raised by ${plural(issue.foundByHumans.length, "human reviewer")}.`
+                          : "No human reviewer raised it."}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+
+          {dimension === "constructiveness" &&
+            data.reviewers.map((reviewer: any) => (
+              <>
+                <h2>
+                  {data.reviewers.length > 1
+                    ? `${reviewer.reviewerId.replace(/_/g, " ")}'s comments, MCS ${number(reviewer.metrics.MCS)}`
+                    : `${sourceLabels[source]}'s comments`}
+                </h2>
+                {reviewer.metrics.n_arcs > reviewer.comments.length && (
+                  <p class="demo-small">
+                    The first {reviewer.comments.length} of {reviewer.metrics.n_arcs}.
+                  </p>
+                )}
+                <ul>
+                  {reviewer.comments.map((comment: any) => (
+                    <li>
+                      <div class="demo-tag">
+                        <b class="demo-strong">{words(comment.type)}</b>
+                      </div>
+                      <div>
+                        <p>{comment.content}</p>
+                        <div class="demo-traits">
+                          {comment.scores.map((value: number | null, index: number) => (
+                            <span data-level={value ?? "na"}>
+                              <span class="demo-pips" aria-hidden="true">
+                                <i />
+                                <i />
+                              </span>
+                              {traits[index]}
+                              <span class="sr-only">
+                                {value === null ? "not rated" : `${value} of 2`}
+                              </span>
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ))}
+        </div>
+      </article>
+    ))
+  }
+</section>
