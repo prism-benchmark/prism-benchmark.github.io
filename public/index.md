@@ -18,7 +18,7 @@ image: "/screenshot-light.png"
 
 **Code:** https://github.com/prism-benchmark/prism
 
-**Resources:** [Agent card](https://prism-benchmark.github.io/.well-known/agent-card.json) · [API catalog](https://prism-benchmark.github.io/.well-known/api-catalog) · [Skills index](https://prism-benchmark.github.io/.well-known/agent-skills/index.json) · [Interactive demo](https://prism-benchmark.github.io/demo)
+**Resources:** [Agent card](https://prism-benchmark.github.io/.well-known/agent-card.json) · [API catalog](https://prism-benchmark.github.io/.well-known/api-catalog) · [Skills index](https://prism-benchmark.github.io/.well-known/agent-skills/index.json) · [Interactive demo](https://prism-benchmark.github.io/demo/) · [Scores as JSON](https://prism-benchmark.github.io/results.json) · [llms.txt](https://prism-benchmark.github.io/llms.txt)
 
 ## Abstract
 

@@ -13,15 +13,28 @@ Scope: 600 papers from ICLR 2026, ICML 2025 and NeurIPS 2025; five automated rev
 - Depth of analysis: human reviews (0.493) are at or near the top.
 - LLM reviewers are best used as targeted supplements to human review, not replacements.
 
+## Run the benchmark
+
+From a clone of https://github.com/prism-benchmark/prism (tested with Python 3.12):
+
+    pip install -r requirements.txt
+    python run.py --setup-data   # downloads the demo data
+    cp .env.example .env         # if .env was not created; then set your judge model's API key
+    python run.py                # all four evaluations; add --limit 10 for a quick test
+
+The default judge is an OpenAI-compatible server at http://localhost:8001/v1; see CONFIG_GUIDE.md in the repository to use a hosted API.
+
 ## Read the work
 
 - [Full paper page in Markdown](https://prism-benchmark.github.io/index.md): abstract, methods, metrics, validation, result tables, limitations and BibTeX.
+- [Everything in one file](https://prism-benchmark.github.io/llms-full.txt)
 - [Project page](https://prism-benchmark.github.io/): the same content with figures and an explainer video.
 - [arXiv paper](https://arxiv.org/abs/2605.26730) and [PDF](https://arxiv.org/pdf/2605.26730): the publication to cite.
 - [Source code](https://github.com/prism-benchmark/prism): evaluation pipelines and reproduction steps.
 
 ## Explore results
 
+- [Scores as JSON](https://prism-benchmark.github.io/results.json): mean and std for every reviewer and metric.
 - [Interactive demo](https://prism-benchmark.github.io/demo/): paper-level outputs for each reviewer and dimension.
 - [Demo description in Markdown](https://prism-benchmark.github.io/demo.md)
 
