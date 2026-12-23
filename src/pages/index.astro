@@ -48,6 +48,7 @@ const siteUrl = "https://prism-benchmark.github.io/";
 const arxivId = "2605.26730";
 const arxivUrl = `https://arxiv.org/abs/${arxivId}`;
 const repoUrl = "https://github.com/prism-benchmark/prism";
+const datasetUrl = "https://huggingface.co/datasets/anoyresearcher/prism_paper_data";
 const publicationDate = "2026-05-26";
 const institutionNames = (author: Author) =>
   (author.institutionIndices ?? []).flatMap(
@@ -105,6 +106,16 @@ const jsonLd = {
       name: "PRISM Benchmark evaluation code",
       codeRepository: repoUrl,
       about: { "@id": `${siteUrl}#article` },
+    },
+    {
+      "@type": "Dataset",
+      "@id": `${siteUrl}#dataset`,
+      name: "PRISM paper data",
+      description:
+        "Papers, human peer reviews and decisions from ICLR, ICML and NeurIPS. The PRISM paper reports on 600 of these papers, from ICLR 2026, ICML 2025 and NeurIPS 2025.",
+      url: datasetUrl,
+      isAccessibleForFree: true,
+      citation: arxivUrl,
     },
     {
       "@type": "VideoObject",
