@@ -14,7 +14,7 @@
 // the markdown negotiation. Non-browser agents (curl, httpx, fetch()
 // without SW support) fall back to HTML at /.md URLs.
 
-const VERSION = "prism-md-v1";
+const VERSION = "prism-md-v2";
 const MD_CACHE = `${VERSION}-md`;
 const HTML_CACHE = `${VERSION}-html`;
 
@@ -160,7 +160,7 @@ self.addEventListener("fetch", (event) => {
           "Content-Type": "text/markdown; charset=utf-8",
           Vary: "Accept",
           "x-markdown-tokens": String(tokens),
-          "Content-Signal": "ai-train=no, search=yes, ai-input=no",
+          "Content-Signal": "search=yes, ai-input=yes, ai-train=yes",
           "Cache-Control": "public, max-age=300",
         },
       });

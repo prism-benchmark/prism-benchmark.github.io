@@ -24,7 +24,10 @@ const prefix = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={Astro.url.href} />
+    <meta name="robots" content="max-image-preview:large, max-snippet:-1" />
     <link rel="icon" type="image/svg+xml" href={prefix + "favicon.svg"} />
+    <link rel="apple-touch-icon" href={prefix + "apple-touch-icon.png"} />
+    <link rel="manifest" href={prefix + "site.webmanifest"} />
     <link rel="alternate" type="text/markdown" href={prefix + "demo.md"} title="PRISM demo — markdown version for agents" />
     <meta property="og:title" content="PRISM Benchmark Demo: Explore LLM Peer Review Evaluation" />
     <meta
@@ -32,6 +35,9 @@ const prefix = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
       content="Explore reviewer outputs with the interactive PRISM Benchmark explorer for LLM peer review evaluation across depth, novelty, flaw detection, and constructiveness."
     />
     <meta property="og:url" content="https://prism-benchmark.github.io/demo/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL("screenshot-light.png", Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:site_name" content="PRISM Benchmark" />
     <Font
       cssVariable="--font-noto-sans"

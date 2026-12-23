@@ -131,7 +131,7 @@ Return a single JSON object with the four dimension scores, the per-ARC
 constructiveness breakdown, the pooled flaw list with severity
 labels, the ADU table with grounding labels, and the novelty claim
 table with support labels. The exact schema is in
-`https://prism-benchmark.github.io/prism-page/.well-known/agent-card.json`
+`https://prism-benchmark.github.io/.well-known/agent-card.json`
 under the matching `id` for each dimension.
 
 ## Progressive disclosure
@@ -141,11 +141,11 @@ under the matching `id` for each dimension.
   scales and worked examples. Fetch it when you need to disambiguate
   scoring edge cases.
 - The interactive demo at
-  `https://prism-benchmark.github.io/prism-page/demo` has pre-computed
+  `https://prism-benchmark.github.io/demo` has pre-computed
   scores for a small set of reviews. Use it as a reference for what a
   correctly-scored output looks like.
 - The capability descriptor at
-  `https://prism-benchmark.github.io/prism-page/.well-known/agent-card.json`
+  `https://prism-benchmark.github.io/.well-known/agent-card.json`
   is the machine-readable index of the four dimensions, their input
   contracts, and their reported metrics.
 

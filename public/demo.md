@@ -63,11 +63,11 @@ short — the value of the demo is the interactive HTML, not the prose.
 For the full PRISM methodology, paper, and the authoritative
 machine-readable capability descriptor, see:
 
-- [Main paper page (markdown)](https://prism-benchmark.github.io/prism-page/index.md)
-- [Agent card](https://prism-benchmark.github.io/prism-page/.well-known/agent-card.json)
-- [API catalog](https://prism-benchmark.github.io/prism-page/.well-known/api-catalog)
-- [Skills index](https://prism-benchmark.github.io/prism-page/.well-known/agent-skills/index.json)
+- [Main paper page (markdown)](https://prism-benchmark.github.io/index.md)
+- [Agent card](https://prism-benchmark.github.io/.well-known/agent-card.json)
+- [API catalog](https://prism-benchmark.github.io/.well-known/api-catalog)
+- [Skills index](https://prism-benchmark.github.io/.well-known/agent-skills/index.json)
 
 ## Back to paper
 
-<https://prism-benchmark.github.io/prism-page/>
+<https://prism-benchmark.github.io/>
